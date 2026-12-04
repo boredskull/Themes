@@ -1,0 +1,251 @@
+/*
+ * Kiln for SMF 2.1 - small screen adjustments (loaded after responsive.css)
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+
+@media (max-width: 1240px) {
+	.main_container > div[id$="_boards"] {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 1100px) {
+	:root {
+		--p-rail: 232px;
+		--p-gutter: 22px;
+	}
+	#search_form select {
+		display: none;
+	}
+}
+
+/* Tablet: the rail becomes a bar across the top */
+@media (max-width: 960px) {
+	#kiln_app, [dir="rtl"] #kiln_app {
+		display: block;
+		background: none;
+	}
+	#kiln_rail {
+		position: relative;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 18px;
+		height: auto;
+		padding: 12px var(--p-gutter);
+		overflow: visible;
+		border-right: 0;
+		border-bottom: 1px solid var(--p-border);
+	}
+	#siteslogan, .kiln_member {
+		display: none;
+	}
+	#kiln_rail #main_menu {
+		flex: 1 1 auto;
+	}
+	#kiln_rail .dropmenu {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 2px;
+	}
+	#kiln_rail .dropmenu > li > a {
+		padding: 7px 11px;
+		gap: 8px;
+		font-size: 13.5px;
+	}
+	#kiln_rail .dropmenu > li > a.active::before,
+	#kiln_rail .dropmenu > li.subsections > a::after {
+		display: none;
+	}
+	#kiln_rail .dropmenu li ul {
+		left: 0;
+		top: 100%;
+	}
+	#kiln_topbar {
+		min-height: 60px;
+		padding: 10px var(--p-gutter);
+	}
+}
+
+@media (max-width: 720px) {
+	:root {
+		--p-gutter: 14px;
+	}
+	/* The default theme hides the search at this size; keep ours in the top bar */
+	#kiln_topbar #search_form {
+		display: flex !important;
+	}
+	#search_form .button {
+		display: none;
+	}
+	#upper_section {
+		padding-top: 16px;
+	}
+	#main_content_section .navigate_section {
+		display: block !important;
+	}
+	.kiln_news {
+		flex-direction: column;
+		gap: 6px;
+	}
+	#top_info .main_icons {
+		display: inline-block;
+	}
+	.up_contain {
+		grid-template-columns: 44px minmax(0, 1fr);
+		grid-template-areas:
+			"icon info"
+			"stats stats"
+			"last last"
+			"children children";
+		padding: 14px;
+	}
+	.up_contain .board_stats, .boardindex_table .up_contain .board_stats {
+		display: block !important;
+	}
+	.up_contain .lastpost {
+		margin-top: 8px;
+		padding-top: 8px;
+	}
+	.up_contain .lastpost, .up_contain .board_stats, .up_contain .children {
+		border-color: var(--p-border);
+	}
+	#pm_menu, #alerts_menu, #profile_menu {
+		position: fixed;
+		left: 10px;
+		right: 10px;
+		top: 70px;
+		min-width: 0;
+	}
+	#footer .inner_wrap {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+/* Phone: SMF turns the main menu into a pop-up opened from the top bar */
+@media (max-width: 560px) {
+	#kiln_rail {
+		padding: 10px var(--p-gutter);
+	}
+	#kiln_rail #main_menu {
+		flex: 0 0 auto;
+	}
+	#kiln_rail .dropmenu {
+		flex-direction: column;
+	}
+	#kiln_rail .dropmenu > li > a {
+		padding: 10px 12px;
+	}
+	#kiln_topbar {
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	a.mobile_user_menu {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		margin: 0;
+		border: 1px solid var(--p-border);
+		border-radius: 50%;
+		background: var(--p-surface);
+		cursor: pointer;
+	}
+	a.mobile_user_menu .text_menu {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+	.menu_icon {
+		filter: var(--p-icon-filter);
+	}
+	#search_form {
+		order: 5;
+		flex: 1 1 100%;
+		max-width: none;
+	}
+	#mobile_user_menu .popup_window {
+		background: var(--p-surface);
+	}
+	#languages_form {
+		display: none;
+	}
+	.kiln_news {
+		margin-top: 14px;
+	}
+}
+
+/* The same palette drives the rail, unread flags, links and section rules. */
+:root {
+	--p-bg: light-dark(color-mix(in srgb,var(--p-accent) 4%,#fffcf8),color-mix(in srgb,var(--p-accent) 8%,#141419));
+	--p-accent-2: var(--p-accent);
+	--p-accent-3: var(--p-accent);
+}
+#kiln_rail {background: var(--kiln-rail-colour,#421513); color: white; border: 0;}
+#kiln_rail::before, #kiln_rail .dropmenu > li > a.active::before {display: none;}
+.kiln_brand a, .kiln_brand a:hover, #kiln_rail #siteslogan, .kiln_member, .kiln_member a, .kiln_member time {color: #fff5e9;}
+.kiln_brand .kiln_logo {
+	border-radius: 0; background: #fff1da; color: var(--kiln-rail-colour); box-shadow: none;
+	clip-path: polygon(0 0,100% 0,100% 100%,50% 83%,0 100%); height: 50px; width: 36px;
+}
+.kiln_skull {position: relative; margin-bottom: 5px; width: 24px; height: 21px; border-radius: 48% 48% 43% 43%; background: currentColor;}
+.kiln_skull::before {content: ""; position: absolute; inset: 9px 3px 0; background: radial-gradient(circle at 21% 30%,#fff1da 0 3px,transparent 3.5px),radial-gradient(circle at 79% 30%,#fff1da 0 3px,transparent 3.5px);}
+.kiln_skull::after {content: ""; position: absolute; inset: 18px 6px -3px; background: repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 4px);}
+.kiln_name {font-size: 1.19rem;}
+.kiln_member {border: 0; border-top: 1px solid #ffffff45; border-radius: 0; background: transparent;}
+#kiln_rail .dropmenu > li > a {color: #fff5e9;}
+#kiln_rail .dropmenu > li > a .main_icons {filter: grayscale(1) brightness(1.8) contrast(.9);}
+#kiln_rail .dropmenu > li:hover > a, #kiln_rail .dropmenu > li:focus-within > a {background: #ffffff26; color: white;}
+#kiln_rail .dropmenu > li > a.active, #kiln_rail .dropmenu > li:hover > a.active {background: var(--p-accent); color: white;}
+#kiln_topbar {background: var(--p-bg); box-shadow: none;}
+#search_form {border-radius: 8px; max-width: 54rem;}
+.kiln_heading {font: 750 clamp(2rem,4vw,3.8rem)/1.1 var(--p-font); letter-spacing: -.045em; margin: 0 0 .55em; color: var(--p-text);}
+#boardindex_table .catbg {text-transform: none; font-size: clamp(1.2rem,2vw,1.8rem); letter-spacing: -.025em;}
+#boardindex_table .catbg::before {display: none;}
+#boardindex_table .catbg::after {background: var(--p-accent); height: 2px;}
+#boardindex_table .main_container > div[id$="_boards"] {grid-template-columns: minmax(0,1fr); gap: 0;}
+#boardindex_table .up_contain {position: relative; background: transparent; border: 0; border-bottom: 1px solid var(--p-border); border-radius: 0; box-shadow: none; transform: none; padding-inline-start: 3.8rem;}
+#boardindex_table .up_contain:hover {background: var(--p-accent-soft);}
+#boardindex_table .kiln_badge {position: absolute; inset-block-start: 5px; inset-inline-start: 0; background: var(--p-accent); color: white; font: 700 .62rem/1.2 var(--p-font); letter-spacing: .02em; padding: 3px 24px 18px 4px; clip-path: polygon(0 0,100% 0,0 100%);}
+#boardindex_table .lastpost a {text-decoration: underline; text-underline-offset: 2px;}
+#boardindex_table .board_icon a {animation: none; box-shadow: none; background: var(--p-accent-soft); color: var(--p-accent-text);}
+#boardindex_table .board_icon a::after {animation: none;}
+@media (min-width: 721px) {
+	#boardindex_table .up_contain {grid-template-columns: 48px minmax(0,1.45fr) minmax(0,1fr); grid-template-areas: "icon info last" ". stats last" ". children children"; align-items: center;}
+	#boardindex_table .board_stats {border: 0; padding: 0; margin: 2px 0 0; font-size: .73rem;}
+	#boardindex_table .lastpost {border: 0; border-inline-start: 1px solid var(--p-border); padding: 2px 14px; margin: 0;}
+}
+@media (min-width: 961px) {
+	#kiln_app, [dir="rtl"] #kiln_app {grid-template-columns: minmax(0,1fr) var(--p-rail); background: none; align-items: stretch;}
+	#kiln_rail {grid-area: 1 / 2; position: relative; height: auto; min-height: 100vh;}
+	#kiln_main {grid-area: 1 / 1;}
+	.kiln_member {margin-top: 1rem;}
+	#kiln_rail .dropmenu li ul {left: auto; right: 100%; top: 0;}
+	[dir="rtl"] #kiln_rail .dropmenu li ul {left: 100%; right: auto;}
+	#kiln_rail .dropmenu > li.subsections > a::after {transform: rotate(-135deg);}
+}
+@media (max-width: 560px) {
+	#kiln_rail #mobile_user_menu .popup_window {background: var(--kiln-rail-colour);}
+	#languages_form {display: block;}
+	#boardindex_table .up_contain {padding-inline-start: 2.7rem;}
+}
+#boardindex_table h2.catbg {display: flex; align-items: center; flex: 1; gap: .6em; margin: 0; padding: 0; background: none; color: var(--p-text); font-weight: 720;}
+#boardindex_table h2.catbg a {color: inherit;}
+#boardindex_table h2.catbg::after {content: ""; flex: 1;}
+#boardindex_table h2.catbg .floatright {order: 2;}
+@media (min-width: 961px) {
+	#kiln_rail {align-self: start; position: sticky; top: 0; min-height: 100vh; height: max-content;}
+	.kiln_member {margin-top: auto;}
+}
+@media (min-width: 961px) and (max-height: 740px) {
+	#kiln_rail {position: relative;}
+}
+
+/* Keep each breadcrumb with its divider when the trail wraps */
+.navigate_section ul li {white-space: nowrap;}

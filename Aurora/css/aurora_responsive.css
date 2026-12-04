@@ -1,0 +1,217 @@
+/*
+ * Aurora for SMF 2.1 - small screen adjustments (loaded after responsive.css)
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+
+@media (max-width: 1180px) {
+	#header {
+		flex-wrap: wrap;
+	}
+	#main_menu {
+		order: 3;
+		flex-basis: 100%;
+	}
+}
+
+@media (max-width: 960px) {
+	.au_hero {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.au_tile_welcome, .au_tile_news {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+	.au_list .boardindex_table .board_stats {
+		display: none;
+	}
+}
+
+@media (max-width: 720px) {
+	#au_page {
+		width: calc(100% - 20px);
+		padding-top: 10px;
+	}
+	#header {
+		top: 8px;
+		padding: 8px 8px 8px 12px;
+		gap: 8px;
+	}
+	/* The default theme hides the search at this size; keep ours */
+	#header #search_form {
+		display: flex !important;
+	}
+	#search_form input[type="search"], #search_form input[type="search"]:focus {
+		width: 100%;
+	}
+	.au_tools {
+		flex: 1 1 100%;
+		order: 4;
+	}
+	#search_form {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+	#search_form input[type="search"] {
+		min-width: 0;
+	}
+	.au_tools {
+		gap: 6px;
+	}
+	#main_content_section .navigate_section {
+		display: block !important;
+	}
+	.au_hero {
+		gap: 10px;
+		margin-top: 14px;
+	}
+	.au_tile_welcome {
+		padding: 24px 22px;
+	}
+	.au_tile {
+		padding: 16px 16px;
+	}
+	.au_stat_num {
+		font-size: 22px;
+	}
+	.au_list .boardindex_table .up_contain .lastpost {
+		margin-top: 8px;
+		padding-top: 8px;
+		border-top: 1px dashed var(--au-line-2);
+	}
+	.up_contain .lastpost, .up_contain .board_stats, .up_contain .children {
+		border-color: var(--au-line-2);
+	}
+	.au_bento .boardindex_table .board_stats, .au_bento .boardindex_table .lastpost {
+		display: block;
+	}
+	#pm_menu, #alerts_menu, #profile_menu {
+		position: fixed;
+		left: 10px;
+		right: 10px;
+		top: 120px;
+		min-width: 0;
+	}
+	#forumposts .windowbg {
+		padding: 16px;
+	}
+	#footer .inner_wrap {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Phone: SMF turns the main menu into a pop-up opened from the bar */
+@media (max-width: 560px) {
+	#main_menu {
+		flex: 0 0 auto;
+		order: 0;
+	}
+	a.mobile_user_menu {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		order: 2;
+		margin: 0 0 0 auto;
+		height: 40px;
+		padding: 0 14px;
+		color: var(--au-on-accent);
+		background: var(--au-grad);
+		border-radius: 999px;
+		font: 700 13.5px var(--au-font);
+		text-decoration: none;
+		cursor: pointer;
+	}
+	a.mobile_user_menu .text_menu {
+		color: var(--au-on-accent);
+	}
+	a.mobile_user_menu .menu_icon {
+		filter: brightness(0) invert(1);
+	}
+	#main_menu .dropmenu {
+		display: block;
+	}
+	#main_menu .dropmenu > li > a {
+		min-height: 44px;
+		color: var(--au-text);
+		border-radius: 12px;
+	}
+	#main_menu .dropmenu > li > a .main_icons {
+		display: inline-block;
+		filter: var(--au-icon-filter);
+	}
+	#mobile_user_menu .popup_window {
+		background: var(--au-solid);
+	}
+	h1.forumtitle {
+		max-width: none;
+		margin: 0;
+	}
+	.au_name {
+		font-size: 16px;
+		white-space: normal;
+	}
+	.au_hero {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.au_stat {
+		padding: 14px 12px;
+	}
+	.au_stat_num {
+		font-size: 19px;
+	}
+	.au_stat_label {
+		font-size: 12px;
+	}
+	.boardindex_table .main_container > .cat_bar h3 {
+		font-size: 19px;
+	}
+	.au_bento .boardindex_table .up_contain {
+		padding: 16px;
+	}
+}
+
+@media (max-width: 480px) {
+	h1.forumtitle {
+		max-width: none;
+		margin: 0;
+		font-size: inherit;
+	}
+}
+
+/* Narrow phones: the menu button shrinks to its icon and the search gets its own row */
+@media (max-width: 420px) {
+	h1.forumtitle.au_brand {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+	.au_name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	a.mobile_user_menu {
+		width: 40px;
+		padding: 0;
+		justify-content: center;
+	}
+	a.mobile_user_menu .text_menu {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.au_tools {
+		flex-wrap: wrap;
+	}
+	#search_form {
+		order: 5;
+		flex: 1 1 100%;
+	}
+	#top_info {
+		margin-right: auto;
+	}
+}

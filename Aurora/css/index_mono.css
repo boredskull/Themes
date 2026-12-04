@@ -1,0 +1,15 @@
+/*
+ * Aurora for SMF 2.1 - Mono (greys) palette
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--au-a: light-dark(#a1a1aa, #d4d4d8);
+	--au-b: light-dark(#71717a, #a1a1aa);
+	--au-c: light-dark(#d4d4d8, #52525b);
+	--au-accent: light-dark(#27272a, #e4e4e7);
+	--au-accent-2: light-dark(#52525b, #a1a1aa);
+	--au-on-accent: light-dark(#fff, #18181b);
+}

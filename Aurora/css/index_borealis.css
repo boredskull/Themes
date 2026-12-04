@@ -1,0 +1,15 @@
+/*
+ * Aurora for SMF 2.1 - Borealis (teal and green) palette
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--au-a: #2dd4bf;
+	--au-b: #4ade80;
+	--au-c: #818cf8;
+	--au-accent: #0f766e;
+	--au-accent-2: #15803d;
+	--au-on-accent: #fff;
+}

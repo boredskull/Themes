@@ -1,0 +1,15 @@
+/*
+ * Aurora for SMF 2.1 - Ember (orange and rose) palette
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--au-a: #fb923c;
+	--au-b: #fb7185;
+	--au-c: #facc15;
+	--au-accent: #c2410c;
+	--au-accent-2: #be123c;
+	--au-on-accent: #fff;
+}

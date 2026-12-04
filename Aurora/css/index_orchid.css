@@ -1,0 +1,15 @@
+/*
+ * Aurora for SMF 2.1 - Orchid (magenta and indigo) palette
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--au-a: #e879f9;
+	--au-b: #818cf8;
+	--au-c: #22d3ee;
+	--au-accent: #a21caf;
+	--au-accent-2: #4338ca;
+	--au-on-accent: #fff;
+}

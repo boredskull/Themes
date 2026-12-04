@@ -1,0 +1,15 @@
+/*
+ * Aurora for SMF 2.1 - Lagoon (blue and cyan) palette
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--au-a: #38bdf8;
+	--au-b: #22d3ee;
+	--au-c: #818cf8;
+	--au-accent: #0369a1;
+	--au-accent-2: #0e7490;
+	--au-on-accent: #fff;
+}
