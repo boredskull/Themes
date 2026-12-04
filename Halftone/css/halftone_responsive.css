@@ -1,0 +1,141 @@
+/*
+ * Halftone for SMF 2.1 - small screen adjustments (loaded after responsive.css)
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+
+@media (max-width: 1024px) {
+	#search_form select {
+		display: none;
+	}
+	.boardindex_table .board_stats {
+		display: none;
+	}
+}
+
+@media (max-width: 855px) {
+	#header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.ht_user {
+		flex-basis: auto;
+		width: 100%;
+	}
+	.ht_user, #search_form {
+		justify-content: flex-start;
+	}
+	#search_form input[type="search"] {
+		flex: 1 1 auto;
+		width: auto;
+	}
+}
+
+@media (max-width: 720px) {
+	:root {
+		--h-gutter: 10px;
+	}
+	#ht_page {
+		margin: 10px auto 20px auto;
+	}
+	#header {
+		padding: 22px 18px;
+	}
+	.ht_user {
+		justify-content: flex-start;
+	}
+	/* The default theme hides the search at this size; keep ours */
+	#header #search_form {
+		display: flex !important;
+	}
+	#ht_page {
+		box-shadow: 5px 5px 0 var(--h-ink);
+	}
+	#upper_section {
+		padding: 14px 14px 0 14px;
+	}
+	#main_content_section {
+		padding: 14px 14px 24px 14px;
+	}
+	#main_content_section .navigate_section {
+		display: block !important;
+	}
+	#top_info .textmenu {
+		display: none;
+	}
+	#top_info .main_icons {
+		display: inline-block;
+	}
+	#top_info > li > a {
+		padding: 0 12px;
+	}
+	.up_contain .lastpost, .up_contain .board_stats, .up_contain .children {
+		border-color: var(--h-ink);
+	}
+	.up_contain .lastpost {
+		margin-top: 10px;
+		padding-top: 8px;
+		border-top: 2px dashed var(--h-ink);
+	}
+	#pm_menu, #alerts_menu, #profile_menu {
+		position: fixed;
+		left: 10px;
+		right: 10px;
+		top: 90px;
+		min-width: 0;
+	}
+	#footer .inner_wrap {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+/* Phone: SMF turns the main menu into a pop-up opened from the tab bar */
+@media (max-width: 560px) {
+	#ht_nav {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+	a.mobile_user_menu {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin: 8px 10px;
+		padding: 0 14px;
+		height: 38px;
+		color: var(--h-text);
+		background: var(--h-accent);
+		border: 2px solid var(--h-ink);
+		border-radius: 6px;
+		box-shadow: var(--h-shadow-sm);
+		font: 700 13px var(--h-font);
+		text-transform: uppercase;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	a.mobile_user_menu .text_menu {
+		color: #111;
+	}
+	#ht_nav .dropmenu {
+		display: block;
+	}
+	#ht_nav .dropmenu > li {
+		border-right: 0;
+		border-bottom: 2px solid var(--h-ink);
+	}
+	#ht_nav .dropmenu > li > a {
+		min-height: 46px;
+	}
+	#mobile_user_menu .popup_window {
+		background: var(--h-surface);
+	}
+	h1.forumtitle a {
+		text-shadow: 2px 2px 0 var(--h-accent-2), 4px 4px 0 #111;
+	}
+	.cat_bar h3, h3.catbg {
+		font-size: 14px;
+	}
+}

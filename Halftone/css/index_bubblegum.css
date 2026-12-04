@@ -1,0 +1,11 @@
+/*
+ * Halftone palette: Bubblegum
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--h-accent: #ff7eb6;
+	--h-accent-2: #43d9ad;
+}

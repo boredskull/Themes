@@ -1,0 +1,11 @@
+/*
+ * Halftone palette: Mint
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--h-accent: #3ddc97;
+	--h-accent-2: #ff6b6b;
+}

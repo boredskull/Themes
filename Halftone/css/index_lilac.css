@@ -1,0 +1,11 @@
+/*
+ * Halftone palette: Lilac
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--h-accent: #b79cff;
+	--h-accent-2: #ffd23f;
+}

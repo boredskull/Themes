@@ -1,0 +1,11 @@
+/*
+ * Halftone palette: Tangerine
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--h-accent: #ff8c42;
+	--h-accent-2: #7b61ff;
+}

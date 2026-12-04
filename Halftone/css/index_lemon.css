@@ -1,0 +1,11 @@
+/*
+ * Halftone palette: Lemon
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--h-accent: #ffd23f;
+	--h-accent-2: #3a86ff;
+}
