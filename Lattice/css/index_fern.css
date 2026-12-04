@@ -1,0 +1,15 @@
+/**
+ * Lattice for SMF 2.1 - Fern accent.
+ * Every tint in the theme is worked out from these two colours.
+ *
+ * @package Lattice
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+:root {
+	--lt-accent: #2f8f46;
+	--lt-on-accent: #ffffff;
+}

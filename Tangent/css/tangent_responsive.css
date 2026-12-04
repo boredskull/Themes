@@ -1,0 +1,104 @@
+/**
+ * Tangent for SMF 2.1 - tablet and phone rules, loaded after SMF's responsive.css.
+ *
+ * @package Tangent
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+@media (max-width: 1024px) {
+	#tg_dock .dropmenu > li > a, #tg_dock .dropmenu > li:hover > a, #tg_dock .dropmenu > li > a.active {min-width: 50px; padding-inline: 8px;}
+}
+
+/* Tablets: the dock keeps its icons and drops the labels. */
+@media (max-width: 880px) {
+	#tg_dock .dropmenu > li > a .textmenu {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}
+	#tg_dock .dropmenu > li > a, #tg_dock .dropmenu > li:hover > a, #tg_dock .dropmenu > li > a.active {min-width: 0; padding: 11px 12px;}
+	#tg_dock .dropmenu > li > a.active::after {bottom: 3px;}
+	#top_info > li > a .textmenu {display: none;}
+	#top_info .button_login a .textmenu, #top_info .button_signup a .textmenu {display: inline;}
+}
+
+@media (max-width: 720px) {
+	#top_section .inner_wrap, #wrapper, #header, #footer .inner_wrap {width: auto;}
+	#top_section .inner_wrap {padding: 8px 14px;}
+	#wrapper {padding: 0 14px 30px;}
+	#header {padding: 34px 14px 22px;}
+	#header::before {right: -40px; top: 18px; width: 150px; opacity: .7;}
+	#header::after {right: -60px; top: 18px; width: 230px;}
+	h1.forumtitle, h1.forumtitle a {max-width: 12ch; margin: 0; padding: 0;}
+	#footer {padding: 22px 0 110px; text-align: start;}
+	#footer .inner_wrap {padding: 0 14px;}
+	#inner_wrap {padding-top: 10px;}
+	#inner_wrap .user, #inner_wrap .news {white-space: normal;}
+
+	.tg_tiles {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px;}
+	.tg_tile {padding: 12px 14px; border-radius: 14px;}
+	.tg_tile_member {grid-column: 1 / -1;}
+
+	/* Lanes swipe sideways, one and a bit per screen. */
+	.tg_lanes #boardindex_table {gap: 10px; margin-inline: -14px; padding-inline: 14px; scroll-padding-inline: 14px; scroll-snap-type: x mandatory;}
+	.tg_lanes #boardindex_table .main_container {flex-basis: 84vw; max-width: none;}
+	#boardindex_table .up_contain {padding: 13px 14px 12px;}
+	#boardindex_table .lastpost {display: block; width: auto; min-height: 0; padding: 12px 0 0; border-top: 1px dashed var(--tg-line);}
+	#boardindex_table .board_stats {display: block;}
+	.tg_stacked #boardindex_table [id^="category_"][id$="_boards"] {grid-template-columns: minmax(0, 1fr);}
+
+	#forumposts {padding-inline-start: 22px;}
+	#forumposts::before {left: 4px;}
+	#forumposts .windowbg::before, #forumposts .approvebg::before, #forumposts .approvebg2::before {left: -23px;}
+	#forumposts .windowbg, #forumposts .approvebg, #forumposts .approvebg2 {padding: 14px 15px 12px;}
+	#info_center {padding: 18px;}
+}
+
+/* Phones: SMF's own pop-up menu opens from the dock. */
+@media (max-width: 560px) {
+	#tg_dock {bottom: 12px; gap: 6px;}
+	#tg_dock a.mobile_user_menu {
+		display: flex; align-items: center; gap: 8px; margin: 0;
+		padding: 11px 14px; border-radius: 16px;
+		color: var(--tg-ink); font-weight: 600; font-size: .85rem; cursor: pointer;
+	}
+	#tg_dock a.mobile_user_menu:hover {background: var(--tg-sunk);}
+	#tg_dock .menu_icon {
+		width: 16px; height: 12px; background: none;
+		border-block: 2px solid currentColor; position: relative; box-sizing: border-box;
+	}
+	#tg_dock .menu_icon::after {content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 2px; background: currentColor;}
+	.tg_keys {display: none;}
+
+	/* Inside the pop-up the menu is a plain list again. */
+	#tg_dock #main_menu .popup_window {top: auto; bottom: 90px; position: absolute; left: 0; right: 0; width: auto; margin: 0 12px; padding: 8px; border-radius: 22px; box-shadow: var(--tg-shadow-lift);}
+	#tg_dock #main_menu .popup_container {background: light-dark(#14161b66, #000000a6);}
+	#tg_dock #main_menu .popup_heading {display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 10px; color: var(--tg-ink);}
+	#tg_dock .dropmenu {display: block;}
+	#tg_dock .dropmenu > li > a,
+	#tg_dock .dropmenu > li:hover > a,
+	#tg_dock .dropmenu > li > a:hover,
+	#tg_dock .dropmenu > li > a.active,
+	#tg_dock .dropmenu > li > a.active:hover {
+		flex-direction: row; gap: 12px; min-width: 0;
+		padding: 12px 12px !important; border-radius: 12px; text-indent: 0;
+		font-size: .95rem; color: var(--tg-ink);
+	}
+	#tg_dock .dropmenu > li > a .textmenu {position: static; width: auto; height: auto; overflow: visible; clip-path: none;}
+	#tg_dock .dropmenu > li > a.active::after {display: none;}
+	#tg_dock .dropmenu > li:hover > a .main_icons {transform: none;}
+	#tg_dock .dropmenu li ul {position: relative; left: 0; bottom: auto; transform: none; min-width: 0; margin: 0 0 4px 40px; padding: 0; border: 0; box-shadow: none; background: none;}
+	#tg_dock .dropmenu li li a, #tg_dock .dropmenu li:hover li a {padding: 0 12px !important; text-indent: 0;}
+	#tg_dock .dropmenu li ul::after {display: none;}
+
+	#top_info > li > a, #top_info > li:hover > a {padding: 6px 8px;}
+	#top_info .button_login a, #top_info .button_signup a {padding-inline: 11px;}
+	.tg_brand {gap: 9px; font-size: .95rem;}
+	.tg_tile_value {font-size: 1.4rem;}
+	#display_head .display_title {font-size: 1.6rem;}
+}
+
+@media (max-width: 380px) {
+	.tg_brand_name {display: none;}
+	.tg_palette_open .tg_palette_label {display: none;}
+}

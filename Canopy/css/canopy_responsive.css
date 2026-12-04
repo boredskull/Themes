@@ -1,0 +1,26 @@
+/* Canopy for SMF 2.1, BoredSkull. Tablet and phone rules, loaded after SMF's responsive.css. */
+@media (max-width: 720px) {
+	#wrapper {width: 96%;}
+	#top_section .inner_wrap {width: auto;}
+	#top_section .inner_wrap {padding: 8px; gap: 5px;}
+	#header {background-position: center, 68% center; padding-inline: 4%;}
+	#main_content_section {padding-bottom: 14px;}
+	#inner_wrap .user {white-space: normal;}
+	#boardindex_table .cat_bar {padding: 8px 14px;}
+	#boardindex_table .board_icon {width: 52px;}
+	#boardindex_table .info {width: calc(100% - 58px);}
+	#boardindex_table .lastpost {border: 0; padding-inline-start: 52px;}
+	#boardindex_table .lastpost p {margin-inline: 0;}
+}
+@media (max-width: 560px) {
+	#top_section .mobile_user_menu {margin: 0; color: var(--forest);}
+	#search_form {display: none;}
+	#top_info {margin-inline-start: auto;}
+	#top_info > li > a {padding: 5px 7px;}
+	#top_section #main_menu {flex: 0 0 auto;}
+	#header {background-image: linear-gradient(to right,#e3eadc,rgba(227,234,220,.75) 60%,transparent),url(../images/leaves.jpg);}
+	.canopy_mobile_search {display: inline-flex; align-items: center; justify-content: center; min-height: 36px; min-width: 36px;}
+}
+@media (max-width: 480px) {
+	h1.forumtitle, h1.forumtitle a {padding: 0; margin: 0; max-width: none;}
+}

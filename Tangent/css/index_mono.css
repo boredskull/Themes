@@ -1,0 +1,5 @@
+/* Tangent for SMF 2.1, BoredSkull (ISC). Accent: Mono. Ink on light, paper on dark. */
+:root {
+	--tg-accent: light-dark(#18181b, #f4f4f5);
+	--tg-on-accent: light-dark(#fff, #18181b);
+}

@@ -1,0 +1,86 @@
+/* Canopy for Simple Machines Forum 2.1 */
+:root {
+	--forest: #193e27;
+	--link: #285737;
+	--ink: #1d2c21;
+	--muted: #516355;
+	--sage: #cbdac5;
+	--edge: #d8e1d4;
+	--sprout: #eff5eb;
+	--width: 1480px;
+}
+body {background: linear-gradient(#e0e8d9, #f0f4ed 32rem); color: var(--ink); font: 15px/1.5 "Segoe UI", Arial, sans-serif;}
+a, a:visited {color: var(--link);}
+:where(a,button,input,select,textarea):focus-visible {outline: 3px solid #527749; outline-offset: 2px;}
+#wrapper, #top_section, #footer .inner_wrap {width: 96%; max-width: var(--width); margin-inline: auto;}
+#header {
+	background: linear-gradient(to right, #e3eadc 2%, rgba(227,234,220,.96) 28%, transparent 54%), url(../images/leaves.jpg) right top / auto 100% no-repeat, #e3eadc;
+	box-sizing: border-box; width: 100%; max-width: none; min-height: clamp(104px,9vw,152px);
+	align-items: center; padding: 1.35rem max(3.4%, calc((100% - var(--width)) / 2)); margin: 0;
+}
+.canopy_brand {max-width: 100%; overflow-wrap: anywhere;}
+h1.forumtitle {padding: 0; font: 700 clamp(2.3rem,4.2vw,4.2rem)/1.08 Georgia, serif; letter-spacing: -.035em;}
+h1.forumtitle a {color: #173b22; text-shadow: none;}
+h1.forumtitle img {max-width: 100%; max-height: 84px;}
+#siteslogan {margin: .35rem 0 0; color: var(--forest); font-size: 1rem;}
+#top_section {box-sizing: border-box; position: relative; z-index: 3; background: white; border: 1px solid var(--edge); border-radius: 15px; box-shadow: 0 1px 2px #1c452313;}
+#top_section .inner_wrap {display: flex; gap: .5rem .8rem; align-items: center; flex-wrap: wrap; width: auto; max-width: none; padding: 10px 16px;}
+#main_menu {margin: 0; flex: 1 1 auto;}
+#main_menu .dropmenu > li > a, #top_info > li > a {
+	border: 0; background: transparent; color: var(--ink); font-weight: 600;
+	text-shadow: none; box-shadow: none; border-radius: 9px; padding: 6px 12px;
+}
+#main_menu .dropmenu > li > a.active, #main_menu .dropmenu > li:hover > a, #main_menu .dropmenu > li > a:focus,
+#top_info > li:hover > a, #top_info > li > a:focus, #top_info > li > a.open {
+	background: var(--sage); color: var(--forest); border-color: transparent; box-shadow: none; text-shadow: none;
+}
+#search_form {order: 1; padding: 0;}
+#search_form input[type=search] {width: clamp(6rem,10vw,12rem); border-radius: 7px;}
+#search_form select, #search_form input {max-width: 100%;}
+#languages_form, #top_info {order: 2; margin: 0;}
+#top_info {padding: 0;}
+#profile_menu_top > img.avatar {border-radius: 5px;}
+#top_section .amt, .canopy_badge {color: white; background: #214e2b; border-radius: 6px;}
+#wrapper, #inner_section {border: 0; border-radius: 0; box-shadow: none; background: transparent;}
+#inner_section, #upper_section, #main_content_section {padding-inline: 0;}
+#inner_wrap {border: 0; color: var(--muted); margin: 0;}
+#inner_wrap .user, #inner_wrap .news {padding: 2px 5px;}
+.navigate_section {background: transparent; box-shadow: none; border: 0; padding: 8px 4px;}
+.navigate_section ul {background: transparent; border: 0; border-radius: 0; box-shadow: none; padding-inline: 0;}
+div.cat_bar, div.title_bar {height: auto; min-height: 36px; padding: 6px 16px; background: var(--sage); border: 0; border-radius: 10px 10px 0 0; box-shadow: none;}
+.cat_bar h3.catbg, .cat_bar h3.catbg a, .title_bar h3.titlebg, .title_bar h3.titlebg a {color: var(--forest); background: transparent; text-shadow: none;}
+#boardindex_table .main_container {border: 1px solid var(--edge); border-radius: 14px; background: #fff; margin-bottom: 20px;}
+#boardindex_table .cat_bar {padding: 10px 20px; margin: 0; border-radius: 13px 13px 0 0;}
+#boardindex_table .catbg, #boardindex_table .catbg a {font: 700 1.35rem/1.45 "Segoe UI", Arial, sans-serif; letter-spacing: -.02em;}
+#boardindex_table .cat_bar .desc {color: var(--forest);}
+#boardindex_table .up_contain {position: relative; border: 0; border-top: 1px solid var(--edge); box-shadow: none; border-radius: 7px; background: white; padding-block: 9px; margin: 0 8px;}
+#boardindex_table .up_contain:first-child {border-top-color: transparent;}
+#boardindex_table .up_contain:last-child {margin-bottom: 5px;}
+#boardindex_table .canopy_unread {background: var(--sprout);}
+.canopy_unread::before {content: ""; position: absolute; inset-inline-start: 0; inset-block: 8px; width: 5px; border-radius: 5px; background: var(--forest);}
+.canopy_badge {display: inline-block; margin-inline-start: 6px; padding: 0 7px; font: 600 .77rem/1.55 "Segoe UI",sans-serif; vertical-align: 2px;}
+.boardindex_table .info .subject {font-size: 1.12rem; color: var(--ink);}
+.boardindex_table .board_description, .board_stats, .lastpost {color: var(--muted);}
+.boardindex_table .board_icon {padding-top: 0;}
+.board_icon a:is(.board_on,.board_off,.board_on2,.board_redirect) {
+	display: inline-grid; place-items: center; width: 40px; height: 40px;
+	background: #e0ebda; color: var(--forest); border-radius: 10px; position: relative;
+}
+.board_icon a:is(.board_on,.board_off,.board_on2)::before {content: ""; width: 20px; height: 15px; border: 2px solid currentColor; border-radius: 9px 9px 9px 2px;}
+.board_icon a.board_on::before {background: #adc6a6;}
+.board_icon a.board_on2::before {box-shadow: 3px 3px 0 #9cb693;}
+.board_icon a.board_redirect::before {content: "\2197"; font-size: 24px;}
+.boardindex_table .board_stats p {border: 0; text-align: start; font-variant-numeric: tabular-nums;}
+.boardindex_table .lastpost {padding: 0 14px; border-inline-start: 1px solid var(--edge);}
+.boardindex_table .lastpost a {font-weight: 600;}
+.boardindex_table .children {border-color: var(--edge); margin-block-start: 5px;}
+.roundframe, .windowbg, .windowbg:nth-of-type(even), .windowbg:nth-of-type(odd) {border-color: var(--edge); border-radius: 8px; box-shadow: none;}
+.sub_bar {background: var(--sprout); border-color: var(--edge);}
+.subbg, .subbg a {color: var(--forest); text-shadow: none;}
+.button, a.button {background: white; color: var(--forest); border-color: #9db099; box-shadow: none; text-shadow: none;}
+.button.active, a.button.active, .button:hover, input.button:hover {background: var(--forest); color: white;}
+blockquote {background-color: var(--sprout); border-inline-start: 3px solid #86a27a;}
+#footer {background: #24422d; border: 0;}
+#footer a {color: #e9f5e3;}
+#footer strong {color: inherit;}
+.canopy_mobile_search {display: none;}

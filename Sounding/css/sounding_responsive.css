@@ -1,0 +1,12 @@
+/* Sounding for SMF 2.1, BoredSkull. Tablet and phone rules, loaded after SMF's responsive.css. */
+@media (max-width: 720px) {
+	#wrapper, #top_section .inner_wrap, #footer .inner_wrap {width: 94%;}
+	#header {min-height: 128px; padding-inline: 4%; background-position: 70% center;}
+	#header::before {background: linear-gradient(90deg,var(--sea),rgba(11,48,61,.85) 40%,rgba(11,48,61,.24));}
+	#inner_wrap .user {white-space: normal;}
+	.boardindex_table .lastpost {padding-inline: 4px;}
+	#main_menu .dropmenu > li > a {white-space: normal;}
+}
+@media (max-width: 480px) {
+	h1.forumtitle, h1.forumtitle a {padding: 0; margin: 0; max-width: none;}
+}

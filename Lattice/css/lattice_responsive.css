@@ -1,0 +1,262 @@
+/**
+ * Lattice for SMF 2.1 - tablets and phones.
+ * Loaded after SMF's responsive.css.
+ *
+ * @package Lattice
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+/* Smaller desktops and tablets */
+@media (max-width: 1180px) {
+	.lattice #search_form.lt_search {
+		width: 170px;
+	}
+	.lattice #search_form.lt_search:focus-within {
+		width: 300px;
+	}
+}
+
+@media (max-width: 900px) {
+	.lattice #profile_menu_top .textmenu {
+		display: none;
+	}
+	.lattice #profile_menu_top {
+		padding: 0 4px;
+	}
+	.lattice #top_section .inner_wrap {
+		gap: 10px;
+	}
+	html.lattice[data-lt-layout="list"] #boardindex_table .up_contain {
+		grid-template-columns: 46px minmax(0, 1fr) minmax(0, 220px);
+		grid-template-areas:
+			"icon info last"
+			". kids kids";
+	}
+	html.lattice[data-lt-layout="list"] #boardindex_table .board_stats {
+		display: none;
+	}
+	.lattice #topic_container > .windowbg {
+		grid-template-columns: 40px minmax(0, 1fr) minmax(0, 170px);
+	}
+	.lattice #topic_container > .windowbg .board_stats {
+		display: none;
+	}
+	.lattice .post_wrapper {
+		--lt-poster-w: 170px;
+	}
+}
+
+/* SMF hides its own search box here, so Lattice does too. */
+@media (max-width: 720px) {
+	.lattice #top_section .inner_wrap,
+	.lattice #wrapper,
+	.lattice #header,
+	.lattice #footer .inner_wrap {
+		width: auto;
+		margin-left: 14px;
+		margin-right: 14px;
+	}
+	.lattice #header.lt_hero {
+		padding: 28px 0 10px;
+	}
+	.lattice #siteslogan {
+		display: block !important;
+		font-size: 1rem;
+	}
+	html.lattice[data-lt-layout="bento"] #boardindex_table .board_stats,
+	.lattice #boardindex_table .board_stats {
+		display: block;
+	}
+	.lattice .lastpost {
+		min-height: 0;
+	}
+	.lattice .up_contain .lastpost {
+		border-top: 1px solid var(--lt-line);
+	}
+	html.lattice[data-lt-layout="list"] #boardindex_table .up_contain {
+		grid-template-columns: 46px minmax(0, 1fr);
+		grid-template-areas:
+			"icon info"
+			"icon last"
+			". kids";
+	}
+	html.lattice[data-lt-layout="list"] #boardindex_table .board_stats {
+		display: none;
+	}
+	html.lattice[data-lt-layout="list"] #boardindex_table .lastpost {
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	/* Topic lists: title, starter and the latest post. */
+	.lattice #topic_container > .windowbg,
+	.lattice #topic_container > .windowbg:has(.moderation) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		padding: 12px 14px;
+	}
+	.lattice #topic_container > .windowbg:hover {
+		transform: none;
+	}
+	.lattice #messageindex .info, .lattice .info_block {
+		width: auto;
+		padding: 0;
+	}
+
+	/* Posts: the author becomes a row above the post. */
+	.lattice .post_wrapper {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto;
+	}
+	.lattice .poster,
+	.lattice .postarea,
+	.lattice .moderatorbar {
+		grid-column: 1;
+		grid-row: auto;
+	}
+	.lattice .poster {
+		width: auto;
+		padding: 14px 16px 10px;
+		border-right: 0;
+		border-bottom: 1px solid var(--lt-line);
+		border-radius: var(--lt-radius) var(--lt-radius) 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 12px;
+	}
+	.lattice .poster > h4,
+	.lattice .poster > ul.user_info {
+		position: relative;
+		top: auto;
+	}
+	.lattice .poster h4 {
+		margin: 0;
+	}
+	.lattice .poster .avatar img.avatar,
+	.lattice .poster li.avatar img {
+		width: 40px;
+		height: 40px;
+		border-radius: 13px;
+	}
+	.lattice .poster li.membergroup {
+		margin: 0;
+	}
+	.lattice .postarea {
+		padding: 10px 16px 10px;
+	}
+	.lattice .keyinfo {
+		border-bottom-color: var(--lt-line);
+	}
+	.lattice .moderatorbar {
+		padding: 0 16px 10px;
+	}
+
+	.lattice #footer ul {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.lattice #footer li.lt_credit {
+		margin-right: 0;
+	}
+}
+
+/* Phones: the main menu moves into SMF's menu popup, opened from the bar. */
+@media (max-width: 560px) {
+	.lattice #main_menu {
+		flex: 0 0 auto;
+		order: 5;
+	}
+	.lattice a.mobile_user_menu {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		margin: 0;
+		border-radius: var(--lt-pill);
+		background: var(--lt-surface-3);
+		color: var(--lt-text);
+	}
+	.lattice a.mobile_user_menu .text_menu {
+		display: none;
+	}
+	.lattice .menu_icon {
+		margin: 0;
+		filter: none;
+	}
+	.lattice .lt_name {
+		display: none;
+	}
+	.lattice #top_section .inner_wrap {
+		justify-content: space-between;
+	}
+	.lattice #top_info > li > a {
+		min-width: 38px;
+		padding: 0 8px;
+	}
+	.lattice #main_menu #mobile_user_menu.popup_container {
+		background: rgb(10 12 16 / 0.42);
+	}
+	.lattice #mobile_user_menu .popup_window {
+		width: calc(100vw - 24px);
+		top: 70px;
+		background: var(--lt-surface);
+		border-radius: 22px;
+		box-shadow: var(--lt-shadow-pop);
+		padding: 6px 12px 14px;
+	}
+	.lattice #mobile_user_menu .popup_heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.lattice #mobile_user_menu .dropmenu {
+		flex-direction: column;
+		gap: 2px;
+	}
+	.lattice #main_menu #mobile_user_menu .dropmenu > li > a {
+		display: flex;
+		gap: 12px;
+		padding: 11px 14px;
+		border-radius: 14px;
+		font-size: 1rem;
+	}
+	.lattice #main_menu #mobile_user_menu .dropmenu > li > a .main_icons {
+		margin: 0;
+	}
+	.lattice #mobile_user_menu .dropmenu:has(> li) > li > a .textmenu {
+		max-width: none;
+		opacity: 1;
+		overflow: visible;
+	}
+	.lattice #mobile_user_menu .dropmenu li ul {
+		position: static;
+		box-shadow: none;
+		background: var(--lt-surface-2);
+		margin: 2px 0 6px 18px;
+	}
+	.lattice .lt_panel {
+		right: 12px;
+		left: 12px;
+		width: auto;
+	}
+	@supports (anchor-name: --a) {
+		.lattice .lt_panel {
+			position-anchor: none;
+			top: calc(var(--lt-bar-h) + 8px);
+			right: 12px;
+		}
+	}
+	html.lattice[data-lt-layout="bento"] #boardindex_table [id^="category_"][id$="_boards"] {
+		gap: 10px;
+	}
+	.lt_peek {
+		width: 100vw;
+		border-left: 0;
+	}
+}
