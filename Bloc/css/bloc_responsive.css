@@ -1,0 +1,171 @@
+/*
+ * Bloc for SMF 2.1 - small screen adjustments (loaded after responsive.css)
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+
+@media (max-width: 1100px) {
+	#search_form select {
+		display: none;
+	}
+	:root {
+		--bl-side: 250px;
+	}
+}
+
+/* Tablet: the sidebar drops below the content */
+@media (max-width: 960px) {
+	.bloc_has_sidebar #bloc_body,
+	.bloc_has_sidebar.bloc_sidebar_left #bloc_body {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: "main" "side";
+	}
+	#bloc_sidebar {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		align-items: start;
+	}
+	.boardindex_table .board_stats {
+		display: none;
+	}
+}
+
+@media (max-width: 855px) {
+	#search_form {
+		flex: 1 1 260px;
+	}
+	#search_form input[type="search"] {
+		flex: 1 1 auto;
+		width: auto;
+	}
+}
+
+@media (max-width: 720px) {
+	#bloc_page {
+		width: calc(100% - 16px);
+		margin: 8px auto 20px auto;
+	}
+	#header {
+		padding: 14px 16px;
+	}
+	/* The default theme hides the search at this size; keep ours */
+	#bloc_nav #search_form {
+		display: flex !important;
+	}
+	#main_content_section .navigate_section {
+		display: block !important;
+	}
+	#top_info > li > a .textmenu {
+		display: none;
+	}
+	#top_info > li > a .main_icons {
+		display: inline-block;
+	}
+	#top_info > li > a {
+		padding: 0 11px;
+	}
+	#top_info.bloc_guestbuttons .textmenu {
+		display: inline;
+	}
+	.up_contain .lastpost {
+		margin-top: 8px;
+		padding-top: 8px;
+		border-top: 1px dotted var(--bl-border);
+	}
+	.up_contain .lastpost, .up_contain .board_stats, .up_contain .children {
+		border-color: var(--bl-border);
+	}
+	#pm_menu, #alerts_menu, #profile_menu {
+		position: fixed;
+		left: 8px;
+		right: 8px;
+		top: 90px;
+		min-width: 0;
+	}
+	#footer .inner_wrap {
+		flex-direction: column;
+		align-items: flex-start;
+		text-align: start;
+	}
+	#footer li.bloc_footlinks {
+		display: flex;
+	}
+	#footer li, #footer p {
+		text-align: start;
+	}
+}
+
+/* Phone: SMF turns the main menu into a pop-up opened from the menu strip */
+@media (max-width: 560px) {
+	a.mobile_user_menu {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		height: 36px;
+		margin: 0;
+		padding: 0 16px;
+		color: var(--bl-on-accent);
+		background: var(--bl-gloss);
+		border: 1px solid var(--bl-accent-lo);
+		border-radius: 999px;
+		box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset;
+		font: 700 13px var(--bl-font-head);
+		text-shadow: 0 1px 1px var(--bl-on-accent-shadow);
+		text-decoration: none;
+		cursor: pointer;
+	}
+	a.mobile_user_menu .text_menu {
+		color: var(--bl-on-accent);
+	}
+	#search_form {
+		flex: 1 1 140px;
+		margin-left: 0;
+	}
+	#search_form input[type="search"] {
+		min-width: 0;
+	}
+	#bloc_nav .dropmenu {
+		display: block;
+	}
+	#bloc_nav .dropmenu > li > a {
+		color: var(--bl-text);
+		text-shadow: none;
+		min-height: 44px;
+		border-radius: 10px;
+	}
+	#bloc_nav .dropmenu > li > a .main_icons {
+		filter: var(--bl-icon-filter);
+	}
+	#mobile_user_menu .popup_window {
+		background: var(--bl-pod);
+	}
+	h1.forumtitle {
+		max-width: none;
+		margin: 0;
+	}
+	.bloc_logo {
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+		font-size: 21px;
+	}
+	.bloc_name {
+		font-size: 21px;
+	}
+	.cat_bar h3, h3.catbg {
+		font-size: 14px;
+	}
+	.boardindex_table .board_icon {
+		width: 54px;
+	}
+}
+
+@media (max-width: 480px) {
+	h1.forumtitle {
+		max-width: none;
+		margin: 0;
+		font-size: inherit;
+	}
+}

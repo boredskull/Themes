@@ -1,0 +1,12 @@
+/*
+ * Bloc for SMF 2.1 - Themis (violet) colour
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--bl-accent: #7e57c2;
+	--bl-on-accent: #fff;
+	--bl-on-accent-shadow: rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,12 @@
+/*
+ * Bloc for SMF 2.1 - Juno (rose) colour
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--bl-accent: #d94f8a;
+	--bl-on-accent: #fff;
+	--bl-on-accent-shadow: rgba(0, 0, 0, 0.3);
+}

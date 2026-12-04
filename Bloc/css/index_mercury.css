@@ -1,0 +1,14 @@
+/*
+ * Bloc for SMF 2.1 - Mercury (silver) colour
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--bl-accent: #a7b2bd;
+	--bl-on-accent: #1c232b;
+	--bl-on-accent-shadow: rgba(255, 255, 255, 0.4);
+	/* a lighter colour: darker links on white so they stay readable */
+	--bl-accent-text: light-dark(color-mix(in oklab, var(--bl-accent) 52%, #000), color-mix(in oklab, var(--bl-accent) 70%, #fff));
+}

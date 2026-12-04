@@ -1,0 +1,14 @@
+/*
+ * Bloc for SMF 2.1 - Helios (gold) colour
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--bl-accent: #e8a317;
+	--bl-on-accent: #2b1d00;
+	--bl-on-accent-shadow: rgba(255, 255, 255, 0.35);
+	/* a lighter colour: darker links on white so they stay readable */
+	--bl-accent-text: light-dark(color-mix(in oklab, var(--bl-accent) 52%, #000), color-mix(in oklab, var(--bl-accent) 70%, #fff));
+}

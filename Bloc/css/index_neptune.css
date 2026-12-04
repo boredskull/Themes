@@ -1,0 +1,12 @@
+/*
+ * Bloc for SMF 2.1 - Neptune (blue) colour
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+:root {
+	--bl-accent: #1e88c7;
+	--bl-on-accent: #fff;
+	--bl-on-accent-shadow: rgba(0, 0, 0, 0.3);
+}
