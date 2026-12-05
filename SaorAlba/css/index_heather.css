@@ -1,0 +1,89 @@
+/*
+ * Saor Alba - Heather colourway (dark).
+ * Dusk on the moor: purple heather hills under a rose-gold sky.
+ */
+:root {
+	color-scheme: dark;
+
+	--sa-sky-top: #120b1c;
+	--sa-sky-mid: #3b2550;
+	--sa-sky-low: #b35d6e;
+	--sa-sky-glow: rgba(255, 190, 140, 0.5);
+	--sa-cloud: #ffe9e4;
+	--sa-cloud-alpha: 0.75;
+	--sa-mist: rgba(255, 220, 230, 0.28);
+	--sa-hill-far: #6a3f72;
+	--sa-hill-mid: #321f3d;
+	--sa-sky-ink-soft: rgba(255, 235, 240, 0.82);
+
+	--sa-page: #17111c;
+	--sa-page-thread: rgba(200, 160, 220, 0.03);
+	--sa-surface: #201828;
+	--sa-surface-2: #261d2f;
+	--sa-surface-3: #2d2337;
+	--sa-sunk: #130e18;
+	--sa-line: #3a2e45;
+	--sa-line-strong: #534262;
+	--sa-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px -8px rgba(0, 0, 0, 0.7);
+	--sa-shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.45), 0 16px 32px -12px rgba(0, 0, 0, 0.85);
+
+	--sa-ink: #ece2f0;
+	--sa-ink-soft: #bfaecb;
+	--sa-ink-faint: #8f7d9c;
+	--sa-link: #d6a8f0;
+	--sa-link-hover: #ecd0ff;
+	--sa-heading: #fbf2ff;
+
+	--sa-accent: #7d4f9e;
+	--sa-accent-ink: #ffffff;
+	--sa-accent-soft: #3a2a4a;
+	--sa-ember: #f2a65e;
+	--sa-ember-hot: #e2643a;
+	--sa-ember-glow: rgba(245, 160, 90, 0.55);
+	--sa-thistle: #b97fd8;
+
+
+
+	--sa-topbar: #0b0710;
+	--sa-topbar-ink: #e2d2ea;
+	--sa-footer: #0b0710;
+	--sa-footer-2: #241732;
+	--sa-footer-ink: #bfaecb;
+
+	--sa-code-bg: #0e0a12;
+	--sa-quote-bg: #2a2034;
+
+	--sa-sticky: #2c2040;
+	--sa-locked: #1c1622;
+	--sa-approve: #3a2218;
+	--sa-target: #352a14;
+	--sa-error: #ff9aae;
+	--sa-error-bg: #3c1522;
+	--sa-notice: #f4c97a;
+	--sa-notice-bg: #352812;
+	--sa-info: #9fdcc0;
+	--sa-info-bg: #16302a;
+}
+
+#top_section.sa_topbar::before {
+	background-color: #6c4a80;
+	background-image: repeating-linear-gradient(90deg, transparent 0 10px, #39563a 10px 26px, transparent 26px 30px, #d7c6e2 30px 32px, transparent 32px 36px, #39563a 36px 52px, transparent 52px 62px, #2a1f35 62px 70px, transparent 70px 80px);
+}
+
+.main_icons::before,
+.toggle_up::before,
+.toggle_down::before {
+	filter: brightness(1.6) saturate(0.9);
+}
+
+.cat_bar .toggle_up::before,
+.cat_bar .toggle_down::before,
+.title_bar .toggle_up::before,
+.title_bar .toggle_down::before {
+	filter: none;
+}
+
+#topic_container .sa_topic .board_icon img,
+.messageicon img {
+	filter: brightness(1.3);
+}

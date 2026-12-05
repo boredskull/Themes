@@ -1,0 +1,14 @@
+/*
+ * Loomis 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Accent: Iris. Only the accent pair changes; everything else follows from it.
+ */
+:root {
+	--l-accent: #6c5ce7;
+	--l-accent-2: #c14fd8;
+}
+@supports (color: light-dark(#000, #fff)) {
+	:root {
+		--l-accent: light-dark(#6c5ce7, #978bff);
+		--l-accent-2: light-dark(#c14fd8, #da7cf0);
+	}
+}

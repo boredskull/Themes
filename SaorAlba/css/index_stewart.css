@@ -1,0 +1,50 @@
+/*
+ * Saor Alba - Stewart colourway.
+ * A red dawn over the hills, warm linen below.
+ */
+:root {
+	--sa-sky-top: #3a0710;
+	--sa-sky-mid: #8f1621;
+	--sa-sky-low: #d4582f;
+	--sa-sky-glow: rgba(255, 214, 140, 0.6);
+	--sa-cloud: #fff6ea;
+	--sa-mist: rgba(255, 236, 214, 0.5);
+	--sa-hill-far: #6c2a3b;
+	--sa-hill-mid: #1f3a2b;
+
+	--sa-page: #f8f5f1;
+	--sa-page-thread: rgba(143, 22, 33, 0.035);
+	--sa-surface: #fffdfa;
+	--sa-surface-2: #f4efe8;
+	--sa-surface-3: #efe8de;
+	--sa-sunk: #e6ddd0;
+	--sa-line: #e0d6c8;
+	--sa-line-strong: #c9baa6;
+
+	--sa-ink: #241a16;
+	--sa-ink-soft: #57483f;
+	--sa-ink-faint: #8a7a6e;
+	--sa-link: #9a1b25;
+	--sa-link-hover: #c4302b;
+	--sa-heading: #5e0f17;
+
+	--sa-accent: #9e1b24;
+	--sa-accent-soft: #f6e0dc;
+	--sa-ember: #e8a33a;
+	--sa-thistle: #6f4a8c;
+
+	--sa-topbar: #1f0509;
+	--sa-topbar-ink: #f3dcd6;
+	--sa-footer: #1f0509;
+	--sa-footer-2: #3d0c13;
+	--sa-footer-ink: #e6cfc8;
+
+	--sa-quote-bg: #f7f0e8;
+	--sa-sticky: #fbefe6;
+	--sa-locked: #f0ece6;
+}
+
+#top_section.sa_topbar::before {
+	background-color: #b3141d;
+	background-image: repeating-linear-gradient(90deg, transparent 0 10px, #0d2d5a 10px 26px, transparent 26px 30px, #f2c53d 30px 32px, transparent 32px 36px, #0d2d5a 36px 52px, transparent 52px 62px, #1c5b34 62px 70px, transparent 70px 80px);
+}

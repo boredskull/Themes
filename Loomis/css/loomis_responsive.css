@@ -1,0 +1,577 @@
+/*
+ * Loomis 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Smaller screens. Loads after SMF's responsive.css, so it can undo the parts Loomis redesigns.
+ */
+
+/* Posts narrow by their own width, not the window's: the poster folds into a header row. */
+@container post (max-width: 640px) {
+	.loomis .post_wrapper {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.loomis .post_wrapper > *,
+	.loomis .post_wrapper > .poster {
+		grid-column: 1;
+		grid-row: auto;
+	}
+	.loomis .poster {
+		position: relative;
+		top: auto;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-start;
+		text-align: left;
+		gap: 2px 10px;
+		margin-bottom: 12px;
+	}
+	.loomis .poster li.avatar {
+		margin: 0;
+	}
+	.loomis .poster li.avatar img.avatar {
+		width: 44px;
+		height: 44px;
+		border-radius: 15px;
+	}
+	.loomis .poster h4 {
+		justify-content: flex-start;
+	}
+	.loomis .poster .user_info > li:not(.avatar):not(.title):not(.membergroup) {
+		display: none;
+	}
+}
+
+@media (max-width: 1024px) {
+	.loomis #siteslogan {
+		display: none;
+	}
+	.loomis #search_form input[type="search"] {
+		width: 120px;
+	}
+	.loomis #topic_header.title_bar,
+	.loomis .l_topic {
+		grid-template-columns: 50px minmax(0, 1fr) 150px 170px;
+	}
+}
+
+@media (max-width: 855px) {
+	.l_mode_label {
+		display: none;
+	}
+	.l_accents {
+		gap: 4px;
+		padding: 0 2px;
+	}
+	.l_accent {
+		width: 16px;
+		height: 16px;
+	}
+	.l_mode {
+		padding: 0 12px;
+	}
+	.loomis #top_info > li > a {
+		padding: 0 10px;
+	}
+	.loomis #profile_menu_top::after {
+		display: none;
+	}
+	/* SMF hides the board stats here; the cards keep them. */
+	.loomis .l_card .board_stats {
+		display: block;
+	}
+	.loomis .l_card .lastpost {
+		margin: 0;
+	}
+	.loomis #topic_header.title_bar,
+	.loomis .l_topic,
+	.loomis #topic_header.title_bar:has(.moderation),
+	.loomis #topic_container:has(.moderation) .l_topic {
+		grid-template-columns: 46px minmax(0, 1fr) 150px;
+	}
+	.loomis .l_topic .lastpost,
+	.loomis #topic_header .lastpost {
+		display: none;
+	}
+	.loomis .l_topic .board_stats {
+		display: flex;
+	}
+	.loomis .l_topic .moderation,
+	.loomis #topic_header .moderation {
+		grid-column: 3;
+		justify-self: end;
+	}
+}
+
+@media (max-width: 720px) {
+	/* Shell */
+	.loomis #wrapper,
+	.loomis #footer .inner_wrap {
+		width: calc(100% - 20px);
+	}
+	.loomis #top_section.l_capsule {
+		padding: 10px 0 4px;
+	}
+	.loomis #top_section .inner_wrap,
+	.l_capsule .inner_wrap {
+		width: calc(100% - 20px);
+		flex-wrap: wrap;
+		border-radius: 24px;
+		padding: 6px 6px 6px 8px;
+		gap: 4px;
+	}
+	.l_scrolled .l_capsule .inner_wrap {
+		max-width: none;
+	}
+	.loomis #header {
+		flex: 1 1 auto;
+		margin: 0;
+	}
+	.loomis h1.forumtitle,
+	.loomis h1.forumtitle a {
+		max-width: none;
+		margin: 0;
+		padding: 2px 6px 2px 2px;
+	}
+	.l_brand_mark {
+		width: 30px;
+		height: 30px;
+		border-radius: 10px;
+	}
+	.loomis #top_info {
+		padding: 0;
+	}
+	.loomis #search_form {
+		order: 10;
+		flex: 1 1 100%;
+		transition: none;
+	}
+	.loomis #search_form input[type="search"],
+	.loomis #search_form input[type="search"]:focus {
+		flex: 1 1 auto;
+		width: auto;
+		min-width: 0;
+	}
+	.loomis #search_form:focus-within select {
+		width: 110px;
+	}
+	.l_scrolled #search_form:not(:focus-within) {
+		display: none;
+	}
+
+	.loomis #inner_wrap {
+		flex-flow: row wrap;
+	}
+
+	/* Board cards keep their own layout. */
+	.loomis .l_grid,
+	.loomis .l_childgrid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 10px;
+	}
+	.loomis .l_card .info {
+		width: auto;
+	}
+	.loomis .up_contain.l_card .lastpost {
+		display: block;
+		border: 0;
+		min-height: 0;
+	}
+	.loomis .l_card .lastpost p {
+		margin: 0;
+	}
+	.loomis .up_contain.l_card {
+		padding: 16px;
+		gap: 10px 12px;
+	}
+
+	/* Hero */
+	.loomis .l_hero {
+		padding: 20px 20px 18px;
+	}
+	.loomis .l_hero .nextlinks {
+		position: static;
+		margin-top: 10px;
+	}
+
+	/* Topic rows */
+	.loomis #topic_header.title_bar {
+		display: none;
+	}
+	.loomis #topic_header.title_bar:has(.titlebg) {
+		display: block;
+	}
+	.loomis .l_topic,
+	.loomis #topic_container:has(.moderation) .l_topic {
+		grid-template-columns: 40px minmax(0, 1fr) auto;
+		gap: 6px 12px;
+		padding: 12px 14px;
+	}
+	.loomis #messageindex .l_topic .board_icon {
+		display: block;
+		grid-row: 1 / span 2;
+		align-self: start;
+		width: 40px;
+		height: 40px;
+	}
+	.loomis .l_topic .board_icon .l_avatar {
+		width: 40px;
+		height: 40px;
+	}
+	.loomis #messageindex .l_topic .info {
+		grid-column: 2 / -1;
+		padding: 0;
+		width: auto;
+	}
+	.loomis .l_topic .board_stats {
+		grid-column: 2;
+		flex-direction: row;
+		align-items: center;
+		gap: 10px;
+	}
+	.loomis .l_topic .l_meter {
+		flex: 1 1 60px;
+		max-width: 120px;
+	}
+	.loomis .l_topic .moderation {
+		grid-column: 3;
+		grid-row: 2;
+	}
+	.loomis #topic_container .l_topic:hover {
+		transform: none;
+	}
+
+	/* Posts: SMF trims the poster list here; Loomis keeps the avatar and drops SMF's dots. */
+	.loomis .user_info {
+		display: contents;
+	}
+	.loomis .user_info li::before {
+		content: none;
+	}
+	.loomis .user_info li.avatar {
+		display: block;
+	}
+	.loomis #forumposts .l_post {
+		padding: 16px 16px 12px;
+		border-radius: var(--l-r-l);
+	}
+	.loomis .inner {
+		padding: 0 0 4px;
+	}
+	.loomis .keyinfo {
+		margin-top: 0;
+		padding-top: 0;
+	}
+	.loomis .keyinfo .postinfo .smalltext,
+	.loomis .keyinfo .page_number {
+		opacity: 1;
+	}
+
+	/* Mobile action buttons (SMF's popups for topic and board actions) */
+	.loomis .mobile_buttons {
+		display: flex;
+		gap: 6px;
+		margin: 0 0 0 auto;
+	}
+	.loomis #mobile_action .button,
+	.loomis #mobile_moderation .button {
+		width: 100%;
+		margin: 2px 0;
+		border-radius: var(--l-r-m);
+		justify-content: flex-start;
+		text-indent: 0;
+		line-height: 1.2;
+		min-height: 44px;
+	}
+}
+
+/* Phones: the dock becomes a floating Menu button that opens a bottom sheet. */
+@media (max-width: 560px) {
+	.loomis body {
+		padding-bottom: 86px;
+	}
+	.loomis a.mobile_user_menu {
+		position: fixed;
+		left: 50%;
+		bottom: 14px;
+		z-index: 80;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		padding: 0 20px 0 16px;
+		height: 48px;
+		border-radius: var(--l-r-pill);
+		background: var(--l-glass);
+		border: 1px solid var(--l-line);
+		box-shadow: var(--l-shadow-3);
+		color: var(--l-text);
+		font-weight: 650;
+		transform: translateX(-50%);
+		-webkit-backdrop-filter: blur(20px) saturate(1.6);
+		backdrop-filter: blur(20px) saturate(1.6);
+		cursor: pointer;
+		transition: transform var(--l-mid) var(--l-spring);
+	}
+	.loomis a.mobile_user_menu:active {
+		transform: translateX(-50%) scale(0.96);
+	}
+	.loomis .menu_icon {
+		width: 18px;
+		height: 12px;
+		background: linear-gradient(currentColor, currentColor) 0 0 / 100% 2px no-repeat,
+			linear-gradient(currentColor, currentColor) 0 50% / 70% 2px no-repeat,
+			linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+	}
+	.loomis #main_menu .popup_container {
+		background: color-mix(in srgb, #000 40%, transparent);
+		-webkit-backdrop-filter: blur(4px);
+		backdrop-filter: blur(4px);
+	}
+	.loomis #main_menu .popup_window {
+		position: absolute;
+		top: auto;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		width: 100%;
+		max-height: 82vh;
+		padding: 10px 12px 24px;
+		border: 0;
+		border-radius: 28px 28px 0 0;
+		background: var(--l-surface-solid);
+		box-shadow: var(--l-shadow-3);
+		animation: l-sheet var(--l-slow) var(--l-spring) both;
+	}
+	.loomis #main_menu .popup_heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 6px 6px 12px;
+		color: var(--l-text);
+		font-weight: 700;
+	}
+	.loomis #main_menu .popup_heading::before {
+		content: "";
+		position: absolute;
+		top: 8px;
+		left: 50%;
+		width: 38px;
+		height: 4px;
+		margin-left: -19px;
+		border-radius: var(--l-r-pill);
+		background: var(--l-line-strong);
+	}
+	.loomis #mobile_user_menu .dropmenu {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+		gap: 6px;
+	}
+	.loomis #mobile_user_menu .dropmenu > li {
+		width: auto;
+		margin: 0;
+		font-size: 0.82rem;
+	}
+	.loomis #mobile_user_menu .dropmenu > li.subsections {
+		grid-column: 1 / -1;
+	}
+	.loomis #mobile_user_menu .dropmenu li a,
+	.loomis #mobile_user_menu .dropmenu li a:hover {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 10px 12px !important;
+		text-indent: 0;
+		border: 0;
+		border-radius: var(--l-r-m);
+		background: var(--l-surface-2);
+		color: var(--l-text);
+		font-weight: 600;
+		box-shadow: none;
+		text-shadow: none;
+	}
+	.loomis #mobile_user_menu .dropmenu li a.active {
+		background: linear-gradient(140deg, var(--l-accent), var(--l-accent-2));
+		color: var(--l-on-accent);
+	}
+	.loomis #mobile_user_menu .dropmenu li a.active .main_icons::before {
+		filter: brightness(0) invert(1);
+	}
+	.loomis #mobile_user_menu .dropmenu li ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		margin: 4px 0 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		box-shadow: none;
+	}
+	.loomis #mobile_user_menu .dropmenu li li {
+		width: auto;
+	}
+	.loomis #mobile_user_menu .dropmenu li li a,
+	.loomis #mobile_user_menu .dropmenu li li a:hover {
+		padding: 6px 12px !important;
+		background: none;
+		border: 1px solid var(--l-line);
+		border-radius: var(--l-r-pill);
+		color: var(--l-text-2);
+		font-size: 0.8rem;
+	}
+	.loomis #mobile_user_menu .dropmenu li.subsections > a::after {
+		content: none !important;
+	}
+
+	.loomis #top_info .welcome {
+		display: none;
+	}
+	.loomis #pm_menu,
+	.loomis #alerts_menu,
+	.loomis #profile_menu {
+		position: fixed;
+		top: 76px;
+		left: 10px;
+		right: 10px;
+		width: auto;
+		max-width: none;
+	}
+	.loomis .l_brand_name {
+		max-width: 42vw;
+	}
+	.loomis .l_hero .display_title {
+		font-size: 1.45rem;
+	}
+	.loomis .pagesection {
+		justify-content: flex-start;
+	}
+}
+
+@keyframes l-sheet {
+	from { transform: translateY(100%); }
+}
+
+@media (max-width: 480px) {
+	.loomis #footer {
+		text-align: left;
+	}
+	.loomis #footer ul {
+		flex-direction: column;
+	}
+	.loomis #footer li.floatright {
+		margin-left: 0;
+	}
+	.loomis h1.forumtitle,
+	.loomis h1.forumtitle a {
+		max-width: none;
+		margin: 0;
+	}
+}
+
+/* SMF turns page links into a block on phones; keep them in one aligned row. */
+@media (max-width: 480px) {
+	.loomis #main_content_section .pagelinks {
+		display: inline-flex;
+	}
+}
+
+/* The spotlight on small screens: every board shows its own stage beneath it, as a card. */
+@media (max-width: 720px) {
+	.loomis .l_spot {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		min-height: 0;
+		padding: 0;
+		background: none;
+		border: 0;
+		box-shadow: none;
+	}
+	.loomis .l_spot_live::before {
+		display: none;
+	}
+	.loomis .l_spot > .l_row,
+	.loomis .l_spot:not(.l_spot_live) > .l_row.l_on {
+		grid-template-columns: 40px minmax(0, 1fr) auto;
+		gap: 12px 12px;
+		padding: 16px;
+		border-radius: var(--l-r-xl);
+		background: var(--l-surface);
+		border: 1px solid var(--l-line);
+		box-shadow: var(--l-shadow-1);
+		cursor: auto;
+	}
+	.loomis .l_spot > .l_row:not(.l_on):hover {
+		background: var(--l-surface);
+	}
+	.loomis .l_row .board_description {
+		white-space: normal;
+	}
+	.l_row_go {
+		display: none;
+	}
+	.loomis .l_spot .l_stage,
+	.loomis .l_spot > .l_on > .l_stage {
+		grid-column: 1 / -1;
+		position: static;
+		width: auto;
+		padding: 0;
+		gap: 12px;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		filter: none;
+		overflow: visible;
+	}
+	.loomis .l_stage::before,
+	.loomis .l_stage .l_stage_head,
+	.loomis .l_stage .l_open {
+		display: none;
+	}
+	.loomis .l_on > .l_stage > * {
+		animation: none;
+	}
+	.loomis .l_stage .l_pills {
+		gap: 6px;
+	}
+	.loomis .l_stage .l_pill {
+		flex-direction: row;
+		align-items: baseline;
+		gap: 5px;
+		padding: 4px 11px;
+		background: var(--l-surface-2);
+		font-size: 0.74rem;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+	.loomis .l_stage .l_pill strong {
+		font-size: 0.82rem;
+		letter-spacing: 0;
+	}
+	.loomis .l_stage .l_last,
+	.loomis .l_stage .l_quiet {
+		padding: 12px 0 0;
+		border: 0;
+		border-top: 1px solid var(--l-line);
+		border-radius: 0;
+		background: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+	.loomis .l_stage .l_last .l_avatar {
+		width: 32px;
+		height: 32px;
+	}
+	.l_row_count {
+		display: none;
+	}
+	.loomis .l_stage .board_stats {
+		display: block;
+	}
+	.loomis .l_row.l_on .board_icon a {
+		transform: none;
+		border-radius: 13px;
+	}
+}

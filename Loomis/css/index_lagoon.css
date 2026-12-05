@@ -1,0 +1,14 @@
+/*
+ * Loomis 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Accent: Lagoon. Only the accent pair changes; everything else follows from it.
+ */
+:root {
+	--l-accent: #1597b0;
+	--l-accent-2: #4f7cf0;
+}
+@supports (color: light-dark(#000, #fff)) {
+	:root {
+		--l-accent: light-dark(#1597b0, #3cc3d9);
+		--l-accent-2: light-dark(#4f7cf0, #7c9dff);
+	}
+}

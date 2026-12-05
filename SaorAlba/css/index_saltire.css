@@ -1,0 +1,7 @@
+/*
+ * Saor Alba - Saltire colourway (the default).
+ * White cloud on a blue sky; the colours live in saoralba.css :root.
+ */
+.sa_v_saltire {
+	--sa-variant: "saltire";
+}

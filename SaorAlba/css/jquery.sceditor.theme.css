@@ -1,0 +1,40 @@
+/*
+ * Saor Alba - editor toolbar, recoloured with the theme's variables.
+ */
+.sceditor-container {
+	border-radius: 8px;
+	border-color: var(--sa-line-strong);
+	background: var(--sa-surface);
+}
+
+.sceditor-toolbar {
+	background: var(--sa-surface-3);
+	border-bottom: 1px dashed var(--sa-line-strong);
+}
+
+.sceditor-group {
+	background: var(--sa-surface);
+	border-color: var(--sa-line);
+	border-radius: 5px;
+}
+
+.sceditor-button:hover,
+.sceditor-button:active,
+.sceditor-button.active {
+	background: var(--sa-accent-soft);
+	box-shadow: none;
+}
+
+.sceditor-container textarea {
+	background: var(--sa-surface);
+	color: var(--sa-ink);
+	font-family: var(--sa-mono);
+}
+
+.sceditor-dropdown,
+.sceditor-smileyPopup {
+	background: var(--sa-surface);
+	color: var(--sa-ink);
+	border-color: var(--sa-line);
+	border-radius: 8px;
+}

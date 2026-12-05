@@ -1,0 +1,14 @@
+/*
+ * Loomis 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Accent: Coral. Only the accent pair changes; everything else follows from it.
+ */
+:root {
+	--l-accent: #e5574b;
+	--l-accent-2: #f0922f;
+}
+@supports (color: light-dark(#000, #fff)) {
+	:root {
+		--l-accent: light-dark(#e5574b, #ff7a6c);
+		--l-accent-2: light-dark(#f0922f, #ffb15e);
+	}
+}

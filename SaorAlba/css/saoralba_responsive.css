@@ -1,0 +1,280 @@
+/*
+ * Saor Alba - responsive layer. Loads after SMF's responsive.css.
+ */
+
+@media (max-width: 1024px) {
+	.sa_boardlist .up_contain.sa_board {
+		grid-template-columns: 24px minmax(0, 1fr) 160px minmax(0, 220px);
+	}
+
+	#messageindex #topic_header,
+	#topic_container .windowbg.sa_topic {
+		grid-template-columns: 24px minmax(0, 1fr) 140px 180px auto;
+	}
+
+	.sa_post .post_wrapper {
+		grid-template-columns: 150px minmax(0, 1fr);
+		column-gap: 28px;
+	}
+}
+
+@media (max-width: 855px) {
+	.sa_boardlist .up_contain.sa_board {
+		grid-template-columns: 24px minmax(0, 1fr) minmax(0, 210px);
+		grid-template-areas:
+			"icon info last"
+			".    kids kids";
+	}
+
+	.sa_board .board_stats,
+	#messageindex #topic_header .board_stats,
+	#topic_container .sa_topic .board_stats {
+		display: none;
+	}
+
+	#messageindex #topic_header,
+	#topic_container .windowbg.sa_topic {
+		grid-template-columns: 24px minmax(0, 1fr) 170px auto;
+	}
+
+	.sa_ic_grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sa_ic_recent {
+		grid-row: auto;
+	}
+}
+
+@media (max-width: 720px) {
+	#top_section .inner_wrap,
+	#wrapper,
+	#footer .inner_wrap {
+		width: calc(100% - 16px);
+	}
+
+	#wrapper {
+		margin-top: -70px;
+	}
+
+	#header.sa_sky {
+		min-height: 230px;
+	}
+
+	.sa_brand {
+		padding: 30px 0 118px;
+	}
+
+	.sa_cloud_a {
+		transform: rotate(24deg);
+	}
+
+	.sa_cloud_b {
+		transform: rotate(-24deg);
+	}
+
+	.sa_hills {
+		height: 100px;
+	}
+
+	.sa_hill_far {
+		height: 100px;
+	}
+
+	.sa_hill_mid {
+		height: 80px;
+	}
+
+	.sa_hill_near {
+		height: 46px;
+	}
+
+	#siteslogan {
+		font-size: 0.9rem;
+		letter-spacing: 0.16em;
+	}
+
+	.sa_failte {
+		font-size: 0.9rem;
+		padding: 4px 14px;
+	}
+
+	.sa_failte_word {
+		font-size: 1.1rem;
+	}
+
+	#main_content_section {
+		padding-top: 26px;
+	}
+
+	#inner_wrap,
+	.navigate_section ul {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+
+	/* Boards: name first, last post beneath */
+	.sa_boardlist .up_contain.sa_board {
+		grid-template-columns: 22px minmax(0, 1fr);
+		grid-template-areas:
+			"icon info"
+			".    last"
+			".    kids";
+		row-gap: 6px;
+		padding: 16px 2px;
+	}
+
+	.sa_board .lastpost,
+	.up_contain .lastpost {
+		display: block;
+		border-top: 0;
+		min-height: 0;
+	}
+
+	.sa_board .lastpost p {
+		margin: 0;
+	}
+
+	/* Topics: the ring and the title */
+	#messageindex #topic_header {
+		display: none;
+	}
+
+	#topic_container .windowbg.sa_topic {
+		grid-template-columns: 22px minmax(0, 1fr) auto;
+		padding: 14px 2px;
+	}
+
+	#messageindex .board_icon {
+		display: block;
+	}
+
+	#topic_container .sa_topic .lastpost {
+		display: none;
+	}
+
+	#topic_container .sa_topic .info {
+		width: auto;
+	}
+
+	/* Posts: the poster becomes a single line above the post */
+	.windowbg.sa_post {
+		padding: 24px 2px;
+	}
+
+	.sa_post .post_wrapper {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"poster"
+			"post"
+			"foot";
+	}
+
+	.sa_post .poster {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		column-gap: 12px;
+		margin-bottom: 14px;
+	}
+
+	.sa_post .poster h4 {
+		grid-column: 2;
+	}
+
+	.sa_post .poster .sa_op_badge {
+		grid-column: 2;
+	}
+
+	.sa_post .poster .user_info {
+		display: contents;
+	}
+
+	.sa_post .poster .user_info li {
+		display: none;
+	}
+
+	.sa_post .poster .user_info li::before {
+		content: none;
+	}
+
+	.sa_post .poster .user_info li.membergroup {
+		display: block;
+		grid-column: 2;
+	}
+
+	.sa_post .poster .user_info li.avatar {
+		display: block;
+		grid-column: 1;
+		grid-row: 1 / span 3;
+		margin: 0;
+	}
+
+	.sa_post .poster li.avatar img,
+	.sa_post .poster img.avatar {
+		width: 42px;
+		height: 42px;
+	}
+
+	.keyinfo .postinfo .smalltext,
+	.keyinfo .page_number {
+		opacity: 1;
+	}
+
+	.sa_totals {
+		gap: 16px 32px;
+	}
+
+	.sa_stat_num {
+		font-size: 1.8rem;
+	}
+
+	.sa_motto {
+		font-size: 1.5rem;
+	}
+}
+
+@media (max-width: 560px) {
+	#main_menu.sa_ribbon {
+		margin: 0;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+	}
+
+	a.mobile_user_menu {
+		margin: 0;
+		box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, 0.45);
+	}
+
+	#mobile_user_menu .dropmenu li a {
+		padding: 12px 14px;
+		border-bottom: 0;
+	}
+
+	.sa_recent li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sa_recent_time {
+		grid-column: 1;
+		grid-row: auto;
+	}
+}
+
+@media (max-width: 480px) {
+	h1.forumtitle,
+	h1.forumtitle a {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.sa_failte_name {
+		display: none;
+	}
+
+	.pagesection {
+		justify-content: center;
+	}
+}

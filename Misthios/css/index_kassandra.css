@@ -1,0 +1,5 @@
+/**
+ * Misthios — the kassandra variant. SMF loads this file when Kassandra is chosen.
+ * The colours live in misthios.css, keyed on the html.ms_kassandra class the template sets,
+ * so this file only marks the variant for SMF's variant picker.
+ */

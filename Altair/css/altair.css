@@ -1,0 +1,3576 @@
+/**
+ * Altaïr — an SMF 2.1 theme by BoredSkull (https://boredskull.net)
+ * Copyright (c) 2026 BoredSkull. ISC licence, see license.txt.
+ *
+ * In honour of Altaïr: the white of the robe, the red of the sash,
+ * the stone of the fortress and the gold of a viewpoint at dawn.
+ * The board index is a map, every board a viewpoint to synchronise,
+ * and Eagle Vision dims the world so that only what is new shines.
+ *
+ * Fonts (SIL OFL 1.1, see fonts/OFL.txt): Cinzel, Crimson Pro, Amiri.
+ *
+ *  1. Fonts and tokens          11. Info centre (the Bureau)
+ *  2. Page                      12. Message index (contracts)
+ *  3. Frame: rail and world     13. Topic display (the codex)
+ *  4. The banner rail           14. BBCode
+ *  5. Top strip                 15. Editor, forms, tables
+ *  6. Viewpoint header          16. Popups and generic menus
+ *  7. Upper section, linktree   17. Footer: the night over Masyaf
+ *  8. Containers                18. The climb back up, Eagle Vision wave
+ *  9. Buttons, inputs, pages    19. Eagle Vision
+ * 10. Board index (the map)     20. Smaller screens, motion, print
+ */
+
+/* ==========================================================
+   1. Fonts and tokens
+   ========================================================== */
+@font-face {
+	font-family: "Altair Cinzel";
+	src: url("../fonts/cinzel.woff") format("woff");
+	font-weight: 400 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Altair Crimson";
+	src: url("../fonts/crimsonpro.woff") format("woff");
+	font-weight: 200 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Altair Crimson";
+	src: url("../fonts/crimsonpro-italic.woff") format("woff");
+	font-weight: 200 900;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Altair Amiri";
+	src: url("../fonts/amiri-name.woff") format("woff");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	--alt-rail: 236px;
+	--alt-max: 1240px;
+
+	--alt-linen: #f1ebe0;
+	--alt-parch: #faf6ee;
+	--alt-vellum: #f4ede1;
+	--alt-sand: #e3d5ba;
+	--alt-sand-dk: #cdb995;
+	--alt-stone: #8b7d67;
+	--alt-stone-dk: #5d5243;
+	--alt-ink: #1c1814;
+	--alt-ink-2: #2b241e;
+	--alt-strong: #1c1814;
+	--alt-on-ink: #f6efe3;
+	--alt-text: #2e2721;
+	--alt-soft: #5b5045;
+	--alt-mute: #85786a;
+	--alt-line: #dccfb8;
+	--alt-line-dk: #c4b393;
+	--alt-red: #a41e1b;
+	--alt-red-dk: #7b1412;
+	--alt-red-lt: #f3d9d3;
+	--alt-gold: #c9952f;
+	--alt-gold-lt: #f2dfae;
+	--alt-glow: rgba(214, 162, 60, .55);
+	--alt-ally: #5fa9d8;
+
+	--alt-on-red: #fff;
+	--alt-link: #7b1412;
+	--alt-link-hover: #a41e1b;
+
+	--alt-display: "Altair Cinzel", "Cinzel", "Trajan Pro", "Times New Roman", serif;
+	--alt-serif: "Altair Crimson", "Crimson Pro", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+	--alt-arabic: "Altair Amiri", "Amiri", "Scheherazade New", "Traditional Arabic", serif;
+	--alt-mono: "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+	--alt-star: polygon(50% 0%, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0% 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%);
+	--alt-lift: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 12px 28px -16px rgba(43, 30, 18, .35);
+	--alt-ease: cubic-bezier(.2, .75, .25, 1);
+}
+
+/* ==========================================================
+   2. Page
+   ========================================================== */
+html {
+	background: var(--alt-linen);
+	scrollbar-color: var(--alt-stone) var(--alt-linen);
+}
+body.altair {
+	position: relative;
+	margin: 0;
+	padding: 0;
+	background: var(--alt-linen);
+	color: var(--alt-text);
+	font-family: var(--alt-serif);
+	font-size: 17px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+	transition: background-color .6s var(--alt-ease), color .6s var(--alt-ease);
+}
+body.altair::before {
+	/* a faint eight-pointed lattice, like carved plaster */
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-color: var(--alt-stone);
+	-webkit-mask: url("../images/altair/lattice.svg") 0 0 / 80px 80px repeat;
+	mask: url("../images/altair/lattice.svg") 0 0 / 80px 80px repeat;
+	opacity: .07;
+}
+.altair ::selection {
+	background: var(--alt-red);
+	color: #fff;
+}
+.altair a:link, .altair a:visited {
+	color: var(--alt-link);
+	text-decoration: none;
+}
+.altair a:hover {
+	color: var(--alt-link-hover);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+.altair :focus-visible {
+	outline: 2px solid var(--alt-gold);
+	outline-offset: 2px;
+}
+.altair h1, .altair h2, .altair h3, .altair h4, .altair h5 {
+	font-family: var(--alt-display);
+	font-weight: 600;
+	letter-spacing: .02em;
+	color: var(--alt-strong);
+}
+.altair hr {
+	border: 0;
+	border-top: 1px solid var(--alt-line);
+}
+.altair .alt_sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+.altair .alt_skip {
+	position: absolute;
+	left: 12px;
+	top: -60px;
+	z-index: 200;
+	padding: 8px 14px;
+	background: var(--alt-red);
+	color: #fff;
+	font-family: var(--alt-display);
+	font-size: .8rem;
+	transition: top .2s var(--alt-ease);
+}
+.altair .alt_skip:focus {
+	top: 12px;
+	color: #fff;
+}
+
+/* ==========================================================
+   3. Frame: the rail and the world
+   ========================================================== */
+.altair #footerfix {
+	display: grid;
+	grid-template-columns: var(--alt-rail) minmax(0, 1fr);
+	min-height: 100vh;
+	background: none;
+}
+.altair #alt_world {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+.altair #wrapper {
+	flex: 1 0 auto;
+	width: auto;
+	max-width: var(--alt-max);
+	margin: 0 auto;
+	padding: 0 34px;
+	box-sizing: border-box;
+	width: 100%;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+.altair #content_section {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	padding: 0 0 60px;
+}
+.altair #main_content_section {
+	padding: 0;
+}
+
+/* ==========================================================
+   4. The banner rail
+   ========================================================== */
+.altair #alt_banner {
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	align-self: start;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	filter: drop-shadow(6px 0 18px rgba(43, 30, 18, .22));
+}
+.altair .alt_banner_cloth {
+	position: relative;
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	padding: 26px 0 18px;
+	background:
+		linear-gradient(90deg, transparent calc(100% - 14px), var(--alt-red) calc(100% - 14px) calc(100% - 4px), var(--alt-gold) calc(100% - 4px) calc(100% - 2px), var(--alt-red-dk) calc(100% - 2px)),
+		repeating-linear-gradient(0deg, rgba(139, 125, 103, .05) 0 1px, transparent 1px 3px),
+		repeating-linear-gradient(90deg, rgba(139, 125, 103, .04) 0 1px, transparent 1px 4px),
+		linear-gradient(180deg, #fbf8f2, #efe7d9);
+	overflow: visible;
+}
+/* A banner taller than the window scrolls with the page, so nothing on it is ever out of reach */
+.altair #alt_banner.alt_banner_tall {
+	position: relative;
+}
+.altair .alt_banner_tail {
+	/* the swallowtail of the banner */
+	display: block;
+	flex: 0 0 34px;
+	background:
+		linear-gradient(90deg, transparent calc(100% - 14px), var(--alt-red) calc(100% - 14px) calc(100% - 4px), var(--alt-gold) calc(100% - 4px) calc(100% - 2px), var(--alt-red-dk) calc(100% - 2px)),
+		#efe7d9;
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 30%, 0 100%);
+}
+
+/* the crest */
+.altair .alt_crest {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 0 26px 0 12px;
+	text-align: center;
+	text-decoration: none;
+}
+.altair .alt_crest:hover {
+	text-decoration: none;
+}
+.altair .alt_star {
+	position: relative;
+	display: block;
+	width: 74px;
+	height: 74px;
+	background: var(--alt-red);
+	clip-path: var(--alt-star);
+	transition: transform .8s var(--alt-ease);
+}
+.altair .alt_star::before {
+	content: "";
+	position: absolute;
+	inset: 6px;
+	background: var(--alt-parch);
+	clip-path: var(--alt-star);
+}
+.altair .alt_star::after {
+	/* the eagle, in flight, at the centre of the star */
+	content: "";
+	position: absolute;
+	left: 14px;
+	right: 14px;
+	top: 27px;
+	height: 20px;
+	background: var(--alt-red);
+	-webkit-mask: url("../images/altair/eagle.svg") center / contain no-repeat;
+	mask: url("../images/altair/eagle.svg") center / contain no-repeat;
+}
+.altair .alt_crest:hover .alt_star {
+	transform: rotate(45deg);
+}
+.altair .alt_crest:hover .alt_star::after {
+	transform: rotate(-45deg);
+	transition: transform .8s var(--alt-ease);
+}
+.altair .alt_crest_name {
+	display: block;
+	max-width: 100%;
+	color: var(--alt-strong);
+	font-family: var(--alt-display);
+	font-size: 1.02rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	overflow-wrap: anywhere;
+}
+.altair .alt_arabic {
+	display: block;
+	margin: 8px 26px 18px 12px;
+	padding: 0 0 14px;
+	border-bottom: 1px solid var(--alt-line);
+	color: var(--alt-red);
+	font-family: var(--alt-arabic);
+	font-size: 1.9rem;
+	line-height: 1.3;
+	text-align: center;
+}
+
+/* the main menu, hung down the banner */
+.altair #main_menu {
+	margin: 0;
+	padding: 0 14px 0 0;
+}
+.altair #main_menu .popup_window {
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.altair #main_menu .dropmenu {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	margin: 0;
+	padding: 0;
+}
+.altair #main_menu .dropmenu > li {
+	position: relative;
+	display: block;
+	float: none;
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.2;
+}
+.altair #main_menu .dropmenu > li > a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 18px 10px 26px;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--alt-soft);
+	font-family: var(--alt-display);
+	font-size: .8rem;
+	font-weight: 600;
+	letter-spacing: .14em;
+	text-shadow: none;
+	text-transform: uppercase;
+	transition: color .25s var(--alt-ease), background-color .25s var(--alt-ease), padding .35s var(--alt-ease);
+}
+.altair #main_menu .dropmenu > li > a::before {
+	/* a small star marks the way */
+	content: "";
+	position: absolute;
+	left: 9px;
+	top: 50%;
+	width: 8px;
+	height: 8px;
+	margin-top: -4px;
+	background: var(--alt-line-dk);
+	clip-path: var(--alt-star);
+	transition: background-color .25s var(--alt-ease), transform .45s var(--alt-ease);
+}
+.altair #main_menu .dropmenu > li > a .main_icons::before {
+	filter: grayscale(1) sepia(.6) opacity(.7);
+}
+.altair #main_menu .dropmenu > li:hover > a,
+.altair #main_menu .dropmenu > li > a:focus {
+	background: rgba(164, 30, 27, .06);
+	color: var(--alt-strong);
+	padding-left: 30px;
+	text-decoration: none;
+	text-shadow: none;
+}
+.altair #main_menu .dropmenu > li:hover > a::before,
+.altair #main_menu .dropmenu > li > a:focus::before {
+	background: var(--alt-red);
+	transform: rotate(45deg);
+}
+.altair #main_menu .dropmenu > li > a.active,
+.altair #main_menu .dropmenu > li > a.active:hover,
+.altair #main_menu .dropmenu > li:hover > a.active {
+	background: var(--alt-red);
+	border: 0;
+	box-shadow: none;
+	color: #fff;
+	font-weight: 700;
+	text-shadow: none;
+}
+.altair #main_menu .dropmenu > li > a.active::before {
+	background: var(--alt-gold-lt);
+}
+.altair #main_menu .dropmenu > li > a.active .main_icons::before {
+	filter: grayscale(1) brightness(0) invert(1);
+}
+.altair #main_menu .dropmenu .amt {
+	margin-left: auto;
+	background: var(--alt-red);
+	color: #fff;
+	font-family: var(--alt-serif);
+	letter-spacing: 0;
+}
+.altair #main_menu .dropmenu > li > a.active .amt {
+	background: rgba(0, 0, 0, .25);
+}
+.altair #main_menu .dropmenu > li.subsections > a::after {
+	content: "";
+	margin-left: auto;
+	width: 6px;
+	height: 6px;
+	border-top: 1px solid currentColor;
+	border-right: 1px solid currentColor;
+	transform: rotate(45deg);
+	opacity: .5;
+}
+
+/* fly-out sub menus, to the right of the banner */
+.altair #main_menu .dropmenu li ul {
+	top: -6px;
+	left: 100%;
+	z-index: 60;
+	margin: 0 0 0 -4px;
+	min-width: 15em;
+}
+.altair #main_menu .dropmenu li li ul {
+	top: -6px;
+	left: 100%;
+	margin: 0;
+}
+
+/* Eagle Vision switch */
+.altair .alt_banner_tools {
+	margin: auto 26px 0 12px;
+	padding: 18px 0 0;
+}
+.altair .alt_ev_toggle {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 10px 14px;
+	background: var(--alt-ink);
+	border: 1px solid var(--alt-ink);
+	border-radius: 0;
+	color: var(--alt-gold-lt);
+	cursor: pointer;
+	font-family: var(--alt-display);
+	font-size: .72rem;
+	font-weight: 700;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	transition: background-color .3s var(--alt-ease), color .3s var(--alt-ease), box-shadow .3s var(--alt-ease);
+}
+.altair .alt_ev_toggle:hover {
+	box-shadow: 0 0 0 3px var(--alt-glow);
+}
+.altair .alt_ev_eye {
+	position: relative;
+	flex: 0 0 auto;
+	width: 22px;
+	height: 12px;
+	border: 1.5px solid currentColor;
+	border-radius: 75% 15%;
+	transform: rotate(45deg) scale(.85);
+}
+.altair .alt_ev_eye::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 6px;
+	height: 6px;
+	margin: -3px 0 0 -3px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+/* ==========================================================
+   5. Top strip
+   ========================================================== */
+.altair #top_section {
+	position: relative;
+	z-index: 20;
+	background: var(--alt-ink);
+	border: 0;
+	box-shadow: none;
+	color: var(--alt-sand);
+	padding: 0;
+}
+.altair #top_section::after {
+	display: none;
+}
+.altair #top_section .inner_wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	width: auto;
+	max-width: var(--alt-max);
+	margin: 0 auto;
+	padding: 7px 34px;
+	box-sizing: border-box;
+}
+.altair #top_section .inner_wrap > * {
+	float: none;
+}
+.altair #top_info {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+	margin: 0 auto 0 0;
+}
+.altair #top_info > li {
+	margin: 0;
+	font-size: .8rem;
+}
+.altair #top_section a, .altair #top_section a:visited {
+	color: var(--alt-sand);
+}
+.altair #top_info > li > a {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border: 0;
+	border-radius: 0;
+	font-family: var(--alt-display);
+	font-size: .72rem;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+}
+.altair #top_info > li:hover > a,
+.altair #top_info > li > a:focus,
+.altair #top_info > li > a.open,
+.altair #top_info > li > a.active {
+	background: rgba(241, 235, 224, .08);
+	border: 0;
+	box-shadow: none;
+	color: #fff;
+	text-shadow: none;
+	text-decoration: none;
+}
+.altair #top_info .main_icons::before {
+	filter: grayscale(1) brightness(2.2) sepia(.4);
+	opacity: .8;
+}
+.altair #top_info .avatar {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	object-fit: cover;
+	box-shadow: 0 0 0 1px var(--alt-red), 0 0 0 2px var(--alt-gold);
+}
+.altair #top_info li.welcome {
+	padding: 4px 6px;
+	color: var(--alt-sand);
+	font-style: italic;
+}
+.altair .amt,
+.altair #top_info .amt {
+	background: var(--alt-red);
+	color: #fff;
+	border-radius: 9px;
+	box-shadow: none;
+	font-family: var(--alt-serif);
+	font-size: .72rem;
+	font-weight: 700;
+	letter-spacing: 0;
+	text-shadow: none;
+}
+.altair #search_form {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+.altair #search_form input[type="search"],
+.altair #search_form select {
+	height: 28px;
+	background: rgba(241, 235, 224, .07);
+	border: 0;
+	border-bottom: 1px solid rgba(241, 235, 224, .3);
+	border-radius: 0;
+	box-shadow: none;
+	color: #fff;
+	font-family: var(--alt-serif);
+}
+.altair #search_form select option {
+	color: var(--alt-strong);
+}
+.altair #search_form .button {
+	height: 28px;
+	background: var(--alt-red);
+	border: 0;
+	box-shadow: none;
+	color: #fff;
+}
+.altair #search_form .button:hover {
+	background: var(--alt-gold);
+	color: #1c1814;
+}
+.altair #languages_form select {
+	border-radius: 0;
+}
+
+/* ==========================================================
+   6. Viewpoint header
+   ========================================================== */
+.altair #header {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: flex-start;
+	text-align: left;
+	width: auto;
+	max-width: none;
+	min-height: 300px;
+	margin: 0;
+	padding: 56px 34px 0;
+	box-sizing: border-box;
+	overflow: hidden;
+	background: var(--alt-ink);
+	border: 0;
+	isolation: isolate;
+}
+.altair #header::after {
+	display: none;
+}
+.altair .alt_vista {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+.altair .alt_vista > span {
+	position: absolute;
+	display: block;
+}
+.altair .alt_sky {
+	inset: 0;
+	background:
+		radial-gradient(ellipse 60% 70% at 74% 92%, rgba(255, 196, 120, .55), transparent 70%),
+		linear-gradient(180deg, #2a2334 0%, #5b3a3d 38%, #b8673e 70%, #e9a15c 88%, #f3c27e 100%);
+}
+.altair .alt_sun {
+	right: 22%;
+	bottom: 70px;
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	background: radial-gradient(circle, #fff2cf 0 30%, #ffd88f 52%, rgba(255, 210, 140, 0) 70%);
+	opacity: .9;
+}
+.altair .alt_layer {
+	left: -40px;
+	right: -40px;
+	bottom: -2px;
+	height: 100%;
+	-webkit-mask-repeat: repeat-x;
+	mask-repeat: repeat-x;
+	-webkit-mask-position: left bottom;
+	mask-position: left bottom;
+	will-change: transform;
+}
+.altair .alt_far {
+	background: #6b4a4c;
+	opacity: .75;
+	-webkit-mask-image: url("../images/altair/far.svg");
+	mask-image: url("../images/altair/far.svg");
+	-webkit-mask-size: auto 88%;
+	mask-size: auto 88%;
+}
+.altair .alt_mid {
+	background: #3d2c2c;
+	-webkit-mask-image: url("../images/altair/mid.svg");
+	mask-image: url("../images/altair/mid.svg");
+	-webkit-mask-size: auto 82%;
+	mask-size: auto 82%;
+	-webkit-mask-position: 62% bottom;
+	mask-position: 62% bottom;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+}
+.altair .alt_near {
+	background: var(--alt-ink);
+	-webkit-mask-image: url("../images/altair/near.svg");
+	mask-image: url("../images/altair/near.svg");
+	-webkit-mask-size: auto 58%;
+	mask-size: auto 58%;
+}
+.altair .alt_eagle {
+	left: 0;
+	top: 22%;
+	width: 54px;
+	height: 18px;
+	background: #2a1f1d;
+	-webkit-mask: url("../images/altair/eagle.svg") center / contain no-repeat;
+	mask: url("../images/altair/eagle.svg") center / contain no-repeat;
+	animation: alt-soar 38s linear infinite;
+	opacity: .85;
+}
+@keyframes alt-soar {
+	0%   { transform: translate(-80px, 30px) scale(.7) rotate(4deg); }
+	25%  { transform: translate(30vw, -10px) scale(.85) rotate(-3deg); }
+	50%  { transform: translate(55vw, 22px) scale(.75) rotate(5deg); }
+	75%  { transform: translate(78vw, -4px) scale(.9) rotate(-4deg); }
+	100% { transform: translate(110vw, 18px) scale(.7) rotate(3deg); }
+}
+.altair h1.forumtitle {
+	float: none;
+	flex: 0 0 auto;
+	position: relative;
+	max-width: 70%;
+	margin: 0;
+	padding: 0;
+	font-family: var(--alt-display);
+	font-size: clamp(2.2rem, 4.6vw, 3.9rem);
+	font-weight: 700;
+	line-height: 1.02;
+	letter-spacing: .04em;
+	text-shadow: 0 2px 18px rgba(20, 10, 10, .45);
+}
+.altair h1.forumtitle a, .altair h1.forumtitle a:visited {
+	color: #fbf3e4;
+	text-decoration: none;
+}
+.altair h1.forumtitle a:hover {
+	color: #fff;
+	text-decoration: none;
+}
+.altair h1.forumtitle img {
+	max-height: 110px;
+	width: auto;
+}
+.altair #siteslogan {
+	float: none;
+	flex: 0 0 auto;
+	position: relative;
+	max-width: 60%;
+	margin: 12px 0 0;
+	padding: 0;
+	color: #f6dcb1;
+	font-family: var(--alt-serif);
+	font-size: 1.3rem;
+	font-style: italic;
+	line-height: 1.3;
+	text-shadow: 0 1px 10px rgba(20, 10, 10, .5);
+}
+.altair img#smflogo {
+	position: absolute;
+	right: 34px;
+	top: 22px;
+	float: none;
+	height: 26px;
+	width: auto;
+	margin: 0;
+	filter: brightness(0) invert(1);
+	opacity: .5;
+}
+
+/* synchronisation ring */
+.altair .alt_sync {
+	position: absolute;
+	right: 34px;
+	bottom: 24px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 16px 8px 8px;
+	background: rgba(28, 24, 20, .72);
+	border: 1px solid rgba(201, 149, 47, .45);
+	color: var(--alt-gold-lt);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+}
+.altair .alt_sync[hidden] {
+	display: none;
+}
+.altair .alt_sync svg {
+	width: 44px;
+	height: 44px;
+	transform: rotate(-90deg);
+}
+.altair .alt_sync circle {
+	fill: none;
+	stroke-width: 3;
+}
+.altair .alt_sync_track {
+	stroke: rgba(242, 223, 174, .18);
+}
+.altair .alt_sync_fill {
+	stroke: var(--alt-gold);
+	stroke-linecap: round;
+	stroke-dasharray: 119.4;
+	stroke-dashoffset: calc(119.4 - 119.4 * var(--alt-sync, 0));
+	transition: stroke-dashoffset 1.4s var(--alt-ease);
+}
+.altair .alt_sync_text {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.15;
+}
+.altair .alt_sync_value {
+	color: #fff;
+	font-family: var(--alt-display);
+	font-size: 1.15rem;
+}
+.altair .alt_sync_label {
+	font-family: var(--alt-display);
+	font-size: .62rem;
+	font-weight: 700;
+	letter-spacing: .18em;
+	text-transform: uppercase;
+}
+.altair .alt_sync_detail {
+	color: var(--alt-sand);
+	font-size: .82rem;
+	font-style: italic;
+}
+.altair .alt_sync.alt_sync_full .alt_sync_fill {
+	stroke: #ffe39b;
+	filter: drop-shadow(0 0 4px rgba(255, 220, 140, .8));
+}
+
+/* ==========================================================
+   7. Upper section and linktree
+   ========================================================== */
+.altair #upper_section {
+	background: none;
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+.altair #inner_section {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	padding: 0;
+	box-shadow: none;
+}
+.altair #inner_section::after {
+	display: none;
+}
+.altair #inner_wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px 20px;
+	margin: 0;
+	padding: 12px 0;
+	border: 0;
+	border-bottom: 1px solid var(--alt-line);
+	font-size: .92rem;
+	color: var(--alt-mute);
+}
+.altair #inner_wrap .user {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 16px;
+	width: auto;
+	max-width: none;
+	padding: 0;
+	font-style: italic;
+}
+.altair #inner_wrap .user time {
+	font-style: italic;
+}
+.altair .unread_links {
+	display: flex;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	font-style: normal;
+}
+.altair .unread_links li {
+	margin: 0;
+	padding: 0;
+	float: none;
+}
+.altair .unread_links a {
+	display: inline-block;
+	padding: 1px 9px;
+	border: 1px solid var(--alt-line-dk);
+	font-family: var(--alt-display);
+	font-size: .66rem;
+	font-weight: 700;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+}
+.altair .unread_links a:hover {
+	background: var(--alt-red);
+	border-color: var(--alt-red);
+	color: #fff;
+	text-decoration: none;
+}
+.altair #inner_wrap .news {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	width: auto;
+	max-width: 60%;
+	padding: 0;
+}
+.altair #inner_wrap .news h2 {
+	flex: 0 0 auto;
+	margin: 0;
+	color: var(--alt-red);
+	font-size: .7rem;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+}
+.altair #inner_wrap .news p {
+	margin: 0;
+	font-style: italic;
+	color: var(--alt-soft);
+}
+
+.altair .navigate_section {
+	margin: 0;
+	padding: 16px 0 22px;
+}
+.altair .navigate_section ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.altair .navigate_section ul li {
+	display: flex;
+	align-items: center;
+	float: none;
+	margin: 0;
+	padding: 0;
+	font-size: .95rem;
+	text-shadow: none;
+}
+.altair .navigate_section ul li a,
+.altair .navigate_section ul li a:visited {
+	color: var(--alt-soft);
+}
+.altair .navigate_section ul li a span {
+	text-decoration: none;
+}
+.altair .navigate_section ul li a:hover span {
+	color: var(--alt-red);
+	text-decoration: underline;
+}
+.altair .navigate_section ul li.last,
+.altair .navigate_section ul li.last a {
+	color: var(--alt-strong);
+	font-weight: 600;
+}
+.altair .navigate_section ul li .dividers {
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin: 0 12px;
+	padding: 0;
+	background: var(--alt-red);
+	clip-path: var(--alt-star);
+	opacity: .7;
+}
+.altair .navigate_section ul li .board_moderators {
+	margin-left: 8px;
+	color: var(--alt-mute);
+	font-style: italic;
+}
+
+/* ==========================================================
+   8. Containers
+   ========================================================== */
+.altair .cat_bar,
+.altair .title_bar {
+	position: relative;
+	margin: 0;
+	background: var(--alt-ink);
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	overflow: hidden;
+}
+.altair .cat_bar::after {
+	/* the red sash along the bottom of every bar */
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 3px;
+	background: linear-gradient(90deg, var(--alt-red) 0 70%, var(--alt-gold) 70% 71%, var(--alt-red-dk) 71%);
+}
+.altair .title_bar {
+	background: var(--alt-vellum);
+	border-bottom: 1px solid var(--alt-line-dk);
+}
+.altair h3.catbg, .altair h4.catbg {
+	min-height: 0;
+	padding: 12px 16px 14px;
+	background: none;
+	color: var(--alt-on-ink);
+	font-family: var(--alt-display);
+	font-size: .95rem;
+	font-weight: 700;
+	letter-spacing: .12em;
+	line-height: 1.3;
+	text-shadow: none;
+	text-transform: uppercase;
+}
+.altair h3.titlebg, .altair h4.titlebg {
+	min-height: 0;
+	padding: 10px 16px;
+	background: none;
+	color: var(--alt-strong);
+	font-family: var(--alt-display);
+	font-size: .9rem;
+	font-weight: 700;
+	letter-spacing: .1em;
+	line-height: 1.3;
+	text-shadow: none;
+	text-transform: uppercase;
+}
+.altair h3.catbg a, .altair h4.catbg a,
+.altair h3.catbg a:visited, .altair h4.catbg a:visited {
+	color: var(--alt-on-ink);
+}
+.altair h3.titlebg a, .altair h4.titlebg a,
+.altair h3.titlebg a:visited, .altair h4.titlebg a:visited {
+	color: var(--alt-strong);
+}
+.altair h3.catbg a:hover, .altair h4.catbg a:hover {
+	color: var(--alt-gold-lt);
+	text-decoration: none;
+}
+.altair h3.titlebg a:hover, .altair h4.titlebg a:hover {
+	color: var(--alt-red);
+	text-decoration: none;
+}
+.altair .cat_bar .main_icons::before {
+	filter: grayscale(1) brightness(2.4) sepia(.5);
+}
+.altair .title_bar .main_icons::before {
+	filter: grayscale(1) sepia(.5) opacity(.75);
+}
+.altair .sub_bar {
+	background: none;
+	border: 0;
+	border-radius: 0;
+}
+.altair h3.subbg, .altair h4.subbg {
+	padding: 8px 0 6px;
+	background: none;
+	border-bottom: 1px solid var(--alt-line);
+	color: var(--alt-red);
+	font-family: var(--alt-display);
+	font-size: .76rem;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-shadow: none;
+	text-transform: uppercase;
+}
+.altair h3.subbg a, .altair h4.subbg a,
+.altair h3.subbg a:visited, .altair h4.subbg a:visited {
+	color: var(--alt-red);
+}
+
+.altair .windowbg,
+.altair .windowbg:nth-of-type(even),
+.altair .windowbg:nth-of-type(odd),
+.altair .roundframe,
+.altair .bg.odd, .altair .bg.even {
+	background: var(--alt-parch);
+	border: 1px solid var(--alt-line);
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--alt-text);
+}
+.altair .windowbg:nth-of-type(even) {
+	background: #f7f1e6;
+}
+.altair .roundframe {
+	padding: 18px 22px;
+}
+.altair .information,
+.altair .description,
+.altair .descbox {
+	background: var(--alt-vellum);
+	border: 1px solid var(--alt-line);
+	border-left: 4px solid var(--alt-red);
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--alt-text);
+}
+.altair .noticebox, .altair .infobox, .altair .errorbox, .altair .successbox {
+	background-image: none;
+	border: 1px solid var(--alt-line-dk);
+	border-left: 4px solid var(--alt-gold);
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--alt-text);
+}
+.altair .noticebox { background-color: #fbf0d6; }
+.altair .infobox, .altair .successbox { background-color: #eef1e4; border-left-color: #5d7a4a; }
+.altair .errorbox { background-color: var(--alt-red-lt); border-left-color: var(--alt-red); }
+.altair .windowbg:target {
+	box-shadow: 0 0 0 2px var(--alt-gold), 0 0 22px var(--alt-glow);
+}
+
+/* ==========================================================
+   9. Buttons, inputs and page links
+   ========================================================== */
+.altair .button,
+.altair a.button,
+.altair input[type="submit"],
+.altair input[type="button"],
+.altair button.button,
+.altair .quickbuttons li a {
+	height: auto;
+	min-height: 28px;
+	padding: 4px 12px;
+	background: var(--alt-parch);
+	background-image: none;
+	border: 1px solid var(--alt-line-dk);
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--alt-strong);
+	font-family: var(--alt-display);
+	font-size: .68rem;
+	font-weight: 700;
+	letter-spacing: .12em;
+	line-height: 1.6;
+	text-shadow: none;
+	text-transform: uppercase;
+	transition: background-color .2s var(--alt-ease), color .2s var(--alt-ease), border-color .2s var(--alt-ease);
+}
+.altair .button:hover,
+.altair a.button:hover,
+.altair input[type="submit"]:hover,
+.altair input[type="button"]:hover,
+.altair button.button:hover,
+.altair .button:focus {
+	background: var(--alt-ink);
+	border-color: var(--alt-ink);
+	color: var(--alt-on-ink);
+	text-decoration: none;
+}
+.altair .button.active,
+.altair .buttonlist a.button.active,
+.altair .buttonlist .button.active {
+	background: var(--alt-red);
+	border-color: var(--alt-red-dk);
+	color: #fff;
+}
+.altair .button.active:hover,
+.altair .buttonlist a.button.active:hover {
+	background: var(--alt-red-dk);
+	color: #fff;
+}
+.altair .button .main_icons::before {
+	filter: grayscale(1) sepia(.5) opacity(.8);
+}
+.altair .button:hover .main_icons::before,
+.altair .button.active .main_icons::before {
+	filter: grayscale(1) brightness(0) invert(1);
+}
+.altair .buttonlist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+.altair .buttonlist .button {
+	margin: 0;
+}
+
+.altair input[type="text"], .altair input[type="email"], .altair input[type="password"],
+.altair input[type="number"], .altair input[type="search"], .altair input[type="url"],
+.altair input[type="date"], .altair input[type="time"], .altair input[type="tel"],
+.altair input.input_text, .altair input.input_password, .altair select, .altair textarea {
+	background: #fffdf8;
+	border: 1px solid var(--alt-line-dk);
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--alt-text);
+	font-family: var(--alt-serif);
+	font-size: 1rem;
+}
+.altair input:focus, .altair select:focus, .altair textarea:focus {
+	border-color: var(--alt-red);
+	box-shadow: 0 0 0 3px rgba(164, 30, 27, .12);
+	outline: none;
+}
+.altair input[type="checkbox"], .altair input[type="radio"] {
+	accent-color: var(--alt-red);
+}
+
+.altair .pagesection {
+	margin: 10px 0;
+}
+.altair .pagelinks {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 3px;
+}
+.altair .pagelinks .pages {
+	margin-right: 6px;
+	color: var(--alt-mute);
+	font-family: var(--alt-display);
+	font-size: .66rem;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+.altair .pagelinks a.nav_page,
+.altair .pagelinks .nav_page {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 26px;
+	height: 26px;
+	padding: 0 5px;
+	margin: 0;
+	background: none;
+	border: 1px solid transparent;
+	border-radius: 0;
+	color: var(--alt-soft);
+	font-family: var(--alt-serif);
+	font-size: .98rem;
+}
+.altair .pagelinks a.nav_page:hover {
+	border-color: var(--alt-line-dk);
+	color: var(--alt-red);
+	text-decoration: none;
+}
+.altair .pagelinks .current_page {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	margin: 0 2px;
+	padding: 0;
+	color: #fff;
+	font-family: var(--alt-display);
+	font-size: .82rem;
+	font-weight: 700;
+	isolation: isolate;
+}
+.altair .pagelinks .current_page::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--alt-red);
+	clip-path: var(--alt-star);
+}
+.altair .pagelinks .expand_pages {
+	color: var(--alt-mute);
+}
+
+/* ==========================================================
+   10. Board index — the map
+   ========================================================== */
+.altair .alt_atlas {
+	counter-reset: alt-district;
+}
+.altair .alt_district {
+	counter-increment: alt-district;
+	position: relative;
+	margin: 0 0 40px;
+}
+.altair .alt_atlas .cat_bar {
+	display: block;
+	background: none;
+	overflow: visible;
+}
+.altair .alt_atlas .cat_bar::after {
+	display: none;
+}
+.altair .alt_atlas .cat_bar h3.catbg {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-areas: "mark name count";
+	align-items: center;
+	gap: 0 16px;
+	padding: 0 0 12px;
+	border-bottom: 2px solid var(--alt-ink);
+	color: var(--alt-strong);
+	font-size: 1.45rem;
+	letter-spacing: .08em;
+	text-transform: none;
+}
+.altair .alt_atlas .cat_bar h3.catbg .toggle_up,
+.altair .alt_atlas .cat_bar h3.catbg .toggle_down {
+	grid-column: 4;
+	grid-row: 1;
+	float: none;
+	margin: 0;
+	opacity: .5;
+}
+.altair .alt_cat_mark {
+	grid-area: mark;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	color: var(--alt-gold-lt);
+	isolation: isolate;
+}
+.altair .alt_cat_mark::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--alt-ink);
+	clip-path: var(--alt-star);
+}
+.altair .alt_cat_mark::after {
+	content: counter(alt-district, arabic-indic);
+	font-family: var(--alt-arabic);
+	font-size: 1.45rem;
+	line-height: 1;
+	margin-top: 4px;
+}
+.altair .alt_district_new .alt_cat_mark::before {
+	background: var(--alt-red);
+}
+.altair .alt_cat_name {
+	grid-area: name;
+	min-width: 0;
+}
+.altair .alt_atlas .cat_bar h3.catbg .alt_cat_name a,
+.altair .alt_atlas .cat_bar h3.catbg .alt_cat_name a:visited {
+	color: var(--alt-strong);
+}
+.altair .alt_atlas .cat_bar h3.catbg .alt_cat_name a:hover {
+	color: var(--alt-red);
+}
+.altair .alt_cat_count {
+	grid-area: count;
+	color: var(--alt-mute);
+	font-family: var(--alt-serif);
+	font-size: .95rem;
+	font-style: italic;
+	font-weight: 400;
+	letter-spacing: 0;
+	white-space: nowrap;
+}
+.altair .alt_cat_new {
+	margin-left: 8px;
+	padding: 1px 8px;
+	background: var(--alt-red);
+	color: #fff;
+	font-style: normal;
+	font-size: .82rem;
+}
+.altair .alt_atlas .cat_bar .desc {
+	margin: 8px 0 0 68px;
+	color: var(--alt-soft);
+	font-size: 1.02rem;
+	font-style: italic;
+}
+
+/* the viewpoints */
+.altair .alt_viewpoints {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 20px;
+	padding: 22px 0 0;
+}
+.altair .alt_viewpoints::before {
+	/* the route between viewpoints, drawn in ink like a map */
+	content: "";
+	position: absolute;
+	left: 26px;
+	right: 26px;
+	top: 52px;
+	height: 0;
+	border-top: 2px dashed rgba(139, 125, 103, .35);
+	pointer-events: none;
+}
+.altair .alt_vp {
+	position: relative;
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr);
+	grid-template-areas:
+		"icon info"
+		"stats stats"
+		"last last"
+		"kids kids";
+	align-content: start;
+	gap: 0 14px;
+	margin: 0;
+	padding: 18px 18px 0;
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 40%),
+		var(--alt-parch);
+	border: 1px solid var(--alt-line);
+	border-radius: 0;
+	box-shadow: var(--alt-lift);
+	overflow: visible;
+	transition: transform .35s var(--alt-ease), box-shadow .35s var(--alt-ease), border-color .35s var(--alt-ease);
+}
+.altair .alt_vp::after {
+	/* the red sash along the base of every viewpoint */
+	content: "";
+	position: absolute;
+	left: -1px;
+	right: -1px;
+	bottom: -1px;
+	height: 4px;
+	background: var(--alt-line-dk);
+	transition: background-color .35s var(--alt-ease);
+}
+.altair .alt_vp_on::after,
+.altair .alt_vp_on2::after {
+	background: linear-gradient(90deg, var(--alt-red) 0 82%, var(--alt-gold) 82% 83.5%, var(--alt-red-dk) 83.5%);
+}
+.altair .alt_vp:hover {
+	transform: translateY(-4px);
+	border-color: var(--alt-line-dk);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 22px 36px -18px rgba(43, 30, 18, .45);
+}
+@media (min-width: 1180px) {
+	/* the landmark: the first viewpoint in each district is wider */
+	.altair .alt_viewpoints > .alt_vp:first-child:not(:only-child) {
+		grid-column: span 2;
+		grid-template-columns: 70px minmax(0, 1fr) minmax(0, .9fr);
+		grid-template-areas:
+			"icon info last"
+			"icon stats last"
+			"kids kids kids";
+	}
+	.altair .alt_viewpoints > .alt_vp:first-child:not(:only-child) .board_icon a {
+		width: 60px;
+		height: 60px;
+	}
+	.altair .alt_viewpoints > .alt_vp:first-child:not(:only-child) .info .subject {
+		font-size: 1.45rem;
+	}
+	.altair .alt_viewpoints > .alt_vp:first-child:not(:only-child) .lastpost {
+		margin: 0 0 18px;
+		padding: 0 0 0 18px;
+		border-top: 0;
+		border-left: 1px solid var(--alt-line);
+	}
+	.altair .alt_viewpoints > .alt_vp:first-child:not(:only-child) .board_stats {
+		border-top: 0;
+		padding-top: 2px;
+	}
+}
+.altair .alt_vp > div {
+	float: none;
+	width: auto;
+	min-width: 0;
+	flex: none;
+	align-self: start;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+	border: 0;
+}
+.altair .alt_vp .board_icon  { grid-area: icon; }
+.altair .alt_vp .info        { grid-area: info; overflow: visible; }
+.altair .alt_vp .board_stats { grid-area: stats; }
+.altair .alt_vp .lastpost    { grid-area: last; }
+.altair .alt_vp .children    { grid-area: kids; }
+
+/* viewpoint emblems: red and glowing until synchronised */
+.altair .alt_atlas .board_icon a {
+	position: relative;
+	display: block;
+	width: 50px;
+	height: 50px;
+	margin: 0;
+	background: none;
+	isolation: isolate;
+	transition: transform .6s var(--alt-ease);
+}
+.altair .alt_atlas .board_icon a::before,
+.altair .alt_atlas .board_icon a::after {
+	content: "";
+	position: absolute;
+	clip-path: var(--alt-star);
+}
+.altair .alt_atlas .board_icon a::before {
+	inset: 0;
+	background: var(--alt-line-dk);
+}
+.altair .alt_atlas .board_icon a::after {
+	inset: 4px;
+	background: var(--alt-parch);
+}
+/* new posts: unsynchronised */
+.altair .alt_atlas .board_icon a.board_on::before {
+	background: var(--alt-red);
+}
+.altair .alt_atlas .board_icon a.board_on::after {
+	inset: 13px;
+	background: var(--alt-gold);
+	clip-path: circle(50%);
+	box-shadow: 0 0 0 4px var(--alt-parch);
+	animation: alt-beacon 2.8s ease-in-out infinite;
+}
+.altair .alt_atlas .board_icon a.board_on {
+	filter: drop-shadow(0 0 6px var(--alt-glow));
+}
+/* new posts in a child board */
+.altair .alt_atlas .board_icon a.board_on2::before {
+	background: var(--alt-red);
+}
+.altair .alt_atlas .board_icon a.board_on2::after {
+	inset: 4px;
+	background:
+		radial-gradient(circle, var(--alt-red) 0 18%, transparent 19%),
+		var(--alt-parch);
+}
+/* read: synchronised */
+.altair .alt_atlas .board_icon a.board_off::before {
+	background: var(--alt-stone);
+}
+.altair .alt_atlas .board_icon a.board_off::after {
+	inset: 4px;
+	background:
+		conic-gradient(from 0deg, rgba(139, 125, 103, .16) 0 12.5%, transparent 12.5% 25%, rgba(139, 125, 103, .16) 25% 37.5%, transparent 37.5% 50%, rgba(139, 125, 103, .16) 50% 62.5%, transparent 62.5% 75%, rgba(139, 125, 103, .16) 75% 87.5%, transparent 87.5%),
+		var(--alt-vellum);
+}
+/* redirect: a way out */
+.altair .alt_atlas .board_icon a.board_redirect::before {
+	background: var(--alt-stone-dk);
+}
+.altair .alt_atlas .board_icon a.board_redirect::after {
+	inset: 15px 13px;
+	background: var(--alt-parch);
+	clip-path: polygon(0 38%, 58% 38%, 58% 12%, 100% 50%, 58% 88%, 58% 62%, 0 62%);
+}
+.altair .alt_vp:hover .board_icon a {
+	transform: rotate(45deg);
+}
+.altair .alt_vp:hover .board_icon a.board_redirect {
+	transform: translateX(4px);
+}
+@keyframes alt-beacon {
+	0%, 100% { opacity: 1; transform: scale(1); }
+	50% { opacity: .55; transform: scale(.78); }
+}
+
+.altair .alt_vp .info .subject,
+.altair .alt_vp .info a.subject {
+	display: block;
+	color: var(--alt-strong);
+	font-family: var(--alt-display);
+	font-size: 1.12rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: .03em;
+}
+.altair .alt_vp .info a.subject:hover {
+	color: var(--alt-red);
+	text-decoration: none;
+}
+.altair .alt_vp .info .board_description {
+	margin: 5px 0 0;
+	color: var(--alt-soft);
+	font-size: .98rem;
+	line-height: 1.45;
+}
+.altair .alt_vp .info .moderators {
+	margin: 6px 0 0;
+	color: var(--alt-mute);
+	font-size: .88rem;
+	font-style: italic;
+	font-weight: 400;
+}
+.altair .alt_vp .info .moderation_link {
+	position: absolute;
+	right: 14px;
+	top: 14px;
+}
+.altair .alt_vp .board_stats {
+	margin: 14px 0 0;
+	padding: 10px 0 0;
+	border-top: 1px solid var(--alt-line);
+}
+.altair .alt_vp .board_stats p.alt_stats,
+.altair .alt_stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 18px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var(--alt-mute);
+	font-family: var(--alt-display);
+	font-size: .62rem;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+.altair .alt_stat strong {
+	margin-right: 4px;
+	color: var(--alt-strong);
+	font-family: var(--alt-serif);
+	font-size: 1.05rem;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+.altair .alt_vp .lastpost {
+	margin: 12px 0 16px;
+	padding: 0;
+}
+.altair .alt_note {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+.altair .alt_note_avatar img,
+.altair .alt_note_avatar .avatar {
+	display: block;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	object-fit: cover;
+	box-shadow: 0 0 0 2px var(--alt-parch), 0 0 0 3px var(--alt-line-dk);
+}
+.altair .alt_note_body {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+	font-size: .92rem;
+	line-height: 1.35;
+}
+.altair .alt_note_label {
+	color: var(--alt-red);
+	font-family: var(--alt-display);
+	font-size: .58rem;
+	font-weight: 700;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+}
+.altair .alt_note_topic a {
+	display: block;
+	overflow: hidden;
+	color: var(--alt-strong);
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.altair .alt_note_by, .altair .alt_note_time {
+	color: var(--alt-mute);
+	font-size: .86rem;
+}
+.altair .alt_note_time {
+	font-style: italic;
+}
+.altair .alt_vp .children {
+	margin: 0 -18px;
+	padding: 10px 18px 14px;
+	background: var(--alt-vellum);
+	border: 0;
+	border-top: 1px dashed var(--alt-line-dk);
+}
+.altair .alt_vp .children p {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-size: .92rem;
+}
+.altair .alt_vp .children strong {
+	margin-right: 2px;
+	color: var(--alt-mute);
+	font-family: var(--alt-display);
+	font-size: .58rem;
+	font-weight: 700;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+}
+.altair .alt_vp .children span::after {
+	content: none;
+}
+.altair .alt_vp .children span a:last-child {
+	display: inline-block;
+	padding: 1px 9px;
+	background: var(--alt-parch);
+	border: 1px solid var(--alt-line);
+	color: var(--alt-text);
+}
+.altair .alt_vp .children span a:last-child:hover {
+	border-color: var(--alt-red);
+	color: var(--alt-red);
+	text-decoration: none;
+}
+.altair .alt_vp .children span.strong a.board_new_posts {
+	border-color: var(--alt-red);
+	color: var(--alt-red-dk);
+	font-weight: 700;
+}
+.altair a.new_posts,
+.altair .new_posts {
+	display: inline-block;
+	padding: 0 6px;
+	background: var(--alt-red);
+	border-radius: 0;
+	color: #fff;
+	font-family: var(--alt-display);
+	font-size: .56rem;
+	font-weight: 700;
+	letter-spacing: .14em;
+	line-height: 1.7;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+.altair a.new_posts:hover {
+	background: var(--alt-gold);
+	color: #1c1814;
+	text-decoration: none;
+}
+.altair .mark_read {
+	margin: -12px 0 30px;
+}
+
+/* the news fader */
+.altair #smf_slider {
+	background: var(--alt-ink);
+	border: 0;
+	color: var(--alt-sand);
+	font-style: italic;
+}
+
+/* ==========================================================
+   11. Info centre — the Bureau
+   ========================================================== */
+.altair #info_center.alt_bureau {
+	position: relative;
+	margin: 10px 0 0;
+	padding: 0;
+	background: var(--alt-ink);
+	border: 0;
+	color: var(--alt-sand);
+	box-shadow: 0 30px 50px -30px rgba(28, 24, 20, .7);
+	overflow: hidden;
+}
+.altair #info_center.alt_bureau::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: var(--alt-gold);
+	-webkit-mask: url("../images/altair/lattice.svg") 0 0 / 80px 80px repeat;
+	mask: url("../images/altair/lattice.svg") 0 0 / 80px 80px repeat;
+	opacity: .06;
+	pointer-events: none;
+}
+.altair #info_center .title_bar {
+	position: relative;
+	background: none;
+	border: 0;
+	border-bottom: 1px solid rgba(201, 149, 47, .3);
+}
+.altair #info_center .title_bar h3.titlebg {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 14px;
+	padding: 20px 24px 16px;
+	color: #fbf3e4;
+	font-size: 1.15rem;
+}
+.altair #info_center .title_bar h3.titlebg a,
+.altair #info_center .title_bar h3.titlebg a:visited {
+	color: #fbf3e4;
+}
+.altair #info_center .title_bar h3.titlebg .toggle_up,
+.altair #info_center .title_bar h3.titlebg .toggle_down {
+	order: 5;
+	margin-left: auto;
+	filter: invert(1) sepia(1);
+	opacity: .6;
+}
+.altair .alt_eyebrow {
+	color: var(--alt-red);
+	font-size: .66rem;
+	letter-spacing: .24em;
+	flex-basis: 100%;
+}
+.altair #info_center #upshrink_stats {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+}
+.altair .alt_ic {
+	flex: 1 1 280px;
+	min-width: 0;
+	padding: 16px 24px 20px;
+	border-top: 1px solid rgba(201, 149, 47, .2);
+	box-shadow: -1px 0 0 rgba(201, 149, 47, .2);
+}
+.altair .alt_ic_recent {
+	flex-basis: 100%;
+	border-top: 0;
+}
+.altair #info_center .sub_bar h4.subbg {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 0 8px;
+	border-bottom: 1px solid rgba(201, 149, 47, .25);
+	color: var(--alt-gold);
+}
+.altair #info_center .sub_bar h4.subbg a,
+.altair #info_center .sub_bar h4.subbg a:visited {
+	color: var(--alt-gold);
+}
+.altair #info_center .sub_bar .main_icons::before {
+	filter: grayscale(1) brightness(2) sepia(1) saturate(2) hue-rotate(-10deg);
+	opacity: .8;
+}
+.altair #info_center p.inline,
+.altair #info_center .inline {
+	margin: 10px 0 0;
+	padding: 0;
+	color: var(--alt-sand);
+	font-size: .98rem;
+	line-height: 1.6;
+}
+.altair #info_center a, .altair #info_center a:visited {
+	color: var(--alt-gold-lt);
+}
+.altair #info_center a:hover {
+	color: #fff;
+}
+.altair #ic_recentposts {
+	width: 100%;
+	margin: 10px 0 0;
+	border-collapse: collapse;
+}
+.altair #ic_recentposts tr.windowbg {
+	background: none;
+	border: 0;
+}
+.altair #ic_recentposts th {
+	padding: 6px 8px;
+	color: var(--alt-stone);
+	font-family: var(--alt-display);
+	font-size: .6rem;
+	letter-spacing: .14em;
+	text-align: left;
+	text-transform: uppercase;
+	border-bottom: 1px solid rgba(201, 149, 47, .25);
+}
+.altair #ic_recentposts td {
+	padding: 7px 8px;
+	border-bottom: 1px solid rgba(241, 235, 224, .06);
+	color: var(--alt-sand);
+	font-size: .95rem;
+}
+.altair #ic_recentposts tr:hover td {
+	background: rgba(241, 235, 224, .04);
+}
+.altair #info_center .membergroups {
+	display: block;
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px dashed rgba(201, 149, 47, .25);
+}
+
+/* ==========================================================
+   12. Message index — contracts
+   ========================================================== */
+.altair #display_head {
+	position: relative;
+	margin: 0 0 16px;
+	padding: 0 0 16px 22px;
+	background: none;
+	border: 0;
+	border-left: 4px solid var(--alt-red);
+	border-bottom: 1px solid var(--alt-line);
+	box-shadow: none;
+}
+.altair #display_head .display_title {
+	margin: 0;
+	padding: 2px 0 0;
+	color: var(--alt-strong);
+	font-family: var(--alt-display);
+	font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+	font-weight: 700;
+	line-height: 1.12;
+	letter-spacing: .03em;
+}
+.altair #display_head .display_title a,
+.altair #display_head .display_title a:visited {
+	color: var(--alt-strong);
+}
+.altair #display_head p {
+	margin: 6px 0 0;
+	color: var(--alt-mute);
+	font-size: 1.02rem;
+	font-style: italic;
+}
+.altair #messageindex {
+	background: var(--alt-parch);
+	border: 1px solid var(--alt-line);
+	box-shadow: var(--alt-lift);
+}
+.altair #topic_header {
+	background: var(--alt-ink);
+	border: 0;
+	color: var(--alt-sand);
+	font-family: var(--alt-display);
+	font-size: .64rem;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+.altair #topic_header::after {
+	display: none;
+}
+.altair #topic_header a, .altair #topic_header a:visited {
+	color: var(--alt-sand);
+}
+.altair #topic_header a:hover {
+	color: #fff;
+	text-decoration: none;
+}
+.altair #topic_header h3.titlebg {
+	color: var(--alt-sand);
+}
+.altair #topic_container .windowbg {
+	position: relative;
+	margin: 0;
+	padding: 0;
+	background: var(--alt-parch);
+	border: 0;
+	border-bottom: 1px solid var(--alt-line);
+	transition: background-color .25s var(--alt-ease);
+}
+.altair #topic_container .windowbg:nth-of-type(even) {
+	background: #f7f1e6;
+}
+.altair #topic_container .windowbg:last-child {
+	border-bottom: 0;
+}
+.altair #topic_container .windowbg::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 3px;
+	background: var(--alt-red);
+	transform: scaleY(0);
+	transform-origin: top;
+	transition: transform .35s var(--alt-ease);
+}
+.altair #topic_container .windowbg:hover {
+	background: #fffcf6;
+}
+.altair #topic_container .windowbg:hover::before {
+	transform: scaleY(1);
+}
+.altair #topic_container .windowbg.sticky {
+	background: linear-gradient(90deg, #f6e5c3, #faf1de 60%, var(--alt-parch));
+}
+.altair #topic_container .windowbg.sticky::after {
+	/* a red ribbon for pinned topics */
+	content: "";
+	position: absolute;
+	right: 22px;
+	top: 0;
+	width: 12px;
+	height: 24px;
+	background: var(--alt-red);
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
+.altair #topic_container .windowbg.locked {
+	background:
+		repeating-linear-gradient(-45deg, rgba(139, 125, 103, .07) 0 2px, transparent 2px 9px),
+		var(--alt-vellum);
+}
+.altair #topic_container .windowbg.locked .message_index_title a {
+	color: var(--alt-soft);
+}
+.altair #topic_container .windowbg.approvetopic,
+.altair #topic_container .windowbg.approvepost {
+	box-shadow: inset 4px 0 0 var(--alt-gold);
+}
+.altair #topic_container .board_icon {
+	position: relative;
+}
+.altair #topic_container .board_icon img {
+	filter: grayscale(1) sepia(.5) opacity(.7);
+}
+.altair #topic_container .info {
+	padding: 12px 10px;
+}
+.altair #topic_container .message_index_title {
+	font-family: var(--alt-serif);
+	font-size: 1.16rem;
+	line-height: 1.25;
+}
+.altair #topic_container .message_index_title a,
+.altair #topic_container .message_index_title a:visited {
+	color: var(--alt-strong);
+	font-weight: 600;
+}
+.altair #topic_container .message_index_title a:hover {
+	color: var(--alt-red);
+	text-decoration: none;
+}
+.altair #topic_container .info p.floatleft {
+	color: var(--alt-mute);
+	font-size: .9rem;
+	font-style: italic;
+}
+.altair #topic_container .icons .main_icons::before {
+	filter: grayscale(1) sepia(.6) opacity(.7);
+}
+.altair #topic_container .board_stats p {
+	color: var(--alt-soft);
+	font-size: .92rem;
+}
+.altair #topic_container .lastpost p {
+	color: var(--alt-mute);
+	font-size: .9rem;
+}
+.altair #topic_container .lastpost .avatar,
+.altair #topic_container .board_icon .avatar {
+	border-radius: 50%;
+	object-fit: cover;
+}
+.altair #topic_container .topic_pages .nav_page {
+	min-width: 20px;
+	height: 20px;
+	font-size: .85rem;
+}
+.altair .moderationbuttons_check {
+	accent-color: var(--alt-red);
+}
+.altair #topic_icons {
+	margin: 18px 0 0;
+	background: none;
+	border: 0;
+	border-top: 1px solid var(--alt-line);
+	color: var(--alt-mute);
+}
+.altair #topic_icons .information {
+	background: none;
+	border: 0;
+	padding: 10px 0;
+}
+
+/* ==========================================================
+   13. Topic display — the codex
+   ========================================================== */
+.altair #forumposts {
+	counter-reset: alt-entry;
+}
+.altair #forumposts > .cat_bar {
+	margin: 0 0 14px;
+}
+.altair #forumposts .windowbg,
+.altair #forumposts .approvebg {
+	counter-increment: alt-entry;
+	position: relative;
+	margin: 0 0 22px;
+	padding: 0;
+	background: var(--alt-parch);
+	border: 1px solid var(--alt-line);
+	border-radius: 0;
+	box-shadow: var(--alt-lift);
+	overflow: visible;
+}
+.altair #forumposts .approvebg {
+	border-left: 4px solid var(--alt-gold);
+}
+.altair #forumposts .post_wrapper {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	grid-template-areas:
+		"poster post"
+		"poster mod";
+}
+.altair #forumposts .post_wrapper::after {
+	display: none;
+}
+.altair #forumposts .poster {
+	grid-area: poster;
+	position: relative;
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 26px 18px 22px;
+	background:
+		linear-gradient(180deg, rgba(164, 30, 27, .06), rgba(164, 30, 27, 0) 160px),
+		var(--alt-vellum);
+	border-right: 1px solid var(--alt-line);
+	box-sizing: border-box;
+	text-align: center;
+}
+.altair #forumposts .poster::before {
+	/* the sash across the top of the poster's column */
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 4px;
+	background: linear-gradient(90deg, var(--alt-red-dk), var(--alt-red) 40%, var(--alt-gold) 40% 42%, var(--alt-red) 42%);
+}
+.altair #forumposts .poster h4 {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	margin: 12px 0 2px;
+	font-family: var(--alt-display);
+	font-size: 1.02rem;
+	font-weight: 700;
+	letter-spacing: .04em;
+}
+.altair #forumposts .poster h4,
+.altair #forumposts .poster h4 a,
+.altair #forumposts .poster h4 a:visited {
+	color: var(--alt-strong);
+}
+.altair #forumposts .poster h4 a:hover {
+	color: var(--alt-red);
+	text-decoration: none;
+}
+.altair #forumposts .poster h4 .main_icons::before {
+	filter: grayscale(1) opacity(.6);
+}
+.altair #forumposts .poster .user_info {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+}
+.altair #forumposts .poster .user_info > li {
+	margin: 0;
+	color: var(--alt-mute);
+	font-size: .9rem;
+	line-height: 1.4;
+}
+.altair #forumposts .poster li.avatar {
+	order: -1;
+	margin: 0 0 4px;
+}
+.altair #forumposts .poster {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+.altair #forumposts .poster > h4 {
+	order: 1;
+}
+.altair #forumposts .poster > .user_info {
+	order: 2;
+}
+.altair #forumposts .poster > .custom_fields_above_member {
+	order: 3;
+}
+.altair #forumposts .poster > .user_info {
+	display: contents;
+}
+.altair #forumposts .poster .user_info > li {
+	order: 2;
+}
+.altair #forumposts .poster .user_info > li.avatar {
+	order: 0;
+}
+.altair #forumposts .poster li.avatar img.avatar {
+	display: block;
+	width: 96px;
+	height: 96px;
+	max-width: none;
+	margin: 0 auto;
+	object-fit: cover;
+	border-radius: 50%;
+	box-shadow: 0 0 0 4px var(--alt-parch), 0 0 0 5px var(--alt-red), 0 10px 22px -10px rgba(43, 30, 18, .6);
+}
+.altair #forumposts .poster li.title {
+	color: var(--alt-soft);
+	font-style: italic;
+}
+.altair #forumposts .poster li.membergroup {
+	margin: 4px 0;
+	padding: 1px 10px;
+	background: var(--alt-ink);
+	color: var(--alt-gold-lt);
+	font-family: var(--alt-display);
+	font-size: .6rem;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+.altair #forumposts .poster li.postgroup {
+	font-family: var(--alt-display);
+	font-size: .62rem;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+}
+.altair #forumposts .poster li.stars img {
+	filter: sepia(1) saturate(1.5) hue-rotate(-12deg);
+}
+.altair #forumposts .poster li.postcount {
+	margin-top: 6px;
+	padding-top: 6px;
+	border-top: 1px solid var(--alt-line);
+}
+.altair #forumposts .poster li.blurb {
+	font-style: italic;
+}
+.altair #forumposts .poster li.profile .profile_icons,
+.altair #forumposts .poster li.im_icons ol,
+.altair #forumposts .poster li.im_icons ul {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	margin: 4px 0 0;
+	padding: 0;
+}
+.altair #forumposts .poster .profile_icons li,
+.altair #forumposts .poster .im_icons li {
+	display: block;
+	padding: 0;
+}
+.altair #forumposts .poster .profile_icons .main_icons::before,
+.altair #forumposts .poster .im_icons .main_icons::before {
+	filter: grayscale(1) sepia(.5) opacity(.65);
+}
+.altair #forumposts .poster li.poster_ip,
+.altair #forumposts .poster li.custom {
+	font-size: .82rem;
+}
+.altair #forumposts .postarea {
+	grid-area: post;
+	margin: 0;
+	padding: 18px 30px 6px;
+	min-width: 0;
+}
+.altair #forumposts .moderatorbar {
+	grid-area: mod;
+	margin: 0;
+	padding: 0 30px 20px;
+	min-width: 0;
+}
+.altair #forumposts .keyinfo {
+	margin: 0 0 14px;
+	padding: 0 0 10px;
+	border-bottom: 1px solid var(--alt-line);
+}
+.altair #forumposts .keyinfo .postinfo {
+	font-weight: 400;
+}
+.altair #forumposts .keyinfo .postinfo a,
+.altair #forumposts .keyinfo .postinfo a strong {
+	color: var(--alt-mute);
+}
+.altair #forumposts .keyinfo .postinfo a.smalltext {
+	font-style: italic;
+}
+.altair #forumposts .keyinfo .subject_title a {
+	color: var(--alt-strong);
+	font-family: var(--alt-display);
+	font-size: .92rem;
+}
+.altair #forumposts .keyinfo .page_number {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	height: 34px;
+	padding: 0;
+	color: var(--alt-red);
+	font-family: var(--alt-display);
+	font-size: .78rem;
+	font-weight: 700;
+	isolation: isolate;
+}
+.altair #forumposts .keyinfo .page_number::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--alt-red-lt);
+	clip-path: var(--alt-star);
+}
+.altair #forumposts .keyinfo .messageicon img {
+	filter: grayscale(1) sepia(.6) opacity(.65);
+}
+.altair #forumposts .keyinfo .modified {
+	color: var(--alt-mute);
+	font-size: .88rem;
+}
+.altair #forumposts .post {
+	margin: 0;
+}
+.altair #forumposts .inner {
+	min-height: 60px;
+	padding: 2px 0 8px;
+	border-top: 0;
+	box-shadow: none;
+	color: var(--alt-text);
+	font-family: var(--alt-serif);
+	font-size: 1.12rem;
+	line-height: 1.7;
+}
+.altair #forumposts .windowbg:first-of-type .inner::first-letter {
+	/* the codex initial on the opening post */
+	float: left;
+	margin: 6px 10px 0 0;
+	color: var(--alt-red);
+	font-family: var(--alt-display);
+	font-size: 3.4em;
+	font-weight: 700;
+	line-height: .8;
+}
+.altair #forumposts .under_message {
+	color: var(--alt-mute);
+	font-size: .9rem;
+}
+
+/* quick buttons as a quiet strip */
+.altair .quickbuttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 2px;
+	margin: 10px 0 0;
+	padding: 0;
+	border: 0;
+}
+.altair .quickbuttons > li {
+	float: none;
+	margin: 0;
+}
+.altair .quickbuttons > li > a {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	background: none;
+	border-color: transparent;
+	color: var(--alt-mute);
+}
+.altair .quickbuttons > li > a:hover,
+.altair .quickbuttons > li:hover > a {
+	background: var(--alt-ink);
+	border-color: var(--alt-ink);
+	color: var(--alt-on-ink);
+	text-decoration: none;
+}
+.altair .quickbuttons .main_icons::before {
+	filter: grayscale(1) sepia(.5) opacity(.65);
+}
+.altair .quickbuttons > li:hover > a .main_icons::before {
+	filter: grayscale(1) brightness(0) invert(1);
+}
+.altair .quickbuttons li ul {
+	background: var(--alt-parch);
+	border: 1px solid var(--alt-line-dk);
+	border-top: 3px solid var(--alt-red);
+	border-radius: 0;
+	box-shadow: 0 18px 30px -16px rgba(28, 24, 20, .5);
+}
+.altair .quickbuttons li ul li a {
+	background: none;
+	border: 0;
+	color: var(--alt-text);
+	font-family: var(--alt-serif);
+	font-size: .95rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+}
+.altair .quickbuttons li ul li a:hover {
+	background: var(--alt-vellum);
+	color: var(--alt-red);
+}
+.altair .smflikebutton a {
+	color: var(--alt-mute);
+}
+.altair .like_count {
+	color: var(--alt-mute);
+	font-style: italic;
+}
+
+.altair #forumposts .signature {
+	position: relative;
+	margin: 6px 0 0;
+	padding: 16px 0 0;
+	border-top: 0;
+	color: var(--alt-mute);
+	font-size: .98rem;
+	font-style: italic;
+}
+.altair #forumposts .signature::before {
+	/* a wax seal before the signature */
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 1px;
+	background: linear-gradient(90deg, var(--alt-line-dk), transparent 70%);
+}
+.altair #forumposts .attachments {
+	margin: 10px 0 0;
+	padding: 12px 0 0;
+	border-top: 1px dashed var(--alt-line-dk);
+}
+.altair #forumposts .attached {
+	background: var(--alt-vellum);
+	border: 1px solid var(--alt-line);
+	padding: 8px;
+}
+.altair #forumposts .post_separator {
+	display: none;
+}
+
+/* the reading progress bar for a topic */
+.altair .alt_read_bar {
+	position: fixed;
+	left: var(--alt-rail);
+	right: 0;
+	top: 0;
+	z-index: 40;
+	height: 3px;
+	background: linear-gradient(90deg, var(--alt-red), var(--alt-gold));
+	transform: scaleX(var(--alt-read, 0));
+	transform-origin: left;
+	pointer-events: none;
+}
+
+/* polls */
+.altair #poll .windowbg,
+.altair #poll_options {
+	border-left: 4px solid var(--alt-gold);
+}
+.altair .bar,
+.altair #poll_options .bar {
+	background: var(--alt-red);
+	border: 0;
+	border-radius: 0;
+}
+
+/* ==========================================================
+   14. BBCode
+   ========================================================== */
+.altair blockquote.bbc_standard_quote,
+.altair blockquote.bbc_alternate_quote {
+	position: relative;
+	margin: 14px 0;
+	padding: 14px 20px 14px 22px;
+	background: var(--alt-vellum);
+	border: 0;
+	border-left: 3px solid var(--alt-red);
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--alt-soft);
+	font-size: 1.02rem;
+	font-style: italic;
+}
+.altair blockquote.bbc_alternate_quote {
+	background: #efe6d4;
+}
+.altair blockquote.bbc_standard_quote::before,
+.altair blockquote.bbc_alternate_quote::before {
+	display: none;
+}
+.altair blockquote cite {
+	display: block;
+	margin: 0 0 6px;
+	padding: 0;
+	border: 0;
+	color: var(--alt-red);
+	font-family: var(--alt-display);
+	font-size: .66rem;
+	font-style: normal;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+.altair blockquote cite a, .altair blockquote cite a:visited {
+	color: var(--alt-red);
+}
+.altair .codeheader, .altair .quoteheader {
+	color: var(--alt-mute);
+	font-family: var(--alt-display);
+	font-size: .66rem;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+.altair code.bbc_code {
+	display: block;
+	margin: 4px 0 14px;
+	padding: 14px 16px;
+	background: var(--alt-ink);
+	border: 0;
+	border-left: 3px solid var(--alt-gold);
+	border-radius: 0;
+	color: #efe5cf;
+	font-family: var(--alt-mono);
+	font-size: .84rem;
+	font-style: normal;
+	line-height: 1.6;
+}
+.altair .spoiler_head {
+	font-family: var(--alt-display);
+	font-size: .72rem;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+}
+.altair .bbc_link:link, .altair .bbc_link:visited {
+	color: var(--alt-link);
+	text-decoration: underline;
+	text-decoration-color: rgba(164, 30, 27, .35);
+	text-underline-offset: 3px;
+}
+.altair .bbc_link:hover {
+	text-decoration-color: var(--alt-red);
+}
+.altair .bbc_table td {
+	padding: 5px 9px;
+	border-bottom: 1px solid var(--alt-line);
+}
+.altair .bbc_img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* ==========================================================
+   15. Editor, forms and tables
+   ========================================================== */
+.altair #quickreply .roundframe,
+.altair #postmodify .roundframe,
+.altair #quickreply_options {
+	background: var(--alt-parch);
+	border: 1px solid var(--alt-line);
+	box-shadow: var(--alt-lift);
+}
+.altair .sceditor-container {
+	border: 1px solid var(--alt-line-dk);
+	border-radius: 0;
+}
+.altair .sceditor-container iframe,
+.altair .sceditor-container textarea {
+	border-radius: 0;
+}
+.altair .sceditor-toolbar {
+	background: var(--alt-vellum);
+	border-bottom: 1px solid var(--alt-line);
+	border-radius: 0;
+}
+.altair .sceditor-group {
+	background: var(--alt-parch);
+	border-color: var(--alt-line);
+	border-radius: 0;
+}
+.altair table.table_grid {
+	background: var(--alt-parch);
+	border: 1px solid var(--alt-line);
+	border-collapse: collapse;
+}
+.altair table.table_grid thead th,
+.altair .table_grid thead tr.title_bar th,
+.altair .table_grid th {
+	background: var(--alt-ink);
+	border: 0;
+	border-radius: 0;
+	color: var(--alt-sand);
+	font-family: var(--alt-display);
+	font-size: .64rem;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+.altair .table_grid th a, .altair .table_grid th a:visited {
+	color: var(--alt-sand);
+}
+.altair table.table_grid td {
+	border-bottom: 1px solid var(--alt-line);
+}
+.altair table.table_grid tr.windowbg {
+	border: 0;
+}
+.altair dl.settings dt {
+	font-weight: 600;
+}
+
+/* ==========================================================
+   16. Popups and generic menus
+   ========================================================== */
+.altair .popup_container {
+	background: rgba(28, 24, 20, .55);
+}
+.altair .popup_window {
+	background: var(--alt-parch);
+	border: 1px solid var(--alt-line-dk);
+	border-top: 4px solid var(--alt-red);
+	border-radius: 0;
+	box-shadow: 0 30px 60px -20px rgba(28, 24, 20, .6);
+}
+.altair .popup_heading {
+	color: var(--alt-strong);
+	font-family: var(--alt-display);
+	font-weight: 700;
+	letter-spacing: .08em;
+}
+.altair .popup_content {
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+.altair .dropmenu li ul,
+.altair .top_menu {
+	background: var(--alt-parch);
+	border: 1px solid var(--alt-line-dk);
+	border-top: 3px solid var(--alt-red);
+	border-radius: 0;
+	box-shadow: 0 20px 40px -18px rgba(28, 24, 20, .55);
+	color: var(--alt-text);
+}
+.altair .dropmenu li li a,
+.altair .dropmenu li:hover li a {
+	color: var(--alt-text);
+	font-family: var(--alt-serif);
+	font-size: .98rem;
+	letter-spacing: 0;
+	text-transform: none;
+}
+.altair .dropmenu li li:hover > a,
+.altair .dropmenu li li a:focus,
+.altair .dropmenu li li a:hover {
+	background: var(--alt-vellum);
+	color: var(--alt-red);
+	text-decoration: none;
+}
+.altair .dropmenu li li:hover {
+	background: var(--alt-vellum);
+}
+.altair .top_menu a, .altair .top_menu a:visited {
+	color: var(--alt-text);
+}
+.altair .top_menu .unread_notify:hover {
+	background: var(--alt-vellum);
+}
+.altair .top_menu .unread_notify,
+.altair .pm_unread, .altair .alerts_unread {
+	border-color: var(--alt-line);
+}
+.altair .top_menu .profile_user_links li:hover {
+	background: var(--alt-vellum);
+}
+/* profile, admin and moderation menus */
+.altair .generic_menu .dropmenu > li > a,
+.altair #admin_menu .dropmenu > li > a,
+.altair #adm_submenus .dropmenu > li > a {
+	border: 0;
+	border-radius: 0;
+	font-family: var(--alt-display);
+	font-size: .7rem;
+	font-weight: 700;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+}
+.altair .generic_menu .dropmenu > li > a.active,
+.altair #admin_menu .dropmenu > li > a.active,
+.altair #adm_submenus .dropmenu > li > a.active,
+.altair .generic_menu .dropmenu > li > a.active:hover {
+	background: var(--alt-red);
+	border: 0;
+	color: #fff;
+	text-shadow: none;
+}
+.altair .generic_menu .dropmenu > li:hover > a,
+.altair #admin_menu .dropmenu > li:hover > a,
+.altair #adm_submenus .dropmenu > li:hover > a {
+	background: var(--alt-ink);
+	border: 0;
+	box-shadow: none;
+	color: var(--alt-on-ink);
+	text-shadow: none;
+}
+.altair #basicinfo .avatar {
+	border-radius: 50%;
+	box-shadow: 0 0 0 4px var(--alt-parch), 0 0 0 5px var(--alt-red);
+}
+.altair #basicinfo h4 {
+	font-family: var(--alt-display);
+}
+
+/* ==========================================================
+   17. Footer — the night over Masyaf
+   ========================================================== */
+.altair #footer {
+	position: relative;
+	margin: 0;
+	padding: 0;
+	background:
+		radial-gradient(ellipse 50% 90% at 50% 0%, rgba(91, 58, 61, .55), transparent 70%),
+		linear-gradient(180deg, #221c22, #110e0c);
+	border: 0;
+	color: var(--alt-stone);
+	overflow: hidden;
+}
+.altair #footer::before {
+	/* scattered stars */
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image:
+		radial-gradient(1px 1px at 12% 22%, rgba(255, 245, 220, .8), transparent),
+		radial-gradient(1px 1px at 28% 64%, rgba(255, 245, 220, .6), transparent),
+		radial-gradient(1.5px 1.5px at 44% 18%, rgba(255, 245, 220, .7), transparent),
+		radial-gradient(1px 1px at 63% 72%, rgba(255, 245, 220, .5), transparent),
+		radial-gradient(1px 1px at 78% 30%, rgba(255, 245, 220, .8), transparent),
+		radial-gradient(1.5px 1.5px at 90% 58%, rgba(255, 245, 220, .6), transparent),
+		radial-gradient(1px 1px at 6% 80%, rgba(255, 245, 220, .5), transparent),
+		radial-gradient(1px 1px at 54% 44%, rgba(255, 245, 220, .4), transparent);
+	pointer-events: none;
+}
+.altair .alt_night {
+	position: absolute;
+	right: 6%;
+	top: 50%;
+	width: 300px;
+	transform: translateY(-50%);
+	opacity: .9;
+	pointer-events: none;
+}
+.altair .alt_aquila {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.altair .alt_aquila_line {
+	fill: none;
+	stroke: rgba(242, 223, 174, .22);
+	stroke-width: 1;
+	stroke-dasharray: 3 4;
+}
+.altair .alt_star_dot {
+	fill: #f4e7c8;
+	opacity: .8;
+}
+.altair .alt_altair {
+	fill: #fff8e6;
+}
+.altair .alt_altair_glow {
+	fill: rgba(255, 226, 150, .25);
+	animation: alt-twinkle 4s ease-in-out infinite;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+@keyframes alt-twinkle {
+	0%, 100% { opacity: .5; transform: scale(.8); }
+	50% { opacity: 1; transform: scale(1.15); }
+}
+.altair #footer .inner_wrap {
+	position: relative;
+	width: auto;
+	max-width: var(--alt-max);
+	margin: 0 auto;
+	padding: 46px 34px 40px;
+	box-sizing: border-box;
+}
+.altair #footer .alt_star_line {
+	max-width: 520px;
+	margin: 0 0 28px;
+	color: var(--alt-sand);
+	font-size: 1.05rem;
+	font-style: italic;
+	line-height: 1.5;
+}
+.altair .alt_star_name {
+	display: block;
+	margin-bottom: 4px;
+	color: #fbf3e4;
+	font-family: var(--alt-display);
+	font-size: 1.7rem;
+	font-style: normal;
+	font-weight: 700;
+	letter-spacing: .08em;
+}
+.altair #footer ul {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+}
+.altair #footer li,
+.altair #footer li.floatright,
+.altair #footer li.copyright,
+.altair #footer p,
+.altair #footer a {
+	font-family: var(--alt-serif);
+}
+.altair #footer li,
+.altair #footer li.floatright,
+.altair #footer li.copyright,
+.altair #footer p {
+	float: none;
+	margin: 0;
+	padding: 0;
+	color: var(--alt-stone);
+	font-size: .9rem;
+	line-height: 1.5;
+}
+.altair #footer li.floatright,
+.altair #footer li.floatright a {
+	font-family: var(--alt-display);
+}
+.altair #footer li.floatright {
+	order: -1;
+	font-family: var(--alt-display);
+	font-size: .66rem;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+.altair #footer a, .altair #footer a:visited {
+	color: var(--alt-gold-lt);
+}
+.altair #footer a:hover {
+	color: #fff;
+	text-decoration: none;
+}
+.altair #footer .alt_credit {
+	font-style: italic;
+}
+
+/* ==========================================================
+   18. The climb back up, and the Eagle Vision wave
+   ========================================================== */
+.altair .alt_leap {
+	position: fixed;
+	right: 26px;
+	bottom: 26px;
+	z-index: 50;
+	width: 48px;
+	height: 48px;
+	background: var(--alt-red);
+	clip-path: var(--alt-star);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(16px);
+	transition: opacity .35s var(--alt-ease), transform .35s var(--alt-ease), visibility .35s, background-color .25s;
+}
+.altair .alt_leap::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 52%;
+	width: 12px;
+	height: 12px;
+	margin: -6px 0 0 -6px;
+	border-left: 2px solid #fff;
+	border-top: 2px solid #fff;
+	transform: translateY(2px) rotate(45deg);
+}
+.altair .alt_leap.alt_leap_on {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+}
+.altair .alt_leap:hover {
+	background: var(--alt-ink);
+}
+.altair #alt_ev_wave {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	pointer-events: none;
+	background: radial-gradient(circle at var(--alt-wave-x, 10%) var(--alt-wave-y, 90%), rgba(214, 162, 60, .0) 0, rgba(214, 162, 60, .35) 30%, rgba(95, 169, 216, .25) 55%, transparent 75%);
+	opacity: 0;
+}
+.altair #alt_ev_wave.alt_wave_go {
+	animation: alt-wave 1.1s var(--alt-ease) forwards;
+}
+@keyframes alt-wave {
+	0% { opacity: 0; clip-path: circle(0 at var(--alt-wave-x, 10%) var(--alt-wave-y, 90%)); }
+	30% { opacity: 1; }
+	100% { opacity: 0; clip-path: circle(150% at var(--alt-wave-x, 10%) var(--alt-wave-y, 90%)); }
+}
+
+/* ==========================================================
+   19. Eagle Vision
+   The world goes to dusk-blue stone. Anything new burns gold,
+   members glow blue, and the rest steps back.
+   ========================================================== */
+.alt_ev {
+	--alt-linen: #11161c;
+	--alt-parch: #182029;
+	--alt-vellum: #141b23;
+	--alt-sand: #9fb0bf;
+	--alt-sand-dk: #6c7d8c;
+	--alt-stone: #5f7080;
+	--alt-stone-dk: #3d4a57;
+	--alt-ink: #0a0e12;
+	--alt-strong: #e6eef5;
+	--alt-text: #c6d2dd;
+	--alt-soft: #9aabbb;
+	--alt-mute: #6f8191;
+	--alt-line: #253240;
+	--alt-line-dk: #33465a;
+	--alt-red-lt: #3a1c1c;
+	--alt-gold-lt: #ffe7a6;
+	--alt-link: #8ccaf0;
+	--alt-link-hover: #ffe08a;
+	--alt-glow: rgba(255, 200, 90, .75);
+	--alt-lift: 0 0 0 1px rgba(95, 169, 216, .06), 0 14px 30px -18px rgba(0, 0, 0, .9);
+	background: var(--alt-linen);
+	scrollbar-color: var(--alt-stone) var(--alt-linen);
+}
+.alt_ev body.altair::before {
+	background-color: var(--alt-ally);
+	opacity: .05;
+}
+.alt_ev .altair .alt_banner_cloth {
+	background:
+		linear-gradient(90deg, transparent calc(100% - 14px), #6e1614 calc(100% - 14px) calc(100% - 4px), var(--alt-gold) calc(100% - 4px) calc(100% - 2px), #4a0e0d calc(100% - 2px)),
+		linear-gradient(180deg, #151c24, #0e1318);
+}
+.alt_ev .altair .alt_banner_tail {
+	background:
+		linear-gradient(90deg, transparent calc(100% - 14px), #6e1614 calc(100% - 14px) calc(100% - 4px), var(--alt-gold) calc(100% - 4px) calc(100% - 2px), #4a0e0d calc(100% - 2px)),
+		#0e1318;
+}
+.alt_ev .altair .alt_crest_name,
+.alt_ev .altair #main_menu .dropmenu > li > a:hover {
+	color: #e6eef5;
+}
+.alt_ev .altair .alt_star::before {
+	background: #182029;
+}
+.alt_ev .altair .alt_star,
+.alt_ev .altair .alt_star::after {
+	background: var(--alt-gold);
+}
+.alt_ev .altair .alt_arabic {
+	color: var(--alt-gold);
+	text-shadow: 0 0 14px var(--alt-glow);
+}
+.alt_ev .altair .alt_ev_toggle {
+	background: var(--alt-gold);
+	border-color: var(--alt-gold);
+	color: #0a0e12;
+	box-shadow: 0 0 22px var(--alt-glow);
+}
+/* the vista turns to night and the sun to a cold moon */
+.alt_ev .altair .alt_sky {
+	background:
+		radial-gradient(ellipse 60% 70% at 74% 92%, rgba(95, 169, 216, .25), transparent 70%),
+		linear-gradient(180deg, #05080c 0%, #0d1824 50%, #1c3346 100%);
+}
+.alt_ev .altair .alt_sun {
+	background: radial-gradient(circle, #e8f4ff 0 26%, rgba(170, 210, 240, .5) 46%, rgba(170, 210, 240, 0) 70%);
+}
+.alt_ev .altair .alt_far { background: #1a2a3a; }
+.alt_ev .altair .alt_mid { background: #0f1a25; }
+.alt_ev .altair .alt_near { background: #070b0f; }
+.alt_ev .altair .alt_eagle {
+	background: var(--alt-gold);
+	filter: drop-shadow(0 0 6px var(--alt-glow));
+	opacity: 1;
+}
+/* new things burn gold */
+.alt_ev .altair .alt_vp_on,
+.alt_ev .altair .alt_vp_on2 {
+	border-color: rgba(255, 200, 90, .55);
+	box-shadow: 0 0 0 1px rgba(255, 200, 90, .25), 0 0 26px -6px var(--alt-glow);
+}
+.alt_ev .altair .alt_vp_off,
+.alt_ev .altair .alt_vp_redirect {
+	opacity: .62;
+}
+.alt_ev .altair .alt_vp_off:hover,
+.alt_ev .altair .alt_vp_redirect:hover {
+	opacity: 1;
+}
+.alt_ev .altair .alt_atlas .board_icon a.board_on::before,
+.alt_ev .altair .alt_atlas .board_icon a.board_on2::before {
+	background: var(--alt-gold);
+}
+.alt_ev .altair .alt_atlas .board_icon a.board_on::after {
+	background: #fff4cf;
+	box-shadow: 0 0 0 4px var(--alt-parch);
+}
+.alt_ev .altair .alt_atlas .board_icon a.board_on2::after {
+	background: radial-gradient(circle, var(--alt-gold) 0 18%, transparent 19%), var(--alt-parch);
+}
+.alt_ev .altair .alt_cat_mark::before {
+	background: #233140;
+}
+.alt_ev .altair .alt_district_new .alt_cat_mark::before {
+	background: var(--alt-gold);
+}
+.alt_ev .altair .alt_district_new .alt_cat_mark {
+	color: #0a0e12;
+}
+.alt_ev .altair .alt_atlas .cat_bar h3.catbg {
+	border-bottom-color: var(--alt-line-dk);
+}
+.alt_ev .altair .alt_atlas .cat_bar h3.catbg .alt_cat_name a,
+.alt_ev .altair .alt_atlas .cat_bar h3.catbg .alt_cat_name a:visited,
+.alt_ev .altair .alt_vp .info a.subject,
+.alt_ev .altair #display_head .display_title,
+.alt_ev .altair #display_head .display_title a,
+.alt_ev .altair h1, .alt_ev .altair h2, .alt_ev .altair h3, .alt_ev .altair h4, .alt_ev .altair h5 {
+	color: #e6eef5;
+}
+.alt_ev .altair .alt_cat_new,
+.alt_ev .altair a.new_posts,
+.alt_ev .altair .new_posts {
+	background: var(--alt-gold);
+	color: #0a0e12;
+	box-shadow: 0 0 14px var(--alt-glow);
+}
+.alt_ev .altair .alt_vp .children span.strong a.board_new_posts {
+	border-color: var(--alt-gold);
+	color: var(--alt-gold-lt);
+	box-shadow: 0 0 12px -2px var(--alt-glow);
+}
+/* topics with something new stand out; the rest recede */
+.alt_ev .altair #topic_container .windowbg {
+	background: var(--alt-parch);
+}
+.alt_ev .altair #topic_container .windowbg:not(:has(.new_posts)) {
+	opacity: .6;
+}
+.alt_ev .altair #topic_container .windowbg:not(:has(.new_posts)):hover {
+	opacity: 1;
+}
+.alt_ev .altair #topic_container .windowbg:has(.new_posts) {
+	box-shadow: inset 3px 0 0 var(--alt-gold), 0 0 24px -10px var(--alt-glow);
+}
+.alt_ev .altair #topic_container .windowbg.sticky {
+	background: linear-gradient(90deg, #2a2516, var(--alt-parch) 60%);
+}
+.alt_ev .altair #topic_container .message_index_title a,
+.alt_ev .altair #topic_container .message_index_title a:visited {
+	color: #e6eef5;
+}
+/* members, allies, glow blue in the codex */
+.alt_ev .altair #forumposts .poster h4 a {
+	color: var(--alt-ally);
+	text-shadow: 0 0 12px rgba(95, 169, 216, .6);
+}
+.alt_ev .altair #forumposts .poster li.avatar img.avatar {
+	box-shadow: 0 0 0 4px var(--alt-parch), 0 0 0 5px var(--alt-ally), 0 0 26px rgba(95, 169, 216, .55);
+}
+.alt_ev .altair #forumposts #new + .windowbg,
+.alt_ev .altair #forumposts .windowbg:has(> #new) {
+	box-shadow: 0 0 0 1px var(--alt-gold), 0 0 30px -8px var(--alt-glow);
+}
+.alt_ev .altair #forumposts .poster {
+	background: linear-gradient(180deg, rgba(95, 169, 216, .07), rgba(95, 169, 216, 0) 160px), var(--alt-vellum);
+}
+.alt_ev .altair .alt_vp {
+	background: var(--alt-parch);
+}
+.alt_ev .altair .windowbg:nth-of-type(even) {
+	background: #1a232c;
+}
+.alt_ev .altair input[type="text"], .alt_ev .altair input[type="email"], .alt_ev .altair input[type="password"],
+.alt_ev .altair input[type="number"], .alt_ev .altair input[type="search"], .alt_ev .altair input[type="url"],
+.alt_ev .altair input.input_text, .alt_ev .altair select, .alt_ev .altair textarea {
+	background: #0f151b;
+	color: var(--alt-text);
+}
+.alt_ev .altair blockquote.bbc_alternate_quote {
+	background: #10171e;
+}
+.alt_ev .altair .noticebox { background-color: #2a2414; }
+.alt_ev .altair .infobox, .alt_ev .altair .successbox { background-color: #16241a; }
+.alt_ev .altair .button, .alt_ev .altair a.button {
+	color: var(--alt-text);
+}
+.alt_ev .altair .button:hover, .alt_ev .altair a.button:hover {
+	background: var(--alt-gold);
+	border-color: var(--alt-gold);
+	color: #0a0e12;
+}
+.alt_ev .altair .main_icons::before,
+.alt_ev .altair .board_icon img,
+.alt_ev .altair .messageicon img {
+	filter: grayscale(1) invert(.8) !important;
+}
+.alt_ev .altair #main_menu .dropmenu > li > a.active {
+	background: #6e1614;
+}
+
+/* ==========================================================
+   20. Smaller screens, motion and print
+   ========================================================== */
+@media (max-width: 1100px) {
+	:root {
+		--alt-rail: 200px;
+	}
+	.altair #wrapper,
+	.altair #top_section .inner_wrap,
+	.altair #footer .inner_wrap {
+		padding-left: 24px;
+		padding-right: 24px;
+	}
+	.altair #header {
+		padding-left: 24px;
+		padding-right: 24px;
+	}
+	.altair .alt_sync { right: 24px; }
+	.altair .alt_night { opacity: .35; }
+	.altair #forumposts .post_wrapper {
+		grid-template-columns: 170px minmax(0, 1fr);
+	}
+}
+
+/* the banner folds up into a bar across the top */
+@media (max-width: 900px) {
+	.altair #footerfix {
+		display: block;
+	}
+	.altair #alt_banner {
+		position: sticky;
+		top: 0;
+		height: auto;
+		filter: drop-shadow(0 6px 14px rgba(43, 30, 18, .25));
+	}
+	.altair .alt_banner_cloth {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 14px;
+		padding: 10px 18px 14px;
+		overflow: visible;
+		background:
+			linear-gradient(180deg, transparent calc(100% - 10px), var(--alt-red) calc(100% - 10px) calc(100% - 3px), var(--alt-gold) calc(100% - 3px) calc(100% - 2px), var(--alt-red-dk) calc(100% - 2px)),
+			linear-gradient(180deg, #fbf8f2, #efe7d9);
+	}
+	.alt_ev .altair .alt_banner_cloth {
+		background:
+			linear-gradient(180deg, transparent calc(100% - 10px), #6e1614 calc(100% - 10px) calc(100% - 3px), var(--alt-gold) calc(100% - 3px) calc(100% - 2px), #4a0e0d calc(100% - 2px)),
+			linear-gradient(180deg, #151c24, #0e1318);
+	}
+	.altair .alt_banner_tail {
+		display: none;
+	}
+	.altair .alt_crest {
+		flex-direction: row;
+		gap: 10px;
+		padding: 0;
+	}
+	.altair .alt_star {
+		width: 40px;
+		height: 40px;
+	}
+	.altair .alt_star::before {
+		inset: 4px;
+	}
+	.altair .alt_star::after {
+		left: 8px;
+		right: 8px;
+		top: 14px;
+		height: 12px;
+	}
+	.altair .alt_arabic {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		font-size: 1.3rem;
+	}
+	.altair #main_menu {
+		order: 5;
+		flex-basis: 100%;
+		padding: 0;
+	}
+	.altair #main_menu .dropmenu {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+	.altair #main_menu .dropmenu > li > a {
+		padding: 8px 12px 8px 22px;
+	}
+	.altair #main_menu .dropmenu > li:hover > a,
+	.altair #main_menu .dropmenu > li > a:focus {
+		padding-left: 22px;
+	}
+	.altair #main_menu .dropmenu > li > a::before {
+		left: 8px;
+	}
+	.altair #main_menu .dropmenu li ul {
+		top: 100%;
+		left: 0;
+		margin: 0;
+	}
+	.altair .alt_banner_tools {
+		margin: 0 0 0 auto;
+		padding: 0;
+	}
+	.altair .alt_ev_toggle {
+		width: auto;
+	}
+	.altair .alt_read_bar {
+		left: 0;
+	}
+	.altair #header {
+		min-height: 240px;
+		padding-top: 40px;
+	}
+	.altair h1.forumtitle {
+		max-width: 100%;
+	}
+	.altair .alt_viewpoints {
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	}
+}
+
+@media (max-width: 720px) {
+	.altair body, body.altair {
+		font-size: 16px;
+	}
+	.altair #wrapper,
+	.altair #top_section .inner_wrap,
+	.altair #footer .inner_wrap,
+	.altair #header {
+		padding-left: 14px;
+		padding-right: 14px;
+	}
+	.altair #header {
+		min-height: 210px;
+		padding-top: 30px;
+	}
+	.altair .alt_sync {
+		right: 14px;
+		bottom: 14px;
+		padding: 6px 12px 6px 6px;
+	}
+	.altair .alt_sync svg {
+		width: 34px;
+		height: 34px;
+	}
+	.altair .alt_sync_detail {
+		display: none;
+	}
+	.altair img#smflogo {
+		display: none;
+	}
+	.altair #inner_wrap .news {
+		max-width: 100%;
+	}
+	.altair .alt_atlas .cat_bar h3.catbg {
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-areas:
+			"mark name"
+			"mark count";
+		font-size: 1.15rem;
+	}
+	.altair .alt_cat_mark {
+		width: 44px;
+		height: 44px;
+	}
+	.altair .alt_atlas .cat_bar .desc {
+		margin-left: 0;
+	}
+	.altair .alt_viewpoints {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 14px;
+	}
+	.altair .alt_viewpoints::before {
+		display: none;
+	}
+	/* SMF hides board stats on phones; Altaïr keeps its short stats strip */
+	.altair .alt_vp .board_stats {
+		display: block;
+	}
+	.altair .alt_vp .lastpost {
+		width: auto;
+		min-height: 0;
+		border-top: 0;
+	}
+	.altair .alt_vp .info {
+		width: auto;
+	}
+	.altair #forumposts .post_wrapper {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"poster"
+			"post"
+			"mod";
+	}
+	.altair #forumposts .poster {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 4px 10px;
+		padding: 16px 16px 12px;
+		border-right: 0;
+		border-bottom: 1px solid var(--alt-line);
+		text-align: left;
+	}
+	.altair #forumposts .poster h4 {
+		margin: 0;
+	}
+	.altair #forumposts .poster li.avatar img.avatar {
+		width: 46px;
+		height: 46px;
+	}
+	.altair #forumposts .poster .user_info > li::before {
+		content: none;
+	}
+	.altair #forumposts .postarea,
+	.altair #forumposts .moderatorbar {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+	.altair #forumposts .inner {
+		font-size: 1.05rem;
+	}
+	.altair .alt_night {
+		display: none;
+	}
+	.altair .alt_leap {
+		right: 14px;
+		bottom: 14px;
+		width: 42px;
+		height: 42px;
+	}
+}
+
+@media (max-width: 560px) {
+	/* SMF's mobile menu takes over: the menu opens as a popup */
+	.altair #main_menu {
+		flex-basis: auto;
+		order: 0;
+	}
+	.altair a.mobile_user_menu {
+		order: 4;
+		margin: 0;
+		padding: 5px 10px;
+		border: 1px solid var(--alt-line-dk);
+		color: var(--alt-strong);
+		font-family: var(--alt-display);
+		font-size: .7rem;
+		font-weight: 700;
+		letter-spacing: .12em;
+		text-transform: uppercase;
+	}
+	.alt_ev .altair a.mobile_user_menu {
+		color: var(--alt-text);
+	}
+	.altair #main_menu .popup_window {
+		background: var(--alt-parch);
+		border: 1px solid var(--alt-line-dk);
+		border-top: 4px solid var(--alt-red);
+		padding: 0 0 8px;
+	}
+	.altair #main_menu .dropmenu {
+		flex-direction: column;
+	}
+	.altair #main_menu .dropmenu > li > a,
+	.altair #main_menu .dropmenu > li > a:hover {
+		padding: 12px 16px 12px 30px !important;
+		text-indent: 0;
+	}
+	.altair #main_menu .dropmenu li ul {
+		position: relative;
+		top: 0;
+		left: 0;
+		border: 0;
+		box-shadow: none;
+	}
+	.altair .alt_ev_label {
+		display: none;
+	}
+	.altair .alt_crest_name {
+		font-size: .86rem;
+	}
+	.altair #top_section .inner_wrap {
+		justify-content: space-between;
+	}
+	.altair #search_form select {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.altair *,
+	.altair *::before,
+	.altair *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+	.altair .alt_eagle {
+		transform: translate(62vw, 0) scale(.8);
+	}
+}
+
+@media print {
+	.altair #footerfix {
+		display: block;
+	}
+	.altair #alt_banner,
+	.altair #top_section,
+	.altair .alt_vista,
+	.altair .alt_sync,
+	.altair .alt_leap,
+	.altair #footer .alt_night,
+	.altair .quickbuttons,
+	.altair .pagesection {
+		display: none;
+	}
+	.altair #header {
+		min-height: 0;
+		padding: 0 0 12px;
+		background: none;
+	}
+	.altair h1.forumtitle a {
+		color: #000;
+		text-shadow: none;
+	}
+}
+
+/* Child boards on the message index use the same viewpoints */
+.altair .alt_sub_atlas {
+	margin: 0 0 30px;
+}
+.altair .alt_sub_atlas .cat_bar h3.catbg {
+	display: block;
+	padding: 0 0 10px;
+	font-size: 1.1rem;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+}
+.altair .alt_sub_atlas .alt_viewpoints > .alt_vp:first-child:not(:only-child) {
+	grid-column: auto;
+	grid-template-columns: 56px minmax(0, 1fr);
+	grid-template-areas:
+		"icon info"
+		"stats stats"
+		"last last"
+		"kids kids";
+}
+.altair .alt_sub_atlas .alt_viewpoints > .alt_vp:first-child:not(:only-child) .lastpost {
+	margin: 12px 0 16px;
+	padding: 0;
+	border-left: 0;
+}
+.altair .alt_sub_atlas .alt_viewpoints > .alt_vp:first-child:not(:only-child) .board_stats {
+	border-top: 1px solid var(--alt-line);
+	padding-top: 10px;
+}
+.altair .alt_sub_atlas .alt_viewpoints > .alt_vp:first-child:not(:only-child) .board_icon a {
+	width: 50px;
+	height: 50px;
+}
+.altair .alt_sub_atlas .alt_viewpoints > .alt_vp:first-child:not(:only-child) .info .subject {
+	font-size: 1.12rem;
+}
+
+/* Final touches: SMF's own quick button and quote decorations step aside */
+.altair .quickbuttons > li {
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.altair blockquote cite::before {
+	display: none;
+}
+.altair #topic_container .message_index_title a.new_posts,
+.altair #topic_container .message_index_title a.new_posts:visited {
+	margin-right: 6px;
+	color: #fff;
+	font-family: var(--alt-display);
+	font-size: .6rem;
+	font-weight: 700;
+}
+.alt_ev .altair #topic_container .message_index_title a.new_posts {
+	color: #0a0e12;
+}
+.altair code.bbc_code {
+	overflow-x: auto;
+	max-width: 100%;
+	white-space: pre;
+}
+.altair .pagelinks .current_page {
+	font-family: var(--alt-serif);
+	font-size: 1rem;
+}
+.alt_ev .altair .alt_viewpoints::before {
+	display: none;
+}
+
+/* Eagle Vision: drop-down menus, the admin and profile tabs */
+.alt_ev .altair .dropmenu li li a,
+.alt_ev .altair .dropmenu li:hover li a {
+	color: var(--alt-text);
+}
+.alt_ev .altair .dropmenu li li:hover > a,
+.alt_ev .altair .dropmenu li li a:focus,
+.alt_ev .altair .dropmenu li li a:hover,
+.alt_ev .altair .quickbuttons li ul li a:hover {
+	background: #223040;
+	color: var(--alt-gold-lt);
+}
+.alt_ev .altair .dropmenu li li:hover {
+	background: #223040;
+}
+.alt_ev .altair .generic_menu .dropmenu > li > a,
+.alt_ev .altair #admin_menu .dropmenu > li > a,
+.alt_ev .altair #adm_submenus .dropmenu > li > a {
+	color: var(--alt-link);
+}
+.alt_ev .altair .generic_menu .dropmenu > li:hover > a,
+.alt_ev .altair #admin_menu .dropmenu > li:hover > a,
+.alt_ev .altair #adm_submenus .dropmenu > li:hover > a,
+.alt_ev .altair .generic_menu .dropmenu > li > a:focus {
+	background: #223040;
+	color: var(--alt-gold-lt);
+}
+.alt_ev .altair .generic_menu .dropmenu > li > a.active,
+.alt_ev .altair #admin_menu .dropmenu > li > a.active,
+.alt_ev .altair #adm_submenus .dropmenu > li > a.active {
+	background: #6e1614;
+	color: #fff;
+}
+.altair .dropmenu li li a,
+.altair .dropmenu li li a:hover,
+.altair .dropmenu li li:hover > a {
+	border-color: transparent;
+	border-radius: 0;
+}

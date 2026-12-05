@@ -1,0 +1,330 @@
+<?php
+/**
+ * Saor Alba - theme options and settings.
+ * Based on the SMF 2.1 default Settings template (BSD, Simple Machines).
+ *
+ * @package Saor Alba
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license BSD 3-Clause (see license.txt)
+ *
+ * @version 1.1.1
+ */
+
+/**
+ * This pseudo-template defines all the theme options
+ */
+function template_options()
+{
+	global $context, $txt, $modSettings, $settings;
+
+	$context['theme_options'] = array(
+		$txt['sa_opt_heading'],
+		array(
+			'id' => 'sa_colourway',
+			'label' => $txt['sa_opt_colourway'],
+			'description' => $txt['sa_opt_colourway_desc'],
+			'options' => array(
+				'' => $txt['sa_opt_colourway_default'],
+				'saltire' => $txt['sa_variant_saltire'],
+				'stewart' => $txt['sa_variant_stewart'],
+				'blackwatch' => $txt['sa_variant_blackwatch'],
+				'heather' => $txt['sa_variant_heather'],
+			),
+			'default' => true,
+			'enabled' => empty($settings['disable_user_variant']),
+		),
+		array(
+			'id' => 'sa_width',
+			'label' => $txt['sa_opt_width'],
+			'options' => array(
+				'' => $txt['sa_opt_width_normal'],
+				'wide' => $txt['sa_opt_width_wide'],
+				'full' => $txt['sa_opt_width_full'],
+			),
+			'default' => true,
+		),
+		array(
+			'id' => 'sa_text',
+			'label' => $txt['sa_opt_text'],
+			'options' => array(
+				'' => $txt['sa_opt_text_normal'],
+				'large' => $txt['sa_opt_text_large'],
+				'larger' => $txt['sa_opt_text_larger'],
+			),
+			'default' => true,
+		),
+		array(
+			'id' => 'sa_compact',
+			'label' => $txt['sa_opt_compact'],
+			'description' => $txt['sa_opt_compact_desc'],
+			'default' => true,
+		),
+		array(
+			'id' => 'sa_hide_greeting',
+			'label' => $txt['sa_opt_hide_greeting'],
+			'description' => $txt['sa_opt_hide_greeting_desc'],
+			'default' => true,
+		),
+		array(
+			'id' => 'sa_calm',
+			'label' => $txt['sa_opt_calm'],
+			'description' => $txt['sa_opt_calm_desc'],
+			'default' => true,
+		),
+		array(
+			'id' => 'sa_hide_desc',
+			'label' => $txt['sa_opt_hide_desc'],
+			'description' => $txt['sa_opt_hide_desc_desc'],
+			'default' => true,
+		),
+		array(
+			'id' => 'sa_hide_totals',
+			'label' => $txt['sa_opt_hide_totals'],
+			'description' => $txt['sa_opt_hide_totals_desc'],
+			'default' => true,
+		),
+		$txt['theme_opt_display'],
+		array(
+			'id' => 'show_children',
+			'label' => $txt['show_children'],
+			'default' => true,
+		),
+		array(
+			'id' => 'topics_per_page',
+			'label' => $txt['topics_per_page'],
+			'options' => array(
+				0 => $txt['per_page_default'],
+				5 => 5,
+				10 => 10,
+				25 => 25,
+				50 => 50,
+			),
+			'default' => true,
+			'enabled' => empty($modSettings['disableCustomPerPage']),
+		),
+		array(
+			'id' => 'messages_per_page',
+			'label' => $txt['messages_per_page'],
+			'options' => array(
+				0 => $txt['per_page_default'],
+				5 => 5,
+				10 => 10,
+				25 => 25,
+				50 => 50,
+			),
+			'default' => true,
+			'enabled' => empty($modSettings['disableCustomPerPage']),
+		),
+		array(
+			'id' => 'view_newest_first',
+			'label' => $txt['recent_posts_at_top'],
+			'default' => true,
+		),
+		array(
+			'id' => 'show_no_avatars',
+			'label' => $txt['show_no_avatars'],
+			'default' => true,
+		),
+		array(
+			'id' => 'show_no_signatures',
+			'label' => $txt['show_no_signatures'],
+			'default' => true,
+		),
+		array(
+			'id' => 'show_no_censored',
+			'label' => $txt['show_no_censored'],
+			'default' => false,
+			'enabled' => !empty($modSettings['allow_no_censored']),
+		),
+		array(
+			'id' => 'posts_apply_ignore_list',
+			'label' => $txt['posts_apply_ignore_list'],
+			'default' => false,
+			'enabled' => !empty($modSettings['enable_buddylist'])
+		),
+		$txt['theme_opt_posting'],
+		array(
+			'id' => 'return_to_post',
+			'label' => $txt['return_to_post'],
+			'default' => true,
+		),
+		array(
+			'id' => 'no_new_reply_warning',
+			'label' => $txt['no_new_reply_warning'],
+			'default' => true,
+		),
+		array(
+			'id' => 'wysiwyg_default',
+			'label' => $txt['wysiwyg_default'],
+			'default' => false,
+			'enabled' => empty($modSettings['disable_wysiwyg']),
+		),
+		array(
+			'id' => 'drafts_autosave_enabled',
+			'label' => $txt['drafts_autosave_enabled'],
+			'default' => true,
+			'enabled' => !empty($modSettings['drafts_autosave_enabled']) && (!empty($modSettings['drafts_post_enabled']) || !empty($modSettings['drafts_pm_enabled'])),
+		),
+		array(
+			'id' => 'drafts_show_saved_enabled',
+			'label' => $txt['drafts_show_saved_enabled'],
+			'default' => true,
+			'enabled' => !empty($modSettings['drafts_show_saved_enabled']) && (!empty($modSettings['drafts_post_enabled']) || !empty($modSettings['drafts_pm_enabled'])),
+		),
+		$txt['theme_opt_moderation'],
+		array(
+			'id' => 'display_quick_mod',
+			'label' => $txt['display_quick_mod'],
+			'options' => array(
+				0 => $txt['display_quick_mod_none'],
+				1 => $txt['display_quick_mod_check'],
+				2 => $txt['display_quick_mod_image'],
+			),
+			'default' => true,
+		),
+		$txt['theme_opt_personal_messages'],
+		array(
+			'id' => 'popup_messages',
+			'label' => $txt['popup_messages'],
+			'default' => true,
+		),
+		array(
+			'id' => 'view_newest_pm_first',
+			'label' => $txt['recent_pms_at_top'],
+			'default' => true,
+		),
+		array(
+			'id' => 'pm_remove_inbox_label',
+			'label' => $txt['pm_remove_inbox_label'],
+			'default' => true,
+		),
+		!empty($modSettings['cal_enabled']) ? $txt['theme_opt_calendar'] : '',
+		array(
+			'id' => 'calendar_default_view',
+			'label' => $txt['calendar_default_view'],
+			'options' => array(
+				'viewlist' => $txt['calendar_viewlist'],
+				'viewmonth' => $txt['calendar_viewmonth'],
+				'viewweek' => $txt['calendar_viewweek']
+			),
+			'default' => true,
+			'enabled' => !empty($modSettings['cal_enabled']),
+		),
+		array(
+			'id' => 'calendar_start_day',
+			'label' => $txt['calendar_start_day'],
+			'options' => array(
+				0 => $txt['days'][0],
+				1 => $txt['days'][1],
+				6 => $txt['days'][6],
+			),
+			'default' => true,
+			'enabled' => !empty($modSettings['cal_enabled']),
+		),
+	);
+}
+
+/**
+ * This pseudo-template defines all the available theme settings (but not their actual values)
+ */
+function template_settings()
+{
+	global $context, $txt;
+
+	$context['theme_settings'] = array(
+		$txt['sa_set_heading'],
+		array(
+			'id' => 'sa_no_greeting',
+			'label' => $txt['sa_set_no_greeting'],
+			'description' => $txt['sa_set_no_greeting_desc'],
+		),
+		array(
+			'id' => 'sa_no_hills',
+			'label' => $txt['sa_set_no_hills'],
+			'description' => $txt['sa_set_no_hills_desc'],
+		),
+		array(
+			'id' => 'sa_no_motion',
+			'label' => $txt['sa_set_no_motion'],
+			'description' => $txt['sa_set_no_motion_desc'],
+		),
+		array(
+			'id' => 'sa_footer_motto',
+			'label' => $txt['sa_set_motto'],
+			'description' => $txt['sa_set_motto_desc'],
+			'type' => 'text',
+		),
+		'',
+		array(
+			'id' => 'header_logo_url',
+			'label' => $txt['header_logo_url'],
+			'description' => $txt['header_logo_url_desc'],
+			'type' => 'text',
+		),
+		array(
+			'id' => 'site_slogan',
+			'label' => $txt['site_slogan'],
+			'description' => $txt['site_slogan_desc'],
+			'type' => 'text',
+		),
+		array(
+			'id' => 'og_image',
+			'label' => $txt['og_image'],
+			'description' => $txt['og_image_desc'],
+			'type' => 'url',
+		),
+		'',
+		array(
+			'id' => 'smiley_sets_default',
+			'label' => $txt['smileys_default_set_for_theme'],
+			'options' => $context['smiley_sets'],
+			'type' => 'text',
+		),
+		'',
+		array(
+			'id' => 'enable_news',
+			'label' => $txt['enable_random_news'],
+		),
+		array(
+			'id' => 'show_newsfader',
+			'label' => $txt['news_fader'],
+		),
+		array(
+			'id' => 'newsfader_time',
+			'label' => $txt['admin_fader_delay'],
+			'type' => 'number',
+		),
+		'',
+		array(
+			'id' => 'number_recent_posts',
+			'label' => $txt['number_recent_posts'],
+			'description' => $txt['zero_to_disable'],
+			'type' => 'number',
+		),
+		array(
+			'id' => 'show_stats_index',
+			'label' => $txt['show_stats_index'],
+		),
+		array(
+			'id' => 'show_latest_member',
+			'label' => $txt['latest_members'],
+		),
+		array(
+			'id' => 'show_group_key',
+			'label' => $txt['show_group_key'],
+		),
+		array(
+			'id' => 'display_who_viewing',
+			'label' => $txt['who_display_viewing'],
+			'options' => array(
+				0 => $txt['who_display_viewing_off'],
+				1 => $txt['who_display_viewing_numbers'],
+				2 => $txt['who_display_viewing_names'],
+			),
+			'type' => 'list',
+		),
+	);
+}
+
+?>

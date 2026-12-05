@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<theme-info xmlns="http://www.simplemachines.org/xml/theme-info" xmlns:smf="http://www.simplemachines.org/">
+	<!-- For the id, always use something unique - put your name, a colon, and then the package name. -->
+	<id>boredskull:saoralba</id>
+	<!-- The theme's version. -->
+	<version>1.1.1</version>
+	<!-- The SMF versions this theme was designed for. -->
+	<install for="2.1.*" />
+	<!-- Theme name. -->
+	<name>Saor Alba</name>
+	<!-- Author. -->
+	<author name="BoredSkull">https://boredskull.net</author>
+	<!-- Website, where to get updates and more information. -->
+	<website>https://boredskull.net</website>
+	<!-- Template layers to use, defaults to "html,body". -->
+	<layers>html,body</layers>
+	<!-- Templates to load on startup. Default is "index". -->
+	<templates>index</templates>
+	<!-- Base this theme off another? Default is blank, or no. -->
+	<based-on></based-on>
+</theme-info>

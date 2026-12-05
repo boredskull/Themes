@@ -1,0 +1,89 @@
+/*
+ * Saor Alba - Black Watch colourway (dark).
+ * Night over the glen: dark green and navy, the saltire faint in the clouds.
+ */
+:root {
+	color-scheme: dark;
+
+	--sa-sky-top: #02060c;
+	--sa-sky-mid: #0a1a26;
+	--sa-sky-low: #1c3a3a;
+	--sa-sky-glow: rgba(140, 200, 170, 0.22);
+	--sa-cloud: #c9d9e6;
+	--sa-cloud-alpha: 0.5;
+	--sa-mist: rgba(170, 210, 200, 0.22);
+	--sa-hill-far: #1a2f36;
+	--sa-hill-mid: #0f1f22;
+	--sa-sky-ink-soft: rgba(220, 235, 230, 0.78);
+
+	--sa-page: #0e1719;
+	--sa-page-thread: rgba(120, 180, 160, 0.03);
+	--sa-surface: #152226;
+	--sa-surface-2: #192a2e;
+	--sa-surface-3: #1f3237;
+	--sa-sunk: #0c1416;
+	--sa-line: #26393e;
+	--sa-line-strong: #36505a;
+	--sa-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px -8px rgba(0, 0, 0, 0.7);
+	--sa-shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.45), 0 16px 32px -12px rgba(0, 0, 0, 0.85);
+
+	--sa-ink: #dde8e4;
+	--sa-ink-soft: #a8bbb6;
+	--sa-ink-faint: #7a8f8b;
+	--sa-link: #7cc7a8;
+	--sa-link-hover: #a7e3c8;
+	--sa-heading: #eef6f2;
+
+	--sa-accent: #2f6b55;
+	--sa-accent-ink: #ffffff;
+	--sa-accent-soft: #1e3a32;
+	--sa-ember: #e6a63c;
+	--sa-ember-glow: rgba(240, 170, 60, 0.55);
+	--sa-thistle: #9a72bd;
+
+
+
+	--sa-topbar: #050b0d;
+	--sa-topbar-ink: #c8d9d4;
+	--sa-footer: #050b0d;
+	--sa-footer-2: #0f2023;
+	--sa-footer-ink: #a8bbb6;
+
+	--sa-code-bg: #081012;
+	--sa-quote-bg: #1b2d31;
+
+	--sa-sticky: #18302c;
+	--sa-locked: #141d20;
+	--sa-approve: #3a2418;
+	--sa-target: #2e2a14;
+	--sa-error: #ff8a95;
+	--sa-error-bg: #3a1419;
+	--sa-notice: #f2c46b;
+	--sa-notice-bg: #33280f;
+	--sa-info: #87d8b2;
+	--sa-info-bg: #12302a;
+}
+
+#top_section.sa_topbar::before {
+	background-color: #1e3d2d;
+	background-image: repeating-linear-gradient(90deg, transparent 0 10px, #0b1932 10px 26px, transparent 26px 30px, #000000 30px 32px, transparent 32px 36px, #0b1932 36px 52px, transparent 52px 62px, #2a4f6f 62px 70px, transparent 70px 80px);
+}
+
+/* SMF sprite icons are drawn dark; lift them on dark cloth. */
+.main_icons::before,
+.toggle_up::before,
+.toggle_down::before {
+	filter: brightness(1.6) saturate(0.9);
+}
+
+.cat_bar .toggle_up::before,
+.cat_bar .toggle_down::before,
+.title_bar .toggle_up::before,
+.title_bar .toggle_down::before {
+	filter: none;
+}
+
+#topic_container .sa_topic .board_icon img,
+.messageicon img {
+	filter: brightness(1.3);
+}

@@ -1,0 +1,3616 @@
+/*
+ * Loomis 1.0.0 — smooth and modern.
+ * An SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see LICENSE.txt.
+ * DM Sans is bundled under the SIL Open Font License 1.1 (fonts/OFL.txt).
+ *
+ * Contents
+ *  1. Font and design tokens (light, dark, auto)
+ *  2. Base, ambient light and motion
+ *  3. The capsule (top bar)
+ *  4. The status strip and breadcrumbs
+ *  5. The dock (main menu)
+ *  6. Shared surfaces: frames, bars, buttons, forms, popups, notices
+ *  7. Board index: shelves and cards
+ *  8. Info centre
+ *  9. Message index: hero, topic rows, reply meters
+ * 10. Topic display: posts
+ * 11. Footer
+ * 12. Glide (view transitions) and scroll-driven motion
+ * 13. Dark-mode touches that colour functions cannot reach
+ */
+
+/* ------------------------------------------------------------------ 1. Font and tokens */
+@font-face {
+	font-family: "Loomis Sans";
+	src: url(../fonts/DMSans-Variable.woff) format("woff");
+	font-weight: 100 1000;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Loomis Sans";
+	src: url(../fonts/DMSans-Italic-Variable.woff) format("woff");
+	font-weight: 100 1000;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* Light values first: browsers without light-dark() keep these. */
+:root {
+	--l-accent: #1597b0;
+	--l-accent-2: #4f7cf0;
+	--l-on-accent: #fff;
+	--l-link: #0f7287;
+
+	--l-bg: #f3f5f8;
+	--l-surface: rgba(255, 255, 255, 0.82);
+	--l-surface-solid: #fff;
+	--l-surface-2: #f1f3f7;
+	--l-surface-3: #e8ebf1;
+	--l-line: rgba(17, 24, 39, 0.08);
+	--l-line-strong: rgba(17, 24, 39, 0.15);
+	--l-text: #161b26;
+	--l-text-2: #556070;
+	--l-text-3: #8a93a3;
+	--l-shade: rgba(16, 24, 40, 0.08);
+	--l-shade-strong: rgba(16, 24, 40, 0.16);
+	--l-glass: rgba(255, 255, 255, 0.7);
+	--l-ok: #1f9d6a;
+	--l-warn: #c98512;
+	--l-bad: #d64545;
+
+	--l-font: "Loomis Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--l-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+	--l-r-xl: 26px;
+	--l-r-l: 20px;
+	--l-r-m: 14px;
+	--l-r-s: 10px;
+	--l-r-pill: 999px;
+
+	--l-shadow-1: 0 1px 2px var(--l-shade), 0 2px 8px -2px var(--l-shade);
+	--l-shadow-2: 0 2px 4px var(--l-shade), 0 14px 34px -12px var(--l-shade-strong);
+	--l-shadow-3: 0 8px 20px -6px var(--l-shade-strong), 0 30px 60px -20px var(--l-shade-strong);
+
+	--l-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--l-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+	--l-fast: 0.18s;
+	--l-mid: 0.36s;
+	--l-slow: 0.6s;
+
+	--l-wash: color-mix(in srgb, var(--l-accent) 7%, transparent);
+	--l-tint: color-mix(in srgb, var(--l-accent) 12%, var(--l-surface-solid));
+}
+
+/* Real springs, where the browser can draw them. */
+@supports (transition-timing-function: linear(0, 1)) {
+	:root {
+		--l-spring: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001);
+	}
+}
+
+/* Light and dark from one set of tokens. The mode switch only changes color-scheme. */
+@supports (color: light-dark(#000, #fff)) {
+	:root {
+		--l-link: light-dark(color-mix(in oklab, var(--l-accent) 78%, #000), color-mix(in oklab, var(--l-accent) 70%, #fff));
+
+		--l-bg: light-dark(#f3f5f8, #0c0f14);
+		--l-surface: light-dark(rgba(255, 255, 255, 0.82), rgba(24, 28, 37, 0.78));
+		--l-surface-solid: light-dark(#fff, #161a22);
+		--l-surface-2: light-dark(#f1f3f7, #1c212b);
+		--l-surface-3: light-dark(#e8ebf1, #252b37);
+		--l-line: light-dark(rgba(17, 24, 39, 0.08), rgba(255, 255, 255, 0.07));
+		--l-line-strong: light-dark(rgba(17, 24, 39, 0.15), rgba(255, 255, 255, 0.14));
+		--l-text: light-dark(#161b26, #e8ebf1);
+		--l-text-2: light-dark(#556070, #a4acba);
+		--l-text-3: light-dark(#8a93a3, #737c8c);
+		--l-shade: light-dark(rgba(16, 24, 40, 0.08), rgba(0, 0, 0, 0.35));
+		--l-shade-strong: light-dark(rgba(16, 24, 40, 0.16), rgba(0, 0, 0, 0.55));
+		--l-glass: light-dark(rgba(255, 255, 255, 0.7), rgba(22, 26, 34, 0.66));
+		--l-ok: light-dark(#1f9d6a, #4cd39a);
+		--l-warn: light-dark(#c98512, #f2b84b);
+		--l-bad: light-dark(#d64545, #ff7676);
+		--l-wash: color-mix(in srgb, var(--l-accent) 9%, transparent);
+		--l-on-accent: light-dark(#fff, #0b1016);
+	}
+}
+
+html.loomis {
+	color-scheme: light dark;
+}
+html.loomis[data-l-mode="light"] {
+	color-scheme: light;
+}
+html.loomis[data-l-mode="dark"] {
+	color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ 2. Base */
+html.loomis {
+	background: var(--l-bg);
+	scroll-padding-top: 6rem;
+	-webkit-text-size-adjust: 100%;
+}
+html.loomis.l_mode_shift,
+html.loomis.l_mode_shift * {
+	transition: background-color var(--l-mid) var(--l-ease), color var(--l-mid) var(--l-ease), border-color var(--l-mid) var(--l-ease) !important;
+}
+.loomis body {
+	background: transparent;
+	color: var(--l-text);
+	font: 400 0.9375rem/1.6 var(--l-font);
+	font-optical-sizing: auto;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+.loomis ::selection {
+	background: color-mix(in srgb, var(--l-accent) 30%, transparent);
+	color: inherit;
+}
+.loomis a,
+.loomis a:visited {
+	color: var(--l-link);
+	text-decoration: none;
+	transition: color var(--l-fast) var(--l-ease);
+}
+.loomis a:hover {
+	color: var(--l-accent);
+	text-decoration: none;
+}
+.loomis :focus-visible {
+	outline: 2px solid var(--l-accent);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+.loomis strong,
+.loomis .strong,
+.loomis b {
+	font-weight: 650;
+	color: inherit;
+}
+.loomis hr {
+	border: 0;
+	border-top: 1px solid var(--l-line);
+}
+.loomis code,
+.loomis pre,
+.loomis .bbc_code,
+.loomis .monospace {
+	font-family: var(--l-mono);
+}
+.loomis .smalltext,
+.loomis .smalltext a {
+	color: var(--l-text-2);
+}
+
+/* Ambient light: three slow, soft fields of colour behind everything. */
+.l_ambient {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+.l_ambient span {
+	position: absolute;
+	width: 52vmax;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	opacity: 0.55;
+	background: radial-gradient(closest-side, color-mix(in srgb, var(--l-accent) 26%, transparent), transparent);
+	animation: l-drift 42s ease-in-out infinite alternate;
+	will-change: transform;
+}
+.l_ambient span:nth-child(1) {
+	top: -24vmax;
+	left: -14vmax;
+}
+.l_ambient span:nth-child(2) {
+	top: 8vh;
+	right: -22vmax;
+	background: radial-gradient(closest-side, color-mix(in srgb, var(--l-accent-2) 22%, transparent), transparent);
+	animation-duration: 54s;
+	animation-delay: -12s;
+}
+.l_ambient span:nth-child(3) {
+	bottom: -30vmax;
+	left: 24vw;
+	background: radial-gradient(closest-side, color-mix(in srgb, var(--l-accent) 14%, color-mix(in srgb, var(--l-accent-2) 14%, transparent)), transparent);
+	animation-duration: 60s;
+	animation-delay: -30s;
+}
+@keyframes l-drift {
+	0% { transform: translate3d(0, 0, 0) scale(1); }
+	50% { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); }
+	100% { transform: translate3d(-4vmax, 7vmax, 0) scale(0.96); }
+}
+
+/* Page shell */
+.loomis #footerfix {
+	display: flex;
+	flex-direction: column;
+	flex: 1 0 auto;
+}
+.loomis #wrapper {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	width: calc(100% - 32px);
+	max-width: 1200px;
+}
+.loomis #upper_section {
+	padding: 6px 0 0;
+}
+.loomis #inner_section {
+	background: none;
+	padding: 0;
+	border-radius: 0;
+}
+.loomis #main_content_section {
+	padding: 10px 0 24px;
+}
+.loomis #content_section {
+	width: 100%;
+}
+
+/* ------------------------------------------------------------------ 3. The capsule */
+.loomis #top_section.l_capsule {
+	position: sticky;
+	top: 0;
+	z-index: 70;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	padding: 14px 0 6px;
+	pointer-events: none;
+}
+.l_capsule .inner_wrap {
+	pointer-events: auto;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: calc(100% - 32px);
+	max-width: 1200px;
+	min-height: 58px;
+	padding: 7px 8px 7px 12px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-glass);
+	border: 1px solid var(--l-line);
+	box-shadow: var(--l-shadow-1);
+	-webkit-backdrop-filter: blur(18px) saturate(1.6);
+	backdrop-filter: blur(18px) saturate(1.6);
+	transition: max-width var(--l-slow) var(--l-spring), min-height var(--l-mid) var(--l-ease), box-shadow var(--l-mid) var(--l-ease), padding var(--l-mid) var(--l-ease);
+}
+.l_scrolled .l_capsule .inner_wrap {
+	max-width: 1020px;
+	min-height: 50px;
+	padding-block: 4px;
+	box-shadow: var(--l-shadow-3);
+}
+.l_capsule .inner_wrap::after {
+	display: none;
+}
+
+/* Brand */
+.loomis #header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: auto;
+	max-width: none;
+	margin: 0 auto 0 0;
+	padding: 0;
+	min-width: 0;
+	flex: 0 1 auto;
+}
+.loomis #header::after {
+	display: none;
+}
+.loomis h1.forumtitle {
+	padding: 0;
+	margin: 0;
+	font: 650 1.02rem/1.2 var(--l-font);
+	letter-spacing: -0.01em;
+	min-width: 0;
+}
+.loomis h1.forumtitle a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--l-text);
+	text-shadow: none;
+	padding: 4px 8px 4px 4px;
+	border-radius: var(--l-r-pill);
+}
+.loomis h1.forumtitle a:hover {
+	color: var(--l-text);
+}
+.loomis h1.forumtitle img {
+	max-height: 38px;
+	width: auto;
+	display: block;
+}
+.l_brand_mark {
+	flex: none;
+	width: 34px;
+	height: 34px;
+	border-radius: 12px;
+	background:
+		radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.75), transparent 42%),
+		linear-gradient(140deg, var(--l-accent), var(--l-accent-2));
+	box-shadow: 0 6px 16px -6px var(--l-accent), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+	transition: transform var(--l-slow) var(--l-spring), border-radius var(--l-slow) var(--l-spring);
+}
+.loomis h1.forumtitle a:hover .l_brand_mark {
+	transform: rotate(-8deg) scale(1.06);
+	border-radius: 50%;
+}
+.l_brand_name {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.loomis #siteslogan {
+	padding: 0;
+	font-size: 0.8rem;
+	color: var(--l-text-3);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 260px;
+	transition: opacity var(--l-mid) var(--l-ease), max-width var(--l-slow) var(--l-ease);
+}
+.l_scrolled #siteslogan {
+	opacity: 0;
+	max-width: 0;
+}
+
+/* Member tray */
+.loomis #top_info {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 0;
+	float: none;
+	line-height: 1.2;
+	order: 2;
+}
+.loomis #top_info > li {
+	margin: 0;
+	font-size: 0.86rem;
+	line-height: 1.2;
+	position: static;
+}
+.loomis #top_info > li > a {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	height: 40px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: var(--l-r-pill);
+	color: var(--l-text-2);
+	font-weight: 550;
+	transition: background-color var(--l-fast) var(--l-ease), color var(--l-fast) var(--l-ease);
+}
+.loomis #top_info > li:hover > a,
+.loomis #top_info > li > a:focus,
+.loomis #top_info > li > a.open,
+.loomis #top_info > li > a.active {
+	background: var(--l-surface-2);
+	border: 0;
+	color: var(--l-text);
+	box-shadow: none;
+	text-shadow: none;
+	font-weight: 550;
+}
+.loomis #profile_menu_top {
+	padding-left: 5px;
+}
+.loomis #profile_menu_top > img.avatar {
+	width: 30px;
+	height: 30px;
+	margin: 0;
+	float: none;
+	border-radius: 50%;
+	object-fit: cover;
+	box-shadow: 0 0 0 2px var(--l-surface-solid), 0 0 0 3px var(--l-line-strong);
+}
+.loomis #profile_menu_top::after {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border: solid var(--l-text-3);
+	border-width: 0 1.5px 1.5px 0;
+	transform: translateY(-2px) rotate(45deg);
+	margin-left: 2px;
+}
+.loomis #pm_menu_top .main_icons,
+.loomis #alerts_menu_top .main_icons {
+	display: inline-block;
+}
+.loomis #top_info .amt,
+.loomis #top_info li .active .amt {
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	margin: 0;
+	display: inline-grid;
+	place-items: center;
+	border-radius: var(--l-r-pill);
+	background: linear-gradient(140deg, var(--l-accent), var(--l-accent-2));
+	color: var(--l-on-accent);
+	font-size: 0.72rem;
+	font-weight: 700;
+	animation: l-pop var(--l-slow) var(--l-spring) both;
+}
+.loomis #top_info .welcome {
+	padding: 0 10px;
+	color: var(--l-text-2);
+	line-height: 1.2;
+}
+.loomis #top_info .button_signup > a {
+	background: linear-gradient(140deg, var(--l-accent), var(--l-accent-2));
+	color: var(--l-on-accent);
+}
+.loomis #top_info .button_signup > a .main_icons::before {
+	filter: brightness(0) invert(1);
+}
+
+/* Search: a pill that widens as you use it. */
+.loomis #search_form {
+	order: 3;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px;
+	margin: 0;
+	float: none;
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface-2);
+	border: 1px solid transparent;
+	transition: border-color var(--l-fast) var(--l-ease), background-color var(--l-fast) var(--l-ease), box-shadow var(--l-mid) var(--l-ease);
+}
+.loomis #search_form:focus-within {
+	background: var(--l-surface-solid);
+	border-color: color-mix(in srgb, var(--l-accent) 45%, transparent);
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--l-accent) 14%, transparent);
+}
+.loomis #search_form input[type="search"] {
+	width: 150px;
+	height: 32px;
+	padding: 0 6px 0 12px;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--l-text);
+	font-size: 0.86rem;
+	transition: width var(--l-slow) var(--l-spring);
+}
+.loomis #search_form input[type="search"]:focus {
+	width: 220px;
+	box-shadow: none;
+	outline: 0;
+}
+.loomis #search_form select {
+	width: 0;
+	min-width: 0;
+	padding: 0;
+	opacity: 0;
+	height: 32px;
+	border: 0;
+	background-color: var(--l-surface-2);
+	font-size: 0.8rem;
+	transition: width var(--l-slow) var(--l-spring), opacity var(--l-mid) var(--l-ease), padding var(--l-mid) var(--l-ease);
+}
+.loomis #search_form:focus-within select {
+	width: 130px;
+	padding: 0 8px;
+	opacity: 1;
+}
+.loomis #search_form .button {
+	height: 32px;
+	min-height: 0;
+	padding: 0 14px;
+	border-radius: var(--l-r-pill);
+	border: 0;
+	background: var(--l-text);
+	color: var(--l-surface-solid);
+	box-shadow: none;
+}
+.loomis #search_form .button:hover {
+	background: var(--l-accent);
+	color: var(--l-on-accent);
+}
+
+.loomis #languages_form {
+	order: 4;
+	padding: 0;
+	margin: 0;
+	float: none;
+}
+.loomis #languages_form select {
+	height: 36px;
+	border-radius: var(--l-r-pill);
+}
+
+/* Accent picker */
+.l_accents {
+	order: 5;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 6px;
+}
+.l_accent {
+	position: relative;
+	display: block;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+	transition: transform var(--l-mid) var(--l-spring), box-shadow var(--l-mid) var(--l-ease);
+}
+.l_accent_lagoon {
+	background: linear-gradient(140deg, #1597b0, #4f7cf0);
+}
+.l_accent_coral {
+	background: linear-gradient(140deg, #e5574b, #f0922f);
+}
+.l_accent_iris {
+	background: linear-gradient(140deg, #6c5ce7, #c14fd8);
+}
+.l_accent:hover {
+	transform: scale(1.15);
+}
+.l_accent_on {
+	box-shadow: 0 0 0 2px var(--l-glass), 0 0 0 4px var(--l-text);
+}
+.l_sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* Mode switch */
+.l_mode {
+	order: 6;
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	height: 40px;
+	padding: 0 14px 0 12px;
+	border: 0;
+	border-radius: var(--l-r-pill);
+	background: transparent;
+	color: var(--l-text-2);
+	font: 550 0.82rem/1 var(--l-font);
+	cursor: pointer;
+	transition: background-color var(--l-fast) var(--l-ease), color var(--l-fast) var(--l-ease);
+}
+.l_mode:hover {
+	background: var(--l-surface-2);
+	color: var(--l-text);
+}
+.l_mode_icon {
+	position: relative;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1.5px currentColor;
+	background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+	transition: transform var(--l-slow) var(--l-spring), background var(--l-mid) var(--l-ease), box-shadow var(--l-mid) var(--l-ease);
+}
+.l_mode[data-current="light"] .l_mode_icon {
+	background: currentColor;
+	transform: scale(0.62);
+	box-shadow: 0 0 0 3px var(--l-glass), 0 0 0 4.5px currentColor;
+}
+.l_mode[data-current="dark"] .l_mode_icon {
+	background: transparent;
+	box-shadow: inset -5px -3px 0 0 currentColor;
+	transform: rotate(-20deg);
+}
+
+/* ------------------------------------------------------------------ 4. Status strip and breadcrumbs */
+.loomis #inner_wrap {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	border: 0;
+	margin: 4px 0 6px;
+	padding: 0 4px;
+}
+.loomis .user {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0;
+	font-size: 0.84rem;
+	color: var(--l-text-3);
+}
+.loomis .user:only-child {
+	width: auto;
+}
+.loomis .user time::after,
+.loomis .user .unread_links li::after {
+	display: none;
+}
+.loomis .user .unread_links {
+	display: flex;
+	gap: 6px;
+}
+.loomis .user .unread_links a {
+	display: inline-block;
+	padding: 3px 11px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface);
+	border: 1px solid var(--l-line);
+	color: var(--l-text-2);
+	font-weight: 550;
+	transition: color var(--l-fast) var(--l-ease), border-color var(--l-fast) var(--l-ease), transform var(--l-mid) var(--l-spring);
+}
+.loomis .user .unread_links a:hover {
+	color: var(--l-accent);
+	border-color: color-mix(in srgb, var(--l-accent) 40%, transparent);
+	transform: translateY(-1px);
+}
+.loomis #inner_wrap .news {
+	max-width: 60%;
+	padding: 0;
+	font-size: 0.86rem;
+	color: var(--l-text-2);
+	align-items: center;
+	gap: 8px;
+}
+.loomis #inner_wrap .news h2 {
+	padding: 2px 9px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-wash);
+	color: var(--l-link);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.loomis #inner_wrap .news p {
+	padding: 0;
+}
+
+.loomis .navigate_section {
+	float: none;
+	padding: 0;
+	margin: 6px 0 4px;
+}
+.loomis #main_content_section .navigate_section {
+	margin: 18px 0 0;
+}
+.loomis .navigate_section ul {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+	margin: 0;
+	padding: 4px;
+	border: 1px solid var(--l-line);
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface);
+	box-shadow: none;
+	font-size: 0.84rem;
+	overflow: visible;
+}
+.loomis .navigate_section ul li {
+	display: inline-flex;
+	align-items: center;
+	float: none;
+	padding: 0;
+	line-height: 1.2;
+	color: var(--l-text-2);
+	text-shadow: none;
+}
+.loomis .navigate_section ul li a,
+.loomis .navigate_section ul li > span:not(.dividers) {
+	display: inline-block;
+	margin: 0;
+	padding: 4px 10px;
+	border-radius: var(--l-r-pill);
+	color: var(--l-text-2);
+	font-weight: 550;
+}
+.loomis .navigate_section ul li span {
+	margin: 0;
+}
+.loomis .navigate_section ul li a:hover {
+	background: var(--l-surface-2);
+	color: var(--l-text);
+}
+.loomis .navigate_section a:hover span {
+	text-decoration: none;
+}
+.loomis .navigate_section ul li.last a,
+.loomis .navigate_section ul li.last > span:not(.dividers) {
+	color: var(--l-text);
+	background: var(--l-surface-2);
+}
+.loomis .navigate_section ul li .dividers {
+	width: 6px;
+	height: 6px;
+	padding: 0;
+	margin: 0 3px;
+	border: solid var(--l-text-3);
+	border-width: 1.5px 1.5px 0 0;
+	transform: rotate(45deg);
+	opacity: 0.7;
+}
+.loomis[dir="rtl"] .navigate_section ul li .dividers {
+	transform: rotate(-135deg);
+}
+.loomis .navigate_section ul li .board_moderators a {
+	padding: 4px 6px;
+}
+
+/* ------------------------------------------------------------------ 5. The dock */
+/* The phone-sized menu (560px and under) stays SMF's popup; see loomis_responsive.css. */
+@media (min-width: 561px) {
+	.loomis body {
+		padding-bottom: 104px;
+	}
+	.loomis #main_menu.l_dock {
+		position: fixed;
+		left: 50%;
+		bottom: 16px;
+		z-index: 80;
+		margin: 0;
+		transform: translateX(-50%);
+		max-width: calc(100vw - 24px);
+	}
+	#main_menu.l_dock .popup_window {
+		position: static;
+		margin: 0;
+		padding: 0;
+		width: auto;
+		min-height: 0;
+		background: none;
+		border: 0;
+		box-shadow: none;
+	}
+	.l_dock .dropmenu {
+		display: flex;
+		align-items: flex-end;
+		gap: 2px;
+		padding: 8px;
+		border-radius: 28px;
+		background: var(--l-glass);
+		border: 1px solid var(--l-line);
+		box-shadow: var(--l-shadow-3);
+		-webkit-backdrop-filter: blur(22px) saturate(1.7);
+		backdrop-filter: blur(22px) saturate(1.7);
+	}
+	.l_dock .dropmenu > li {
+		position: relative;
+		margin: 0;
+		font-size: 0.7rem;
+		line-height: 1.1;
+	}
+	.l_dock .dropmenu > li > a {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 5px;
+		min-width: 62px;
+		padding: 4px 6px 3px;
+		border: 0;
+		border-radius: 16px;
+		background: none;
+		color: var(--l-text-2);
+		font-weight: 600;
+		text-shadow: none;
+		box-shadow: none;
+		transition: min-width var(--l-slow) var(--l-spring), color var(--l-fast) var(--l-ease);
+	}
+	/* The icon tile. SMF's sprite icon sits in the tile's ::before. */
+	.l_dock .dropmenu > li > a > .main_icons {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 13px;
+		background: var(--l-surface-solid);
+		box-shadow: inset 0 0 0 1px var(--l-line), 0 2px 6px -2px var(--l-shade-strong);
+		transition: width var(--l-slow) var(--l-spring), height var(--l-slow) var(--l-spring), border-radius var(--l-slow) var(--l-spring), background var(--l-mid) var(--l-ease), box-shadow var(--l-mid) var(--l-ease), transform var(--l-slow) var(--l-spring);
+	}
+	.l_dock .dropmenu > li > a > .main_icons::before {
+		transition: transform var(--l-slow) var(--l-spring);
+	}
+	.l_dock .dropmenu > li.l_noicon > a::before {
+		content: "";
+		display: block;
+		width: 40px;
+		height: 40px;
+		border-radius: 13px;
+		background:
+			radial-gradient(circle, var(--l-text-3) 2px, transparent 2.5px) 50% 50% / 10px 10px,
+			var(--l-surface-solid);
+		box-shadow: inset 0 0 0 1px var(--l-line);
+	}
+	.l_dock .dropmenu > li > a .textmenu {
+		display: block;
+		max-width: 86px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.l_dock .dropmenu > li > a .amt {
+		position: absolute;
+		top: 0;
+		left: calc(50% + 10px);
+		min-width: 18px;
+		height: 18px;
+		padding: 0 5px;
+		margin: 0;
+		display: grid;
+		place-items: center;
+		border-radius: var(--l-r-pill);
+		background: var(--l-bad);
+		color: #fff;
+		font-size: 0.66rem;
+		font-weight: 700;
+		box-shadow: 0 0 0 2px var(--l-surface-solid);
+	}
+
+	/* Magnify: the hovered button grows and pushes its neighbours, like a real dock. */
+	.l_dock .dropmenu > li:hover > a,
+	.l_dock .dropmenu > li:focus-within > a {
+		min-width: 78px;
+		color: var(--l-text);
+		background: none;
+		border: 0;
+	}
+	.l_dock .dropmenu > li:hover > a > .main_icons,
+	.l_dock .dropmenu > li:focus-within > a > .main_icons {
+		width: 54px;
+		height: 54px;
+		border-radius: 17px;
+		transform: translateY(-6px);
+		box-shadow: inset 0 0 0 1px var(--l-line), 0 10px 22px -8px var(--l-shade-strong);
+	}
+	.l_dock .dropmenu > li:hover > a > .main_icons::before {
+		transform: scale(1.25);
+	}
+	.l_dock .dropmenu > li:has(+ li:hover) > a,
+	.l_dock .dropmenu > li:hover + li > a {
+		min-width: 70px;
+	}
+	.l_dock .dropmenu > li:has(+ li:hover) > a > .main_icons,
+	.l_dock .dropmenu > li:hover + li > a > .main_icons {
+		width: 46px;
+		height: 46px;
+		transform: translateY(-2px);
+	}
+
+	/* The current section glows in the accent. */
+	.l_dock .dropmenu > li > a.active {
+		color: var(--l-text);
+		background: none;
+		border: 0;
+		font-weight: 650;
+	}
+	.l_dock .dropmenu > li > a.active > .main_icons {
+		background: linear-gradient(140deg, var(--l-accent), var(--l-accent-2));
+		box-shadow: 0 8px 18px -8px var(--l-accent), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+	}
+	.l_dock .dropmenu > li > a.active > .main_icons::before {
+		filter: brightness(0) invert(1);
+	}
+	.l_dock .dropmenu > li > a.active::after {
+		content: "";
+		position: absolute;
+		bottom: -5px;
+		left: 50%;
+		width: 4px;
+		height: 4px;
+		margin-left: -2px;
+		border-radius: 50%;
+		background: var(--l-accent);
+	}
+	.l_dock .dropmenu li a.active:hover,
+	.l_dock .dropmenu li:hover a.active {
+		background: none;
+		border: 0;
+		color: var(--l-text);
+		box-shadow: none;
+	}
+
+	/* Submenus rise out of the dock. */
+	.l_dock .dropmenu li ul {
+		display: block;
+		visibility: hidden;
+		opacity: 0;
+		top: auto;
+		bottom: calc(100% + 14px);
+		left: 50%;
+		min-width: 15em;
+		padding: 6px;
+		border: 1px solid var(--l-line);
+		border-radius: var(--l-r-l);
+		background: var(--l-surface-solid);
+		box-shadow: var(--l-shadow-3);
+		transform: translate(-50%, 8px) scale(0.97);
+		transform-origin: 50% 100%;
+		transition: opacity var(--l-fast) var(--l-ease), transform var(--l-mid) var(--l-spring), visibility 0s linear var(--l-mid);
+	}
+	.l_dock .dropmenu li ul::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -16px;
+		height: 16px;
+	}
+	.l_dock .dropmenu > li:hover > ul,
+	.l_dock .dropmenu > li:focus-within > ul {
+		visibility: visible;
+		opacity: 1;
+		transform: translate(-50%, 0) scale(1);
+		transition: opacity var(--l-fast) var(--l-ease), transform var(--l-mid) var(--l-spring), visibility 0s;
+	}
+	.l_dock .dropmenu li li {
+		position: relative;
+		width: auto;
+		border: 0;
+		border-radius: var(--l-r-s);
+	}
+	.l_dock .dropmenu li:hover li a,
+	.l_dock .dropmenu li li a {
+		display: block;
+		padding: 7px 12px;
+		border: 0;
+		border-radius: var(--l-r-s);
+		color: var(--l-text-2);
+		font-size: 0.86rem;
+		font-weight: 550;
+		line-height: 1.3;
+		white-space: nowrap;
+	}
+	.l_dock .dropmenu li li:hover,
+	.l_dock .dropmenu li li:hover > a,
+	.l_dock .dropmenu li li a:focus,
+	.l_dock .dropmenu li li a:hover {
+		background: var(--l-surface-2);
+		color: var(--l-text);
+		border: 0;
+	}
+	/* Third level: opens beside its parent. */
+	.l_dock .dropmenu li ul ul,
+	.l_dock .dropmenu li:hover ul ul,
+	.l_dock .dropmenu li li ul,
+	.l_dock .dropmenu li li:hover ul {
+		margin: 0;
+		left: calc(100% + 6px);
+		bottom: auto;
+		top: -7px;
+		transform: translateX(-6px);
+		transform-origin: 0 0;
+	}
+	.l_dock .dropmenu li li:hover > ul,
+	.l_dock .dropmenu li li:focus-within > ul {
+		visibility: visible;
+		opacity: 1;
+		transform: translateX(0);
+		transition: opacity var(--l-fast) var(--l-ease), transform var(--l-mid) var(--l-spring), visibility 0s;
+	}
+	.l_dock .dropmenu li li.subsections > a::after {
+		content: "";
+		top: 50%;
+		right: 12px;
+		width: 6px;
+		height: 6px;
+		padding: 0;
+		margin-top: -3px;
+		border: solid var(--l-text-3);
+		border-width: 1.5px 1.5px 0 0;
+		transform: rotate(45deg);
+	}
+	.l_dock .dropmenu li li a .amt {
+		background: var(--l-wash);
+		color: var(--l-link);
+	}
+}
+
+/* ------------------------------------------------------------------ 6. Shared surfaces */
+.loomis .windowbg,
+.loomis .generic_list_wrapper,
+.loomis .approvebg,
+.loomis .approvebg2,
+.loomis .roundframe,
+.loomis .information,
+.loomis .descbox {
+	background: var(--l-surface);
+	color: var(--l-text);
+	border: 1px solid var(--l-line);
+	border-radius: var(--l-r-l);
+	box-shadow: var(--l-shadow-1);
+	padding: 16px 20px;
+}
+.loomis .windowbg:nth-of-type(even),
+.loomis .windowbg:nth-of-type(odd),
+.loomis .bg.even,
+.loomis .bg.odd {
+	background: var(--l-surface);
+}
+.loomis .windowbg:target {
+	background: var(--l-tint);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--l-accent) 45%, transparent), var(--l-shadow-2);
+}
+.loomis .approvebg,
+.loomis .approvebg2,
+.loomis .windowbg.approvetopic,
+.loomis .windowbg.approvepost {
+	background: color-mix(in srgb, var(--l-warn) 10%, var(--l-surface-solid));
+}
+.loomis .information {
+	margin: 0 0 14px;
+}
+.loomis .information a:not(.button) {
+	font-weight: 600;
+}
+.loomis .descbox {
+	background: var(--l-surface-2);
+}
+.loomis .stripes:nth-of-type(odd),
+.loomis .alternative {
+	background: var(--l-surface-2);
+}
+.loomis .stripes:nth-of-type(even),
+.loomis .alternative2 {
+	background: var(--l-surface);
+}
+
+/* Bars become quiet headings. */
+.loomis div.cat_bar {
+	display: flow-root;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	text-shadow: none;
+	padding: 0;
+	margin: 0 0 10px;
+}
+.loomis .cat_bar h3,
+.loomis h3.catbg {
+	padding: 4px 4px;
+	font: 700 1.22rem/1.3 var(--l-font);
+	letter-spacing: -0.015em;
+	color: var(--l-text);
+	overflow: visible;
+	/* Contains floated parts (theme names, buttons, toggles) without clipping them. */
+	display: flow-root;
+}
+.loomis h3.catbg a,
+.loomis h3.catbg a:hover {
+	color: var(--l-text);
+}
+.loomis .cat_bar .desc,
+.loomis .cat_bar .desc a {
+	color: var(--l-text-2);
+	font-size: 0.86rem;
+	margin: 0 4px 4px;
+}
+.loomis .title_bar {
+	display: flow-root;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	margin: 14px 0 8px;
+	color: var(--l-text-2);
+}
+.loomis h3.titlebg,
+.loomis h4.titlebg,
+.loomis .titlebg,
+.loomis h3.subbg,
+.loomis h4.subbg,
+.loomis .subbg {
+	font: 650 1rem/1.35 var(--l-font);
+	color: var(--l-text);
+	padding: 4px 4px;
+	letter-spacing: -0.01em;
+}
+.loomis .titlebg a,
+.loomis .subbg a {
+	color: inherit;
+}
+.loomis .sub_bar {
+	border: 0;
+	box-shadow: none;
+	margin: 14px 0 6px;
+}
+.loomis .sub_bar .subbg {
+	font-size: 0.74rem;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--l-text-3);
+	padding: 0;
+}
+.loomis .title_bar + .windowbg,
+.loomis .title_bar + .roundframe {
+	margin-top: 0;
+	border-radius: var(--l-r-l);
+}
+.loomis .main_icons.toggle_up::before,
+.loomis .toggle_up::before,
+.loomis .toggle_down::before {
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--l-surface-2) url(../images/icons/toggle.png) no-repeat 50% 5px / 17px;
+	box-shadow: inset 0 0 0 1px var(--l-line);
+	transition: transform var(--l-mid) var(--l-spring), background-color var(--l-fast) var(--l-ease);
+}
+.loomis .toggle_down::before {
+	background-position: 50% -12px;
+}
+.loomis .toggle_up:hover::before,
+.loomis .toggle_down:hover::before {
+	background-color: var(--l-surface-3);
+	box-shadow: inset 0 0 0 1px var(--l-line-strong);
+	transform: scale(1.08);
+}
+
+/* Buttons */
+.loomis .button,
+.loomis .quickbuttons > li > a,
+.loomis .inline_mod_check {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 0 14px;
+	border: 1px solid var(--l-line-strong);
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface-solid);
+	box-shadow: 0 1px 2px var(--l-shade);
+	color: var(--l-text);
+	font: 600 0.82rem/1 var(--l-font);
+	text-transform: none;
+	letter-spacing: 0;
+	transition: background-color var(--l-fast) var(--l-ease), border-color var(--l-fast) var(--l-ease), color var(--l-fast) var(--l-ease), transform var(--l-mid) var(--l-spring), box-shadow var(--l-mid) var(--l-ease);
+}
+.loomis .button:hover,
+.loomis .button:focus,
+.loomis #search_form .button:hover,
+.loomis .quickbuttons > li:hover > a,
+.loomis .quickbuttons > li > a:focus {
+	background: var(--l-surface-2);
+	border-color: var(--l-line-strong);
+	color: var(--l-text);
+	box-shadow: 0 4px 12px -6px var(--l-shade-strong);
+	transform: translateY(-1px);
+}
+.loomis .button:active {
+	transform: translateY(0) scale(0.98);
+}
+.loomis .button .main_icons::before {
+	margin-right: 0;
+}
+.loomis .button.active,
+.loomis .button_strip_new_topic,
+.loomis .button_strip_reply,
+.loomis .button_strip_post_poll,
+.loomis input.button[type="submit"]:not([name="search2"]):not(.qaction),
+.loomis button.button[type="submit"] {
+	background: linear-gradient(140deg, var(--l-accent), color-mix(in oklab, var(--l-accent) 55%, var(--l-accent-2)));
+	border-color: transparent;
+	color: var(--l-on-accent);
+	font-weight: 650;
+	text-shadow: none;
+	box-shadow: 0 6px 16px -8px var(--l-accent);
+}
+.loomis .button.active:hover,
+.loomis .button.active:focus,
+.loomis .button_strip_new_topic:hover,
+.loomis .button_strip_reply:hover,
+.loomis .button_strip_post_poll:hover,
+.loomis input.button[type="submit"]:not([name="search2"]):not(.qaction):hover,
+.loomis button.button[type="submit"]:hover {
+	background: linear-gradient(140deg, color-mix(in oklab, var(--l-accent) 90%, #fff), var(--l-accent-2));
+	color: var(--l-on-accent);
+	border-color: transparent;
+	box-shadow: 0 10px 22px -10px var(--l-accent);
+}
+.loomis .button.active .main_icons::before,
+.loomis .button_strip_new_topic .main_icons::before,
+.loomis .button_strip_reply .main_icons::before {
+	filter: brightness(0) invert(1);
+}
+.loomis .button.disabled,
+.loomis .button[disabled],
+.loomis .button[disabled]:hover {
+	opacity: 0.5;
+	transform: none;
+	box-shadow: none;
+}
+.loomis .buttonlist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 0;
+}
+.loomis .buttonlist .button {
+	margin: 0;
+}
+.loomis .buttonrow .button {
+	margin: 0 -1px 0 0;
+	border-radius: 0;
+}
+.loomis .buttonrow .button:first-child {
+	border-radius: var(--l-r-pill) 0 0 var(--l-r-pill);
+}
+.loomis .buttonrow .button:last-child {
+	border-radius: 0 var(--l-r-pill) var(--l-r-pill) 0;
+}
+
+/* Page links */
+.loomis .pagesection {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	overflow: visible;
+	padding: 6px 0;
+	margin: 12px 0 4px;
+}
+.loomis #main_content_section .pagesection {
+	margin: 12px 0 4px;
+}
+.loomis .pagesection::after {
+	display: none;
+}
+.loomis .pagesection .pagelinks {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px;
+	float: none;
+	padding: 0;
+	order: -1;
+}
+.loomis .pagesection .buttonlist {
+	float: none;
+	margin-left: auto;
+}
+.loomis .pagelinks .button {
+	min-height: 30px;
+	padding: 0 12px;
+}
+.loomis .pages {
+	margin: 0 4px 0 8px;
+	color: var(--l-text-3);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+.loomis .pages::after {
+	content: "";
+}
+.loomis .nav_page,
+.loomis .current_page,
+.loomis .expand_pages {
+	display: inline-grid;
+	place-items: center;
+	min-width: 30px;
+	height: 30px;
+	padding: 0 8px;
+	border-radius: var(--l-r-pill);
+	font: 600 0.84rem/1 var(--l-font);
+	color: var(--l-text-2);
+	transition: background-color var(--l-fast) var(--l-ease), color var(--l-fast) var(--l-ease);
+}
+.loomis a.nav_page:hover {
+	background: var(--l-surface-2);
+	color: var(--l-text);
+}
+.loomis .current_page {
+	background: var(--l-text);
+	color: var(--l-surface-solid);
+}
+.loomis .current_page::before,
+.loomis .current_page::after {
+	content: "";
+}
+.loomis .topic_pages .nav_page,
+.loomis .topic_pages .current_page {
+	min-width: 22px;
+	height: 22px;
+	padding: 0 6px;
+	font-size: 0.74rem;
+	background: var(--l-surface-2);
+	color: var(--l-text-2);
+}
+
+/* "New" marks and counters */
+.loomis .new_posts,
+.loomis a.new_posts,
+.loomis a.new_posts:visited {
+	display: inline-flex;
+	align-items: center;
+	top: 0;
+	height: 18px;
+	padding: 0 7px;
+	border-radius: var(--l-r-pill);
+	background: linear-gradient(140deg, var(--l-accent), var(--l-accent-2));
+	color: var(--l-on-accent);
+	font: 700 0.66rem/1 var(--l-font);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	opacity: 1;
+	vertical-align: middle;
+}
+.loomis .amt {
+	padding: 0 6px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-accent);
+	color: var(--l-on-accent);
+	font-weight: 700;
+}
+.loomis a.moderation_link,
+.loomis a.moderation_link:visited {
+	background: var(--l-bad);
+	color: #fff;
+}
+
+/* Forms */
+.loomis input,
+.loomis button,
+.loomis select,
+.loomis textarea {
+	font-family: var(--l-font);
+	color: var(--l-text);
+}
+.loomis input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="file"]):not([type="color"]):not([type="range"]),
+.loomis select,
+.loomis textarea {
+	min-height: 34px;
+	padding: 5px 12px;
+	border: 1px solid var(--l-line-strong);
+	border-radius: var(--l-r-s);
+	background-color: var(--l-surface-solid);
+	box-shadow: none;
+	transition: border-color var(--l-fast) var(--l-ease), box-shadow var(--l-mid) var(--l-ease);
+}
+.loomis textarea {
+	padding: 10px 12px;
+	line-height: 1.6;
+}
+.loomis input:not([type="checkbox"]):not([type="radio"]):focus,
+.loomis select:focus,
+.loomis textarea:focus,
+.loomis textarea:hover {
+	border-color: color-mix(in srgb, var(--l-accent) 55%, transparent);
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--l-accent) 14%, transparent);
+	outline: 0;
+}
+.loomis input[type="checkbox"],
+.loomis input[type="radio"] {
+	accent-color: var(--l-accent);
+	background: none;
+}
+.loomis input[disabled],
+.loomis textarea[disabled],
+.loomis select[disabled] {
+	background: var(--l-surface-2);
+	opacity: 0.7;
+}
+.loomis input[type="submit"],
+.loomis input[type="button"],
+.loomis button {
+	cursor: pointer;
+}
+.loomis fieldset {
+	border: 1px solid var(--l-line);
+	border-radius: var(--l-r-m);
+	padding: 10px 14px;
+}
+.loomis legend {
+	padding: 0 6px;
+	font-weight: 650;
+}
+
+/* Tables */
+.loomis table.table_grid {
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--l-line);
+	border-radius: var(--l-r-m);
+	overflow: hidden;
+	background: var(--l-surface);
+}
+.loomis .table_grid thead th,
+.loomis .table_grid .title_bar th,
+.loomis tr.title_bar th {
+	background: var(--l-surface-2);
+	color: var(--l-text-2);
+	font-size: 0.8rem;
+	font-weight: 650;
+	padding: 9px 10px;
+	border: 0;
+}
+.loomis table.table_grid td {
+	padding: 9px 10px;
+	border-top: 1px solid var(--l-line);
+}
+.loomis tr.windowbg,
+.loomis tr.windowbg:nth-of-type(even),
+.loomis tr.windowbg:nth-of-type(odd) {
+	background: transparent;
+}
+.loomis tr.windowbg:hover {
+	background: var(--l-surface-2);
+}
+
+/* Popups and floating menus */
+.loomis .popup_window,
+.loomis .top_menu,
+.loomis .dropmenu li ul,
+.loomis .quickbuttons li ul,
+.loomis .post_options ul,
+.loomis .atwho-view {
+	background: var(--l-surface-solid);
+	color: var(--l-text);
+	border: 1px solid var(--l-line);
+	border-radius: var(--l-r-l);
+	box-shadow: var(--l-shadow-3);
+}
+.loomis .top_menu {
+	padding: 8px;
+	margin-top: 8px;
+	animation: l-menu var(--l-mid) var(--l-spring) both;
+}
+.loomis .popup_window {
+	padding: 14px;
+}
+.loomis .popup_heading {
+	font-weight: 650;
+	padding: 4px 4px 10px;
+	color: var(--l-text);
+}
+.loomis .popup_container {
+	background: color-mix(in srgb, #000 35%, transparent);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+}
+.loomis #profile_menu .profile_user_info a,
+.loomis .top_menu .unread_notify {
+	color: var(--l-text);
+}
+.loomis .top_menu .unread {
+	background: var(--l-wash);
+}
+.loomis .unread_notify,
+.loomis .unread_notify:hover {
+	border-radius: var(--l-r-s);
+	background: none;
+}
+.loomis .unread_notify:hover {
+	background: var(--l-surface-2);
+}
+.loomis #profile_menu .profile_user_links li {
+	border-radius: var(--l-r-s);
+}
+.loomis .quickbuttons li ul li a:hover,
+.loomis .quickbuttons ul li a:focus,
+.loomis .post_options ul a:hover,
+.loomis .post_options ul a:focus,
+.loomis .notify_dropdown a:hover,
+.loomis .notify_dropdown a:focus {
+	background: var(--l-surface-2);
+	border-radius: var(--l-r-s);
+}
+
+/* Generic dropmenus outside the dock (admin, profile and moderation areas). */
+.loomis #adm_submenus,
+.loomis .generic_menu {
+	overflow: visible;
+}
+.loomis .dropmenu:not(.menu_nav) > li > a {
+	border: 0;
+	border-radius: var(--l-r-pill);
+	padding: 4px 12px;
+	color: var(--l-text-2);
+	font-weight: 600;
+}
+.loomis .dropmenu:not(.menu_nav) > li:hover > a,
+.loomis .dropmenu:not(.menu_nav) > li > a:focus {
+	background: var(--l-surface-2);
+	color: var(--l-text);
+	border: 0;
+	box-shadow: none;
+	text-shadow: none;
+}
+.loomis .dropmenu:not(.menu_nav) a.active,
+.loomis .dropmenu:not(.menu_nav) li a.active:hover,
+.loomis .dropmenu:not(.menu_nav) li:hover a.active {
+	background: var(--l-text);
+	border: 0;
+	color: var(--l-surface-solid);
+	text-shadow: none;
+	box-shadow: none;
+}
+.loomis .dropmenu:not(.menu_nav) li li a,
+.loomis .dropmenu:not(.menu_nav) li:hover li a {
+	color: var(--l-text-2);
+	border-radius: var(--l-r-s);
+}
+.loomis .dropmenu:not(.menu_nav) li li:hover > a,
+.loomis .dropmenu:not(.menu_nav) li li a:hover {
+	background: var(--l-surface-2);
+	color: var(--l-text);
+	border: 0;
+}
+.loomis .dropmenu li li:hover {
+	background: none;
+}
+
+/* Notices */
+.loomis .errorbox,
+.loomis .noticebox,
+.loomis .infobox {
+	border: 0;
+	border-radius: var(--l-r-m);
+	padding: 12px 16px 12px 44px;
+	color: var(--l-text);
+	box-shadow: inset 4px 0 0 var(--l-c, var(--l-accent));
+	background-color: color-mix(in srgb, var(--l-c, var(--l-accent)) 10%, var(--l-surface-solid));
+}
+.loomis .errorbox {
+	--l-c: var(--l-bad);
+}
+.loomis .noticebox {
+	--l-c: var(--l-warn);
+}
+.loomis .infobox {
+	--l-c: var(--l-ok);
+}
+.loomis .errorbox::before,
+.loomis .noticebox::before,
+.loomis .infobox::before {
+	margin: 2px 0 0 -30px;
+}
+.loomis .errorbox h3 {
+	color: var(--l-bad);
+}
+
+/* Quotes and code */
+.loomis blockquote,
+.loomis .bbc_standard_quote,
+.loomis .bbc_alternate_quote {
+	margin: 10px 0 14px;
+	padding: 12px 16px;
+	border: 0;
+	border-radius: var(--l-r-m);
+	background: var(--l-surface-2);
+	box-shadow: inset 3px 0 0 color-mix(in srgb, var(--l-accent) 70%, transparent);
+	color: var(--l-text);
+	font-size: 0.95em;
+}
+.loomis .bbc_alternate_quote {
+	background: var(--l-surface-3);
+}
+.loomis blockquote cite {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--l-text-2);
+	font-size: 0.82rem;
+	font-weight: 650;
+	font-style: normal;
+	border: 0;
+}
+.loomis blockquote cite::before {
+	display: none;
+}
+.loomis .codeheader,
+.loomis .quoteheader {
+	color: var(--l-text-3);
+	font-size: 0.78rem;
+	font-weight: 650;
+	letter-spacing: 0.04em;
+}
+.loomis .bbc_code {
+	margin: 6px 0 14px;
+	padding: 14px 16px;
+	border: 1px solid var(--l-line);
+	border-radius: var(--l-r-m);
+	background: var(--l-surface-2);
+	color: var(--l-text);
+	font-size: 0.86rem;
+	line-height: 1.6;
+	box-shadow: none;
+}
+.loomis .bbc_link {
+	border-bottom: 1px solid color-mix(in srgb, var(--l-accent) 35%, transparent);
+}
+.loomis .bbc_link:hover {
+	border-bottom-color: var(--l-accent);
+	text-decoration: none;
+}
+.loomis .bbc_img {
+	border-radius: var(--l-r-s);
+}
+.loomis .spoiler,
+.loomis details.spoiler {
+	border-radius: var(--l-r-m);
+	border-color: var(--l-line);
+}
+
+/* Progress bars and meters used across SMF. */
+.loomis .progress_bar,
+.loomis .generic_bar {
+	border: 0;
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface-3);
+	overflow: hidden;
+}
+.loomis .progress_bar .bar,
+.loomis .generic_bar .bar {
+	background: linear-gradient(90deg, var(--l-accent), var(--l-accent-2));
+	box-shadow: none;
+}
+
+/* SMF's online dots */
+.loomis .on,
+.loomis .off {
+	width: 9px;
+	height: 9px;
+	border: 0;
+	margin-right: 4px;
+}
+.loomis .on {
+	background: var(--l-ok);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--l-ok) 22%, transparent);
+}
+.loomis .off {
+	background: var(--l-text-3);
+	opacity: 0.6;
+}
+
+/* ------------------------------------------------------------------ 7. Board index */
+.loomis .main_container.l_shelf {
+	margin: 18px 0 30px;
+}
+.l_shelf > .cat_bar h3.catbg {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-direction: row-reverse;
+	justify-content: flex-end;
+}
+.l_shelf > .cat_bar h3.catbg::before {
+	content: "";
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 4px;
+	background: linear-gradient(140deg, var(--l-accent), var(--l-accent-2));
+	box-shadow: 0 0 0 4px var(--l-wash);
+	order: 1;
+}
+.l_shelf > .cat_bar h3.catbg > span[id$="_upshrink"] {
+	margin-left: auto;
+	order: -1;
+	float: none;
+}
+.l_shelf > .cat_bar .desc {
+	margin: -2px 4px 0 26px;
+}
+
+.loomis .l_grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+	gap: 14px;
+}
+.loomis .l_childgrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	gap: 12px;
+	margin: 6px 0 22px;
+}
+.loomis .l_childgrid > .cat_bar {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+/* The spotlight (board index): a list of boards beside a stage for the one in focus.
+   The highlight slides between rows, and the stage changes with a soft glide. */
+.loomis .l_spot {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	align-content: start;
+	gap: 4px 20px;
+	min-height: calc(var(--l-stage-h, 470px) + 20px);
+	padding: 10px;
+	border-radius: 32px;
+	background: var(--l-surface);
+	border: 1px solid var(--l-line);
+	box-shadow: var(--l-shadow-1);
+	transition: min-height var(--l-slow) var(--l-spring);
+}
+@supports (corner-shape: squircle) {
+	.loomis .l_spot {
+		corner-shape: squircle;
+		border-radius: 56px;
+	}
+}
+/* The sliding highlight, placed by loomis.js on the row in focus. */
+.loomis .l_spot_live::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	left: 10px;
+	top: var(--l-spot-y, 10px);
+	width: calc((100% - 40px) * 5 / 12);
+	height: var(--l-spot-h, 72px);
+	border-radius: 20px;
+	background: var(--l-surface-solid);
+	box-shadow: inset 3px 0 0 var(--l-accent), var(--l-shadow-2);
+	transition: top var(--l-slow) var(--l-spring), height var(--l-slow) var(--l-spring);
+	pointer-events: none;
+}
+.loomis .l_spot:not(.l_spot_live) > .l_row.l_on {
+	background: var(--l-surface-solid);
+	box-shadow: inset 3px 0 0 var(--l-accent), var(--l-shadow-2);
+}
+
+/* A row in the list */
+.loomis .l_spot > .l_row {
+	grid-column: 1;
+	position: static;
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0 14px;
+	margin: 0;
+	padding: 12px 14px 12px 16px;
+	border: 0;
+	border-radius: 20px;
+	overflow: visible;
+	background: none;
+	cursor: pointer;
+	transition: background-color var(--l-mid) var(--l-ease);
+}
+.loomis .l_spot > .l_row:not(.l_on):hover {
+	background: color-mix(in srgb, var(--l-surface-solid) 45%, transparent);
+}
+.loomis .l_row .board_icon {
+	width: auto;
+	padding: 0;
+	text-align: left;
+}
+.loomis .l_row .board_icon a {
+	width: 40px;
+	height: 40px;
+	border-radius: 13px;
+}
+.loomis .l_row .board_icon a::before {
+	width: 12px;
+	height: 12px;
+}
+.loomis .l_row.l_on .board_icon a {
+	transform: rotate(-6deg) scale(1.06);
+	border-radius: 50%;
+}
+.loomis .l_row .info {
+	width: auto;
+	padding: 0;
+	overflow: hidden;
+}
+.loomis .l_row .info a.subject {
+	display: inline-block;
+	max-width: 100%;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	vertical-align: bottom;
+	color: var(--l-text-2);
+	font-size: 0.98rem;
+	font-weight: 650;
+	transition: color var(--l-mid) var(--l-ease);
+}
+.loomis .l_row.l_on .info a.subject,
+.loomis .l_row.l_unread .info a.subject {
+	color: var(--l-text);
+}
+.loomis .l_row .board_description {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	margin: 1px 0 0;
+	color: var(--l-text-3);
+	font-size: 0.8rem;
+}
+.loomis .l_row .info p.moderators {
+	display: none;
+}
+.l_row_meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.l_row_count {
+	padding: 2px 9px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface-2);
+	color: var(--l-text-3);
+	font-size: 0.74rem;
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+	transition: background-color var(--l-mid) var(--l-ease), color var(--l-mid) var(--l-ease);
+}
+.l_unread .l_row_count {
+	background: var(--l-wash);
+	color: var(--l-link);
+}
+.l_row_go {
+	width: 7px;
+	height: 7px;
+	border: solid var(--l-accent);
+	border-width: 2px 2px 0 0;
+	transform: translateX(-6px) rotate(45deg);
+	opacity: 0;
+	transition: opacity var(--l-mid) var(--l-ease), transform var(--l-slow) var(--l-spring);
+}
+.l_on .l_row_go {
+	opacity: 1;
+	transform: translateX(0) rotate(45deg);
+}
+.loomis[dir="rtl"] .l_row_go,
+.loomis[dir="rtl"] .l_on .l_row_go {
+	transform: rotate(-135deg);
+}
+
+/* The stage */
+.loomis .l_spot .l_stage {
+	position: absolute;
+	z-index: 1;
+	top: 10px;
+	right: 10px;
+	bottom: 10px;
+	width: calc((100% - 40px) * 7 / 12);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 18px;
+	padding: 30px 32px;
+	overflow: hidden;
+	isolation: isolate;
+	cursor: default;
+	border-radius: 24px;
+	border: 1px solid var(--l-line);
+	background: var(--l-stage-bg), var(--l-surface-solid);
+	box-shadow: var(--l-shadow-2);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateX(16px) scale(0.985);
+	filter: blur(4px);
+	transition: opacity 0.28s var(--l-ease), transform var(--l-slow) var(--l-spring), filter 0.3s var(--l-ease), visibility 0s linear var(--l-slow);
+}
+@supports (corner-shape: squircle) {
+	.loomis .l_spot .l_stage {
+		corner-shape: squircle;
+		border-radius: 44px;
+	}
+}
+.loomis .l_spot > .l_on > .l_stage {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	filter: none;
+	transition: opacity 0.4s var(--l-ease) 0.06s, transform var(--l-slow) var(--l-spring), filter 0.4s var(--l-ease), visibility 0s;
+}
+/* Each board gets its own light, always in the theme's accents. */
+.l_hue_0 { --l-stage-bg: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--l-accent) 18%, transparent), transparent 60%); }
+.l_hue_1 { --l-stage-bg: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--l-accent-2) 18%, transparent), transparent 60%); }
+.l_hue_2 { --l-stage-bg: radial-gradient(120% 90% at 100% 100%, color-mix(in srgb, var(--l-accent) 18%, transparent), transparent 60%); }
+.l_hue_3 { --l-stage-bg: radial-gradient(120% 90% at 0% 100%, color-mix(in srgb, var(--l-accent-2) 18%, transparent), transparent 60%); }
+.l_hue_4 { --l-stage-bg: linear-gradient(160deg, color-mix(in srgb, var(--l-accent) 14%, transparent), transparent 45%, color-mix(in srgb, var(--l-accent-2) 12%, transparent)); }
+
+/* The board's first letter, huge and faint, behind the stage. */
+.loomis .l_stage::before {
+	content: attr(data-initial);
+	position: absolute;
+	z-index: -1;
+	right: 0.08em;
+	bottom: -0.1em;
+	font: 800 230px/1 var(--l-font);
+	letter-spacing: -0.06em;
+	background: linear-gradient(160deg, var(--l-accent), var(--l-accent-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	opacity: 0.11;
+	transform: translateY(40px);
+	transition: transform 0.9s var(--l-spring);
+	pointer-events: none;
+}
+.loomis .l_on > .l_stage::before {
+	transform: none;
+}
+.loomis .l_on > .l_stage > * {
+	animation: l-stage-in 0.6s var(--l-spring) both;
+}
+.loomis .l_on > .l_stage > :nth-child(2) { animation-delay: 0.05s; }
+.loomis .l_on > .l_stage > :nth-child(3) { animation-delay: 0.1s; }
+.loomis .l_on > .l_stage > :nth-child(4) { animation-delay: 0.15s; }
+.loomis .l_on > .l_stage > :nth-child(5) { animation-delay: 0.2s; }
+@keyframes l-stage-in {
+	from { opacity: 0; transform: translateY(10px); }
+}
+
+.l_stage_head {
+	max-width: 100%;
+}
+.l_status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 22px;
+	padding: 0 10px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface-2);
+	color: var(--l-text-3);
+	font-size: 0.68rem;
+	font-weight: 750;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+.l_status_new {
+	background: linear-gradient(140deg, var(--l-accent), var(--l-accent-2));
+	color: var(--l-on-accent);
+}
+.l_status_new::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+	animation: l-blink 2s var(--l-ease) infinite;
+}
+@keyframes l-blink {
+	50% { opacity: 0.35; }
+}
+.loomis .l_stage_title {
+	margin: 12px 0 0;
+	font: 750 clamp(1.5rem, 1rem + 1.2vw, 2.1rem)/1.1 var(--l-font);
+	letter-spacing: -0.03em;
+}
+.loomis .l_stage_title a {
+	display: inline-block;
+	color: var(--l-text);
+}
+.loomis .l_stage_title a:hover {
+	color: var(--l-link);
+}
+.l_stage_desc {
+	margin-top: 8px;
+	max-width: 52ch;
+	color: var(--l-text-2);
+	font-size: 0.98rem;
+	line-height: 1.55;
+}
+.l_stage_mods {
+	margin-top: 6px;
+	color: var(--l-text-3);
+	font-size: 0.8rem;
+}
+.loomis .l_stage .board_stats {
+	width: auto;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+}
+.loomis .boardindex_table .l_stage .board_stats p {
+	border: 0;
+}
+.loomis .l_stage .l_pills {
+	gap: 34px;
+}
+.loomis .l_stage .l_pill {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+	padding: 0;
+	background: none;
+	color: var(--l-text-3);
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+.loomis .l_stage .l_pill strong {
+	font-size: 2rem;
+	font-weight: 720;
+	letter-spacing: -0.03em;
+	line-height: 1.15;
+	text-transform: none;
+}
+.loomis .l_stage .lastpost {
+	width: 100%;
+	padding: 0;
+	font-size: 0.9rem;
+}
+.loomis .l_stage .l_last,
+.loomis .l_stage .l_quiet {
+	padding: 14px 16px;
+	border: 1px solid var(--l-line);
+	border-radius: 18px;
+	background: var(--l-glass);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+.loomis .l_stage .l_last .l_avatar {
+	width: 42px;
+	height: 42px;
+}
+.loomis .l_stage .l_last_topic {
+	font-size: 0.98rem;
+}
+.loomis .l_stage .children {
+	width: 100%;
+	padding: 0;
+	border: 0;
+}
+.loomis .l_stage .l_open {
+	min-height: 40px;
+	padding: 0 18px 0 20px;
+	gap: 10px;
+	background: linear-gradient(140deg, var(--l-accent), color-mix(in oklab, var(--l-accent) 55%, var(--l-accent-2)));
+	border-color: transparent;
+	color: var(--l-on-accent);
+	box-shadow: 0 8px 20px -10px var(--l-accent);
+}
+.loomis .l_stage .l_open::after {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border: solid currentColor;
+	border-width: 2px 2px 0 0;
+	transform: rotate(45deg);
+	transition: transform var(--l-mid) var(--l-spring);
+}
+.loomis .l_stage .l_open:hover {
+	color: var(--l-on-accent);
+	border-color: transparent;
+}
+.loomis .l_stage .l_open:hover::after {
+	transform: translateX(3px) rotate(45deg);
+}
+
+/* The card */
+.loomis .up_contain.l_card {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	grid-template-columns: 46px minmax(0, 1fr);
+	grid-template-areas:
+		"icon info"
+		"stats stats"
+		"last last"
+		"kids kids";
+	align-content: start;
+	gap: 12px 14px;
+	margin: 0;
+	padding: 18px 18px 16px;
+	overflow: hidden;
+	background: var(--l-surface);
+	border: 1px solid var(--l-line);
+	border-radius: var(--l-r-xl);
+	box-shadow: var(--l-shadow-1);
+	transition: transform var(--l-slow) var(--l-spring), box-shadow var(--l-mid) var(--l-ease), border-color var(--l-mid) var(--l-ease);
+}
+@supports (corner-shape: squircle) {
+	.loomis .up_contain.l_card,
+	.loomis .l_topic,
+	.loomis .l_hero,
+	.loomis #forumposts .l_post {
+		corner-shape: squircle;
+	}
+	.loomis .up_contain.l_card {
+		border-radius: 44px;
+	}
+}
+/* The light that follows the pointer. */
+.loomis .l_card::before,
+.loomis .l_topic::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: radial-gradient(380px circle at var(--l-x, 50%) var(--l-y, -30%), color-mix(in srgb, var(--l-accent) 13%, transparent), transparent 62%);
+	opacity: 0;
+	transition: opacity var(--l-mid) var(--l-ease);
+	pointer-events: none;
+}
+.loomis .l_card:hover::before,
+.loomis .l_topic:hover::before {
+	opacity: 1;
+}
+.loomis .l_card:hover {
+	transform: translateY(-3px);
+	box-shadow: var(--l-shadow-2);
+	border-color: color-mix(in srgb, var(--l-accent) 28%, var(--l-line));
+}
+.loomis .l_card.l_unread {
+	border-color: color-mix(in srgb, var(--l-accent) 30%, var(--l-line));
+	background:
+		linear-gradient(180deg, var(--l-wash), transparent 55%),
+		var(--l-surface);
+}
+
+.loomis .l_card .board_icon {
+	grid-area: icon;
+	width: auto;
+	padding: 2px 0 0;
+	text-align: left;
+	align-self: start;
+}
+.loomis .l_card .info {
+	grid-area: info;
+	width: auto;
+	padding: 0;
+	overflow: visible;
+	align-self: center;
+}
+.loomis .l_card .board_stats {
+	grid-area: stats;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+}
+.loomis .boardindex_table .l_card .board_stats p,
+.loomis .l_card .board_stats p {
+	border: 0;
+}
+.loomis .l_card .lastpost {
+	grid-area: last;
+	width: auto;
+	padding: 0;
+	font-size: 0.86rem;
+	align-self: end;
+}
+.loomis .l_card .children {
+	grid-area: kids;
+	width: auto;
+	padding: 0;
+	border: 0;
+}
+
+/* The board orb, drawn in CSS instead of SMF's sprite. */
+.loomis .board_icon a {
+	position: relative;
+	display: block;
+	width: 46px;
+	height: 46px;
+	border-radius: 15px;
+	background: var(--l-surface-2);
+	box-shadow: inset 0 0 0 1px var(--l-line);
+	transition: transform var(--l-slow) var(--l-spring), border-radius var(--l-slow) var(--l-spring);
+}
+.loomis .board_icon a::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--l-text-3);
+	opacity: 0.55;
+	transition: transform var(--l-slow) var(--l-spring);
+}
+.loomis .board_icon a.board_on,
+.loomis .board_icon a.board_on2 {
+	background:
+		radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.55), transparent 45%),
+		linear-gradient(140deg, var(--l-accent), var(--l-accent-2));
+	box-shadow: 0 10px 20px -10px var(--l-accent), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.loomis .board_icon a.board_on::before,
+.loomis .board_icon a.board_on2::before {
+	background: #fff;
+	opacity: 1;
+}
+.loomis .board_icon a.board_on2::before {
+	background: transparent;
+	box-shadow: inset 0 0 0 3px #fff;
+}
+.loomis .board_icon a.board_on::after,
+.loomis .board_icon a.board_on2::after {
+	content: "";
+	position: absolute;
+	inset: -4px;
+	border-radius: 19px;
+	border: 2px solid color-mix(in srgb, var(--l-accent) 40%, transparent);
+	opacity: 0;
+	animation: l-breathe 3.2s var(--l-ease) infinite;
+}
+.loomis .board_icon a.board_redirect::before {
+	width: 10px;
+	height: 10px;
+	border-radius: 0;
+	background: none;
+	opacity: 0.8;
+	border: solid var(--l-text-2);
+	border-width: 2px 2px 0 0;
+	transform: translateX(-2px) rotate(45deg);
+}
+.loomis .board_icon a.board_redirect {
+	box-shadow: inset 0 0 0 1.5px var(--l-line-strong);
+	background: transparent;
+}
+.loomis .l_card:hover .board_icon a {
+	transform: rotate(-6deg) scale(1.05);
+	border-radius: 50%;
+}
+.loomis .l_card:hover .board_icon a::before {
+	transform: scale(1.15);
+}
+.loomis .l_card:hover .board_icon a.board_redirect::before {
+	transform: translateX(1px) rotate(45deg);
+}
+@keyframes l-breathe {
+	0% { opacity: 0.9; transform: scale(0.92); }
+	70%, 100% { opacity: 0; transform: scale(1.18); }
+}
+
+.loomis .info .subject,
+.loomis .l_card .info a.subject {
+	display: inline-block;
+	color: var(--l-text);
+	font-size: 1.06rem;
+	font-weight: 680;
+	letter-spacing: -0.012em;
+	line-height: 1.3;
+}
+.loomis .l_card .info a.subject::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	border-radius: inherit;
+}
+/* The whole card is clickable through the title's ::after; links inside stay on top. */
+.loomis .l_card a:not(.subject),
+.loomis .l_card .board_icon,
+.loomis .l_card .children,
+.loomis .l_card .moderators {
+	position: relative;
+	z-index: 1;
+}
+.loomis .l_card:hover .info a.subject {
+	color: var(--l-link);
+}
+.loomis .board_description {
+	margin-top: 3px;
+	color: var(--l-text-2);
+	font-size: 0.88rem;
+	line-height: 1.5;
+}
+.loomis p.moderators {
+	margin-top: 6px;
+	color: var(--l-text-3);
+	font-size: 0.78rem;
+	font-weight: 500;
+}
+.loomis .l_card .moderation_link {
+	margin-left: 6px;
+}
+
+/* Pills */
+.l_pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+}
+.l_pill {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 5px;
+	padding: 4px 11px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface-2);
+	color: var(--l-text-3);
+	font-size: 0.78rem;
+	font-weight: 500;
+	white-space: nowrap;
+}
+.l_pill strong {
+	color: var(--l-text);
+	font-weight: 680;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Last post strip */
+.l_last {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+.l_card .l_last {
+	padding-top: 12px;
+	border-top: 1px solid var(--l-line);
+}
+.l_avatar {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	overflow: hidden;
+	border-radius: 50%;
+	background: var(--l-surface-3);
+	box-shadow: 0 0 0 2px var(--l-surface-solid);
+}
+.l_avatar img,
+.l_avatar img.avatar {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	display: block;
+}
+.l_avatar.l_initial {
+	background: linear-gradient(140deg, color-mix(in srgb, var(--l-accent) 28%, var(--l-surface-solid)), color-mix(in srgb, var(--l-accent-2) 28%, var(--l-surface-solid)));
+	color: var(--l-link);
+	font-size: 0.82rem;
+	font-weight: 700;
+}
+.l_last_text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.35;
+}
+.l_last_topic,
+.l_last_topic a {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--l-text);
+	font-weight: 600;
+}
+.l_last_topic a:hover {
+	color: var(--l-link);
+}
+.l_last_meta {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--l-text-3);
+	font-size: 0.78rem;
+}
+.l_last_meta a {
+	color: var(--l-text-2);
+	font-weight: 600;
+}
+.l_dot {
+	display: inline-block;
+	width: 3px;
+	height: 3px;
+	margin: 0 3px;
+	border-radius: 50%;
+	background: currentColor;
+	vertical-align: middle;
+}
+.l_quiet {
+	padding-top: 12px;
+	border-top: 1px solid var(--l-line);
+	color: var(--l-text-3);
+	font-size: 0.82rem;
+	font-style: italic;
+}
+
+/* Child boards as chips */
+.loomis .children p {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.8rem;
+}
+.loomis .children strong[id^="child_list_"] {
+	color: var(--l-text-3);
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	margin-right: 2px;
+}
+.loomis strong[id^="child_list_"]::after {
+	content: "";
+}
+.loomis .children span::after,
+.loomis .children span:last-of-type::after {
+	content: none;
+}
+.loomis .children span {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+.loomis .children span > a:not(.new_posts):not(.moderation_link) {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface-2);
+	color: var(--l-text-2);
+	font-weight: 600;
+	transition: background-color var(--l-fast) var(--l-ease), color var(--l-fast) var(--l-ease), transform var(--l-mid) var(--l-spring);
+}
+.loomis .children span > a:not(.new_posts):not(.moderation_link):hover {
+	background: var(--l-wash);
+	color: var(--l-link);
+	transform: translateY(-1px);
+}
+.loomis .children span.strong > a.board_new_posts {
+	background: var(--l-wash);
+	color: var(--l-link);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--l-accent) 30%, transparent);
+}
+.loomis .children .new_posts {
+	display: none;
+}
+
+.loomis .mark_read {
+	display: flex;
+	justify-content: flex-end;
+	margin: -10px 0 18px;
+}
+.loomis .mark_read .buttonlist {
+	float: none;
+}
+
+/* News fader */
+.loomis #smf_slider {
+	margin: 4px 0 18px;
+	padding: 14px 20px;
+	border-radius: var(--l-r-l);
+	background: var(--l-surface);
+	border: 1px solid var(--l-line);
+	box-shadow: var(--l-shadow-1);
+}
+
+/* ------------------------------------------------------------------ 8. Info centre */
+.loomis #info_center {
+	margin-top: 8px;
+	padding: 20px 24px 22px;
+	border-radius: var(--l-r-xl);
+	background:
+		linear-gradient(160deg, var(--l-wash), transparent 40%),
+		var(--l-surface);
+}
+.loomis #info_center .title_bar {
+	margin: 0 0 4px;
+}
+.loomis #info_center .title_bar h3 {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 1.1rem;
+	padding: 0;
+}
+.loomis #info_center .title_bar h3 #upshrink_ic {
+	order: 2;
+}
+.loomis #upshrink_stats {
+	display: block;
+}
+.loomis #info_center .sub_bar {
+	margin: 18px 0 6px;
+}
+.loomis #info_center .sub_bar .subbg a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--l-text-3);
+}
+.loomis #info_center .sub_bar .main_icons {
+	display: inline-grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 9px;
+	background: var(--l-surface-solid);
+	box-shadow: inset 0 0 0 1px var(--l-line);
+}
+.loomis #info_center p.inline,
+.loomis #info_center .inline {
+	color: var(--l-text-2);
+	font-size: 0.9rem;
+	line-height: 1.7;
+}
+.loomis #ic_recentposts {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0 4px;
+	font-size: 0.88rem;
+	margin: 0;
+}
+.loomis #ic_recentposts th {
+	text-align: left;
+	color: var(--l-text-3);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	padding: 2px 10px;
+	background: none;
+}
+.loomis #ic_recentposts tr.windowbg,
+.loomis #ic_recentposts .windowbg {
+	background: none;
+}
+.loomis #ic_recentposts td {
+	padding: 8px 10px;
+	background: var(--l-surface-2);
+	border: 0;
+	color: var(--l-text-2);
+}
+.loomis #ic_recentposts td:first-child {
+	border-radius: var(--l-r-s) 0 0 var(--l-r-s);
+}
+.loomis #ic_recentposts td:last-child {
+	border-radius: 0 var(--l-r-s) var(--l-r-s) 0;
+	color: var(--l-text-3);
+	white-space: nowrap;
+}
+.loomis #ic_recentposts tr:hover td {
+	background: var(--l-surface-3);
+}
+.loomis #info_center .membergroups {
+	display: block;
+	margin-top: 4px;
+	color: var(--l-text-3);
+}
+
+/* ------------------------------------------------------------------ 9. Message index */
+.loomis .l_hero {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	margin: 6px 0 18px;
+	padding: 26px 30px 24px;
+	border-radius: var(--l-r-xl);
+	background: var(--l-surface);
+	box-shadow: var(--l-shadow-1);
+}
+.loomis .l_hero::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	right: -10%;
+	top: -60%;
+	width: 60%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, color-mix(in srgb, var(--l-accent) 20%, transparent), transparent);
+	pointer-events: none;
+}
+@supports (corner-shape: squircle) {
+	.loomis .l_hero {
+		border-radius: 48px;
+	}
+}
+.loomis .l_hero .display_title {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	color: var(--l-text);
+	font: 720 clamp(1.5rem, 1.1rem + 1.4vw, 2.15rem)/1.15 var(--l-font);
+	letter-spacing: -0.025em;
+	margin: 0 0 6px;
+	text-wrap: balance;
+}
+.loomis .l_hero .display_title .main_icons {
+	margin-left: 8px;
+	opacity: 0.7;
+}
+.loomis .l_hero p {
+	color: var(--l-text-2);
+	font-size: 0.92rem;
+	margin: 2px 0 0;
+	max-width: 70ch;
+}
+.loomis #display_head span {
+	display: inline;
+}
+.loomis .l_hero .nextlinks {
+	float: none;
+	position: absolute;
+	top: 22px;
+	right: 24px;
+	display: inline-flex;
+	gap: 4px;
+	font-size: 0.8rem;
+}
+.loomis .l_hero .nextlinks a {
+	padding: 4px 10px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface-2);
+	color: var(--l-text-2);
+	font-weight: 600;
+}
+.loomis .l_hero .nextlinks a:hover {
+	background: var(--l-surface-3);
+	color: var(--l-text);
+}
+
+/* Column headings line up with the rows below. */
+.loomis #messageindex {
+	margin-top: 4px;
+}
+.loomis #topic_header.title_bar,
+.loomis .l_topic {
+	display: grid;
+	grid-template-columns: 50px minmax(0, 1fr) 168px 200px;
+	align-items: center;
+	gap: 0 18px;
+}
+.loomis #topic_header.title_bar:has(.moderation),
+.loomis #topic_container:has(.moderation) .l_topic {
+	grid-template-columns: 50px minmax(0, 1fr) 168px 200px 44px;
+}
+.loomis #topic_header.title_bar {
+	margin: 6px 0 8px;
+	padding: 0 18px;
+	color: var(--l-text-3);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.loomis #topic_header > div {
+	width: auto;
+	padding: 4px 0;
+	text-align: left;
+}
+.loomis #topic_header a {
+	color: var(--l-text-3);
+}
+.loomis #topic_header a:hover {
+	color: var(--l-text);
+}
+.loomis #topic_header .titlebg {
+	grid-column: 1 / -1;
+	padding: 18px 0;
+	text-align: center;
+	font-size: 0.95rem;
+	color: var(--l-text-2);
+	text-transform: none;
+	letter-spacing: 0;
+}
+.loomis #topic_header .moderation input {
+	margin: 0 !important;
+}
+
+.loomis #topic_container {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.loomis #topic_container .l_topic {
+	position: relative;
+	isolation: isolate;
+	margin: 0;
+	padding: 14px 18px;
+	overflow: visible;
+	background: var(--l-surface);
+	border: 1px solid var(--l-line);
+	border-radius: var(--l-r-l);
+	box-shadow: var(--l-shadow-1);
+	transition: transform var(--l-slow) var(--l-spring), box-shadow var(--l-mid) var(--l-ease), border-color var(--l-mid) var(--l-ease);
+}
+@supports (corner-shape: squircle) {
+	.loomis #topic_container .l_topic {
+		border-radius: 34px;
+	}
+}
+.loomis #topic_container .l_topic:hover {
+	transform: translateX(3px);
+	box-shadow: var(--l-shadow-2);
+	border-color: color-mix(in srgb, var(--l-accent) 26%, var(--l-line));
+}
+.loomis #topic_container .l_topic.sticky {
+	background:
+		linear-gradient(90deg, var(--l-wash), transparent 70%),
+		var(--l-surface);
+}
+.loomis #topic_container .l_topic.locked .message_index_title a {
+	color: var(--l-text-2);
+}
+.loomis #topic_container .l_topic > div {
+	width: auto;
+	margin: 0;
+	padding: 0;
+	align-self: center;
+	text-align: left;
+}
+
+.loomis .l_topic .board_icon {
+	position: relative;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+}
+.loomis .l_topic .board_icon .l_avatar {
+	width: 44px;
+	height: 44px;
+	font-size: 1rem;
+}
+.loomis .l_topic .board_icon .l_topicicon {
+	position: absolute;
+	right: -6px;
+	bottom: -4px;
+	width: 22px;
+	height: 22px;
+	padding: 3px;
+	border-radius: 50%;
+	background: var(--l-surface-solid);
+	box-shadow: 0 0 0 1px var(--l-line), 0 2px 6px -2px var(--l-shade-strong);
+	object-fit: contain;
+}
+.loomis .l_topic .board_icon .profile_sm {
+	position: absolute;
+	top: -4px;
+	left: -4px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--l-accent);
+	box-shadow: 0 0 0 2px var(--l-surface-solid);
+}
+.loomis .l_topic .board_icon .profile_sm::before {
+	display: none;
+}
+.loomis .l_topic .info {
+	min-width: 0;
+	overflow: visible;
+}
+.loomis .l_topic .info > div {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 10px;
+}
+.loomis .l_topic .message_index_title {
+	flex: 1 1 100%;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	order: 1;
+}
+.loomis .l_topic .message_index_title .preview {
+	min-width: 0;
+}
+.loomis .l_topic .message_index_title span[id^="msg_"] {
+	display: inline-block;
+	max-width: 100%;
+}
+.loomis .l_topic .message_index_title a {
+	color: var(--l-text);
+	font-size: 1rem;
+	font-weight: 640;
+	letter-spacing: -0.008em;
+}
+.loomis .l_topic .message_index_title .bold_text a {
+	font-weight: 700;
+}
+.loomis .l_topic:hover .message_index_title a:not(.new_posts) {
+	color: var(--l-link);
+}
+.loomis .l_topic .info p.floatleft {
+	float: none;
+	order: 2;
+	color: var(--l-text-3);
+	font-size: 0.8rem;
+}
+.loomis .l_topic .info p.floatleft a {
+	color: var(--l-text-2);
+	font-weight: 600;
+}
+.loomis .l_topic .topic_pages {
+	order: 3;
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+}
+.loomis .l_topic .info .icons {
+	float: none;
+	order: 4;
+	display: inline-flex;
+	gap: 4px;
+	margin-left: auto;
+	opacity: 0.75;
+}
+
+/* Reply meter: each topic's replies against the busiest topic on the page. */
+.loomis .l_topic .board_stats {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.loomis .l_topic .l_pills {
+	gap: 4px;
+}
+.loomis .l_topic .l_pill {
+	padding: 3px 9px;
+	font-size: 0.74rem;
+}
+.l_meter {
+	display: block;
+	height: 4px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface-3);
+	overflow: hidden;
+}
+.l_meter span {
+	display: block;
+	height: 100%;
+	width: 3%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--l-accent), var(--l-accent-2));
+	transform-origin: 0 50%;
+}
+.l_flow_1 .l_meter span { width: 10%; }
+.l_flow_2 .l_meter span { width: 20%; }
+.l_flow_3 .l_meter span { width: 30%; }
+.l_flow_4 .l_meter span { width: 40%; }
+.l_flow_5 .l_meter span { width: 50%; }
+.l_flow_6 .l_meter span { width: 60%; }
+.l_flow_7 .l_meter span { width: 70%; }
+.l_flow_8 .l_meter span { width: 80%; }
+.l_flow_9 .l_meter span { width: 90%; }
+.l_flow_10 .l_meter span { width: 100%; }
+
+.loomis .l_topic .lastpost {
+	font-size: 0.86rem;
+}
+.loomis .l_topic .l_last_topic {
+	font-size: 0.84rem;
+}
+.loomis .l_topic .moderation {
+	text-align: center;
+}
+.loomis .l_topic .moderation input {
+	margin: 0;
+}
+.loomis .l_topic .moderation a {
+	display: inline-block;
+	padding: 2px;
+}
+
+/* Pinned / Latest labels */
+.l_divider {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 10px 6px 2px;
+	color: var(--l-text-3);
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+.l_divider::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: linear-gradient(90deg, var(--l-line-strong), transparent);
+}
+.l_divider:first-child {
+	margin-top: 0;
+}
+.l_divider_pinned::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--l-accent);
+	box-shadow: 0 0 0 3px var(--l-wash);
+}
+
+.loomis #quick_actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 6px;
+	margin-top: 12px;
+}
+.loomis #topic_icons {
+	margin-top: 18px;
+	border-radius: var(--l-r-l);
+}
+.loomis #topic_icons .information {
+	box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ 10. Posts */
+.loomis #forumposts {
+	margin-top: 4px;
+}
+.loomis #forumposts .l_post {
+	position: relative;
+	container-type: inline-size;
+	container-name: post;
+	margin: 0 0 14px;
+	padding: 22px 24px 18px;
+	border-radius: var(--l-r-xl);
+	background: var(--l-surface);
+	border: 1px solid var(--l-line);
+	box-shadow: var(--l-shadow-1);
+	overflow: visible;
+}
+@supports (corner-shape: squircle) {
+	.loomis #forumposts .l_post {
+		border-radius: 46px;
+	}
+}
+.loomis #forumposts .l_post:target {
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--l-accent) 50%, transparent), var(--l-shadow-2);
+}
+.loomis .post_wrapper {
+	display: grid;
+	grid-template-columns: 168px minmax(0, 1fr);
+	gap: 0 28px;
+}
+.loomis .post_wrapper::after {
+	display: none;
+}
+.loomis .post_wrapper > * {
+	grid-column: 2;
+}
+.loomis .post_wrapper > .poster {
+	grid-column: 1;
+	grid-row: 1 / span 6;
+}
+
+/* The poster column: avatar first, then name, group and details. */
+.loomis .poster {
+	float: none;
+	width: auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 4px;
+	position: sticky;
+	top: 96px;
+	align-self: start;
+	font-size: 0.82rem;
+	color: var(--l-text-2);
+}
+.loomis .poster .user_info {
+	display: contents;
+}
+.loomis .poster li.avatar {
+	order: -1;
+	margin: 0 0 8px;
+}
+.loomis .poster li.avatar img.avatar {
+	width: 92px;
+	height: 92px;
+	max-width: none;
+	object-fit: cover;
+	border-radius: 30px;
+	box-shadow: 0 0 0 3px var(--l-surface-solid), 0 0 0 4px var(--l-line-strong), 0 12px 26px -12px var(--l-shade-strong);
+	transition: border-radius var(--l-slow) var(--l-spring), transform var(--l-slow) var(--l-spring);
+}
+.loomis .poster li.avatar a:hover img.avatar {
+	border-radius: 50%;
+	transform: scale(1.03);
+}
+.loomis .poster h4 {
+	order: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 4px 6px;
+	font-size: 1rem;
+	line-height: 1.3;
+}
+.loomis .poster h4,
+.loomis .poster h4 a,
+.loomis .poster li:hover h4 a,
+.loomis .poster h4 a:hover,
+.loomis .poster h4 a:focus {
+	color: var(--l-text);
+	font-weight: 680;
+}
+.loomis .poster h4 a:hover {
+	color: var(--l-link);
+}
+.loomis .user_info > li {
+	margin: 0;
+	max-width: 100%;
+}
+.loomis .poster li.title {
+	color: var(--l-text-2);
+	font-style: italic;
+}
+.loomis .poster li.membergroup {
+	margin: 2px 0;
+	padding: 2px 10px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-wash);
+	color: var(--l-link);
+	font-size: 0.74rem;
+	font-weight: 700;
+}
+.loomis .poster li.postcount,
+.loomis .poster li.blurb,
+.loomis .poster li.custom {
+	color: var(--l-text-3);
+}
+.loomis .poster li.stars img {
+	margin: 0 1px;
+}
+.loomis .poster li.profile .profile_icons,
+.loomis .poster li.im_icons ul {
+	display: flex;
+	justify-content: center;
+	gap: 4px;
+	margin-top: 4px;
+}
+.loomis .poster .profile .profile_icons li,
+.loomis .poster .im_icons li {
+	display: block;
+	padding: 0;
+}
+.loomis .poster .profile_icons a,
+.loomis .poster .im_icons a {
+	display: inline-grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 9px;
+	background: var(--l-surface-2);
+}
+.loomis .poster li.poster_ip {
+	font-size: 0.72rem;
+	color: var(--l-text-3);
+}
+.l_op {
+	display: inline-flex;
+	align-items: center;
+	height: 18px;
+	padding: 0 7px;
+	border-radius: var(--l-r-pill);
+	background: linear-gradient(140deg, var(--l-accent), var(--l-accent-2));
+	color: var(--l-on-accent);
+	font-size: 0.64rem;
+	font-weight: 750;
+	letter-spacing: 0.06em;
+	cursor: default;
+}
+
+/* Post header */
+.loomis .postarea {
+	margin: 0;
+	min-width: 0;
+}
+.loomis .keyinfo {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding-bottom: 12px;
+	margin-bottom: 14px;
+	border-bottom: 1px solid var(--l-line);
+}
+.loomis .keyinfo .subject_title {
+	font-weight: 650;
+	font-size: 0.95rem;
+	min-width: 0;
+	order: 2;
+}
+.loomis .keyinfo .subject_title a {
+	color: var(--l-text);
+}
+.loomis .keyinfo .subject_hidden {
+	display: none;
+}
+.loomis .keyinfo .page_number {
+	float: none;
+	order: 3;
+	margin-left: auto;
+	padding: 2px 9px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface-2);
+	color: var(--l-text-3);
+	font-size: 0.74rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.loomis .keyinfo .postinfo {
+	order: 1;
+	flex: 1 1 auto;
+	padding: 0;
+	gap: 8px;
+	font-size: 0.82rem;
+	font-weight: 500;
+	justify-content: flex-start;
+}
+.loomis .keyinfo .postinfo a,
+.loomis .keyinfo .postinfo a strong {
+	color: var(--l-text-2);
+}
+.loomis .keyinfo .postinfo a:hover {
+	color: var(--l-link);
+}
+.loomis .keyinfo .postinfo .spacer {
+	display: none;
+}
+.loomis .keyinfo .postinfo .modified {
+	margin-left: auto;
+	color: var(--l-text-3);
+	font-size: 0.76rem;
+	padding: 0;
+	float: none;
+}
+.loomis .messageicon img {
+	width: 16px;
+	height: 16px;
+	opacity: 0.75;
+}
+
+/* The words */
+.loomis .post {
+	margin-top: 0;
+	overflow: visible;
+}
+.loomis .post .inner {
+	padding: 0 0 4px;
+	border: 0;
+	color: var(--l-text);
+	font-size: 0.98rem;
+	line-height: 1.72;
+	overflow-wrap: anywhere;
+}
+.loomis .post .inner p,
+.loomis .post .inner ul,
+.loomis .post .inner ol {
+	margin-bottom: 0.6em;
+}
+
+/* Under the post */
+.loomis .signature,
+.loomis .attachments,
+.loomis .under_message,
+.loomis .custom_fields_above_signature,
+.loomis .custom_fields_below_signature {
+	border-top: 1px solid var(--l-line);
+	box-shadow: none;
+	color: var(--l-text-2);
+	padding: 12px 0 4px;
+	margin-top: 12px;
+}
+.loomis .under_message {
+	border: 0;
+	padding-top: 6px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+.loomis .attachments .attached {
+	border-radius: var(--l-r-m);
+	padding: 8px;
+	background: var(--l-surface-2);
+	margin: 4px 6px 4px 0;
+}
+.loomis .moderatorbar {
+	margin: 0;
+}
+.loomis .quickbuttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	float: none;
+	margin: 0 0 0 auto;
+	text-align: left;
+}
+.loomis .quickbuttons > li {
+	float: none;
+	position: relative;
+}
+.loomis .quickbuttons > li > a,
+.loomis .quickbuttons > li:first-child > a,
+.loomis .quickbuttons > li:last-child > a,
+.loomis .quickbuttons > li:only-child > a,
+.loomis .inline_mod_check,
+.loomis .inline_mod_check:last-child,
+.loomis .inline_mod_check:only-child {
+	min-height: 30px;
+	height: auto;
+	margin: 0;
+	padding: 0 11px;
+	border-radius: var(--l-r-pill);
+	border-color: transparent;
+	background: transparent;
+	box-shadow: none;
+	color: var(--l-text-2);
+	font-size: 0.8rem;
+	line-height: 1;
+}
+.loomis .quickbuttons > li {
+	background: none;
+}
+.loomis .quickbuttons > li:hover {
+	background: none;
+}
+.loomis .quickbuttons > li:hover > a,
+.loomis .quickbuttons > li > a:focus {
+	background: var(--l-surface-2);
+	border-color: transparent;
+	color: var(--l-text);
+	box-shadow: none;
+}
+.loomis .quickbuttons li ul {
+	padding: 6px;
+	border-radius: var(--l-r-m);
+}
+.loomis .smflikebutton .main_icons,
+.loomis .like_count {
+	color: var(--l-text-2);
+}
+.loomis .smflikebutton a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 11px;
+	border-radius: var(--l-r-pill);
+	background: var(--l-surface-2);
+	color: var(--l-text-2);
+	font-size: 0.8rem;
+	font-weight: 600;
+	transition: transform var(--l-mid) var(--l-spring), background-color var(--l-fast) var(--l-ease);
+}
+.loomis .smflikebutton a:hover {
+	background: var(--l-wash);
+	color: var(--l-link);
+	transform: scale(1.05);
+}
+
+/* Moderation strip and jump-to */
+.loomis #moderationbuttons {
+	margin-top: 10px;
+}
+.loomis #display_jump_to {
+	margin: 10px 0;
+}
+
+/* Quick reply and the editor */
+.loomis #quickreply {
+	margin-top: 22px;
+}
+.loomis #quickreply_options,
+.loomis #quickreply .roundframe {
+	padding: 18px 20px;
+	border-radius: var(--l-r-xl);
+}
+.loomis .sceditor-container {
+	border: 1px solid var(--l-line-strong);
+	border-radius: var(--l-r-m);
+	overflow: hidden;
+	background: var(--l-surface-solid);
+}
+.loomis .sceditor-container textarea,
+.loomis .sceditor-container iframe {
+	background: var(--l-surface-solid);
+	color: var(--l-text);
+	border: 0;
+	box-shadow: none;
+}
+.loomis .sceditor-toolbar {
+	background: var(--l-surface-2);
+	border-bottom: 1px solid var(--l-line);
+	padding: 4px;
+}
+.loomis .sceditor-group {
+	background: var(--l-surface-solid);
+	border: 1px solid var(--l-line);
+	border-radius: var(--l-r-s);
+	margin: 2px;
+	padding: 2px;
+}
+.loomis .sceditor-button {
+	border-radius: 7px;
+}
+.loomis .sceditor-button:hover,
+.loomis .sceditor-button.active {
+	background: var(--l-surface-3);
+	box-shadow: none;
+}
+.loomis .sceditor-dropdown {
+	background: var(--l-surface-solid);
+	border: 1px solid var(--l-line);
+	border-radius: var(--l-r-m);
+	box-shadow: var(--l-shadow-3);
+}
+
+/* Reading progress */
+#l_progress {
+	display: none;
+}
+.action_display #l_progress {
+	display: block;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 90;
+	height: 3px;
+	background: linear-gradient(90deg, var(--l-accent), var(--l-accent-2));
+	transform-origin: 0 50%;
+	transform: scaleX(var(--l-progress, 0));
+	pointer-events: none;
+}
+.loomis[dir="rtl"] #l_progress {
+	transform-origin: 100% 50%;
+}
+
+/* ------------------------------------------------------------------ 11. Footer */
+.loomis #footer {
+	margin: 30px 0 0;
+	padding: 18px 0 22px;
+	background: none;
+	border: 0;
+	color: var(--l-text-3);
+}
+.loomis #footer .inner_wrap {
+	width: calc(100% - 32px);
+	max-width: 1200px;
+	padding: 16px 20px;
+	border-top: 1px solid var(--l-line);
+}
+.loomis #footer ul {
+	display: flex;
+	flex-wrap: wrap-reverse;
+	justify-content: space-between;
+	gap: 8px 20px;
+}
+.loomis #footer li,
+.loomis #footer p,
+.loomis #footer a {
+	color: var(--l-text-3);
+	font-size: 0.8rem;
+}
+.loomis #footer a:hover {
+	color: var(--l-text);
+}
+.loomis #footer li.floatright {
+	float: none;
+	display: flex;
+	gap: 6px;
+	margin-left: auto;
+}
+.loomis #footer p {
+	margin-top: 6px;
+}
+
+/* ------------------------------------------------------------------ 12. Glide and scroll-driven motion */
+@view-transition {
+	navigation: auto;
+}
+.l_capsule .inner_wrap {
+	view-transition-name: l-capsule;
+}
+@media (min-width: 561px) {
+	.l_dock .dropmenu {
+		view-transition-name: l-dock;
+	}
+}
+.l_hero .display_title {
+	view-transition-name: l-hero;
+}
+::view-transition-group(l-hero) {
+	animation-duration: 0.6s;
+	animation-timing-function: var(--l-spring);
+}
+::view-transition-old(l-hero),
+::view-transition-new(l-hero) {
+	height: 100%;
+	object-fit: none;
+	object-position: left top;
+}
+::view-transition-old(root) {
+	animation: 0.22s var(--l-ease) both l-vt-out;
+}
+::view-transition-new(root) {
+	animation: 0.5s var(--l-spring) both l-vt-in;
+}
+::view-transition-group(l-capsule),
+::view-transition-group(l-dock) {
+	animation-duration: 0.4s;
+	animation-timing-function: var(--l-ease);
+}
+@keyframes l-vt-out {
+	to { opacity: 0; transform: scale(0.992); filter: blur(2px); }
+}
+@keyframes l-vt-in {
+	from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes l-pop {
+	0% { transform: scale(0.4); opacity: 0; }
+	100% { transform: scale(1); opacity: 1; }
+}
+@keyframes l-menu {
+	from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+@keyframes l-rise {
+	from { opacity: 0; transform: translateY(22px) scale(0.985); }
+	to { opacity: 1; transform: none; }
+}
+@keyframes l-grow {
+	from { transform: scaleX(0); }
+}
+@keyframes l-progress {
+	from { transform: scaleX(0); }
+	to { transform: scaleX(1); }
+}
+
+/* Cards, rows and posts rise softly into view as you scroll. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.loomis .l_card,
+		.loomis .l_spot,
+		.loomis #topic_container .l_topic,
+		.loomis #forumposts .l_post,
+		.loomis #info_center {
+			animation: l-rise linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 55%;
+		}
+		.l_meter span {
+			animation: l-grow linear both;
+			animation-timeline: view();
+			animation-range: entry 20% cover 35%;
+		}
+		.action_display #l_progress {
+			transform: none;
+			animation: l-progress linear both;
+			animation-timeline: scroll(root block);
+		}
+	}
+}
+/* Without scroll timelines, the meters simply grow once. */
+@supports not (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.l_meter span {
+			animation: l-grow 0.9s var(--l-spring) both;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	@view-transition {
+		navigation: none;
+	}
+	.loomis *,
+	.loomis *::before,
+	.loomis *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+	.l_ambient span {
+		animation: none;
+	}
+}
+
+/* ------------------------------------------------------------------ 13. Dark-mode touches */
+/* SMF's icons are dark artwork on transparent; in dark mode they are lifted so they stay legible. */
+html.loomis[data-l-mode="dark"] .main_icons::before,
+html.loomis[data-l-mode="dark"] .sceditor-button div,
+html.loomis[data-l-mode="dark"] .toggle_up::before,
+html.loomis[data-l-mode="dark"] .toggle_down::before,
+html.loomis[data-l-mode="dark"] .messageicon img,
+html.loomis[data-l-mode="dark"] .l_topicicon {
+	filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
+}
+html.loomis[data-l-mode="dark"] .l_ambient span {
+	opacity: 0.4;
+}
+@media (prefers-color-scheme: dark) {
+	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .main_icons::before,
+	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .sceditor-button div,
+	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .toggle_up::before,
+	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .toggle_down::before,
+	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .messageicon img,
+	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .l_topicicon {
+		filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
+	}
+	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .l_ambient span {
+		opacity: 0.4;
+	}
+}
+/* Icons on accent tiles stay white in either mode. */
+.loomis .l_dock .dropmenu > li > a.active > .main_icons::before,
+.loomis .button.active .main_icons::before,
+.loomis .button_strip_new_topic .main_icons::before,
+.loomis .button_strip_reply .main_icons::before,
+.loomis #top_info .button_signup > a .main_icons::before {
+	filter: brightness(0) invert(1);
+}
+
+/* "New" badges inside topic titles keep their own colours. */
+.loomis .l_topic .message_index_title a.new_posts,
+.loomis .l_topic:hover .message_index_title a.new_posts {
+	color: var(--l-on-accent);
+	font-size: 0.66rem;
+	font-weight: 700;
+}
+
+/* SMF colours headings and the post body's top edge for a light page; Loomis follows the mode. */
+.loomis h1,
+.loomis h2,
+.loomis h3,
+.loomis h4,
+.loomis h5,
+.loomis h6 {
+	color: inherit;
+}
+.loomis .post .inner,
+.loomis .inner {
+	box-shadow: none;
+	min-height: 0;
+}
+.loomis .post .inner strong,
+.loomis .post .inner b {
+	color: inherit;
+}
+
+/* The topic legend */
+.loomis #topic_icons {
+	border: 1px solid var(--l-line);
+	background: var(--l-surface);
+}
+.loomis #topic_icons .information {
+	border: 0;
+	background: none;
+}
+
+/* SMF centres board parts on their cross axis; on the stage they line up on the left. */
+.loomis .l_stage > * {
+	align-self: flex-start;
+}
+.loomis .l_stage > .lastpost,
+.loomis .l_stage > .children {
+	align-self: stretch;
+}
+
+/* Room between a frame and the next bar (admin and profile lists). */
+.loomis .windowbg + .cat_bar,
+.loomis .roundframe + .cat_bar,
+.loomis .windowbg + .title_bar {
+	margin-top: 22px;
+}
