@@ -1,0 +1,68 @@
+/*
+ * 8bit 1.1.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Arcade: hot pink, cyan and sunshine on deep purple, like a cabinet at night.
+ */
+html.eightbit {
+	--bit-page: #efe8fb;
+	--bit-dots: #d6c8ef;
+	--bit-shell: #faf6ff;
+	--bit-paper: #ffffff;
+	--bit-bar: #fbf8ff;
+	--bit-soft: #efe6fd;
+	--bit-soft-2: #e6dafb;
+	--bit-author: #f3ecfe;
+	--bit-text: #1a1030;
+	--bit-muted: #5d4f7a;
+	--bit-outline: #1a1030;
+	--bit-shadow: #c9b8e8;
+	--bit-shadow-deep: #7b2ff7;
+	--bit-line: #d3c4ef;
+	--bit-link: #7b2ff7;
+	--bit-link-hover: #e0157f;
+	--bit-a1: #2fd5ff;
+	--bit-a2: #ffd23f;
+	--bit-a3: #ff7ac0;
+	--bit-on-accent: #1a1030;
+	--bit-hot: #e0157f;
+	--bit-head: #1a1030;
+	--bit-head-2: #3a1466;
+	--bit-head-text: #fdf9ff;
+	--bit-head-link: #ffd23f;
+	--bit-sky: #1a1030;
+	--bit-term: #12082a;
+	--bit-term-text: #2fd5ff;
+	--bit-ok: #159a6c;
+}
+@supports (color: light-dark(#000, #fff)) {
+	html.eightbit {
+		--bit-page: light-dark(#efe8fb, #07040f);
+		--bit-dots: light-dark(#d6c8ef, #1d1235);
+		--bit-shell: light-dark(#faf6ff, #0f0a1f);
+		--bit-paper: light-dark(#ffffff, #170f2e);
+		--bit-bar: light-dark(#fbf8ff, #0b0718);
+		--bit-soft: light-dark(#efe6fd, #251944);
+		--bit-soft-2: light-dark(#e6dafb, #20153c);
+		--bit-author: light-dark(#f3ecfe, #1d1438);
+		--bit-text: light-dark(#1a1030, #f1eaff);
+		--bit-muted: light-dark(#5d4f7a, #b4a6d8);
+		--bit-outline: light-dark(#1a1030, #000);
+		--bit-shadow: light-dark(#c9b8e8, #ff4fa3);
+		--bit-shadow-deep: light-dark(#7b2ff7, #2fd5ff);
+		--bit-line: light-dark(#d3c4ef, #3b2a63);
+		--bit-link: light-dark(#7b2ff7, #2fd5ff);
+		--bit-link-hover: light-dark(#e0157f, #ff7ac0);
+		--bit-a1: light-dark(#2fd5ff, #2fd5ff);
+		--bit-a2: light-dark(#ffd23f, #ffd23f);
+		--bit-a3: light-dark(#ff7ac0, #ff4fa3);
+		--bit-on-accent: light-dark(#1a1030, #0b0618);
+		--bit-hot: light-dark(#e0157f, #ff4fa3);
+		--bit-head: light-dark(#1a1030, #0b0618);
+		--bit-head-2: light-dark(#3a1466, #2a0e4d);
+		--bit-head-text: light-dark(#fdf9ff, #f1eaff);
+		--bit-head-link: light-dark(#ffd23f, #ffd23f);
+		--bit-sky: light-dark(#1a1030, #0b0618);
+		--bit-term: light-dark(#12082a, #05020c);
+		--bit-term-text: light-dark(#2fd5ff, #2fd5ff);
+		--bit-ok: light-dark(#159a6c, #3cf0a8);
+	}
+}

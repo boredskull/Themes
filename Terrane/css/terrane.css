@@ -1,0 +1,2718 @@
+/*
+ * Terrane - a living, layered map theme for SMF 2.1
+ * https://boredskull.net
+ *
+ * Copyright 2026 BoredSkull, ISC licence (see LICENSE.txt).
+ * Fonts: Fraunces, Public Sans and Space Mono, SIL OFL 1.1 (see fonts/OFL.txt).
+ *
+ * Loads straight after SMF's index.css. The accent colours live in
+ * index_ochre.css, index_glacier.css and index_moss.css; the phone and
+ * tablet rules in terrane_responsive.css.
+ *
+ *  1. Fonts
+ *  2. Survey tokens (light, dark and auto)
+ *  3. Page, paper and contours
+ *  4. Top bar and survey mode switch
+ *  5. The cartouche (header)
+ *  6. Menu, user strip and linktree
+ *  7. Shared parts: panels, bars, buttons, forms
+ *  8. The map (board index)
+ *  9. Settlements (boards)
+ * 10. The survey report (info centre)
+ * 11. Route sheet (message index)
+ * 12. The trail (topics)
+ * 13. Trail map (minimap) and tethered quotes
+ * 14. Map margin (footer)
+ * 15. Reading progress line and page transitions
+ * 16. The rest of SMF: profile, PMs, admin, popups, editor
+ * 17. Reduced motion
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. Fonts                                                            */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+	font-family: "Terrane Display";
+	src: url(../fonts/Fraunces-Variable.woff) format("woff");
+	font-weight: 300 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Terrane Display";
+	src: url(../fonts/Fraunces-Italic-Variable.woff) format("woff");
+	font-weight: 300 900;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Terrane Text";
+	src: url(../fonts/PublicSans-Variable.woff) format("woff");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Terrane Text";
+	src: url(../fonts/PublicSans-Italic-Variable.woff) format("woff");
+	font-weight: 100 900;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Terrane Mono";
+	src: url(../fonts/SpaceMono-Regular.woff) format("woff");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Terrane Mono";
+	src: url(../fonts/SpaceMono-Bold.woff) format("woff");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Survey tokens                                                    */
+/* ------------------------------------------------------------------ */
+
+/* Animatable tokens, so contours and beacons can be tweened smoothly. */
+@property --t-drift {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+@property --t-pulse {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
+
+:root {
+	/* Type */
+	--t-display: "Terrane Display", "Iowan Old Style", Georgia, serif;
+	--t-text: "Terrane Text", "Segoe UI", system-ui, sans-serif;
+	--t-mono: "Terrane Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+
+	/* Day survey (light) */
+	--t-paper: #f2ede1;
+	--t-paper-2: #e8e0cd;
+	--t-sheet: #fbf8f1;
+	--t-sheet-2: #f5f0e4;
+	--t-ink: #26302c;
+	--t-ink-2: #5d6159;
+	--t-ink-3: #8b8a7c;
+	--t-line: #d3c8ad;
+	--t-line-2: #b9ab8a;
+	--t-contour: rgba(122, 98, 52, 0.16);
+	--t-contour-strong: rgba(122, 98, 52, 0.3);
+	--t-grid: rgba(122, 98, 52, 0.07);
+	--t-water: #d5e3e2;
+	--t-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 10px 28px -14px rgba(60, 44, 14, 0.45);
+	--t-lift: 0 26px 40px -18px rgba(60, 44, 14, 0.5);
+	--t-strata: rgba(122, 98, 52, 0.12);
+	--t-cold-filter: sepia(0.5) saturate(0.6);
+
+	/* Accent fallback (the variant sheets override these) */
+	--t-accent: #c7772b;
+	--t-accent-ink: #8f4c12;
+	--t-accent-soft: rgba(199, 119, 43, 0.16);
+	--t-accent-glow: rgba(199, 119, 43, 0.55);
+	--t-on-accent: #fffaf2;
+
+	/* Shape */
+	--t-r: 10px;
+	--t-r-sm: 6px;
+	--t-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--t-tilt: 16deg;
+
+	color-scheme: light;
+}
+
+/* Night survey (dark): chosen, or following the device when on auto. */
+html.terrane[data-mode="dark"] {
+	--t-paper: #0d161a;
+	--t-paper-2: #111e23;
+	--t-sheet: #15252b;
+	--t-sheet-2: #1a2d34;
+	--t-ink: #e8e3d5;
+	--t-ink-2: #a8b5b1;
+	--t-ink-3: #6f817f;
+	--t-line: #29434a;
+	--t-line-2: #3a5c64;
+	--t-contour: rgba(140, 214, 222, 0.1);
+	--t-contour-strong: rgba(140, 214, 222, 0.2);
+	--t-grid: rgba(140, 214, 222, 0.05);
+	--t-water: #12303a;
+	--t-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 14px 30px -14px rgba(0, 0, 0, 0.8);
+	--t-lift: 0 30px 46px -18px rgba(0, 0, 0, 0.85);
+	--t-strata: rgba(140, 214, 222, 0.08);
+	--t-cold-filter: saturate(0.4) brightness(0.85);
+	color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+	html.terrane:not([data-mode="light"]) {
+		--t-paper: #0d161a;
+		--t-paper-2: #111e23;
+		--t-sheet: #15252b;
+		--t-sheet-2: #1a2d34;
+		--t-ink: #e8e3d5;
+		--t-ink-2: #a8b5b1;
+		--t-ink-3: #6f817f;
+		--t-line: #29434a;
+		--t-line-2: #3a5c64;
+		--t-contour: rgba(140, 214, 222, 0.1);
+		--t-contour-strong: rgba(140, 214, 222, 0.2);
+		--t-grid: rgba(140, 214, 222, 0.05);
+		--t-water: #12303a;
+		--t-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 14px 30px -14px rgba(0, 0, 0, 0.8);
+		--t-lift: 0 30px 46px -18px rgba(0, 0, 0, 0.85);
+		--t-strata: rgba(140, 214, 222, 0.08);
+		--t-cold-filter: saturate(0.4) brightness(0.85);
+		color-scheme: dark;
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Page, paper and contours                                         */
+/* ------------------------------------------------------------------ */
+
+html.terrane {
+	background: var(--t-paper);
+	scroll-behavior: smooth;
+}
+html.terrane body {
+	background-color: var(--t-paper);
+	/* Contour field: rings around three summits, plus a faint survey grid. */
+	background-image:
+		repeating-radial-gradient(ellipse 60% 48% at 12% 18%, transparent 0 34px, var(--t-contour) 35px, transparent 36px),
+		repeating-radial-gradient(ellipse 52% 60% at 88% 62%, transparent 0 41px, var(--t-contour) 42px, transparent 43px),
+		repeating-radial-gradient(ellipse 40% 34% at 46% 110%, transparent 0 29px, var(--t-contour) 30px, transparent 31px),
+		linear-gradient(var(--t-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--t-grid) 1px, transparent 1px);
+	background-size: auto, auto, auto, 96px 96px, 96px 96px;
+	background-attachment: fixed;
+	color: var(--t-ink);
+	font-family: var(--t-text);
+	font-size: 15px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+}
+html.terrane body,
+html.terrane input,
+html.terrane button,
+html.terrane select,
+html.terrane textarea {
+	font-family: var(--t-text);
+}
+html.terrane a,
+html.terrane a:visited {
+	color: var(--t-accent-ink);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+html.terrane a:hover {
+	color: var(--t-accent);
+	text-decoration: underline;
+}
+html.terrane ::selection {
+	background: var(--t-accent);
+	color: var(--t-on-accent);
+}
+html.terrane :focus-visible {
+	outline: 2px solid var(--t-accent);
+	outline-offset: 2px;
+}
+html.terrane hr {
+	border-color: var(--t-line);
+}
+
+/* The frame keeps the map's width; the old white box is gone. */
+html.terrane #top_section .inner_wrap,
+html.terrane #wrapper,
+html.terrane #header,
+html.terrane #footer .inner_wrap {
+	max-width: 1320px;
+	width: calc(100% - 48px);
+}
+html.terrane #wrapper {
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+html.terrane #main_content_section {
+	padding: 6px 0 24px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Top bar and survey mode switch                                   */
+/* ------------------------------------------------------------------ */
+
+html.terrane #top_section {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: color-mix(in srgb, var(--t-paper) 82%, transparent);
+	background-image: none;
+	-webkit-backdrop-filter: blur(10px) saturate(1.2);
+	backdrop-filter: blur(10px) saturate(1.2);
+	border-bottom: 1px solid var(--t-line);
+	box-shadow: none;
+}
+html.terrane #top_section .inner_wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	min-height: 46px;
+}
+html.terrane #top_info {
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 0;
+}
+html.terrane #top_info > li > a,
+html.terrane .welcome {
+	color: var(--t-ink-2);
+	font-size: 0.92em;
+}
+html.terrane #top_info > li > a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 10px;
+	border-radius: 999px;
+	text-decoration: none;
+}
+html.terrane #top_info > li > a:hover,
+html.terrane #top_info > li > a.active {
+	background: var(--t-accent-soft);
+	color: var(--t-accent-ink);
+}
+html.terrane #profile_menu_top > img.avatar {
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px var(--t-sheet), 0 0 0 3px var(--t-accent);
+}
+html.terrane .amt,
+html.terrane #top_info .amt {
+	background: var(--t-accent);
+	color: var(--t-on-accent);
+	font-family: var(--t-mono);
+	font-weight: 700;
+	font-size: 0.72em;
+	border-radius: 999px;
+	padding: 0 6px;
+	line-height: 1.6;
+	box-shadow: none;
+}
+html.terrane #search_form {
+	order: 3;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0;
+}
+html.terrane #search_form input[type="search"] {
+	width: 200px;
+	border-radius: 999px;
+	padding: 6px 14px;
+	transition: width 0.3s var(--t-ease);
+}
+html.terrane #search_form input[type="search"]:focus {
+	width: 260px;
+}
+html.terrane #languages_form {
+	order: 4;
+	padding: 0;
+}
+
+/* Survey mode switch: a little sun/moon dial. */
+html.terrane .t_mode {
+	order: 5;
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 5px 12px 5px 7px;
+	border: 1px solid var(--t-line-2);
+	border-radius: 999px;
+	background: var(--t-sheet);
+	color: var(--t-ink-2);
+	font: 600 0.78em/1.4 var(--t-mono);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	cursor: pointer;
+	box-shadow: none;
+}
+html.terrane .t_mode:hover {
+	border-color: var(--t-accent);
+	color: var(--t-accent-ink);
+}
+html.terrane .t_mode_icon {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: conic-gradient(var(--t-accent) 0 50%, var(--t-ink) 50% 100%);
+	box-shadow: inset 0 0 0 2px var(--t-sheet), 0 0 0 1px var(--t-line-2);
+	transition: transform 0.5s var(--t-ease);
+}
+html.terrane[data-mode="light"] .t_mode_icon {
+	background: radial-gradient(circle, var(--t-accent) 0 45%, transparent 47%), repeating-conic-gradient(var(--t-accent) 0 8deg, transparent 8deg 30deg);
+	box-shadow: none;
+}
+html.terrane[data-mode="dark"] .t_mode_icon {
+	background: radial-gradient(circle at 66% 34%, var(--t-sheet) 0 42%, transparent 44%), var(--t-ink);
+	transform: rotate(-20deg);
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. The cartouche                                                    */
+/* ------------------------------------------------------------------ */
+
+html.terrane #header.t_cartouche {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 28px;
+	margin-top: 26px;
+	padding: 26px 30px;
+	background: var(--t-sheet);
+	border: 1px solid var(--t-line-2);
+	border-radius: 4px;
+	/* A neatline: the double frame round a printed map. */
+	outline: 1px solid var(--t-line);
+	outline-offset: 5px;
+	box-shadow: var(--t-shadow);
+	overflow: hidden;
+	isolation: isolate;
+	view-transition-name: t-cartouche;
+}
+html.terrane #header.t_cartouche::after {
+	display: none;
+}
+html.terrane .t_contours {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		repeating-radial-gradient(ellipse 30% 70% at 82% 40%, transparent 0 13px, var(--t-contour-strong) 14px, transparent 15px),
+		repeating-radial-gradient(ellipse 22% 55% at 64% 120%, transparent 0 11px, var(--t-contour) 12px, transparent 13px);
+	-webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 75%);
+	mask-image: linear-gradient(90deg, transparent 30%, #000 75%);
+	animation: t-contour-drift 60s linear infinite alternate;
+}
+@keyframes t-contour-drift {
+	to {
+		transform: translate3d(-24px, 8px, 0) scale(1.04);
+	}
+}
+
+/* Compass rose: the needle turns to face the pointer (terrane.js sets --t-heading). */
+html.terrane .t_compass {
+	--t-heading: 0deg;
+	position: relative;
+	width: 78px;
+	height: 78px;
+	flex: none;
+}
+html.terrane .t_compass_ring {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	border: 1px solid var(--t-line-2);
+	background:
+		repeating-conic-gradient(var(--t-ink-3) 0 1deg, transparent 1deg 15deg),
+		radial-gradient(circle, var(--t-sheet) 0 58%, transparent 59%);
+	-webkit-mask: radial-gradient(circle, transparent 0 60%, #000 61%);
+	mask: radial-gradient(circle, transparent 0 60%, #000 61%);
+}
+html.terrane .t_compass::before {
+	content: "";
+	position: absolute;
+	inset: 14px;
+	border-radius: 50%;
+	border: 1px dashed var(--t-line-2);
+}
+html.terrane .t_compass_needle {
+	position: absolute;
+	left: 50%;
+	top: 8px;
+	bottom: 8px;
+	width: 12px;
+	margin-left: -6px;
+	transform: rotate(var(--t-heading));
+	transition: transform 0.9s var(--t-ease);
+	background:
+		linear-gradient(var(--t-accent), var(--t-accent)) top / 100% 50% no-repeat,
+		linear-gradient(var(--t-ink-2), var(--t-ink-2)) bottom / 100% 50% no-repeat;
+	clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+html.terrane .t_compass_n {
+	position: absolute;
+	top: -18px;
+	left: 0;
+	right: 0;
+	text-align: center;
+	font: 700 0.72em/1 var(--t-mono);
+	color: var(--t-accent-ink);
+}
+
+html.terrane .t_title_block {
+	min-width: 0;
+}
+html.terrane .t_sheet {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	font: 700 0.7em/1 var(--t-mono);
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--t-ink-3);
+}
+html.terrane .t_sheet_ref {
+	padding: 3px 7px;
+	border: 1px solid var(--t-line-2);
+	border-radius: 3px;
+	color: var(--t-accent-ink);
+}
+html.terrane h1.forumtitle {
+	padding: 6px 0 2px;
+	font-family: var(--t-display);
+	font-size: clamp(1.9em, 4.2vw, 3.1em);
+	font-weight: 700;
+	font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 144;
+	line-height: 1.02;
+	letter-spacing: -0.01em;
+}
+html.terrane h1.forumtitle a {
+	color: var(--t-ink);
+	text-shadow: none;
+	text-decoration: none;
+}
+html.terrane h1.forumtitle a:hover {
+	color: var(--t-accent-ink);
+}
+html.terrane #siteslogan {
+	padding: 0;
+	font: italic 400 1.1em/1.4 var(--t-display);
+	color: var(--t-ink-2);
+}
+html.terrane img#smflogo {
+	margin: 8px 0 0;
+	height: 26px;
+	opacity: 0.55;
+}
+html.terrane[data-mode="dark"] img#smflogo {
+	filter: invert(1) hue-rotate(180deg);
+}
+@media (prefers-color-scheme: dark) {
+	html.terrane:not([data-mode="light"]) img#smflogo {
+		filter: invert(1) hue-rotate(180deg);
+	}
+}
+
+/* Scale bar */
+html.terrane .t_scale {
+	display: grid;
+	justify-items: end;
+	gap: 4px;
+	font: 400 0.68em/1 var(--t-mono);
+	color: var(--t-ink-3);
+}
+html.terrane .t_scale_bar {
+	display: flex;
+	width: 168px;
+	height: 7px;
+	border: 1px solid var(--t-ink-2);
+}
+html.terrane .t_scale_bar span {
+	flex: 1;
+}
+html.terrane .t_scale_bar span:nth-child(odd) {
+	background: var(--t-ink-2);
+}
+html.terrane .t_scale_labels {
+	display: flex;
+	justify-content: space-between;
+	width: 176px;
+}
+html.terrane .t_scale_unit {
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Menu, user strip and linktree                                    */
+/* ------------------------------------------------------------------ */
+
+html.terrane #upper_section {
+	padding: 0;
+	margin: 22px 0 12px;
+}
+html.terrane #inner_section {
+	padding: 0;
+	background: none;
+	border-radius: 0;
+}
+html.terrane #inner_wrap {
+	border-bottom: 1px dashed var(--t-line-2);
+	margin-bottom: 10px;
+	padding-bottom: 6px;
+}
+html.terrane .user {
+	font: 400 0.78em/1.5 var(--t-mono);
+	color: var(--t-ink-3);
+	letter-spacing: 0.02em;
+}
+html.terrane #inner_wrap .news h2 {
+	font: 700 0.8em/1 var(--t-mono);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--t-accent-ink);
+}
+
+html.terrane .dropmenu,
+html.terrane #main_menu {
+	margin: 0;
+}
+html.terrane .dropmenu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 4px;
+	background: var(--t-sheet);
+	border: 1px solid var(--t-line);
+	border-radius: 999px;
+	box-shadow: var(--t-shadow);
+}
+html.terrane .dropmenu > li > a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 14px;
+	border: 0;
+	border-radius: 999px;
+	color: var(--t-ink-2);
+	font-weight: 600;
+	font-size: 0.92em;
+	text-decoration: none;
+	transition: background 0.2s, color 0.2s;
+}
+html.terrane .dropmenu > li > a:hover,
+html.terrane .dropmenu > li:hover > a {
+	background: var(--t-accent-soft);
+	color: var(--t-accent-ink);
+}
+html.terrane .dropmenu > li > a.active {
+	background: var(--t-accent);
+	color: var(--t-on-accent);
+	font-weight: 700;
+}
+html.terrane .dropmenu > li > a.active .main_icons {
+	filter: brightness(0) invert(1);
+}
+html.terrane .dropmenu li ul,
+html.terrane .top_menu,
+html.terrane .popup_window,
+html.terrane .post_options ul,
+html.terrane .quickbuttons li ul {
+	background: var(--t-sheet);
+	background-image: none;
+	border: 1px solid var(--t-line-2);
+	border-radius: var(--t-r);
+	box-shadow: var(--t-lift);
+	color: var(--t-ink);
+}
+html.terrane .dropmenu li li a,
+html.terrane .quickbuttons li ul li a,
+html.terrane .post_options ul a {
+	color: var(--t-ink);
+	border-radius: var(--t-r-sm);
+}
+html.terrane .dropmenu li li:hover,
+html.terrane .dropmenu li li:hover > a,
+html.terrane .dropmenu li li a:focus,
+html.terrane .dropmenu li li a:hover,
+html.terrane .quickbuttons li ul li a:hover,
+html.terrane .quickbuttons ul li a:focus,
+html.terrane .post_options ul a:hover,
+html.terrane .post_options ul a:focus {
+	background: var(--t-accent-soft);
+	background-image: none;
+	color: var(--t-accent-ink);
+}
+
+/* Linktree: the route you took to get here. */
+html.terrane .navigate_section ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 0;
+	margin: 8px 0 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	font: 400 0.85em/1.4 var(--t-text);
+}
+html.terrane .navigate_section ul li {
+	float: none;
+	display: inline-flex;
+	align-items: center;
+	padding: 0;
+	color: var(--t-ink-2);
+	text-shadow: none;
+}
+html.terrane .navigate_section ul li span,
+html.terrane .navigate_section ul li a {
+	margin: 0;
+	padding: 0;
+}
+html.terrane .navigate_section ul li .dividers {
+	width: 34px;
+	height: 10px;
+	margin: 0 6px;
+	padding: 0;
+	font-size: 0;
+	background:
+		radial-gradient(circle, var(--t-accent) 0 2.5px, transparent 3px) right center / 10px 10px no-repeat,
+		repeating-linear-gradient(90deg, var(--t-line-2) 0 4px, transparent 4px 7px) left center / calc(100% - 10px) 1px no-repeat;
+}
+html.terrane .navigate_section ul li.last,
+html.terrane .navigate_section ul li.last a {
+	color: var(--t-ink);
+	font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Shared parts                                                     */
+/* ------------------------------------------------------------------ */
+
+html.terrane .cat_bar,
+html.terrane .title_bar {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	overflow: visible;
+}
+html.terrane h3.catbg,
+html.terrane h3.catbg a,
+html.terrane h3.catbg a:hover,
+html.terrane .catbg,
+html.terrane .titlebg,
+html.terrane .titlebg a,
+html.terrane h3.titlebg,
+html.terrane h4.titlebg {
+	color: var(--t-ink);
+	text-shadow: none;
+}
+html.terrane .catbg,
+html.terrane h3.catbg,
+html.terrane .titlebg,
+html.terrane h3.titlebg,
+html.terrane h4.titlebg {
+	padding: 10px 2px 8px;
+	background: none;
+	border-bottom: 2px solid var(--t-ink);
+	font-family: var(--t-display);
+	font-size: 1.22em;
+	font-weight: 700;
+	line-height: 1.25;
+	min-height: 0;
+}
+html.terrane .title_bar .titlebg {
+	border-bottom-width: 1px;
+	font-size: 1.08em;
+}
+html.terrane .cat_bar .desc {
+	color: var(--t-ink-2);
+	padding: 4px 2px 0;
+}
+html.terrane .sub_bar {
+	background: none;
+	border: 0;
+}
+html.terrane .subbg,
+html.terrane h4.subbg,
+html.terrane .subbg a {
+	color: var(--t-ink);
+	font-family: var(--t-mono);
+	font-size: 0.8em;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	padding: 10px 0 4px;
+}
+
+html.terrane .windowbg,
+html.terrane .roundframe,
+html.terrane .information,
+html.terrane .descbox,
+html.terrane .generic_list_wrapper,
+html.terrane .popup_content,
+html.terrane .up_contain,
+html.terrane .bg.even,
+html.terrane .bg.odd,
+html.terrane .stripes:nth-of-type(odd),
+html.terrane .stripes:nth-of-type(even) {
+	background: var(--t-sheet);
+	background-image: none;
+	color: var(--t-ink);
+	border: 1px solid var(--t-line);
+	border-radius: var(--t-r);
+	box-shadow: none;
+}
+html.terrane .windowbg:nth-of-type(even) {
+	background: var(--t-sheet-2);
+}
+html.terrane .windowbg:target {
+	background: var(--t-accent-soft);
+	border-color: var(--t-accent);
+}
+html.terrane .information {
+	background: var(--t-sheet-2);
+	color: var(--t-ink-2);
+}
+html.terrane .noticebox,
+html.terrane .errorbox,
+html.terrane .infobox {
+	border-radius: var(--t-r);
+	border-width: 1px 1px 1px 5px;
+}
+
+/* Buttons: survey-tag pills. */
+html.terrane .button,
+html.terrane .quickbuttons > li,
+html.terrane .inline_mod_check,
+html.terrane #search_form .button {
+	background: var(--t-sheet);
+	background-image: none;
+	border: 1px solid var(--t-line-2);
+	border-radius: 999px;
+	box-shadow: none;
+	color: var(--t-ink);
+}
+html.terrane .button {
+	padding: 0 14px;
+	height: 32px;
+	line-height: 30px;
+	font-weight: 600;
+	font-size: 0.85em;
+	text-decoration: none;
+	transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s var(--t-ease);
+}
+html.terrane .button:hover,
+html.terrane .button:focus,
+html.terrane #search_form .button:hover,
+html.terrane .quickbuttons li:hover {
+	background: var(--t-accent-soft);
+	background-image: none;
+	border-color: var(--t-accent);
+	color: var(--t-accent-ink);
+}
+html.terrane .button:hover {
+	transform: translateY(-1px);
+}
+html.terrane .button.active,
+html.terrane .buttonlist .button.active,
+html.terrane input[type="submit"].button,
+html.terrane .button_submit {
+	background: var(--t-accent);
+	border-color: var(--t-accent);
+	color: var(--t-on-accent);
+}
+html.terrane .button.active:hover,
+html.terrane input[type="submit"].button:hover {
+	background: var(--t-accent-ink);
+	border-color: var(--t-accent-ink);
+	color: var(--t-on-accent);
+}
+html.terrane .buttonlist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+html.terrane .buttonlist .button {
+	margin: 0;
+}
+html.terrane .quickbuttons {
+	gap: 4px;
+	display: flex;
+	flex-wrap: wrap;
+}
+html.terrane .quickbuttons > li > a {
+	color: var(--t-ink-2);
+	border-radius: 999px;
+	padding: 0 12px;
+}
+html.terrane .quickbuttons > li:hover > a {
+	color: var(--t-accent-ink);
+	background: none;
+}
+
+/* Page index */
+html.terrane .pagesection {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 12px 0;
+}
+html.terrane .pagelinks {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	font-family: var(--t-mono);
+	font-size: 0.85em;
+}
+html.terrane .pagelinks .pages {
+	font-size: 0.85em;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--t-ink-3);
+}
+html.terrane .pagelinks .nav_page,
+html.terrane .pagelinks .current_page {
+	display: inline-grid;
+	place-items: center;
+	min-width: 30px;
+	height: 30px;
+	padding: 0 6px;
+	border-radius: 50%;
+}
+html.terrane .pagelinks .nav_page {
+	color: var(--t-ink-2);
+	text-decoration: none;
+}
+html.terrane .pagelinks .nav_page:hover {
+	background: var(--t-accent-soft);
+	color: var(--t-accent-ink);
+}
+html.terrane .pagelinks .current_page {
+	background: var(--t-ink);
+	color: var(--t-paper);
+	font-weight: 700;
+}
+
+/* Forms */
+html.terrane input,
+html.terrane select,
+html.terrane textarea,
+html.terrane button {
+	color: var(--t-ink);
+}
+html.terrane input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="file"]),
+html.terrane select,
+html.terrane textarea {
+	background: var(--t-sheet);
+	border: 1px solid var(--t-line-2);
+	border-radius: var(--t-r-sm);
+	box-shadow: none;
+}
+html.terrane input:focus,
+html.terrane select:focus,
+html.terrane textarea:focus,
+html.terrane input:hover,
+html.terrane select:hover,
+html.terrane textarea:hover {
+	border-color: var(--t-accent);
+	outline: none;
+	box-shadow: 0 0 0 3px var(--t-accent-soft);
+}
+html.terrane input[type="checkbox"],
+html.terrane input[type="radio"] {
+	accent-color: var(--t-accent);
+}
+
+html.terrane .new_posts,
+html.terrane a.new_posts,
+html.terrane a.new_posts:visited {
+	background: var(--t-accent);
+	color: var(--t-on-accent);
+	border-radius: 999px;
+	font: 700 0.68em/1.6 var(--t-mono);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	padding: 1px 7px;
+	text-decoration: none;
+}
+
+/* Shared readouts: big mono numbers, short ages, map references. */
+html.terrane .t_pop {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 12px;
+	align-items: baseline;
+	border: 0 !important;
+	color: var(--t-ink-3);
+	font-size: 0.82em;
+	text-align: left;
+}
+html.terrane .t_pop strong {
+	font: 700 1.15em/1 var(--t-mono);
+	color: var(--t-ink-2);
+}
+html.terrane .t_pop .t_pop_main strong {
+	font-size: 1.6em;
+	color: var(--t-ink);
+	letter-spacing: -0.03em;
+}
+html.terrane .t_age {
+	display: inline-block;
+	min-width: 34px;
+	margin-right: 4px;
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: var(--t-paper-2);
+	color: var(--t-ink-2);
+	font: 700 0.85em/1.5 var(--t-mono);
+	text-align: center;
+}
+html.terrane .t_ref,
+html.terrane .t_region_ref,
+html.terrane .t_sheet_label {
+	font: 700 0.68em/1 var(--t-mono);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--t-ink-3);
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. The map                                                          */
+/* ------------------------------------------------------------------ */
+
+/* Legend: a map key, in the corner of the sheet. */
+html.terrane .t_legend {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 22px;
+	margin: 4px 0 26px;
+	padding: 12px 18px;
+	background: var(--t-sheet);
+	border: 1px solid var(--t-line);
+	border-radius: var(--t-r);
+	box-shadow: var(--t-shadow);
+	font-size: 0.82em;
+	color: var(--t-ink-2);
+}
+html.terrane .t_legend_title {
+	font: 700 0.85em/1 var(--t-mono);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--t-ink);
+	padding-right: 18px;
+	border-right: 1px solid var(--t-line);
+}
+html.terrane .t_legend_keys {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+	flex: 1 1 auto;
+}
+html.terrane .t_legend_keys li {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+html.terrane .t_legend_totals {
+	font: 700 0.95em/1 var(--t-mono);
+	color: var(--t-ink-3);
+}
+html.terrane .t_key {
+	position: relative;
+	display: inline-block;
+	width: 22px;
+	height: 22px;
+	flex: none;
+}
+html.terrane .t_key_size {
+	background:
+		radial-gradient(circle at 30% 70%, var(--t-ink-2) 0 3px, transparent 3.5px),
+		radial-gradient(circle at 70% 40%, var(--t-ink-2) 0 6px, transparent 6.5px);
+}
+html.terrane .t_key_heat {
+	border-radius: 50%;
+	background: radial-gradient(circle, var(--t-accent) 0 4px, var(--t-accent-glow) 5px, transparent 11px);
+}
+html.terrane .t_key_beacon::before,
+html.terrane .t_key_beacon::after {
+	content: "";
+	position: absolute;
+	inset: 6px;
+	border-radius: 50%;
+	background: var(--t-accent);
+}
+html.terrane .t_key_beacon::after {
+	inset: 1px;
+	background: none;
+	border: 2px solid var(--t-accent);
+	animation: t-beacon 2.4s var(--t-ease) infinite;
+}
+html.terrane .t_key_faded {
+	border-radius: 50%;
+	border: 2px dotted var(--t-ink-3);
+	opacity: 0.7;
+}
+
+html.terrane .t_map {
+	display: grid;
+	gap: 34px;
+}
+html.terrane .boardindex_table .main_container.t_region,
+html.terrane .t_region {
+	margin: 0;
+	/* The layer stack sits in 3D. */
+	perspective: 1600px;
+	perspective-origin: 50% 0;
+}
+
+/* Region heading: an italic map label with its grid letter. */
+html.terrane .t_region_head {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: end;
+	gap: 2px 16px;
+	padding: 0 4px 10px;
+}
+html.terrane .t_region_head h3.catbg {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	padding: 0;
+	border: 0;
+	font-style: italic;
+	font-size: 1.6em;
+	font-weight: 600;
+	font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 96;
+	letter-spacing: 0.01em;
+}
+html.terrane .t_region_head h3.catbg a {
+	text-decoration: none;
+}
+html.terrane .t_region_ref {
+	display: inline-grid;
+	place-items: center;
+	align-self: center;
+	width: 30px;
+	height: 30px;
+	border: 1.5px solid var(--t-ink);
+	border-radius: 50%;
+	font-size: 0.42em;
+	font-style: normal;
+	color: var(--t-ink);
+	letter-spacing: 0;
+}
+html.terrane .t_region_new .t_region_ref {
+	border-color: var(--t-accent);
+	background: var(--t-accent);
+	color: var(--t-on-accent);
+}
+html.terrane .t_region_meta {
+	font: 400 0.75em/1.4 var(--t-mono);
+	color: var(--t-ink-3);
+	letter-spacing: 0.04em;
+	text-align: right;
+}
+html.terrane .t_region_head .desc {
+	grid-column: 1 / -1;
+	padding: 0;
+	font-size: 0.9em;
+}
+html.terrane .t_region_head .toggle_up,
+html.terrane .t_region_head .toggle_down {
+	order: 9;
+	margin-left: auto;
+	align-self: center;
+}
+html.terrane .cat_bar.collapsed {
+	opacity: 0.6;
+}
+
+/* The plane: a tilted sheet with its strata stacked beneath it. */
+html.terrane .t_plane {
+	position: relative;
+	transform-style: preserve-3d;
+}
+html.terrane .t_plane::before,
+html.terrane .t_plane::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 14px;
+	border: 1px solid var(--t-line);
+	background: var(--t-strata);
+	pointer-events: none;
+}
+html.terrane .t_plane::before {
+	transform: translate3d(10px, 14px, -40px);
+	opacity: 0.8;
+}
+html.terrane .t_plane::after {
+	transform: translate3d(20px, 28px, -80px);
+	opacity: 0.45;
+}
+html.terrane .t_plane_inner {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+	grid-auto-flow: row dense;
+	gap: 14px;
+	padding: 18px;
+	background-color: var(--t-sheet);
+	background-image:
+		repeating-radial-gradient(ellipse 42% 58% at 78% 30%, transparent 0 21px, var(--t-contour) 22px, transparent 23px),
+		repeating-radial-gradient(ellipse 34% 44% at 8% 96%, transparent 0 17px, var(--t-contour) 18px, transparent 19px),
+		linear-gradient(var(--t-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--t-grid) 1px, transparent 1px);
+	background-size: auto, auto, 48px 48px, 48px 48px;
+	border: 1px solid var(--t-line-2);
+	border-radius: 14px;
+	box-shadow: var(--t-shadow);
+	transform-origin: 50% 0;
+	transition: transform 0.6s var(--t-ease), box-shadow 0.6s var(--t-ease);
+}
+
+/* Scroll-driven depth: each layer rises from a tilt and lies flat as it reaches you. */
+@supports (animation-timeline: view()) {
+	html.terrane .t_plane_inner {
+		animation: t-layer-rise linear both;
+		animation-timeline: view();
+		animation-range: entry 0% cover 34%;
+	}
+	html.terrane .t_plane::before,
+	html.terrane .t_plane::after {
+		animation: t-strata-settle linear both;
+		animation-timeline: view();
+		animation-range: entry 0% cover 34%;
+	}
+}
+@keyframes t-layer-rise {
+	from {
+		transform: rotateX(var(--t-tilt)) translate3d(0, 36px, -60px);
+		box-shadow: var(--t-lift);
+	}
+	to {
+		transform: none;
+	}
+}
+@keyframes t-strata-settle {
+	from {
+		opacity: 0;
+	}
+}
+/* Lift a whole layer off the map on hover (only where the pointer can hover). */
+@media (hover: hover) {
+	html.terrane .t_plane:hover .t_plane_inner {
+		box-shadow: var(--t-lift);
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. Settlements                                                      */
+/* ------------------------------------------------------------------ */
+
+html.terrane .t_site {
+	--t-size: 14px;
+	--t-name: 1.04em;
+	position: relative;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	grid-template-areas:
+		"marker info"
+		"stats stats"
+		"last last"
+		"kids kids";
+	align-content: start;
+	gap: 6px 12px;
+	margin: 0;
+	padding: 14px 14px 12px;
+	overflow: visible;
+	background: color-mix(in srgb, var(--t-sheet) 88%, transparent);
+	border: 1px solid var(--t-line);
+	border-radius: var(--t-r);
+	transition: transform 0.35s var(--t-ease), box-shadow 0.35s var(--t-ease), border-color 0.35s, filter 0.35s, opacity 0.35s;
+	transform-style: preserve-3d;
+}
+html.terrane .t_site:hover,
+html.terrane .t_site:focus-within {
+	transform: translate3d(0, -6px, 30px);
+	box-shadow: var(--t-lift);
+	border-color: var(--t-accent);
+	z-index: 2;
+}
+/* Size by population: the busiest boards take more ground. */
+html.terrane .t_mag2 {
+	--t-size: 17px;
+}
+html.terrane .t_mag3 {
+	--t-size: 21px;
+	--t-name: 1.12em;
+}
+html.terrane .t_mag4 {
+	--t-size: 26px;
+	--t-name: 1.26em;
+}
+html.terrane .t_mag5 {
+	--t-size: 32px;
+	--t-name: 1.45em;
+	grid-column: span 2;
+}
+html.terrane .t_site .board_icon,
+html.terrane .t_site .info,
+html.terrane .t_site .board_stats,
+html.terrane .t_site .lastpost {
+	display: block;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+	align-self: start;
+}
+html.terrane .t_site .board_icon {
+	grid-area: marker;
+}
+html.terrane .t_site .info {
+	grid-area: info;
+	overflow: visible;
+	min-width: 0;
+}
+html.terrane .t_site .board_stats {
+	grid-area: stats;
+	font-size: 1em;
+}
+html.terrane .t_site .lastpost {
+	grid-area: last;
+	font-size: 0.82em;
+	color: var(--t-ink-2);
+	border-top: 1px dashed var(--t-line);
+	padding-top: 8px;
+}
+html.terrane .t_site .lastpost:empty {
+	display: none;
+}
+html.terrane .t_site .lastpost p {
+	overflow-wrap: anywhere;
+}
+html.terrane .t_mag5 .board_description {
+	font-size: 1.02em;
+}
+
+/* The marker: a settlement dot with its rings. */
+html.terrane .t_marker {
+	position: relative;
+	width: calc(var(--t-size) + 18px) !important;
+	height: calc(var(--t-size) + 18px);
+	display: grid !important;
+	place-items: center;
+}
+html.terrane .t_marker > a {
+	position: relative;
+	z-index: 1;
+	width: var(--t-size);
+	height: var(--t-size);
+	background: var(--t-sheet);
+	border: 2.5px solid var(--t-ink-2);
+	border-radius: 50%;
+	transition: transform 0.3s var(--t-ease), background 0.3s;
+}
+html.terrane .t_marker > a.board_on,
+html.terrane .t_marker > a.board_on2 {
+	background: var(--t-accent);
+	border-color: var(--t-accent-ink);
+}
+html.terrane .t_marker > a.board_redirect {
+	border-radius: 3px;
+	border-style: dashed;
+	transform: rotate(45deg);
+}
+html.terrane .t_site:hover .t_marker > a {
+	transform: scale(1.15);
+}
+html.terrane .t_rings,
+html.terrane .t_rings span {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	pointer-events: none;
+}
+html.terrane .t_rings span {
+	inset: 50%;
+	width: var(--t-size);
+	height: var(--t-size);
+	margin: calc(var(--t-size) / -2) 0 0 calc(var(--t-size) / -2);
+	border: 1px solid var(--t-accent);
+	opacity: 0;
+}
+
+/* Heat: live boards ripple, warm ones glow, cool ones hold one ring, cold ones fade like old ink. */
+html.terrane .t_heat_live .t_rings span {
+	animation: t-ripple 3s var(--t-ease) infinite;
+}
+html.terrane .t_heat_live .t_rings span:nth-child(2) {
+	animation-delay: 1s;
+}
+html.terrane .t_heat_live .t_rings span:nth-child(3) {
+	animation-delay: 2s;
+}
+html.terrane .t_heat_live .t_marker > a {
+	box-shadow: 0 0 0 4px var(--t-accent-soft), 0 0 22px 4px var(--t-accent-glow);
+}
+html.terrane .t_heat_warm .t_rings span:nth-child(1) {
+	opacity: 0.55;
+	transform: scale(1.6);
+}
+html.terrane .t_heat_warm .t_rings span:nth-child(2) {
+	opacity: 0.25;
+	transform: scale(2.2);
+}
+html.terrane .t_heat_warm .t_marker > a {
+	box-shadow: 0 0 14px 1px var(--t-accent-glow);
+}
+html.terrane .t_heat_cool .t_rings span:nth-child(1) {
+	opacity: 0.3;
+	transform: scale(1.6);
+	border-style: dashed;
+	border-color: var(--t-ink-3);
+}
+html.terrane .t_site.t_heat_cold {
+	filter: var(--t-cold-filter);
+	opacity: 0.74;
+	border-style: dashed;
+}
+html.terrane .t_site.t_heat_cold:hover,
+html.terrane .t_site.t_heat_cold:focus-within {
+	filter: none;
+	opacity: 1;
+}
+@keyframes t-ripple {
+	from {
+		opacity: 0.8;
+		transform: scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: scale(2.8);
+	}
+}
+
+/* Beacon: unread posts. */
+html.terrane .t_beacon .t_marker::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 2;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--t-accent);
+	box-shadow: 0 0 0 2px var(--t-sheet);
+	animation: t-beacon-dot 2.4s var(--t-ease) infinite;
+}
+@keyframes t-beacon {
+	0% {
+		transform: scale(0.4);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1.4);
+		opacity: 0;
+	}
+}
+@keyframes t-beacon-dot {
+	0%, 100% {
+		box-shadow: 0 0 0 2px var(--t-sheet), 0 0 0 2px var(--t-accent-glow);
+	}
+	50% {
+		box-shadow: 0 0 0 2px var(--t-sheet), 0 0 0 9px transparent;
+	}
+}
+html.terrane .t_beacon {
+	border-color: color-mix(in srgb, var(--t-accent) 55%, var(--t-line));
+}
+
+/* Names, references and descriptions. */
+html.terrane .t_site .t_ref {
+	display: block;
+	margin-bottom: 3px;
+}
+html.terrane .t_site .info .subject,
+html.terrane .info a.subject {
+	color: var(--t-ink);
+	font-family: var(--t-display);
+	font-size: var(--t-name);
+	font-weight: 700;
+	font-variation-settings: "SOFT" 50, "opsz" 48;
+	line-height: 1.2;
+	text-decoration: none;
+}
+html.terrane .t_site .info .subject:hover {
+	color: var(--t-accent-ink);
+}
+html.terrane .board_description {
+	margin-top: 3px;
+	color: var(--t-ink-2);
+	font-size: 0.86em;
+	line-height: 1.45;
+}
+html.terrane .moderators {
+	margin-top: 4px;
+	color: var(--t-ink-3);
+	font-size: 0.78em;
+}
+html.terrane .moderation_link,
+html.terrane a.moderation_link,
+html.terrane a.moderation_link:visited {
+	background: #b3352b;
+	color: #fff;
+}
+
+/* Child boards: outposts as small pills. */
+html.terrane .t_site .children {
+	grid-area: kids;
+	width: auto;
+	padding: 6px 0 0;
+	border-top: 0;
+}
+html.terrane .children p {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 5px;
+}
+html.terrane .children p > strong {
+	margin-right: 4px;
+	font: 700 0.75em/1 var(--t-mono);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--t-ink-3);
+}
+html.terrane .children p > span > a:not(.new_posts):not(.moderation_link) {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 2px 9px 2px 7px;
+	border: 1px solid var(--t-line);
+	border-radius: 999px;
+	color: var(--t-ink-2);
+	font-size: 0.92em;
+	text-decoration: none;
+}
+html.terrane .children p > span > a:not(.new_posts):not(.moderation_link)::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	border: 1.5px solid var(--t-ink-3);
+}
+html.terrane .children p > span > a.board_new_posts::before {
+	background: var(--t-accent);
+	border-color: var(--t-accent);
+}
+html.terrane .children p > span > a:hover {
+	border-color: var(--t-accent);
+	color: var(--t-accent-ink);
+}
+html.terrane .children a.new_posts {
+	display: none;
+}
+
+html.terrane .mark_read {
+	margin-top: 22px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 10. The survey report (info centre)                                 */
+/* ------------------------------------------------------------------ */
+
+html.terrane #info_center.t_survey {
+	margin-top: 38px;
+	padding: 0;
+	background: var(--t-sheet);
+	border: 1px solid var(--t-line-2);
+	border-radius: 4px;
+	outline: 1px solid var(--t-line);
+	outline-offset: 5px;
+	box-shadow: var(--t-shadow);
+}
+html.terrane #info_center .title_bar {
+	padding: 0 22px;
+	border-bottom: 1px solid var(--t-line);
+}
+html.terrane #info_center .title_bar h3.titlebg {
+	border: 0;
+	font-style: italic;
+	font-size: 1.3em;
+}
+html.terrane #upshrink_stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 0 34px;
+	padding: 6px 22px 22px;
+}
+html.terrane #upshrink_stats[style*="none"] {
+	display: none;
+}
+html.terrane #info_center .sub_bar {
+	grid-column: 1 / -1;
+	border-bottom: 1px dashed var(--t-line);
+	margin-top: 12px;
+}
+html.terrane #info_center .sub_bar .main_icons {
+	display: none;
+}
+html.terrane #info_center .inline,
+html.terrane #info_center p {
+	grid-column: 1 / -1;
+	padding: 8px 0 0;
+	color: var(--t-ink-2);
+	font-size: 0.9em;
+}
+html.terrane #ic_recentposts {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.88em;
+}
+html.terrane #ic_recentposts tr.windowbg {
+	background: none;
+	border: 0;
+}
+html.terrane #ic_recentposts th {
+	text-align: left;
+	font: 700 0.75em/1 var(--t-mono);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--t-ink-3);
+	padding: 8px 6px;
+}
+html.terrane #ic_recentposts td {
+	padding: 7px 6px;
+	border-top: 1px solid var(--t-line);
+}
+html.terrane #recent_posts_content {
+	grid-column: 1 / -1;
+}
+
+/* ------------------------------------------------------------------ */
+/* 11. Route sheet (message index)                                     */
+/* ------------------------------------------------------------------ */
+
+html.terrane #display_head {
+	margin: 6px 0 18px;
+	padding: 20px 24px;
+	background: var(--t-sheet);
+	border: 1px solid var(--t-line-2);
+	border-radius: 4px;
+	outline: 1px solid var(--t-line);
+	outline-offset: 5px;
+	box-shadow: var(--t-shadow);
+	color: var(--t-ink-2);
+	view-transition-name: t-sheet-head;
+}
+html.terrane #display_head p {
+	color: var(--t-ink-2);
+}
+html.terrane #display_head .t_sheet_label {
+	display: block;
+	margin: 0 0 6px;
+}
+html.terrane .display_title {
+	font-family: var(--t-display);
+	font-size: clamp(1.6em, 3vw, 2.3em);
+	font-weight: 700;
+	font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 120;
+	color: var(--t-ink);
+	line-height: 1.1;
+}
+
+html.terrane #messageindex {
+	position: relative;
+}
+html.terrane #topic_header {
+	display: flex;
+	align-items: center;
+	padding: 6px 14px;
+	background: none;
+	border: 0;
+	border-bottom: 2px solid var(--t-ink);
+	border-radius: 0;
+	font: 700 0.72em/1.4 var(--t-mono);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--t-ink-3);
+}
+html.terrane #topic_header a {
+	color: var(--t-ink-2);
+}
+html.terrane #topic_container {
+	display: grid;
+	gap: 8px;
+	padding-top: 10px;
+}
+html.terrane #topic_container .windowbg.t_route {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 12px 14px 16px;
+	background: var(--t-sheet);
+	border: 1px solid var(--t-line);
+	border-radius: var(--t-r);
+	transition: transform 0.3s var(--t-ease), box-shadow 0.3s var(--t-ease), border-color 0.3s, filter 0.3s, opacity 0.3s;
+}
+html.terrane #topic_container .windowbg.t_route:hover {
+	transform: translateX(4px);
+	border-color: var(--t-accent);
+	box-shadow: var(--t-lift);
+}
+
+/* The route mark: a start point holding the message icon. */
+html.terrane .t_route_mark {
+	position: static !important;
+	width: 46px !important;
+	padding: 0 !important;
+	display: grid !important;
+	place-items: center;
+}
+html.terrane .t_route_mark > img {
+	width: 34px;
+	height: 34px;
+	padding: 7px;
+	object-fit: contain;
+	background: var(--t-sheet-2);
+	border: 2px solid var(--t-ink-2);
+	border-radius: 50%;
+}
+html.terrane .t_route_mark .profile_sm {
+	position: absolute;
+	margin: 26px 0 0 26px;
+}
+/* The route line runs along the foot of the row, as long as its replies. */
+html.terrane .t_route_line {
+	position: absolute;
+	left: 36px;
+	bottom: 6px;
+	height: 6px;
+	width: calc((100% - 60px) * 0.12);
+	max-width: calc(100% - 60px);
+	pointer-events: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: repeating-linear-gradient(90deg, var(--t-line-2) 0 7px, transparent 7px 11px) left center / 100% 2px no-repeat;
+	transform-origin: left center;
+	transition: transform 0.6s var(--t-ease);
+}
+html.terrane .t_len1 .t_route_line {
+	width: calc((100% - 60px) * 0.12);
+}
+html.terrane .t_len2 .t_route_line {
+	width: calc((100% - 60px) * 0.3);
+}
+html.terrane .t_len3 .t_route_line {
+	width: calc((100% - 60px) * 0.52);
+}
+html.terrane .t_len4 .t_route_line {
+	width: calc((100% - 60px) * 0.76);
+}
+html.terrane .t_len5 .t_route_line {
+	width: calc(100% - 60px);
+}
+html.terrane .t_wp {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--t-sheet);
+	border: 1.5px solid var(--t-ink-3);
+}
+html.terrane .t_wp:last-child {
+	width: 8px;
+	height: 8px;
+	border-color: var(--t-ink-2);
+	background: var(--t-ink-2);
+}
+html.terrane .t_len1 .t_wp:nth-child(2),
+html.terrane .t_len1 .t_wp:nth-child(3),
+html.terrane .t_len2 .t_wp:nth-child(3) {
+	display: none;
+}
+/* Routes draw themselves in as they scroll into view. */
+@supports (animation-timeline: view()) {
+	html.terrane .t_route_line {
+		animation: t-route-draw linear both;
+		animation-timeline: view();
+		animation-range: entry 10% cover 30%;
+	}
+}
+@keyframes t-route-draw {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+/* Heat on routes */
+html.terrane .t_route.t_heat_live .t_route_line,
+html.terrane .t_route.t_heat_warm .t_route_line {
+	background-image: linear-gradient(90deg, var(--t-accent), var(--t-accent));
+}
+html.terrane .t_route.t_heat_live .t_route_line {
+	filter: drop-shadow(0 0 4px var(--t-accent-glow));
+}
+html.terrane .t_route.t_heat_live .t_wp,
+html.terrane .t_route.t_heat_warm .t_wp {
+	border-color: var(--t-accent);
+}
+html.terrane .t_route.t_heat_live .t_wp:last-child,
+html.terrane .t_route.t_heat_warm .t_wp:last-child {
+	background: var(--t-accent);
+	border-color: var(--t-accent);
+}
+html.terrane .t_route.t_heat_live .t_route_mark > img,
+html.terrane .t_route.t_heat_warm .t_route_mark > img {
+	border-color: var(--t-accent);
+}
+html.terrane .t_route.t_heat_live .t_route_mark > img {
+	box-shadow: 0 0 0 4px var(--t-accent-soft), 0 0 18px var(--t-accent-glow);
+}
+html.terrane #topic_container .t_route.t_heat_cold {
+	filter: var(--t-cold-filter);
+	opacity: 0.78;
+}
+html.terrane #topic_container .t_route.t_heat_cold:hover {
+	filter: none;
+	opacity: 1;
+}
+/* Unread: a beacon on the start point. */
+html.terrane .t_route.t_beacon .t_route_mark::after {
+	content: "";
+	position: absolute;
+	left: 44px;
+	top: 10px;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--t-accent);
+	animation: t-beacon-dot 2.4s var(--t-ease) infinite;
+}
+html.terrane .t_route.t_beacon {
+	border-left: 4px solid var(--t-accent);
+}
+/* Landmarks (pinned), closed roads (locked) and survey points (polls). */
+html.terrane #topic_container .t_route.t_landmark {
+	background:
+		linear-gradient(135deg, var(--t-accent-soft), transparent 40%),
+		var(--t-sheet);
+	border-color: color-mix(in srgb, var(--t-accent) 45%, var(--t-line));
+}
+html.terrane .t_landmark .t_route_mark > img {
+	border-radius: 4px 50% 50% 50%;
+	border-color: var(--t-accent);
+}
+html.terrane .t_closed .t_route_line {
+	background: repeating-linear-gradient(90deg, var(--t-ink-3) 0 3px, transparent 3px 9px) left center / 100% 2px no-repeat !important;
+	filter: none !important;
+}
+html.terrane .t_closed .t_route_mark > img {
+	border-style: dashed;
+}
+html.terrane .t_poll .t_route_mark > img {
+	border-radius: 4px;
+	transform: rotate(45deg);
+}
+html.terrane .t_poll .t_route_mark > img,
+html.terrane .t_poll .t_route_mark > img:hover {
+	padding: 8px;
+}
+
+html.terrane #topic_container .info {
+	padding: 0;
+	min-width: 0;
+}
+html.terrane .message_index_title {
+	font-family: var(--t-display);
+	font-size: 1.12em;
+	font-weight: 650;
+	font-variation-settings: "SOFT" 40, "opsz" 36;
+	line-height: 1.3;
+}
+html.terrane .message_index_title a {
+	color: var(--t-ink);
+	text-decoration: none;
+}
+html.terrane .message_index_title a:hover {
+	color: var(--t-accent-ink);
+}
+html.terrane #topic_container .info p.floatleft {
+	color: var(--t-ink-3);
+	font-size: 0.82em;
+}
+html.terrane .topic_pages {
+	font-family: var(--t-mono);
+	font-size: 0.78em;
+}
+html.terrane #topic_container .icons .main_icons {
+	opacity: 0.7;
+}
+html.terrane #topic_container .board_stats {
+	width: 150px;
+	flex: none;
+}
+html.terrane #topic_container .lastpost {
+	width: 260px;
+	flex: none;
+	color: var(--t-ink-2);
+	font-size: 0.82em;
+	line-height: 1.5;
+}
+html.terrane #topic_container .moderation {
+	flex: none;
+}
+html.terrane #topic_icons.t_key_panel .information {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 30px;
+	font-size: 0.85em;
+	background: var(--t-sheet);
+}
+
+/* Child boards in a board: outposts on their own small plane. */
+html.terrane #messageindex + .t_region,
+html.terrane .t_region.t_map {
+	margin-bottom: 26px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 12. The trail (topics)                                              */
+/* ------------------------------------------------------------------ */
+
+html.terrane .t_trailhead .t_trail_stats {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px dashed var(--t-line);
+}
+html.terrane .t_trailhead .nextlinks {
+	font: 400 0.8em/1.4 var(--t-mono);
+}
+
+html.terrane #forumposts.t_trail {
+	position: relative;
+	padding-left: 62px;
+}
+/* The trail line itself. */
+html.terrane #forumposts.t_trail::before {
+	content: "";
+	position: absolute;
+	left: 23px;
+	top: 18px;
+	bottom: 18px;
+	width: 2px;
+	background: repeating-linear-gradient(var(--t-line-2) 0 8px, transparent 8px 13px);
+}
+/* The walked part of the trail fills in as you read. */
+@supports (animation-timeline: view()) {
+	html.terrane #forumposts.t_trail::after {
+		content: "";
+		position: absolute;
+		left: 23px;
+		top: 18px;
+		bottom: 18px;
+		width: 2px;
+		background: linear-gradient(var(--t-accent), var(--t-accent-glow));
+		transform-origin: top;
+		animation: t-trail-walk linear both;
+		animation-timeline: view();
+		animation-range: cover 0% cover 100%;
+	}
+}
+@keyframes t-trail-walk {
+	from {
+		transform: scaleY(0);
+	}
+	to {
+		transform: scaleY(1);
+	}
+}
+
+html.terrane .t_waypoint.windowbg {
+	position: relative;
+	margin: 0 0 18px;
+	padding: 0;
+	background: var(--t-sheet);
+	border: 1px solid var(--t-line);
+	border-radius: var(--t-r);
+	box-shadow: var(--t-shadow);
+	overflow: visible;
+	transition: border-color 0.3s, box-shadow 0.3s;
+	scroll-margin-top: 80px;
+}
+html.terrane .t_waypoint.windowbg:nth-of-type(even) {
+	background: var(--t-sheet);
+}
+html.terrane .t_waypoint:target,
+html.terrane .t_waypoint.t_wp_focus {
+	border-color: var(--t-accent);
+	box-shadow: 0 0 0 3px var(--t-accent-soft), var(--t-lift);
+}
+/* The waypoint marker on the trail line. */
+html.terrane .t_wp_marker {
+	position: absolute;
+	left: -56px;
+	top: 16px;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--t-sheet);
+	border: 2px solid var(--t-ink-2);
+	color: var(--t-ink);
+	font: 700 0.75em/1 var(--t-mono);
+	transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s var(--t-ease);
+}
+html.terrane .t_waypoint:hover .t_wp_marker,
+html.terrane .t_waypoint.t_wp_focus .t_wp_marker,
+html.terrane .t_waypoint:target .t_wp_marker {
+	background: var(--t-accent);
+	border-color: var(--t-accent);
+	color: var(--t-on-accent);
+	transform: scale(1.1);
+}
+/* A connector from the marker to the post. */
+html.terrane .t_wp_marker::after {
+	content: "";
+	position: absolute;
+	left: 100%;
+	top: 50%;
+	width: 18px;
+	height: 0;
+	border-top: 2px dotted var(--t-line-2);
+}
+html.terrane .t_is_trailhead .t_wp_marker {
+	width: 44px;
+	height: 44px;
+	left: -60px;
+	top: 12px;
+	border-radius: 6px 50% 50% 50%;
+	background: var(--t-accent);
+	border-color: var(--t-accent-ink);
+	color: var(--t-on-accent);
+	font-size: 0.72em;
+	letter-spacing: 0.04em;
+}
+html.terrane .t_is_trailhead.windowbg {
+	border-color: color-mix(in srgb, var(--t-accent) 50%, var(--t-line));
+}
+
+html.terrane .t_waypoint .post_wrapper {
+	display: grid;
+	grid-template-columns: 176px minmax(0, 1fr);
+	grid-template-areas:
+		"poster area"
+		"poster mod"
+		"poster sig";
+	align-items: start;
+}
+html.terrane .t_waypoint .post_wrapper::after {
+	display: none;
+}
+/* The poster: a waypoint tag down the left of the post. */
+html.terrane .t_waypoint .poster {
+	grid-area: poster;
+	float: none;
+	width: auto;
+	align-self: stretch;
+	padding: 18px 16px;
+	background: var(--t-sheet-2);
+	border-right: 1px dashed var(--t-line);
+	border-radius: var(--t-r) 0 0 var(--t-r);
+	font-size: 0.85em;
+	color: var(--t-ink-2);
+}
+html.terrane .poster h4,
+html.terrane .poster h4 a {
+	font-family: var(--t-display);
+	font-size: 1.22em;
+	font-weight: 700;
+	color: var(--t-ink);
+	text-decoration: none;
+}
+html.terrane .poster h4 a:hover {
+	color: var(--t-accent-ink);
+}
+html.terrane .poster .user_info {
+	display: flex;
+	flex-direction: column;
+}
+html.terrane .poster li.avatar {
+	order: -1;
+	margin: 0 0 10px;
+}
+html.terrane .poster img.avatar {
+	width: 78px;
+	height: 78px;
+	object-fit: cover;
+	border-radius: 50%;
+	box-shadow: 0 0 0 3px var(--t-sheet-2), 0 0 0 4px var(--t-line-2);
+}
+html.terrane .t_waypoint:hover .poster img.avatar {
+	box-shadow: 0 0 0 3px var(--t-sheet-2), 0 0 0 5px var(--t-accent);
+}
+html.terrane .poster li.membergroup {
+	display: inline-block;
+	align-self: flex-start;
+	margin-top: 6px;
+	padding: 1px 8px;
+	border: 1px solid var(--t-line-2);
+	border-radius: 999px;
+	font: 700 0.82em/1.6 var(--t-mono);
+	letter-spacing: 0.04em;
+	color: var(--t-ink);
+}
+html.terrane .poster li.postcount,
+html.terrane .poster li.poster_ip,
+html.terrane .poster li.postgroup {
+	font-family: var(--t-mono);
+	font-size: 0.88em;
+	color: var(--t-ink-3);
+}
+html.terrane .poster li.blurb {
+	font-style: italic;
+}
+html.terrane .on {
+	background: #4caf50;
+	border-color: var(--t-sheet-2);
+	box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.25);
+}
+html.terrane .off {
+	background: var(--t-ink-3);
+	border-color: var(--t-sheet-2);
+}
+
+html.terrane .t_waypoint .postarea {
+	grid-area: area;
+	margin: 0;
+	padding: 14px 22px 10px;
+	min-width: 0;
+}
+html.terrane .t_waypoint .moderatorbar {
+	grid-area: mod;
+	margin: 0;
+	padding: 0 22px 14px;
+}
+html.terrane .t_waypoint .signature {
+	grid-area: sig;
+}
+html.terrane .keyinfo {
+	padding-bottom: 10px;
+	border-bottom: 1px dashed var(--t-line);
+}
+html.terrane .keyinfo .subject_title a {
+	color: var(--t-ink);
+	font-weight: 700;
+	text-decoration: none;
+}
+html.terrane .keyinfo .postinfo,
+html.terrane .keyinfo .postinfo a,
+html.terrane .keyinfo .postinfo a strong {
+	color: var(--t-ink-3);
+	font-family: var(--t-mono);
+	font-size: 0.86em;
+	font-weight: 400;
+}
+html.terrane .keyinfo .postinfo .modified {
+	color: var(--t-ink-3);
+}
+html.terrane .page_number {
+	font: 700 0.8em/1 var(--t-mono);
+	color: var(--t-ink-3);
+}
+html.terrane .post .inner {
+	padding: 16px 0 8px;
+	border: 0;
+	max-width: 74ch;
+	font-size: 1.02em;
+	line-height: 1.7;
+	color: var(--t-ink);
+}
+html.terrane .under_message {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding-top: 6px;
+	border-top: 1px dashed var(--t-line);
+}
+html.terrane .signature {
+	margin: 0 22px 16px;
+	padding-top: 10px;
+	border-top: 1px dotted var(--t-line);
+	color: var(--t-ink-3);
+	font-size: 0.88em;
+}
+html.terrane .attachments {
+	border-top: 1px dashed var(--t-line);
+}
+
+/* Post contents */
+html.terrane blockquote,
+html.terrane .bbc_standard_quote,
+html.terrane .bbc_alternate_quote {
+	position: relative;
+	margin: 12px 0;
+	padding: 12px 16px 12px 20px;
+	background: var(--t-sheet-2);
+	border: 1px solid var(--t-line);
+	border-left: 3px solid var(--t-ink-3);
+	border-radius: 0 var(--t-r-sm) var(--t-r-sm) 0;
+	box-shadow: none;
+	color: var(--t-ink-2);
+	font-size: 0.96em;
+}
+html.terrane blockquote cite {
+	display: block;
+	margin-bottom: 6px;
+	border: 0;
+	font: 700 0.75em/1.4 var(--t-mono);
+	letter-spacing: 0.06em;
+	color: var(--t-ink-3);
+}
+html.terrane blockquote cite::before {
+	display: none;
+}
+html.terrane .bbc_code,
+html.terrane code.bbc_code {
+	background: var(--t-paper-2);
+	border: 1px solid var(--t-line);
+	border-radius: var(--t-r-sm);
+	color: var(--t-ink);
+	font-family: var(--t-mono);
+	font-size: 0.88em;
+}
+html.terrane .codeheader,
+html.terrane .quoteheader {
+	color: var(--t-ink-3);
+	font-family: var(--t-mono);
+	font-size: 0.75em;
+}
+html.terrane .bbc_link {
+	border-bottom: 0;
+}
+
+/* Poll */
+html.terrane #poll .windowbg {
+	border-radius: 0 0 var(--t-r) var(--t-r);
+}
+html.terrane .statsbar .bar,
+html.terrane .generic_bar .bar {
+	background: var(--t-accent);
+}
+html.terrane .generic_bar {
+	background: var(--t-paper-2);
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+/* Quick reply */
+html.terrane #quickreply {
+	margin-top: 26px;
+}
+html.terrane #quickreply .roundframe {
+	box-shadow: var(--t-shadow);
+}
+
+/* ------------------------------------------------------------------ */
+/* 13. Trail map (minimap) and tethered quotes                         */
+/* ------------------------------------------------------------------ */
+
+/* The trail map is built by terrane.js; it only shows on wide screens. */
+html.terrane .t_minimap {
+	display: none;
+}
+@media (min-width: 1500px) {
+	html.terrane .t_minimap.t_ready {
+		position: fixed;
+		right: max(14px, calc((100vw - 1320px) / 2 - 120px));
+		top: 50%;
+		z-index: 15;
+		display: grid;
+		justify-items: center;
+		gap: 8px;
+		width: 74px;
+		padding: 12px 0;
+		transform: translateY(-50%);
+		background: color-mix(in srgb, var(--t-sheet) 88%, transparent);
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
+		border: 1px solid var(--t-line);
+		border-radius: 999px;
+		box-shadow: var(--t-shadow);
+	}
+}
+html.terrane .t_minimap_title {
+	font: 700 0.58em/1.1 var(--t-mono);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--t-ink-3);
+	text-align: center;
+	padding: 0 6px;
+}
+html.terrane .t_minimap_list {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 5px;
+	max-height: 60vh;
+	overflow: auto;
+	scrollbar-width: none;
+}
+html.terrane .t_minimap_list::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 6px;
+	bottom: 6px;
+	border-left: 1px dashed var(--t-line-2);
+}
+html.terrane .t_minimap_list a {
+	position: relative;
+	display: block;
+	width: 12px;
+	border-radius: 999px;
+	background: var(--t-sheet);
+	border: 2px solid var(--t-ink-3);
+	text-decoration: none;
+	transition: background 0.25s, border-color 0.25s, transform 0.25s var(--t-ease);
+}
+html.terrane .t_minimap_list .t_mm_s {
+	height: 12px;
+}
+html.terrane .t_minimap_list .t_mm_m {
+	height: 20px;
+}
+html.terrane .t_minimap_list .t_mm_l {
+	height: 30px;
+}
+html.terrane .t_minimap_list .t_mm_th {
+	border-radius: 3px 999px 999px 999px;
+	border-color: var(--t-accent);
+}
+html.terrane .t_minimap_list a:hover,
+html.terrane .t_minimap_list a.t_mm_here {
+	background: var(--t-accent);
+	border-color: var(--t-accent);
+	transform: scale(1.25);
+}
+html.terrane .t_minimap_list a .t_mm_tip {
+	position: absolute;
+	right: calc(100% + 12px);
+	top: 50%;
+	transform: translateY(-50%);
+	white-space: nowrap;
+	padding: 3px 8px;
+	border-radius: 4px;
+	background: var(--t-ink);
+	color: var(--t-paper);
+	font: 400 0.72rem/1.4 var(--t-mono);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s;
+}
+html.terrane .t_minimap_list a:hover .t_mm_tip,
+html.terrane .t_minimap_list a:focus-visible .t_mm_tip {
+	opacity: 1;
+}
+
+/* Tethered quotes: a quote from a waypoint on this page is tied back to it. */
+html.terrane blockquote.t_tethered {
+	border-left-color: var(--t-accent);
+	border-left-style: dashed;
+}
+html.terrane blockquote.t_tethered::before {
+	content: "";
+	position: absolute;
+	left: -3px;
+	top: -14px;
+	height: 14px;
+	border-left: 3px dashed var(--t-accent);
+}
+html.terrane .t_tether_tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0 0 6px 8px;
+	padding: 1px 8px;
+	border: 1px solid var(--t-accent);
+	border-radius: 999px;
+	color: var(--t-accent-ink) !important;
+	font: 700 0.7rem/1.6 var(--t-mono);
+	text-decoration: none !important;
+	cursor: pointer;
+}
+html.terrane .t_tether_tag::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--t-accent);
+}
+html.terrane .t_tether_tag:hover {
+	background: var(--t-accent);
+	color: var(--t-on-accent) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 14. Map margin (footer)                                             */
+/* ------------------------------------------------------------------ */
+
+html.terrane #footer.t_margin {
+	margin-top: 60px;
+	padding: 26px 0 30px;
+	background: var(--t-paper-2);
+	border-top: 1px solid var(--t-line-2);
+	box-shadow: inset 0 6px 0 -5px var(--t-line);
+}
+html.terrane #footer .inner_wrap {
+	display: grid;
+	gap: 14px;
+}
+html.terrane .t_margin_scale .t_scale_bar {
+	width: 100%;
+	height: 6px;
+	border-color: var(--t-line-2);
+}
+html.terrane .t_margin_scale .t_scale_bar span:nth-child(odd) {
+	background: var(--t-line-2);
+}
+html.terrane #footer ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px 22px;
+}
+html.terrane #footer li,
+html.terrane #footer p,
+html.terrane #footer a {
+	color: var(--t-ink-2);
+	font-size: 0.82em;
+}
+html.terrane #footer a:hover {
+	color: var(--t-accent-ink);
+}
+html.terrane #footer li.floatright {
+	order: 3;
+	float: none;
+}
+html.terrane #footer li.t_credit {
+	font-family: var(--t-mono);
+	font-size: 0.74em;
+	letter-spacing: 0.06em;
+}
+html.terrane #footer li.t_credit a {
+	font-size: 1em;
+}
+
+/* ------------------------------------------------------------------ */
+/* 15. Reading progress line and page transitions                      */
+/* ------------------------------------------------------------------ */
+
+html.terrane #t_progress {
+	display: none;
+}
+@supports (animation-timeline: scroll()) {
+	html.terrane #t_progress {
+		display: block;
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 30;
+		height: 3px;
+		background: linear-gradient(90deg, var(--t-accent-ink), var(--t-accent));
+		transform-origin: left;
+		animation: t-progress linear both;
+		animation-timeline: scroll(root);
+	}
+}
+@keyframes t-progress {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+
+/* Cross-page transitions where the browser supports them. */
+@view-transition {
+	navigation: auto;
+}
+::view-transition-old(root) {
+	animation: 0.22s var(--t-ease) both t-vt-out;
+}
+::view-transition-new(root) {
+	animation: 0.32s var(--t-ease) both t-vt-in;
+}
+@keyframes t-vt-out {
+	to {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
+@keyframes t-vt-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* 16. The rest of SMF                                                 */
+/* ------------------------------------------------------------------ */
+
+/* Generic tables (member list, admin, stats, who's online). */
+html.terrane .table_grid {
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--t-line);
+	border-radius: var(--t-r);
+	overflow: hidden;
+}
+html.terrane .table_grid th,
+html.terrane .title_bar th,
+html.terrane .windowbg th {
+	background: var(--t-paper-2);
+	color: var(--t-ink-2);
+	font: 700 0.75em/1.4 var(--t-mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+html.terrane .table_grid tr.windowbg,
+html.terrane .table_grid tr.windowbg td {
+	border-radius: 0;
+	border: 0;
+	border-top: 1px solid var(--t-line);
+}
+html.terrane .table_grid tr.windowbg:hover {
+	background: var(--t-accent-soft);
+}
+
+/* Side menus (profile, PMs, admin, moderation). */
+html.terrane .generic_menu,
+html.terrane #adm_submenus,
+html.terrane .admin_menu {
+	background: none;
+}
+html.terrane .generic_menu .dropmenu {
+	border-radius: var(--t-r);
+}
+html.terrane #admin_menu .dropmenu,
+html.terrane .generic_menu .dropmenu {
+	box-shadow: none;
+}
+html.terrane .buttonrow .button {
+	border-radius: 0;
+}
+html.terrane .buttonrow .button:first-child {
+	border-radius: 999px 0 0 999px;
+}
+html.terrane .buttonrow .button:last-child {
+	border-radius: 0 999px 999px 0;
+}
+
+/* Profile summary */
+html.terrane #profileview .roundframe,
+html.terrane #basicinfo {
+	border-radius: var(--t-r);
+}
+html.terrane #basicinfo h4 {
+	font-family: var(--t-display);
+	font-size: 1.4em;
+	color: var(--t-ink);
+}
+html.terrane #basicinfo img.avatar {
+	border-radius: 50%;
+	box-shadow: 0 0 0 4px var(--t-sheet), 0 0 0 5px var(--t-accent);
+}
+html.terrane #detailedinfo dt {
+	color: var(--t-ink-3);
+}
+
+/* Popups and overlays */
+html.terrane .popup_container {
+	background: rgba(10, 16, 18, 0.55);
+	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(3px);
+}
+html.terrane .popup_heading {
+	color: var(--t-ink);
+	font-family: var(--t-display);
+	font-weight: 700;
+}
+
+/* Post screen and editor */
+html.terrane #post_header dt,
+html.terrane #post_header dd {
+	color: var(--t-ink-2);
+}
+html.terrane .sceditor-container,
+html.terrane .sceditor-container iframe,
+html.terrane .sceditor-container textarea {
+	background: var(--t-sheet) !important;
+	color: var(--t-ink) !important;
+}
+html.terrane .sceditor-container {
+	border-color: var(--t-line-2) !important;
+	border-radius: var(--t-r) !important;
+}
+html.terrane .sceditor-toolbar {
+	background: var(--t-paper-2) !important;
+	border-color: var(--t-line) !important;
+}
+html.terrane div.sceditor-group {
+	background: var(--t-sheet) !important;
+	border-color: var(--t-line) !important;
+}
+
+/* Calendar */
+html.terrane .calendar_table td,
+html.terrane .calendar_table th {
+	border-color: var(--t-line);
+}
+html.terrane .calendar_today {
+	background: var(--t-accent-soft) !important;
+}
+
+/* Login and register panels */
+html.terrane .login,
+html.terrane #registration .windowbg {
+	border-radius: var(--t-r);
+}
+html.terrane .roundframe.login {
+	box-shadow: var(--t-shadow);
+}
+
+/* Night survey: a few of SMF's fixed light colours. */
+html.terrane[data-mode="dark"] .main_icons::before,
+html.terrane[data-mode="dark"] .board_icon a:not(.board_on):not(.board_on2):not(.board_off):not(.board_redirect) {
+	filter: invert(0.85) hue-rotate(180deg);
+}
+html.terrane[data-mode="dark"] .descbox,
+html.terrane[data-mode="dark"] .stripes,
+html.terrane[data-mode="dark"] .alternative,
+html.terrane[data-mode="dark"] .alternative2 {
+	background: var(--t-sheet-2);
+	color: var(--t-ink);
+}
+@media (prefers-color-scheme: dark) {
+	html.terrane:not([data-mode="light"]) .main_icons::before {
+		filter: invert(0.85) hue-rotate(180deg);
+	}
+	html.terrane:not([data-mode="light"]) .descbox,
+	html.terrane:not([data-mode="light"]) .stripes,
+	html.terrane:not([data-mode="light"]) .alternative,
+	html.terrane:not([data-mode="light"]) .alternative2 {
+		background: var(--t-sheet-2);
+		color: var(--t-ink);
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* 17. Reduced motion                                                  */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+	html.terrane {
+		scroll-behavior: auto;
+	}
+	html.terrane *,
+	html.terrane *::before,
+	html.terrane *::after {
+		animation: none !important;
+		transition-duration: 0.01ms !important;
+	}
+	html.terrane .t_plane_inner,
+	html.terrane .t_site:hover,
+	html.terrane .t_site:focus-within,
+	html.terrane #topic_container .windowbg.t_route:hover {
+		transform: none !important;
+	}
+	html.terrane #forumposts.t_trail::after,
+	html.terrane #t_progress {
+		display: none;
+	}
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}
+html.terrane hr.post_separator {
+	display: none;
+}
+
+/* Fixes found in the previews */
+html.terrane .pagelinks .current_page::before,
+html.terrane .pagelinks .current_page::after {
+	content: none;
+}
+html.terrane .children p > span::after,
+html.terrane .children p > span:not(:last-child)::after {
+	content: none;
+}
+html.terrane #ic_recentposts {
+	margin: 4px 0 0;
+}
+html.terrane .mark_read {
+	clear: both;
+	display: flow-root;
+	position: relative;
+	z-index: 2;
+}
+html.terrane blockquote .t_tether_tag {
+	display: flex;
+	width: fit-content;
+	margin: 0 0 8px;
+}
+html.terrane .under_message .quickbuttons {
+	margin-left: auto;
+}
+html.terrane strong,
+html.terrane .strong {
+	color: inherit;
+}
+html.terrane .inner,
+html.terrane .signature,
+html.terrane .attachments,
+html.terrane .under_message,
+html.terrane .custom_fields_above_signature,
+html.terrane .custom_fields_below_signature {
+	box-shadow: none;
+}
+html.terrane .post .inner {
+	border-top: 0;
+	min-height: 0;
+}
+html.terrane .signature {
+	width: auto;
+}
+html.terrane .custom_fields_above_signature,
+html.terrane .custom_fields_below_signature {
+	border-top-color: var(--t-line);
+}

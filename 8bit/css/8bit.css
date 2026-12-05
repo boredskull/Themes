@@ -1,0 +1,1752 @@
+/*
+ * 8bit 1.1.0 — a pixel-art observatory for SMF 2.1.
+ * By BoredSkull (https://boredskull.net). ISC licence, see LICENSE.txt.
+ * Silkscreen: SIL Open Font License 1.1 (fonts/OFL.txt). Open Sans: Apache 2.0 (fonts/OpenSans-license.txt).
+ *
+ * Contents
+ *  1. Fonts and palette tokens (day, night, auto)
+ *  2. Page, top bar and day/night switch
+ *  3. The sky (header) with twinkling stars
+ *  4. Wrapper, status line, main menu, breadcrumbs
+ *  5. Shared pieces: bars, frames, buttons, forms, popups, page links, notices
+ *  6. Board index: sectors and cartridges
+ *  7. Info centre
+ *  8. Board register (message index) and health bars
+ *  9. Transmissions (topics): posts, quotes, the code terminal
+ * 10. XP bar, footer
+ * 11. Small screens
+ * 12. Motion preferences
+ */
+
+/* ------------------------------------------------------------------ 1. Fonts and tokens */
+@font-face {
+	font-family: "Open Sans";
+	src: url(../fonts/OpenSans-Regular.woff) format("woff");
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Open Sans";
+	src: url(../fonts/OpenSans-Bold.woff) format("woff");
+	font-weight: 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: Silkscreen;
+	src: url(../fonts/Silkscreen-Regular.woff) format("woff");
+	font-weight: 400;
+	font-display: swap;
+}
+
+/* Observatory palette, day values first (browsers without light-dark() keep these).
+   Palette files (css/index_*.css) override these on html.eightbit. */
+:root {
+	--bit-page: #d8d7ca;
+	--bit-dots: #acaea3;
+	--bit-shell: #efecdf;
+	--bit-paper: #fffdf4;
+	--bit-bar: #f6f3e8;
+	--bit-soft: #e9e9db;
+	--bit-soft-2: #e1e6d9;
+	--bit-author: #e7e5d8;
+	--bit-text: #20263a;
+	--bit-muted: #555b68;
+	--bit-outline: #20263a;
+	--bit-shadow: #9a9e90;
+	--bit-shadow-deep: #73786d;
+	--bit-line: #c7c5b8;
+	--bit-link: #404382;
+	--bit-link-hover: #ba4c14;
+	--bit-a1: #b7e2ce;
+	--bit-a2: #ffc795;
+	--bit-a3: #cec3ed;
+	--bit-on-accent: #17201c;
+	--bit-hot: #ba4c14;
+	--bit-head: #20263a;
+	--bit-head-2: #3b304a;
+	--bit-head-text: #f8f5e8;
+	--bit-head-link: #ffe0ad;
+	--bit-sky: #151b36;
+	--bit-term: #11162a;
+	--bit-term-text: #a6f0c6;
+	--bit-ok: #2c8a5f;
+	--bit-warn: #b87a0c;
+	--bit-bad: #c23b3b;
+
+	--bit-pixel: Silkscreen, ui-monospace, monospace;
+	--bit-body: "Open Sans", system-ui, sans-serif;
+	--bit-mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+}
+@supports (color: light-dark(#000, #fff)) {
+	:root {
+		--bit-page: light-dark(#d8d7ca, #0c0f1e);
+		--bit-dots: light-dark(#acaea3, #222a46);
+		--bit-shell: light-dark(#efecdf, #151a2e);
+		--bit-paper: light-dark(#fffdf4, #1c2238);
+		--bit-bar: light-dark(#f6f3e8, #111527);
+		--bit-soft: light-dark(#e9e9db, #272e4b);
+		--bit-soft-2: light-dark(#e1e6d9, #232a44);
+		--bit-author: light-dark(#e7e5d8, #20263f);
+		--bit-text: light-dark(#20263a, #ebe6d2);
+		--bit-muted: light-dark(#555b68, #a3a7bb);
+		--bit-outline: light-dark(#20263a, #05070f);
+		--bit-shadow: light-dark(#9a9e90, #05070f);
+		--bit-shadow-deep: light-dark(#73786d, #000);
+		--bit-line: light-dark(#c7c5b8, #3a4262);
+		--bit-link: light-dark(#404382, #a9b9ff);
+		--bit-link-hover: light-dark(#ba4c14, #ffc795);
+		--bit-a1: light-dark(#b7e2ce, #6fd3a8);
+		--bit-a2: light-dark(#ffc795, #ffb27a);
+		--bit-a3: light-dark(#cec3ed, #b6a6f2);
+		--bit-hot: light-dark(#ba4c14, #ffb27a);
+		--bit-head: light-dark(#20263a, #0f1326);
+		--bit-head-2: light-dark(#3b304a, #2a2140);
+		--bit-term: light-dark(#11162a, #080b16);
+		--bit-ok: light-dark(#2c8a5f, #6fd3a8);
+		--bit-warn: light-dark(#b87a0c, #f2c14e);
+		--bit-bad: light-dark(#c23b3b, #ff8080);
+	}
+}
+html.eightbit {
+	color-scheme: light dark;
+}
+html.eightbit[data-bit-mode="light"] {
+	color-scheme: light;
+}
+html.eightbit[data-bit-mode="dark"] {
+	color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ 2. Page and top bar */
+html.eightbit {
+	background: var(--bit-page);
+	scroll-padding-top: 2rem;
+	scrollbar-color: var(--bit-outline) var(--bit-soft);
+}
+.eightbit body {
+	background-color: var(--bit-page);
+	background-image: radial-gradient(var(--bit-dots) 0.8px, transparent 0.9px);
+	background-size: 5px 5px;
+	color: var(--bit-text);
+	font: 400 15px/1.52 var(--bit-body);
+}
+.eightbit ::selection {
+	background: var(--bit-a1);
+	color: var(--bit-on-accent);
+	text-shadow: none;
+}
+.eightbit a,
+.eightbit a:visited {
+	color: var(--bit-link);
+}
+.eightbit a:hover {
+	color: var(--bit-link-hover);
+}
+.eightbit a:focus-visible,
+.eightbit :is(button, input, select, textarea, summary):focus-visible {
+	outline: 3px solid var(--bit-hot);
+	outline-offset: 2px;
+}
+/* SMF colours bold text and headings grey; here they follow the reading colour. */
+.eightbit :is(strong, .strong, b, h1, h2, h3, h4, h5, h6) {
+	color: inherit;
+}
+.eightbit .smalltext,
+.eightbit .smalltext a:not(:hover) {
+	color: var(--bit-muted);
+}
+
+.eightbit #top_section .inner_wrap,
+.eightbit #wrapper,
+.eightbit #header,
+.eightbit #footer .inner_wrap {
+	width: min(94%, 82rem);
+	max-width: none;
+	margin-inline: auto;
+}
+.eightbit #top_section {
+	background: var(--bit-bar);
+	border: 0;
+	border-bottom: 3px solid var(--bit-outline);
+	box-shadow: none;
+}
+.eightbit #top_section .inner_wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	padding: 4px 0;
+}
+.eightbit #top_section .inner_wrap::after {
+	display: none;
+}
+.eightbit #top_info {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+	margin-right: auto;
+	padding: 0;
+}
+.eightbit #top_info > li {
+	margin: 0;
+}
+.eightbit #top_info > li > a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 9px;
+	border: 2px solid transparent;
+	border-radius: 0;
+	color: var(--bit-text);
+	text-shadow: none;
+	box-shadow: none;
+}
+.eightbit #top_info > li > a:is(.open, .active),
+.eightbit #top_info > li:hover > a,
+.eightbit #top_info > li > a:focus {
+	background: var(--bit-a1);
+	border-color: var(--bit-outline);
+	color: var(--bit-on-accent);
+	box-shadow: 2px 2px var(--bit-outline);
+}
+.eightbit #profile_menu_top > img.avatar {
+	margin: 0;
+	float: none;
+	width: 20px;
+	height: 20px;
+	image-rendering: auto;
+	outline: 2px solid var(--bit-outline);
+}
+.eightbit #profile_menu_top::after {
+	content: "";
+	width: 0;
+	height: 0;
+	border: 4px solid transparent;
+	border-top: 5px solid currentColor;
+	border-bottom: 0;
+	margin-left: 2px;
+}
+.eightbit #top_info .amt,
+.eightbit .amt {
+	padding: 0 5px;
+	border-radius: 0;
+	background: var(--bit-a2);
+	color: var(--bit-on-accent);
+	font: 400 0.72rem/1.5 var(--bit-pixel);
+	box-shadow: 1px 1px var(--bit-outline);
+}
+.eightbit #top_info li .active .amt,
+.eightbit #top_info > li:hover .amt {
+	background: var(--bit-paper);
+	color: var(--bit-text);
+}
+.eightbit #top_info .welcome {
+	padding: 0 8px;
+	line-height: 2em;
+}
+.eightbit #search_form,
+.eightbit #languages_form {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	float: none;
+	margin: 0;
+	padding: 3px 0;
+}
+.eightbit #search_form input[type="search"] {
+	width: 12rem;
+}
+.eightbit #search_form .button {
+	min-height: 30px;
+}
+
+/* Day / night switch: a pixel sun, moon or half of each. */
+.bit-mode {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 32px;
+	padding: 0 10px;
+	border: 2px solid var(--bit-outline);
+	border-radius: 0;
+	background: var(--bit-paper);
+	color: var(--bit-text);
+	box-shadow: 2px 2px var(--bit-outline);
+	font: 400 0.78rem/1 var(--bit-pixel);
+	cursor: pointer;
+}
+.bit-mode:hover {
+	background: var(--bit-a2);
+	color: var(--bit-on-accent);
+}
+.bit-mode:active {
+	transform: translate(2px, 2px);
+	box-shadow: none;
+}
+.bit-mode-icon {
+	position: relative;
+	width: 12px;
+	height: 12px;
+	background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+	box-shadow: inset 0 0 0 2px currentColor;
+}
+.bit-mode[data-current="light"] .bit-mode-icon {
+	width: 6px;
+	height: 6px;
+	margin: 3px;
+	background: currentColor;
+	box-shadow: 0 -5px 0 -1px currentColor, 0 5px 0 -1px currentColor, -5px 0 0 -1px currentColor, 5px 0 0 -1px currentColor;
+}
+.bit-mode[data-current="dark"] .bit-mode-icon {
+	background: none;
+	box-shadow: inset 4px 0 0 currentColor, inset 0 2px 0 currentColor, inset 0 -2px 0 currentColor;
+	clip-path: polygon(0 0, 70% 0, 70% 17%, 34% 17%, 34% 83%, 70% 83%, 70% 100%, 0 100%);
+}
+
+/* ------------------------------------------------------------------ 3. The sky */
+.eightbit #header.bit-sky {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	min-height: clamp(135px, 15vw, 205px);
+	margin-top: 18px;
+	padding: clamp(16px, 3vw, 42px);
+	box-sizing: border-box;
+	background: var(--bit-sky) url(../art/observatory.png) center 68% / cover no-repeat;
+	image-rendering: pixelated;
+	border: 3px solid var(--bit-outline);
+	border-bottom: 0;
+}
+.eightbit #header.bit-sky::after {
+	display: none;
+}
+.bit-sky::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(90deg, #171c38e8, #171c3890 36%, transparent 65%);
+}
+.bit-station {
+	position: relative;
+	z-index: 1;
+	max-width: 64%;
+	min-width: 0;
+}
+.eightbit h1.forumtitle {
+	padding: 0;
+	font: 400 clamp(24px, 3.8vw, 55px)/1.07 var(--bit-pixel);
+	overflow-wrap: anywhere;
+}
+.eightbit h1.forumtitle a {
+	color: #fff4d9;
+	text-shadow: 3px 3px #23243a;
+}
+.eightbit h1.forumtitle img {
+	display: block;
+	max-width: 100%;
+	max-height: 100px;
+	object-fit: contain;
+	image-rendering: auto;
+}
+.eightbit #siteslogan {
+	padding: 8px 0 0;
+	color: #ffe0b8;
+	font-size: 1rem;
+	text-shadow: 1px 1px #171c38;
+}
+
+/* Stars that twinkle in steps, and a comet that crosses now and then. */
+.bit-stars {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+}
+.bit-stars span {
+	position: absolute;
+	width: 3px;
+	height: 3px;
+	background: #fff4d9;
+	box-shadow: 0 0 0 1px rgba(255, 244, 217, 0.25);
+	animation: bit-twinkle 3.2s steps(1, end) infinite;
+}
+.bit-stars span:nth-child(1) { top: 14%; left: 38%; animation-delay: -0.4s; }
+.bit-stars span:nth-child(2) { top: 26%; left: 52%; animation-delay: -1.9s; animation-duration: 4.1s; }
+.bit-stars span:nth-child(3) { top: 9%; left: 72%; animation-delay: -2.6s; }
+.bit-stars span:nth-child(4) { top: 34%; left: 84%; animation-delay: -1.1s; animation-duration: 2.7s; }
+.bit-stars span:nth-child(5) { top: 18%; left: 93%; animation-delay: -3s; animation-duration: 5s; }
+.bit-stars span:nth-child(6) { top: 40%; left: 61%; animation-delay: -0.8s; animation-duration: 3.6s; }
+.bit-stars span:nth-child(7) { top: 7%; left: 22%; animation-delay: -2.2s; animation-duration: 4.4s; }
+.bit-stars .bit-comet {
+	top: 8%;
+	left: 100%;
+	width: 4px;
+	height: 4px;
+	box-shadow: 4px -2px 0 -1px rgba(255, 244, 217, 0.8), 8px -4px 0 -1px rgba(255, 244, 217, 0.55), 12px -6px 0 -1px rgba(255, 244, 217, 0.3);
+	animation: bit-comet 16s steps(48, end) infinite;
+	animation-delay: 4s;
+}
+@keyframes bit-twinkle {
+	0%, 100% { opacity: 1; }
+	45% { opacity: 0.25; }
+	55% { opacity: 1; }
+}
+@keyframes bit-comet {
+	0% { transform: translate(0, 0); opacity: 1; }
+	14% { transform: translate(-46vw, 23vh); opacity: 1; }
+	15%, 100% { transform: translate(-46vw, 23vh); opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ 4. Wrapper, status line, menu */
+.eightbit #wrapper {
+	background: var(--bit-shell);
+	border: 3px solid var(--bit-outline);
+	border-radius: 0;
+	box-shadow: 5px 5px 0 var(--bit-shadow-deep);
+	box-sizing: border-box;
+}
+.eightbit #upper_section,
+.eightbit #inner_section {
+	background: var(--bit-paper);
+	border-radius: 0;
+}
+.eightbit #upper_section {
+	border-bottom: 2px solid var(--bit-outline);
+	padding: 0;
+}
+.eightbit #inner_section {
+	padding: 10px clamp(12px, 2.5vw, 36px);
+}
+.eightbit #inner_wrap {
+	border-bottom: 1px dashed var(--bit-line);
+	padding-bottom: 7px;
+	margin-bottom: 6px;
+}
+.eightbit .user {
+	color: var(--bit-muted);
+}
+.eightbit #inner_wrap .news h2 {
+	font: 400 0.8rem/1.4 var(--bit-pixel);
+	color: var(--bit-text);
+}
+.eightbit #content_section {
+	padding: clamp(12px, 2.5vw, 36px);
+	background: transparent;
+}
+.eightbit #main_content_section {
+	min-width: 0;
+	padding: 0;
+}
+
+/* Main menu */
+.eightbit .menu_nav > li {
+	margin: 0 2px 2px 0;
+}
+.eightbit .menu_nav > li > a {
+	padding: 0.48em 0.72em;
+	border: 2px solid transparent;
+	border-radius: 0;
+	color: var(--bit-text);
+	font: 400 0.91rem/1.5 var(--bit-pixel);
+	text-shadow: none;
+}
+.eightbit .menu_nav > li > a.active,
+.eightbit .menu_nav > li:hover > a,
+.eightbit .menu_nav > li > a:focus {
+	background: var(--bit-head);
+	border-color: var(--bit-head);
+	color: var(--bit-head-text);
+	box-shadow: inset 0 -3px var(--bit-a1);
+	font-weight: 400;
+	text-shadow: none;
+}
+.eightbit .menu_nav > li > a .main_icons::before {
+	image-rendering: pixelated;
+}
+.eightbit .menu_nav > li > a.active .amt,
+.eightbit .menu_nav > li:hover > a .amt {
+	background: var(--bit-a1);
+	color: var(--bit-on-accent);
+}
+/* Dropdown panels everywhere: square, outlined, with a hard shadow. */
+.eightbit .dropmenu li ul,
+.eightbit .top_menu,
+.eightbit .quickbuttons li ul,
+.eightbit .post_options ul,
+.eightbit .notify_dropdown,
+.eightbit .atwho-view {
+	background: var(--bit-paper);
+	background-image: none;
+	color: var(--bit-text);
+	border: 2px solid var(--bit-outline);
+	border-radius: 0;
+	box-shadow: 4px 4px 0 var(--bit-shadow);
+}
+.eightbit .dropmenu li li,
+.eightbit .dropmenu li li:hover {
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+.eightbit .dropmenu li:hover li a,
+.eightbit .dropmenu li li a {
+	color: var(--bit-text);
+	border: 0;
+	padding: 0 10px;
+}
+.eightbit .dropmenu li li:hover > a,
+.eightbit .dropmenu li li a:focus,
+.eightbit .dropmenu li li a:hover,
+.eightbit .quickbuttons li ul li a:hover,
+.eightbit .quickbuttons ul li a:focus,
+.eightbit .post_options ul a:hover,
+.eightbit .notify_dropdown a:hover {
+	background: var(--bit-a1);
+	background-image: none;
+	color: var(--bit-on-accent);
+	border: 0;
+}
+/* Menus outside the main bar (admin, profile, moderation). */
+.eightbit .dropmenu:not(.menu_nav) > li > a {
+	border-radius: 0;
+	text-shadow: none;
+	color: var(--bit-text);
+}
+.eightbit .dropmenu:not(.menu_nav) > li:hover > a,
+.eightbit .dropmenu:not(.menu_nav) > li > a:focus,
+.eightbit .dropmenu:not(.menu_nav) a.active,
+.eightbit .dropmenu:not(.menu_nav) li a.active:hover,
+.eightbit .dropmenu:not(.menu_nav) li:hover a.active {
+	background: var(--bit-head);
+	border-color: var(--bit-head);
+	color: var(--bit-head-text);
+	text-shadow: none;
+	box-shadow: inset 0 -3px var(--bit-a1);
+}
+
+/* Breadcrumbs */
+.eightbit .navigate_section ul {
+	padding-inline: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+}
+.eightbit .navigate_section ul li {
+	color: var(--bit-text);
+	text-shadow: none;
+}
+.eightbit .navigate_section ul li .dividers {
+	color: var(--bit-muted);
+}
+.eightbit .navigate_section ul li.last a {
+	color: var(--bit-text);
+	font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ 5. Shared pieces */
+.eightbit .cat_bar,
+.eightbit .title_bar,
+.eightbit .sub_bar {
+	border-radius: 0;
+	box-shadow: none;
+	text-shadow: none;
+}
+.eightbit div.cat_bar {
+	height: auto;
+	min-height: 35px;
+	background: var(--bit-head);
+	border: 1px solid var(--bit-head);
+}
+.eightbit .catbg,
+.eightbit .catbg a,
+.eightbit h3.catbg a:hover {
+	color: var(--bit-head-text);
+	text-shadow: none;
+}
+.eightbit .cat_bar .desc,
+.eightbit .cat_bar .desc a {
+	color: var(--bit-head-text);
+	opacity: 0.85;
+}
+.eightbit :is(h3.catbg, h3.titlebg, h4.titlebg, .titlebg) {
+	height: auto;
+	padding-block: 6px;
+	font: 400 1.04rem/1.45 var(--bit-pixel);
+	overflow-wrap: anywhere;
+}
+.eightbit .title_bar,
+.eightbit .sub_bar {
+	background: var(--bit-soft-2);
+	border: 0;
+	border-bottom: 2px solid var(--bit-outline);
+}
+.eightbit .titlebg,
+.eightbit .titlebg a,
+.eightbit .subbg,
+.eightbit .subbg a {
+	color: var(--bit-text);
+	text-shadow: none;
+}
+.eightbit .windowbg,
+.eightbit .roundframe,
+.eightbit .information,
+.eightbit .generic_list_wrapper,
+.eightbit .descbox,
+.eightbit .approvebg,
+.eightbit .approvebg2 {
+	background: var(--bit-paper);
+	background-image: none;
+	color: var(--bit-text);
+	border: 2px solid var(--bit-outline);
+	border-radius: 0;
+	box-shadow: 3px 3px var(--bit-shadow);
+}
+.eightbit .windowbg:nth-of-type(even),
+.eightbit .windowbg:nth-of-type(odd),
+.eightbit .bg.even,
+.eightbit .bg.odd {
+	background: var(--bit-paper);
+}
+.eightbit .descbox,
+.eightbit .stripes:nth-of-type(odd),
+.eightbit .alternative {
+	background: var(--bit-soft);
+}
+.eightbit .stripes:nth-of-type(even),
+.eightbit .alternative2 {
+	background: var(--bit-paper);
+}
+.eightbit .approvebg,
+.eightbit .approvebg2,
+.eightbit .windowbg.approvetopic,
+.eightbit .windowbg.approvepost {
+	background: color-mix(in srgb, var(--bit-a2) 30%, var(--bit-paper));
+}
+.eightbit .windowbg:target {
+	background: color-mix(in srgb, var(--bit-a1) 22%, var(--bit-paper));
+	outline: 3px dashed var(--bit-hot);
+	outline-offset: 3px;
+}
+.eightbit .title_bar + .windowbg,
+.eightbit .title_bar + .roundframe {
+	margin-top: 0;
+	border-top: 0;
+}
+
+/* Buttons press down like keys. */
+.eightbit .button,
+.eightbit .quickbuttons > li > a,
+.eightbit .inline_mod_check {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	min-height: 28px;
+	padding: 0 10px;
+	background: var(--bit-paper);
+	background-image: none;
+	color: var(--bit-text);
+	border: 2px solid var(--bit-outline);
+	border-radius: 0;
+	box-shadow: 2px 2px var(--bit-outline);
+	text-shadow: none;
+	font: 400 0.72rem/1 var(--bit-pixel);
+	text-transform: uppercase;
+}
+.eightbit .button:hover,
+.eightbit .button:focus,
+.eightbit .quickbuttons > li:hover > a,
+.eightbit .quickbuttons > li > a:focus,
+.eightbit #search_form .button:hover {
+	background: var(--bit-a1);
+	background-image: none;
+	color: var(--bit-on-accent);
+	border-color: var(--bit-outline);
+	box-shadow: 2px 2px var(--bit-outline);
+}
+.eightbit .button:active,
+.eightbit .quickbuttons > li > a:active {
+	transform: translate(2px, 2px);
+	box-shadow: none;
+}
+.eightbit .button.active,
+.eightbit .button_strip_new_topic,
+.eightbit .button_strip_reply {
+	background: var(--bit-a2);
+	color: var(--bit-on-accent);
+	border-color: var(--bit-outline);
+}
+.eightbit .button.active:hover,
+.eightbit .button.active:focus {
+	background: var(--bit-a1);
+	color: var(--bit-on-accent);
+	box-shadow: 2px 2px var(--bit-outline);
+}
+.eightbit .button.disabled,
+.eightbit .button[disabled] {
+	opacity: 0.55;
+	box-shadow: none;
+}
+.eightbit .buttonlist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.eightbit .buttonlist .button {
+	margin: 0;
+}
+.eightbit .quickbuttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+.eightbit .quickbuttons > li {
+	float: none;
+	background: none;
+}
+.eightbit .quickbuttons > li:hover {
+	background: none;
+}
+.eightbit .quickbuttons > li > a,
+.eightbit .quickbuttons > li:first-child > a,
+.eightbit .quickbuttons > li:last-child > a,
+.eightbit .quickbuttons > li:only-child > a {
+	height: auto;
+	margin: 0;
+	border-radius: 0;
+}
+
+/* Forms */
+.eightbit :is(input, button, select, textarea) {
+	color: var(--bit-text);
+	font-family: var(--bit-body);
+}
+.eightbit input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="file"]):not([type="color"]):not([type="range"]),
+.eightbit select,
+.eightbit textarea {
+	min-height: 30px;
+	padding: 3px 8px;
+	background: var(--bit-paper);
+	border: 2px solid var(--bit-outline);
+	border-radius: 0;
+	box-shadow: inset 2px 2px 0 var(--bit-soft);
+}
+.eightbit input:not([type="checkbox"]):not([type="radio"]):focus,
+.eightbit select:focus,
+.eightbit textarea:focus,
+.eightbit textarea:hover {
+	border-color: var(--bit-outline);
+	box-shadow: inset 2px 2px 0 var(--bit-soft), 0 0 0 3px var(--bit-a1);
+	outline: 0;
+}
+.eightbit :is(input[type="checkbox"], input[type="radio"]) {
+	accent-color: var(--bit-outline);
+}
+.eightbit input[type="submit"]:not(.button),
+.eightbit input[type="button"]:not(.button),
+.eightbit button:not(.button):not(.bit-mode):not(.sceditor-button) {
+	border-radius: 0;
+}
+.eightbit fieldset {
+	border: 2px dashed var(--bit-line);
+	border-radius: 0;
+}
+
+/* Tables */
+.eightbit table.table_grid {
+	border: 2px solid var(--bit-outline);
+	border-collapse: collapse;
+	background: var(--bit-paper);
+}
+.eightbit .table_grid thead th,
+.eightbit tr.title_bar th {
+	background: var(--bit-soft-2);
+	color: var(--bit-text);
+	font: 400 0.78rem/1.4 var(--bit-pixel);
+	border-bottom: 2px solid var(--bit-outline);
+}
+.eightbit table.table_grid td {
+	border-top: 1px dashed var(--bit-line);
+}
+.eightbit tr.windowbg,
+.eightbit tr.windowbg:nth-of-type(even),
+.eightbit tr.windowbg:nth-of-type(odd) {
+	background: transparent;
+	box-shadow: none;
+}
+.eightbit tr.windowbg:hover {
+	background: var(--bit-soft);
+}
+
+/* Popups */
+.eightbit .popup_container {
+	background: color-mix(in srgb, var(--bit-outline) 55%, transparent);
+}
+.eightbit #main_menu .popup_container,
+.eightbit #genericmenu > .popup_container,
+.eightbit #adm_submenus > .popup_container {
+	background: none;
+}
+.eightbit .popup_window {
+	background: var(--bit-paper);
+	background-image: none;
+	border: 3px solid var(--bit-outline);
+	border-radius: 0;
+	box-shadow: 6px 6px 0 var(--bit-shadow-deep);
+}
+.eightbit .popup_heading {
+	color: var(--bit-text);
+	font: 400 1rem/1.4 var(--bit-pixel);
+}
+.eightbit .popup_content {
+	color: var(--bit-text);
+	border: 2px solid var(--bit-line);
+	border-radius: 0;
+	box-shadow: none;
+}
+
+/* Page links */
+.eightbit .pagesection {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	overflow: visible;
+}
+.eightbit .pagesection .pagelinks {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	float: none;
+	order: -1;
+}
+.eightbit .pagesection .buttonlist {
+	float: none;
+	margin-left: auto;
+}
+.eightbit .pages {
+	font: 400 0.76rem/1 var(--bit-pixel);
+	color: var(--bit-muted);
+}
+.eightbit .nav_page,
+.eightbit .current_page,
+.eightbit .expand_pages {
+	display: inline-grid;
+	place-items: center;
+	min-width: 26px;
+	height: 26px;
+	padding: 0 5px;
+	border: 2px solid transparent;
+	font: 400 0.82rem/1 var(--bit-pixel);
+}
+.eightbit a.nav_page:hover {
+	border-color: var(--bit-outline);
+	background: var(--bit-a1);
+	color: var(--bit-on-accent);
+}
+.eightbit .current_page {
+	background: var(--bit-text);
+	color: var(--bit-paper);
+}
+.eightbit .current_page::before,
+.eightbit .current_page::after {
+	content: "";
+}
+.eightbit .topic_pages .nav_page,
+.eightbit .topic_pages .current_page {
+	min-width: 20px;
+	height: 20px;
+	font-size: 0.7rem;
+}
+
+/* "New" tags and moderation marks */
+.eightbit .new_posts,
+.eightbit a.new_posts,
+.eightbit a.new_posts:visited {
+	top: 0;
+	padding: 0 4px;
+	border-radius: 0;
+	background: var(--bit-a1);
+	color: var(--bit-on-accent);
+	font: 400 0.68rem/1.55 var(--bit-pixel);
+	text-transform: uppercase;
+	text-shadow: none;
+	opacity: 1;
+	box-shadow: 1px 1px var(--bit-outline);
+}
+.eightbit a.moderation_link,
+.eightbit a.moderation_link:visited {
+	background: var(--bit-bad);
+	color: #fff;
+	border-radius: 0;
+}
+
+/* Notices */
+.eightbit :is(.errorbox, .noticebox, .infobox) {
+	border: 2px solid var(--bit-outline);
+	border-left-width: 8px;
+	border-radius: 0;
+	color: var(--bit-text);
+	background-color: color-mix(in srgb, var(--bit-c, var(--bit-a1)) 22%, var(--bit-paper));
+	border-left-color: var(--bit-c, var(--bit-a1));
+}
+.eightbit .errorbox {
+	--bit-c: var(--bit-bad);
+}
+.eightbit .noticebox {
+	--bit-c: var(--bit-warn);
+}
+.eightbit .infobox {
+	--bit-c: var(--bit-ok);
+}
+
+/* Bars and meters SMF uses elsewhere */
+.eightbit .progress_bar,
+.eightbit .generic_bar {
+	border: 2px solid var(--bit-outline);
+	border-radius: 0;
+	background: var(--bit-soft);
+}
+.eightbit .progress_bar .bar,
+.eightbit .generic_bar .bar {
+	background: var(--bit-a1);
+	box-shadow: none;
+}
+
+/* Online dots become square pixels. */
+.eightbit .on,
+.eightbit .off {
+	width: 10px;
+	height: 10px;
+	border: 2px solid var(--bit-outline);
+	border-radius: 0;
+}
+.eightbit .on {
+	background: var(--bit-ok);
+}
+.eightbit .off {
+	background: var(--bit-soft);
+}
+
+/* ------------------------------------------------------------------ 6. Board index */
+.bit-sector {
+	--tab: var(--bit-a1);
+	margin-bottom: 28px;
+}
+.bit-sector:nth-child(3n + 2) {
+	--tab: var(--bit-a2);
+}
+.bit-sector:nth-child(3n) {
+	--tab: var(--bit-a3);
+}
+.eightbit .bit-sector > .cat_bar {
+	position: relative;
+	min-height: 0;
+	margin: 0 0 10px;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	color: var(--bit-text);
+}
+.eightbit .bit-sector > .cat_bar .catbg {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	color: var(--bit-text);
+}
+.eightbit .bit-sector > .cat_bar .catbg::before {
+	content: "";
+	flex: none;
+	width: 12px;
+	height: 12px;
+	background: var(--tab);
+	box-shadow: inset 0 0 0 2px var(--bit-outline), 3px 3px var(--bit-outline);
+}
+.eightbit .bit-sector > .cat_bar .catbg::after {
+	content: "";
+	flex: 1;
+	height: 6px;
+	background: repeating-linear-gradient(90deg, var(--bit-text) 0 2px, transparent 2px 5px);
+	opacity: 0.42;
+}
+.eightbit .bit-sector > .cat_bar .catbg a {
+	color: var(--bit-text);
+}
+.eightbit .bit-sector .catbg [id$="_upshrink"] {
+	order: 2;
+	float: none;
+	cursor: pointer;
+}
+/* The category description sits under its title instead of over it. */
+.eightbit .bit-sector > .cat_bar .desc {
+	margin: 4px 0 0 26px;
+	color: var(--bit-muted);
+	opacity: 1;
+	font-size: 0.86rem;
+	line-height: 1.45;
+}
+.eightbit .bit-sector > [id$="_boards"],
+.eightbit .bit-sector[id$="_childboards"] {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+	gap: 12px;
+}
+.eightbit .bit-sector[id$="_childboards"] > .cat_bar {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+/* The cartridge */
+.eightbit .bit-cartridge {
+	position: relative;
+	display: grid;
+	grid-template-columns: 42px minmax(0, 1fr);
+	align-content: start;
+	gap: 7px 12px;
+	margin: 0;
+	padding: 18px;
+	overflow: visible;
+	background: var(--bit-paper);
+	color: var(--bit-text);
+	border: 2px solid var(--bit-outline);
+	border-radius: 0;
+	box-shadow: 3px 3px var(--bit-shadow);
+	transition: transform 0.15s steps(2, end), box-shadow 0.15s steps(2, end);
+}
+.bit-cartridge::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 5px;
+	background: var(--tab, var(--bit-a1));
+}
+/* Pressing a cartridge into its slot. */
+.eightbit .bit-cartridge:hover {
+	transform: translate(-2px, -2px);
+	box-shadow: 5px 5px var(--bit-shadow);
+}
+.eightbit .bit-cartridge:active {
+	transform: translate(1px, 1px);
+	box-shadow: 1px 1px var(--bit-shadow);
+}
+/* A blinking LED on boards with new posts. */
+.eightbit .bit-cartridge.bit-new::after {
+	content: "";
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 8px;
+	height: 8px;
+	background: var(--bit-hot);
+	box-shadow: 0 0 0 2px var(--bit-outline);
+	animation: bit-led 1.6s steps(1, end) infinite;
+}
+@keyframes bit-led {
+	50% { background: transparent; }
+}
+.eightbit .bit-cartridge > :is(.info, .board_icon, .board_stats, .lastpost, .children) {
+	width: auto;
+	max-width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	align-self: start;
+	display: block;
+}
+.eightbit .bit-cartridge .info {
+	overflow: visible;
+}
+.eightbit .bit-cartridge .subject {
+	color: var(--bit-text);
+	font-size: 1.14rem;
+	line-height: 1.25;
+}
+.eightbit .bit-cartridge .subject:hover {
+	color: var(--bit-link-hover);
+}
+.eightbit .bit-cartridge .board_description {
+	margin-top: 4px;
+	font-size: 0.91rem;
+}
+.eightbit .bit-cartridge p.moderators {
+	margin-top: 4px;
+	font-weight: 400;
+	font-size: 0.82rem;
+	color: var(--bit-muted);
+}
+.eightbit .bit-cartridge > :is(.board_stats, .lastpost, .children) {
+	grid-column: 1 / -1;
+	text-align: start;
+}
+.eightbit .bit-cartridge .board_stats p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	border: 0;
+}
+.eightbit .bit-counters span {
+	padding: 1px 6px;
+	background: var(--bit-soft);
+	color: var(--bit-text);
+	font: 400 0.76rem/1.65 var(--bit-pixel);
+}
+.eightbit .bit-cartridge .lastpost:has(p),
+.eightbit .bit-cartridge .children {
+	border-top: 1px dashed var(--bit-line);
+	padding-top: 7px;
+}
+.eightbit .bit-cartridge .lastpost {
+	font-size: 0.86rem;
+}
+.eightbit .bit-cartridge .lastpost p {
+	margin: 0;
+}
+
+/* Sub-boards become little cartridge chips. */
+.eightbit .bit-cartridge .children p {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 5px;
+}
+.eightbit .bit-cartridge .children strong[id^="child_list_"] {
+	font: 400 0.72rem/1 var(--bit-pixel);
+	text-transform: uppercase;
+	margin-right: 2px;
+}
+.eightbit .bit-cartridge .children span::after,
+.eightbit .bit-cartridge .children span:last-of-type::after {
+	content: none;
+}
+.eightbit .bit-cartridge .children span {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+}
+.eightbit .bit-cartridge .children span > a:not(.new_posts):not(.moderation_link) {
+	padding: 1px 7px;
+	border: 2px solid var(--bit-outline);
+	background: var(--bit-paper);
+	color: var(--bit-text);
+	font-size: 0.84rem;
+}
+.eightbit .bit-cartridge .children span > a:not(.new_posts):not(.moderation_link):hover {
+	background: var(--tab, var(--bit-a1));
+	color: var(--bit-on-accent);
+}
+.eightbit .bit-cartridge .children span.strong > a.board_new_posts {
+	background: var(--bit-a1);
+	color: var(--bit-on-accent);
+	box-shadow: 2px 2px var(--bit-outline);
+}
+.eightbit .bit-cartridge .children .new_posts {
+	display: none;
+}
+
+/* Pixel board icons (drawn in CSS instead of SMF's sprite). */
+.eightbit .bit-cartridge .board_icon a {
+	display: grid;
+	place-items: center;
+	width: 37px;
+	height: 35px;
+	background: var(--bit-soft);
+	color: var(--bit-muted);
+	border: 2px solid var(--bit-outline);
+	box-shadow: 2px 2px var(--bit-outline);
+}
+.eightbit .bit-cartridge .board_icon a::before {
+	content: "";
+	width: 20px;
+	height: 16px;
+	background: currentColor;
+	clip-path: polygon(0 0, 100% 0, 100% 70%, 55% 70%, 30% 100%, 30% 70%, 0 70%);
+}
+.eightbit .bit-cartridge .board_icon .board_on {
+	background: var(--bit-a1);
+	color: var(--bit-on-accent);
+}
+.eightbit .bit-cartridge .board_icon .board_on2 {
+	background: linear-gradient(135deg, var(--bit-a1) 50%, var(--bit-soft) 50%);
+	color: var(--bit-on-accent);
+}
+.eightbit .bit-cartridge .board_icon .board_off::before {
+	opacity: 0.62;
+}
+.eightbit .bit-cartridge .board_icon .board_redirect::before {
+	clip-path: polygon(0 34%, 60% 34%, 60% 0, 100% 50%, 60% 100%, 60% 66%, 0 66%);
+}
+.eightbit .mark_read {
+	display: flex;
+	justify-content: flex-end;
+}
+
+/* ------------------------------------------------------------------ 7. Info centre */
+.eightbit #info_center {
+	padding: 0;
+	margin-top: 18px;
+}
+.eightbit #info_center > .title_bar {
+	margin: 0;
+	background: var(--bit-head);
+	border-bottom: 2px solid var(--bit-outline);
+}
+.eightbit #info_center > .title_bar .titlebg,
+.eightbit #info_center > .title_bar a {
+	color: var(--bit-head-text);
+}
+.eightbit #upshrink_stats {
+	padding: 4px 16px 14px;
+}
+.eightbit #info_center .sub_bar {
+	margin: 12px 0 6px;
+	background: none;
+	border-bottom: 1px dashed var(--bit-line);
+}
+.eightbit #info_center .sub_bar .subbg,
+.eightbit #info_center .sub_bar .subbg a {
+	padding: 4px 0;
+	color: var(--bit-text);
+	font: 400 0.86rem/1.4 var(--bit-pixel);
+}
+.eightbit #ic_recentposts th {
+	background: none;
+	font: 400 0.74rem/1.4 var(--bit-pixel);
+	color: var(--bit-muted);
+}
+.eightbit #ic_recentposts td {
+	border-top: 1px dashed var(--bit-line);
+}
+.eightbit #ic_recentposts .windowbg,
+.eightbit #ic_recentposts tr.windowbg {
+	background: none;
+}
+
+/* ------------------------------------------------------------------ 8. Board register */
+.eightbit #display_head:is(.bit-directory, .bit-transmission) {
+	margin-bottom: 14px;
+	padding: 15px 20px;
+	background: var(--bit-head);
+	color: var(--bit-head-text);
+	border: 2px solid var(--bit-outline);
+	border-inline-start: 8px solid var(--bit-a1);
+	box-shadow: 3px 3px var(--bit-shadow);
+	overflow-wrap: anywhere;
+}
+.eightbit #display_head.bit-transmission {
+	background: var(--bit-head-2);
+	border-inline-start-color: var(--bit-a2);
+}
+.eightbit #display_head .display_title {
+	color: inherit;
+	font: 400 clamp(1.12rem, 2vw, 1.65rem)/1.35 var(--bit-pixel);
+}
+.eightbit #display_head p {
+	color: var(--bit-head-text);
+	opacity: 0.88;
+}
+.eightbit #display_head a {
+	color: var(--bit-head-link);
+}
+.eightbit #display_head .nextlinks {
+	display: inline-flex;
+	gap: 10px;
+	margin-top: 6px;
+	font: 400 0.76rem/1.4 var(--bit-pixel);
+}
+
+.eightbit #topic_header.title_bar {
+	margin-top: 8px;
+	background: var(--bit-head);
+	border-bottom: 0;
+	color: var(--bit-head-text);
+	font: 400 0.76rem/1.4 var(--bit-pixel);
+}
+.eightbit #topic_header a {
+	color: var(--bit-head-text);
+}
+.eightbit #topic_container .bit-entry {
+	margin-block: 4px;
+	padding: 7px 4px;
+	background: var(--bit-paper);
+	border: 2px solid var(--bit-outline);
+	border-inline-start: 6px solid var(--bit-line);
+	box-shadow: 2px 2px var(--bit-shadow);
+	overflow: visible;
+}
+.eightbit #topic_container .bit-entry.sticky {
+	border-inline-start-color: var(--bit-a3);
+	background: color-mix(in srgb, var(--bit-a3) 18%, var(--bit-paper));
+}
+.eightbit #topic_container .bit-entry.locked {
+	background-image: repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--bit-line) 35%, transparent) 9px 11px);
+}
+.eightbit #topic_container .bit-entry:has(.new_posts) {
+	border-inline-start-color: var(--bit-a1);
+}
+.eightbit .bit-register .message_index_title a {
+	color: var(--bit-text);
+	font-size: 1.06rem;
+	font-weight: 700;
+}
+.eightbit .bit-register .message_index_title a:hover {
+	color: var(--bit-link-hover);
+}
+.eightbit .bit-register .info p.floatleft,
+.eightbit .bit-register .lastpost {
+	color: var(--bit-muted);
+}
+.eightbit .bit-register .board_icon img {
+	image-rendering: pixelated;
+}
+.eightbit .bit-meter strong {
+	font: 400 1.1rem/1.25 var(--bit-pixel);
+	color: var(--bit-text);
+}
+.eightbit .bit-meter small {
+	font-size: 0.82rem;
+	color: var(--bit-muted);
+}
+
+/* Health bar: ten blocks, filled by how busy the topic is against the busiest on the page. */
+.bit-hp {
+	position: relative;
+	display: block;
+	width: 70px;
+	height: 8px;
+	margin: 5px auto 0;
+	background: repeating-linear-gradient(90deg, var(--bit-soft) 0 5px, transparent 5px 7px);
+	box-shadow: 0 0 0 2px var(--bit-outline);
+}
+.bit-hp::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 0;
+	background: repeating-linear-gradient(90deg, var(--bit-hp, var(--bit-ok)) 0 5px, transparent 5px 7px);
+}
+.bit-hp-1 .bit-hp::before { width: 7px; }
+.bit-hp-2 .bit-hp::before { width: 14px; }
+.bit-hp-3 .bit-hp::before { width: 21px; }
+.bit-hp-4 .bit-hp::before { width: 28px; }
+.bit-hp-5 .bit-hp::before { width: 35px; }
+.bit-hp-6 .bit-hp::before { width: 42px; }
+.bit-hp-7 .bit-hp::before { width: 49px; }
+.bit-hp-8 .bit-hp::before { width: 56px; }
+.bit-hp-9 .bit-hp::before { width: 63px; }
+.bit-hp-10 .bit-hp::before { width: 70px; }
+.bit-hp-8,
+.bit-hp-9,
+.bit-hp-10 {
+	--bit-hp: var(--bit-hot);
+}
+
+/* ------------------------------------------------------------------ 9. Transmissions */
+.eightbit #forumposts .windowbg {
+	margin-bottom: 13px;
+	padding: 0;
+	border: 2px solid var(--bit-outline);
+	box-shadow: 3px 3px var(--bit-shadow);
+}
+.eightbit .bit-transcript::after {
+	display: none;
+}
+.eightbit .bit-transcript .bit-author {
+	position: relative;
+	box-sizing: border-box;
+	padding: 14px;
+	background: var(--bit-author);
+	color: var(--bit-text);
+}
+.eightbit .bit-author h4,
+.eightbit .bit-author h4 a,
+.eightbit .poster li:hover h4 a,
+.eightbit .bit-author h4 a:hover {
+	color: var(--bit-text);
+	font: 400 1rem/1.4 var(--bit-pixel);
+}
+.eightbit .bit-author h4 a:hover {
+	color: var(--bit-link-hover);
+}
+.eightbit .bit-author li.membergroup {
+	display: inline-block;
+	padding: 0 6px;
+	background: var(--bit-a1);
+	color: var(--bit-on-accent);
+	font: 400 0.76rem/1.6 var(--bit-pixel);
+}
+.eightbit .bit-author img.avatar {
+	image-rendering: auto;
+	border: 2px solid var(--bit-outline);
+	box-shadow: 3px 3px var(--bit-shadow);
+}
+.bit-op {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 0 4px;
+	background: var(--bit-a2);
+	color: var(--bit-on-accent);
+	font: 400 0.7rem/1.6 var(--bit-pixel);
+	box-shadow: 1px 1px var(--bit-outline);
+	vertical-align: middle;
+	cursor: default;
+}
+.eightbit .bit-transcript .postarea {
+	min-width: 0;
+	padding: 16px;
+}
+.eightbit .bit-transcript .moderatorbar {
+	min-width: 0;
+	padding-inline: 16px;
+}
+.eightbit .keyinfo .postinfo a,
+.eightbit .keyinfo .postinfo a strong {
+	color: var(--bit-link);
+}
+.eightbit .keyinfo .page_number {
+	padding: 0 5px;
+	background: var(--bit-soft);
+	color: var(--bit-text);
+	font: 400 0.72rem/1.6 var(--bit-pixel);
+}
+.eightbit .keyinfo .postinfo .modified {
+	color: var(--bit-muted);
+}
+.eightbit .inner,
+.eightbit .post .inner {
+	border-top: 1px dashed var(--bit-line);
+	box-shadow: none;
+}
+.bit-transcript .inner {
+	font-size: 1rem;
+	line-height: 1.65;
+	overflow-wrap: anywhere;
+}
+.eightbit :is(.signature, .attachments, .custom_fields_above_signature, .custom_fields_below_signature) {
+	border-top: 1px dashed var(--bit-line);
+	box-shadow: none;
+	color: var(--bit-muted);
+}
+
+/* Quotes */
+.eightbit blockquote,
+.eightbit .bbc_standard_quote,
+.eightbit .bbc_alternate_quote {
+	margin: 8px 0 12px;
+	padding: 10px 12px;
+	background: var(--bit-soft);
+	color: var(--bit-text);
+	border: 2px solid var(--bit-outline);
+	border-left: 6px solid var(--bit-a3);
+	box-shadow: 2px 2px var(--bit-shadow);
+}
+.eightbit .bbc_alternate_quote {
+	background: var(--bit-paper);
+}
+.eightbit blockquote cite {
+	color: var(--bit-text);
+	font: 400 0.76rem/1.5 var(--bit-pixel);
+	border: 0;
+}
+.eightbit blockquote cite::before {
+	display: none;
+}
+
+/* Code: a little terminal, with a blinking cursor. */
+.eightbit .codeheader,
+.eightbit .quoteheader {
+	color: var(--bit-muted);
+	font: 400 0.76rem/1.5 var(--bit-pixel);
+}
+.eightbit .bbc_code {
+	position: relative;
+	margin: 4px 0 12px;
+	padding: 12px 14px 12px;
+	background: var(--bit-term);
+	color: var(--bit-term-text);
+	border: 2px solid var(--bit-outline);
+	border-top: 14px solid var(--bit-outline);
+	border-radius: 0;
+	box-shadow: 3px 3px var(--bit-shadow);
+	font: 0.86rem/1.6 var(--bit-mono);
+}
+.eightbit .bbc_code::after {
+	content: "";
+	display: inline-block;
+	width: 0.55em;
+	height: 1.05em;
+	margin-left: 2px;
+	vertical-align: text-bottom;
+	background: var(--bit-term-text);
+	animation: bit-led 1.1s steps(1, end) infinite;
+}
+.eightbit .bbc_code::before {
+	content: "";
+	position: absolute;
+	top: -10px;
+	left: 6px;
+	width: 6px;
+	height: 6px;
+	background: var(--bit-a2);
+	box-shadow: 10px 0 var(--bit-a1), 20px 0 var(--bit-a3);
+}
+
+/* Likes */
+.eightbit .smflikebutton a {
+	color: var(--bit-link);
+}
+
+/* Quick reply and the editor */
+.eightbit .sceditor-container {
+	border: 2px solid var(--bit-outline);
+	border-radius: 0;
+	background: var(--bit-paper);
+}
+.eightbit .sceditor-container textarea,
+.eightbit .sceditor-container iframe {
+	background: var(--bit-paper);
+	color: var(--bit-text);
+	border: 0;
+	box-shadow: none;
+}
+.eightbit .sceditor-toolbar {
+	background: var(--bit-soft-2);
+	border-bottom: 2px solid var(--bit-outline);
+}
+.eightbit .sceditor-group {
+	background: var(--bit-paper);
+	border: 2px solid var(--bit-outline);
+	border-radius: 0;
+}
+.eightbit .sceditor-button {
+	border-radius: 0;
+}
+.eightbit .sceditor-button:hover,
+.eightbit .sceditor-button.active {
+	background: var(--bit-a1);
+	box-shadow: none;
+}
+
+@media (min-width: 721px) {
+	.bit-transcript {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 10.5rem;
+	}
+	.eightbit .bit-transcript .bit-author {
+		grid-column: 2;
+		grid-row: 1 / 3;
+		float: none;
+		width: auto;
+		border-inline-start: 2px dashed var(--bit-line);
+	}
+	/* A pixel speech-bubble tail from the post towards its author. */
+	.eightbit .bit-transcript .bit-author::before {
+		content: "";
+		position: absolute;
+		top: 22px;
+		left: -12px;
+		width: 10px;
+		height: 14px;
+		background: var(--bit-author);
+		clip-path: polygon(100% 0, 100% 100%, 60% 100%, 60% 72%, 30% 72%, 30% 43%, 0 43%, 0 29%, 60% 29%, 60% 0);
+	}
+	.eightbit[dir="rtl"] .bit-transcript .bit-author::before {
+		left: auto;
+		right: -12px;
+		transform: scaleX(-1);
+	}
+	.eightbit .bit-transcript :is(.postarea, .moderatorbar) {
+		grid-column: 1;
+		margin: 0;
+	}
+	.eightbit .bit-transcript .postarea {
+		grid-row: 1;
+	}
+	.eightbit .bit-transcript .moderatorbar {
+		grid-row: 2;
+	}
+}
+
+/* ------------------------------------------------------------------ 10. XP bar and footer */
+/* Reading progress along the top of a topic, filling in blocks. */
+#bit_xp {
+	display: none;
+}
+.action_display #bit_xp {
+	display: block;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 90;
+	height: 6px;
+	background: repeating-linear-gradient(90deg, var(--bit-a2) 0 10px, transparent 10px 12px);
+	transform-origin: 0 50%;
+	transform: scaleX(var(--bit-xp, 0));
+	pointer-events: none;
+}
+.eightbit[dir="rtl"] #bit_xp {
+	transform-origin: 100% 50%;
+}
+@supports (animation-timeline: scroll()) {
+	.action_display #bit_xp {
+		transform: none;
+		animation: bit-xp linear both;
+		animation-timing-function: steps(40, end);
+		animation-timeline: scroll(root block);
+	}
+}
+@keyframes bit-xp {
+	from { transform: scaleX(0); }
+	to { transform: scaleX(1); }
+}
+
+.eightbit #footer {
+	margin-top: 22px;
+	background: var(--bit-head);
+	border-top: 3px solid var(--bit-outline);
+	color: var(--bit-head-text);
+}
+.eightbit #footer li,
+.eightbit #footer p {
+	color: var(--bit-head-text);
+}
+.eightbit #footer a {
+	color: var(--bit-a1);
+}
+.eightbit #footer a:hover {
+	color: var(--bit-a2);
+}
+.eightbit #footer .bit-credit strong {
+	color: var(--bit-a2);
+	font: 400 0.9em/1 var(--bit-pixel);
+}
+
+/* ------------------------------------------------------------------ 11. Small screens */
+/* SMF hides board stats between 721px and 855px; cartridges keep them. */
+@media (max-width: 855px) {
+	.eightbit .bit-cartridge > .board_stats {
+		display: block;
+	}
+	.eightbit .bit-mode-label {
+		display: none;
+	}
+}
+@media (max-width: 720px) {
+	.eightbit #wrapper,
+	.eightbit #header.bit-sky {
+		width: 98%;
+		box-shadow: none;
+	}
+	.eightbit #header.bit-sky {
+		margin-top: 5px;
+		background-position: 65% center;
+	}
+	.bit-station {
+		max-width: 80%;
+	}
+	.eightbit #content_section {
+		padding: 10px;
+	}
+	.eightbit .bit-sector > [id$="_boards"],
+	.eightbit .bit-sector[id$="_childboards"] {
+		grid-template-columns: 1fr;
+	}
+	.eightbit .bit-cartridge {
+		gap: 6px 10px;
+		padding: 13px;
+	}
+	.eightbit .bit-cartridge .lastpost {
+		display: block;
+		border-top: 1px dashed var(--bit-line);
+		min-height: 0;
+	}
+	.eightbit .bit-cartridge .lastpost:not(:has(p)) {
+		display: none;
+	}
+	.eightbit .bit-cartridge:hover {
+		transform: none;
+		box-shadow: 3px 3px var(--bit-shadow);
+	}
+	.eightbit .bit-transcript .bit-author {
+		width: 100%;
+		float: none;
+		border-bottom: 1px dashed var(--bit-line);
+	}
+	.eightbit .bit-transcript :is(.postarea, .moderatorbar) {
+		margin: 0;
+		padding-inline: 12px;
+	}
+	.eightbit #search_form {
+		width: 100%;
+	}
+	.eightbit #search_form input[type="search"] {
+		flex: 1;
+		width: auto;
+	}
+	.eightbit .user_info li::before {
+		content: none;
+	}
+	.eightbit .bit-author li.membergroup {
+		margin-left: 6px;
+	}
+	/* Phone menu */
+	.eightbit a.mobile_user_menu {
+		display: inline-flex;
+		gap: 8px;
+		padding: 4px 10px;
+		border: 2px solid var(--bit-outline);
+		background: var(--bit-paper);
+		box-shadow: 2px 2px var(--bit-outline);
+		color: var(--bit-text);
+		font: 400 0.8rem/1.4 var(--bit-pixel);
+		cursor: pointer;
+	}
+	.eightbit #mobile_user_menu .dropmenu li a {
+		border-bottom: 1px dashed var(--bit-line);
+	}
+}
+@media (max-width: 480px) {
+	.eightbit #main_content_section .pagelinks {
+		display: inline-flex;
+	}
+	.eightbit .bit-counters span {
+		font-size: 0.7rem;
+	}
+	.eightbit #header.bit-sky {
+		min-height: 110px;
+	}
+	.bit-station {
+		max-width: 100%;
+	}
+}
+
+/* ------------------------------------------------------------------ 12. Motion */
+@media (prefers-reduced-motion: reduce) {
+	.bit-stars span,
+	.eightbit .bit-cartridge.bit-new::after,
+	.eightbit .bbc_code::after {
+		animation: none;
+	}
+	.bit-stars .bit-comet {
+		display: none;
+	}
+	.eightbit .bit-cartridge,
+	.eightbit .bit-cartridge:hover {
+		transition: none;
+		transform: none;
+	}
+}
+@media print {
+	.bit-stars,
+	#bit_xp,
+	.bit-mode {
+		display: none;
+	}
+}

@@ -1,0 +1,27 @@
+/*
+ * Terrane - Moss accent.
+ * Copyright 2026 BoredSkull, ISC licence (see LICENSE.txt).
+ */
+:root {
+	--t-accent: #5f8c3a;
+	--t-accent-ink: #3d6420;
+	--t-accent-soft: rgba(95, 140, 58, 0.16);
+	--t-accent-glow: rgba(95, 140, 58, 0.55);
+	--t-on-accent: #f8fff2;
+}
+html.terrane[data-mode="dark"] {
+	--t-accent: #93c26a;
+	--t-accent-ink: #b6dc93;
+	--t-accent-soft: rgba(147, 194, 106, 0.16);
+	--t-accent-glow: rgba(147, 194, 106, 0.5);
+	--t-on-accent: #0d1806;
+}
+@media (prefers-color-scheme: dark) {
+	html.terrane:not([data-mode="light"]) {
+		--t-accent: #93c26a;
+		--t-accent-ink: #b6dc93;
+		--t-accent-soft: rgba(147, 194, 106, 0.16);
+		--t-accent-glow: rgba(147, 194, 106, 0.5);
+		--t-on-accent: #0d1806;
+	}
+}

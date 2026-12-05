@@ -1,0 +1,244 @@
+/*
+ * Terrane - tablet and phone rules. Loads after SMF's responsive.css.
+ * Copyright 2026 BoredSkull, ISC licence (see LICENSE.txt).
+ */
+
+/* Tablets and small laptops */
+@media (max-width: 1100px) {
+	html.terrane #header.t_cartouche {
+		grid-template-columns: auto 1fr;
+	}
+	html.terrane .t_scale {
+		display: none;
+	}
+	html.terrane #topic_container .lastpost {
+		width: 200px;
+	}
+	html.terrane .t_plane_inner {
+		grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	}
+}
+
+/* SMF's own mobile break */
+@media (max-width: 720px) {
+	html.terrane body {
+		font-size: 14.5px;
+	}
+	html.terrane #top_section .inner_wrap,
+	html.terrane #wrapper,
+	html.terrane #header,
+	html.terrane #footer .inner_wrap {
+		width: calc(100% - 24px);
+	}
+	html.terrane #top_section {
+		position: static;
+	}
+	html.terrane #search_form input[type="search"],
+	html.terrane #search_form input[type="search"]:focus {
+		width: 140px;
+	}
+	html.terrane .t_mode_label {
+		display: none;
+	}
+	html.terrane .t_mode {
+		padding: 5px;
+	}
+
+	/* Cartouche: compass beside a smaller title. */
+	html.terrane #header.t_cartouche {
+		gap: 16px;
+		margin-top: 16px;
+		padding: 18px 16px;
+		outline-offset: 3px;
+	}
+	html.terrane .t_compass {
+		width: 52px;
+		height: 52px;
+	}
+	html.terrane .t_compass::before {
+		inset: 10px;
+	}
+	html.terrane .t_compass_n {
+		top: -15px;
+	}
+	html.terrane h1.forumtitle {
+		font-size: 1.7em;
+	}
+
+	html.terrane a.mobile_user_menu {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 14px;
+		border: 1px solid var(--t-line-2);
+		border-radius: 999px;
+		background: var(--t-sheet);
+		color: var(--t-ink);
+		font-weight: 600;
+	}
+	html.terrane #main_menu .dropmenu {
+		border-radius: var(--t-r);
+		flex-direction: column;
+		box-shadow: none;
+	}
+
+	/* The map lies flat on a phone: no tilt, one settlement per row. */
+	html.terrane .t_region {
+		perspective: none;
+	}
+	html.terrane .t_plane_inner {
+		animation: none !important;
+		transform: none !important;
+		grid-template-columns: 1fr;
+		padding: 10px;
+		gap: 10px;
+	}
+	html.terrane .t_plane::before,
+	html.terrane .t_plane::after {
+		animation: none !important;
+	}
+	html.terrane .t_plane::before {
+		transform: translate(5px, 7px);
+		z-index: 0;
+	}
+	html.terrane .t_plane::after {
+		display: none;
+	}
+	html.terrane .t_mag4,
+	html.terrane .t_mag5 {
+		grid-column: auto;
+		grid-row: auto;
+	}
+	html.terrane .t_site:hover,
+	html.terrane .t_site:focus-within {
+		transform: none;
+	}
+	html.terrane .t_site .board_stats,
+	html.terrane .t_site .lastpost {
+		display: block !important;
+	}
+	html.terrane .t_region_head {
+		grid-template-columns: 1fr;
+	}
+	html.terrane .t_region_meta {
+		text-align: left;
+	}
+	html.terrane .t_region_head h3.catbg {
+		font-size: 1.35em;
+	}
+	html.terrane .t_legend {
+		gap: 8px 14px;
+		padding: 10px 14px;
+	}
+	html.terrane .t_legend_title {
+		border: 0;
+		padding: 0;
+	}
+	html.terrane #upshrink_stats {
+		grid-template-columns: 1fr;
+		padding: 4px 14px 16px;
+	}
+
+	/* Routes: title on top, figures beneath. */
+	html.terrane #topic_container .windowbg.t_route {
+		flex-wrap: wrap;
+		padding: 12px 12px 18px;
+	}
+	html.terrane #topic_container .windowbg.t_route:hover {
+		transform: none;
+	}
+	html.terrane #topic_container .info {
+		flex: 1 1 calc(100% - 60px);
+	}
+	html.terrane #topic_container .board_stats,
+	html.terrane #topic_container .lastpost {
+		display: block !important;
+		width: auto;
+		flex: 1 1 auto;
+		margin-left: 56px;
+	}
+	html.terrane #topic_header {
+		display: none;
+	}
+
+	/* Trail: a slimmer line, and the poster tag moves above the post. */
+	html.terrane #forumposts.t_trail {
+		padding-left: 34px;
+	}
+	html.terrane #forumposts.t_trail::before,
+	html.terrane #forumposts.t_trail::after {
+		left: 11px;
+	}
+	html.terrane .t_wp_marker {
+		left: -34px;
+		width: 24px;
+		height: 24px;
+		font-size: 0.62em;
+	}
+	html.terrane .t_is_trailhead .t_wp_marker {
+		left: -36px;
+		width: 28px;
+		height: 28px;
+	}
+	html.terrane .t_wp_marker::after {
+		width: 8px;
+	}
+	html.terrane .t_waypoint .post_wrapper {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"poster"
+			"area"
+			"mod"
+			"sig";
+	}
+	html.terrane .t_waypoint .poster {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 12px;
+		padding: 12px 14px;
+		border-right: 0;
+		border-bottom: 1px dashed var(--t-line);
+		border-radius: var(--t-r) var(--t-r) 0 0;
+	}
+	html.terrane .t_waypoint .poster .user_info {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 10px;
+	}
+	html.terrane .t_waypoint .poster li.avatar {
+		order: -1;
+		margin: 0;
+	}
+	html.terrane .poster img.avatar {
+		width: 40px;
+		height: 40px;
+	}
+	html.terrane .poster li.membergroup {
+		margin: 0;
+	}
+	html.terrane .t_waypoint .postarea {
+		padding: 10px 14px 8px;
+	}
+	html.terrane .t_waypoint .moderatorbar {
+		padding: 0 14px 10px;
+	}
+	html.terrane .signature {
+		margin: 0 14px 12px;
+	}
+	html.terrane #display_head {
+		padding: 16px;
+		outline-offset: 3px;
+	}
+}
+
+/* Narrow phones */
+@media (max-width: 480px) {
+	html.terrane .t_title_block .t_sheet {
+		display: none;
+	}
+	html.terrane .t_legend_keys li {
+		flex: 1 1 100%;
+	}
+}

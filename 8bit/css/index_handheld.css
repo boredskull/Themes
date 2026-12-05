@@ -1,0 +1,73 @@
+/*
+ * 8bit 1.1.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Handheld: four shades of green, after classic pocket consoles.
+ */
+html.eightbit {
+	--bit-page: #a9bf72;
+	--bit-dots: #8fa855;
+	--bit-shell: #c9dca1;
+	--bit-paper: #e6f1cc;
+	--bit-bar: #d8e8b4;
+	--bit-soft: #cfe0a8;
+	--bit-soft-2: #c4d896;
+	--bit-author: #d5e6ae;
+	--bit-text: #0f380f;
+	--bit-muted: #3d6a2c;
+	--bit-outline: #0f380f;
+	--bit-shadow: #6f9a3a;
+	--bit-shadow-deep: #306230;
+	--bit-line: #8fa855;
+	--bit-link: #306230;
+	--bit-link-hover: #0f380f;
+	--bit-a1: #9bbc0f;
+	--bit-a2: #c4d896;
+	--bit-a3: #8bac0f;
+	--bit-on-accent: #0f380f;
+	--bit-hot: #306230;
+	--bit-head: #0f380f;
+	--bit-head-2: #306230;
+	--bit-head-text: #e6f1cc;
+	--bit-head-link: #c4d896;
+	--bit-sky: #0f380f;
+	--bit-term: #0f380f;
+	--bit-term-text: #c4d896;
+	--bit-ok: #306230;
+}
+@supports (color: light-dark(#000, #fff)) {
+	html.eightbit {
+		--bit-page: light-dark(#a9bf72, #0b1a0b);
+		--bit-dots: light-dark(#8fa855, #173017);
+		--bit-shell: light-dark(#c9dca1, #102410);
+		--bit-paper: light-dark(#e6f1cc, #163016);
+		--bit-bar: light-dark(#d8e8b4, #0d1f0d);
+		--bit-soft: light-dark(#cfe0a8, #1f3d1f);
+		--bit-soft-2: light-dark(#c4d896, #1b371b);
+		--bit-author: light-dark(#d5e6ae, #1a361a);
+		--bit-text: light-dark(#0f380f, #c9e09a);
+		--bit-muted: light-dark(#3d6a2c, #8fb46a);
+		--bit-outline: light-dark(#0f380f, #030a03);
+		--bit-shadow: light-dark(#6f9a3a, #020602);
+		--bit-shadow-deep: light-dark(#306230, #000);
+		--bit-line: light-dark(#8fa855, #2f5a2f);
+		--bit-link: light-dark(#306230, #b3d36a);
+		--bit-link-hover: light-dark(#0f380f, #e6f1cc);
+		--bit-a1: light-dark(#9bbc0f, #8bac0f);
+		--bit-a2: light-dark(#c4d896, #b3d36a);
+		--bit-a3: light-dark(#8bac0f, #6f9a3a);
+		--bit-on-accent: light-dark(#0f380f, #071207);
+		--bit-hot: light-dark(#306230, #d4ea8e);
+		--bit-head: light-dark(#0f380f, #071207);
+		--bit-head-2: light-dark(#306230, #0f280f);
+		--bit-head-text: light-dark(#e6f1cc, #c9e09a);
+		--bit-head-link: light-dark(#c4d896, #d4ea8e);
+		--bit-sky: light-dark(#0f380f, #071207);
+		--bit-term: light-dark(#0f380f, #030a03);
+		--bit-term-text: light-dark(#c4d896, #9bbc0f);
+		--bit-ok: light-dark(#306230, #9bbc0f);
+	}
+}
+
+/* The sky art in the same four greens. */
+.eightbit #header.bit-sky {
+	filter: grayscale(1) sepia(1) hue-rotate(38deg) saturate(1.5) brightness(0.92);
+}

@@ -1,0 +1,27 @@
+/*
+ * Terrane - Glacier accent.
+ * Copyright 2026 BoredSkull, ISC licence (see LICENSE.txt).
+ */
+:root {
+	--t-accent: #2b8aa0;
+	--t-accent-ink: #17606f;
+	--t-accent-soft: rgba(43, 138, 160, 0.16);
+	--t-accent-glow: rgba(43, 138, 160, 0.55);
+	--t-on-accent: #f4fdff;
+}
+html.terrane[data-mode="dark"] {
+	--t-accent: #5cc3d6;
+	--t-accent-ink: #8edbe8;
+	--t-accent-soft: rgba(92, 195, 214, 0.16);
+	--t-accent-glow: rgba(92, 195, 214, 0.5);
+	--t-on-accent: #04191e;
+}
+@media (prefers-color-scheme: dark) {
+	html.terrane:not([data-mode="light"]) {
+		--t-accent: #5cc3d6;
+		--t-accent-ink: #8edbe8;
+		--t-accent-soft: rgba(92, 195, 214, 0.16);
+		--t-accent-glow: rgba(92, 195, 214, 0.5);
+		--t-on-accent: #04191e;
+	}
+}

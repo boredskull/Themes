@@ -1,0 +1,27 @@
+/*
+ * Terrane - Ochre accent.
+ * Copyright 2026 BoredSkull, ISC licence (see LICENSE.txt).
+ */
+:root {
+	--t-accent: #c7772b;
+	--t-accent-ink: #8f4c12;
+	--t-accent-soft: rgba(199, 119, 43, 0.16);
+	--t-accent-glow: rgba(199, 119, 43, 0.55);
+	--t-on-accent: #fffaf2;
+}
+html.terrane[data-mode="dark"] {
+	--t-accent: #e39a4f;
+	--t-accent-ink: #f0b97c;
+	--t-accent-soft: rgba(227, 154, 79, 0.16);
+	--t-accent-glow: rgba(227, 154, 79, 0.5);
+	--t-on-accent: #1a1006;
+}
+@media (prefers-color-scheme: dark) {
+	html.terrane:not([data-mode="light"]) {
+		--t-accent: #e39a4f;
+		--t-accent-ink: #f0b97c;
+		--t-accent-soft: rgba(227, 154, 79, 0.16);
+		--t-accent-glow: rgba(227, 154, 79, 0.5);
+		--t-on-accent: #1a1006;
+	}
+}

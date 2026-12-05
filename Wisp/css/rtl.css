@@ -1,0 +1,55 @@
+/* Wisp 1.0.0 - right-to-left adjustments. ISC licence. */
+body { direction: rtl; }
+.floatright { float: left; }
+.floatleft { float: right; }
+.righttext { margin-left: 0; margin-right: auto; text-align: left; }
+.lefttext { margin-left: auto; margin-right: 0; text-align: right; }
+ul.normallist, .bbc_list { padding: 0 2em 0 0; text-align: right; }
+blockquote { border-left: 0; border-right: 3px solid var(--line2); border-radius: var(--r-sm) 0 0 var(--r-sm); }
+#top_info { margin-left: 0; margin-right: auto; }
+#pm_menu, #alerts_menu, #profile_menu { right: auto; left: 0; }
+.dropmenu li ul, .top_menu, .post_options ul { text-align: right; }
+.dropmenu li ul { left: auto; right: 0; }
+.dropmenu li ul ul { left: auto; right: calc(100% + 4px); }
+.dropmenu li li.subsections > a { padding: 0 10px 0 26px; }
+.dropmenu li li.subsections > a::after { content: "\2039"; right: auto; left: 10px; }
+.dropmenu .main_icons::before, #profile_menu .main_icons::before, .dropmenu img { margin: -3px 0 0 8px; }
+.button .main_icons::before, .quickbuttons .main_icons::before { margin: -2px 0 0 4px; }
+.main_icons.hide_popup { float: left; }
+.amt { margin: 0 4px 0 0; }
+.quickbuttons { float: left; clear: left; }
+.post_options ul { right: auto; left: 0; }
+.mark_read, #display_jump_to, #topic_icons #message_index_jump_to, .topic .time, #quickReplyExpand, .info .icons { float: left; }
+.errorbox, .noticebox, .infobox { padding: 10px 40px 10px 14px; }
+.errorbox::before, .noticebox::before, .infobox::before { left: auto; right: 14px; }
+.board_icon { text-align: right; }
+.info { padding: 2px 0 2px 10px; }
+.board_stats { margin: 0 auto 0 0; text-align: left; }
+.boardindex_table .board_stats { padding: 0 0 0 18px; }
+.lastpost { padding: 0 14px 0 0; border-left: 0; border-right: 1px solid var(--line); }
+.children { padding: 8px 52px 0 0; }
+#topic_container .board_icon { padding: 14px 14px 0 0; }
+#topic_header .info { padding: 0 18px 0 0; }
+.poster { float: right; }
+.postarea, .moderatorbar { margin: 0 184px 0 0; }
+.moderatorbar, .signature, .attachments, .under_message, .custom_fields_above_signature, .custom_fields_below_signature, .keyinfo .postinfo::after, .under_message::after { clear: left; }
+#moderationbuttons, #moderationbuttons_strip { float: right; }
+dl.settings dt, .login dt, #post_header dt, dl.register_form dt, dl.stats dt, #poll_options dl.options dt, #basicinfo { float: right; }
+dl.settings dd, .login dd, #detailedinfo, #advanced_search dd { float: left; }
+.login dt { text-align: left; }
+.login dd { text-align: right; }
+dl.register_form dd, #post_header dd, dl.stats dd, #poll_options dl.options dd, #detailedinfo dd, #tracking dd, #postAttachment dd, ul.post_options li { float: right; }
+#detailedinfo dl, #tracking dl, dl.settings, .login dl { clear: left; }
+.profile_pie { float: right; margin: 0 0 0 12px; }
+.counter { float: right; padding: 5px 2px 1px 6px; }
+.counter + .topic_details { margin: 0 25px 0 0; }
+.bbc_float.floatleft { margin: 0 0 1em 1em; clear: right; }
+.bbc_float.floatright { margin: 0 1em 1em 0; clear: left; }
+.generic_bar .bar, .progress_bar .bar { left: auto; right: 0; }
+@media (max-width: 720px) {
+	.postarea, .moderatorbar { margin: 0; }
+	.lastpost { margin: 6px 52px 0 0; border: 0; padding: 0; }
+	.quickbuttons { float: none; }
+}
+#wisp_scheme { margin-left: 0; margin-right: auto; }
+#wisp_scheme + #top_info { margin-right: 0; }

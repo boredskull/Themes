@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!DOCTYPE theme-info PUBLIC "-//Simple Machines//DTD Theme Info 1.0//EN" "http://www.simplemachines.org/xml/theme-info">
+<theme-info xmlns="http://www.simplemachines.org/xml/theme-info" xmlns:smf="http://www.simplemachines.org/">
+	<id>boredskull:terrane</id>
+	<version>1.0.0</version>
+	<name>Terrane</name>
+	<author name="BoredSkull">BoredSkull</author>
+	<website>https://boredskull.net</website>
+	<layers>html,body</layers>
+	<templates>index</templates>
+	<install for="2.1 - 2.1.99" />
+</theme-info>

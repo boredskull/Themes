@@ -1,0 +1,34 @@
+/* Wisp - Dark variant: only the colour tokens change. */
+:root {
+	--bg: #15171b;
+	--surface: #1c1f24;
+	--sunk: #191b20;
+	--hover: #24282e;
+	--line: #2b2f36;
+	--line2: #3a3f47;
+	--text: #e5e6e9;
+	--muted: #a2a6ad;
+	--faint: #737880;
+	--accent: #93abe8;
+	--accent-ink: #11141a;
+	--accent-soft: #232b3d;
+	--ok: #7fd3a0;
+	--ok-soft: #1c2e24;
+	--warn: #e8c46a;
+	--warn-soft: #2f2a1b;
+	--bad: #f28b82;
+	--bad-soft: #352120;
+	--shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .4);
+	--icon-filter: invert(.88) hue-rotate(180deg);
+	color-scheme: dark;
+}
+/* Files Wisp leaves to SMF (editor, calendar, admin) use fixed light colours; these lines bring them in line. */
+.sceditor-container, .sceditor-toolbar, .sceditor-group, div.sceditor-dropdown, .sceditor-container iframe, .sceditor-container textarea { background: var(--surface) !important; color: var(--text); border-color: var(--line2) !important; }
+.sceditor-button div, .board_icon a, #topic_container .board_icon img, .large_admin_menu_icon, .sceditor-button:hover { filter: var(--icon-filter); }
+.sceditor-button:hover, .sceditor-button.active { background: var(--hover) !important; }
+#month_grid, #main_grid, .calendar_table td, #calendar th, #calendar td, .calendar_week tr, #month_grid td, #main_grid td { background: var(--surface) !important; border-color: var(--line) !important; color: var(--text); }
+#calendar .disabled, #month_grid td.disabled, #main_grid td.disabled, #main_grid td.weeks, #main_grid .weekdays { background: var(--sunk) !important; }
+#main_grid td.calendar_today, #month_grid td.calendar_today, .calendar_today { background: var(--accent-soft) !important; }
+#admin_main_section .windowbg, #live_news, #support_info, #quick_tasks, .admin_search, .admincenter .information, #admin_form_wrapper, #smfAnnouncements, #versions { background: var(--surface); color: var(--text); }
+.admin_search input, .tborder { border-color: var(--line2); }
+.custom-scrollbar .scrollbar .thumb { background: var(--line2); }

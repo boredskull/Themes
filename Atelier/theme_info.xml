@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!DOCTYPE theme-info SYSTEM "http://www.simplemachines.org/dtds/theme-info.dtd">
+<theme-info xmlns="http://www.simplemachines.org/xml/theme-info" xmlns:smf="http://www.simplemachines.org/">
+	<!-- Atelier is a CSS-only theme: it ships no templates, so SMF uses the Default theme's templates. -->
+	<id>boredskull:atelier</id>
+	<version>1.0.0</version>
+	<name>Atelier</name>
+	<author email="">BoredSkull</author>
+	<website>https://boredskull.net</website>
+	<layers>html,body</layers>
+	<templates>index</templates>
+	<install for="2.1 - 2.1.99" />
+</theme-info>

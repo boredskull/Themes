@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<theme-info xmlns="http://www.simplemachines.org/xml/theme-info" xmlns:smf="http://www.simplemachines.org/">
+	<id>boredskull:8bit</id>
+	<version>1.1.0</version>
+	<install for="2.1 - 2.1.99" />
+	<name>8bit</name>
+	<author name="BoredSkull">https://boredskull.net/</author>
+	<website>https://boredskull.net/</website>
+	<layers>html,body</layers>
+	<templates>index</templates>
+	<images>images</images>
+</theme-info>
