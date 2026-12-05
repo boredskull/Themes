@@ -1,0 +1,31 @@
+/* Chromara - Daylight variant tokens */
+:root {
+	--ch-1: #5b55c2;
+	--ch-2: #1e9be8;
+	--ch-3: #e8661a;
+	--ch-4: #e1255a;
+	--ch-5: #7f8f22;
+	--ch-6: #2b7f45;
+	--ch-7: #12a58e;
+	--ch-8: #1aa7d6;
+
+	--ch-bg: #f6f4f0;
+	--ch-bg-dots: rgba(31, 29, 41, 0.05);
+	--ch-surface: #ffffff;
+	--ch-surface-2: #f3f0eb;
+	--ch-surface-3: #ebe7e0;
+	--ch-ink: #1f1d29;
+	--ch-ink-soft: #5c5967;
+	--ch-ink-faint: #8b8796;
+	--ch-line: #e4dfd7;
+	--ch-on-hue: #ffffff;
+	--ch-bar: #1f1d29;
+	--ch-bar-ink: #f4f2ee;
+	--ch-bar-soft: #a9a5b5;
+	--ch-shadow: 0 1px 2px rgba(31, 29, 41, 0.06), 0 8px 24px rgba(31, 29, 41, 0.06);
+	--ch-shadow-lift: 0 2px 4px rgba(31, 29, 41, 0.08), 0 14px 34px rgba(31, 29, 41, 0.10);
+	--ch-tint: 12%;
+	--ch-code-bg: #1f1d29;
+	--ch-code-ink: #e9e6f2;
+	color-scheme: light;
+}

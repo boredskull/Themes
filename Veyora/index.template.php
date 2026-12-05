@@ -1,0 +1,794 @@
+<?php
+/**
+ * Veyora - a twilight theme for SMF 2.1
+ *
+ * The page frame: the top bar, the welcome banner, the horizon line,
+ * the link tree and the footer. Everything is styled in css/veyora.css;
+ * all text comes from languages/ThemeStrings.english.php.
+ *
+ * @package Veyora
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
+ *
+ * @version 1.0.0
+ */
+
+/**
+ * Initialize the template... mainly little settings.
+ */
+function template_init()
+{
+	global $settings, $txt;
+
+	$settings['theme_version'] = '2.1';
+
+	// Veyora keeps all of its own text in ThemeStrings.english.php.
+	$settings['require_theme_strings'] = true;
+
+	// The board cards and topic lists show the last poster's avatar.
+	$settings['avatars_on_indexes'] = true;
+	$settings['avatars_on_boardIndex'] = true;
+
+	$settings['login_main_menu'] = false;
+
+	// The three accents. Each one is css/index_{variant}.css.
+	$settings['theme_variants'] = array('ora', 'afterglow', 'tidewater');
+
+	// The browser bar colour. Veyora is a dark theme, so it is the same night tone for every accent.
+	$settings['vy_theme_colour'] = '#100E24';
+
+	// Veyora loads right after SMF's index.css, so mods (3000) can still style their own parts.
+	// SMF loads the accent (index_{variant}.css) at 300. The phone rules load after SMF's responsive.css (9000).
+	loadCSSFile('veyora.css', array('minimize' => true, 'order_pos' => 2), 'smf_veyora');
+	loadCSSFile('veyora_responsive.css', array('minimize' => true, 'order_pos' => 9001), 'smf_veyora_responsive');
+	loadJavaScriptFile('veyora.js', array('minimize' => true, 'defer' => true), 'smf_veyora');
+
+	// This defines the formatting for the page indexes used throughout the forum.
+	$settings['page_index'] = array(
+		'extra_before' => '<span class="pages">' . $txt['pages'] . '</span>',
+		'previous_page' => '<span class="main_icons previous_page"></span>',
+		'current_page' => '<span class="current_page">%1$d</span> ',
+		'page' => '<a class="nav_page" href="{URL}">%2$s</a> ',
+		'expand_pages' => '<span class="expand_pages" onclick="expandPages(this, {LINK}, {FIRST_PAGE}, {LAST_PAGE}, {PER_PAGE});"> ... </span>',
+		'next_page' => '<span class="main_icons next_page"></span>',
+		'extra_after' => '',
+	);
+
+	if (!isset($settings['disable_files']))
+		$settings['disable_files'] = array();
+}
+
+/**
+ * Is this the board index? The welcome banner only shows there.
+ *
+ * @return bool
+ */
+function veyora_is_home()
+{
+	global $context;
+
+	return empty($context['current_action']) && empty($context['current_board']) && empty($context['current_topic']) && isset($context['categories']);
+}
+
+/**
+ * The greeting at the top of the board index, by the time of day in the visitor's own time zone.
+ *
+ * @return string Already escaped
+ */
+function veyora_greeting()
+{
+	global $context, $txt;
+
+	if ($context['user']['is_guest'])
+		return sprintf($txt['vy_greet_guest'], $context['forum_name_html_safe']);
+
+	$hour = (int) date('G', forum_time());
+
+	if ($hour >= 5 && $hour < 12)
+		$key = 'vy_greet_morning';
+	elseif ($hour >= 12 && $hour < 18)
+		$key = 'vy_greet_afternoon';
+	elseif ($hour >= 18 && $hour < 23)
+		$key = 'vy_greet_evening';
+	else
+		$key = 'vy_greet_night';
+
+	return sprintf($txt[$key], $context['user']['name']);
+}
+
+/**
+ * The quick search form. It sits in the welcome banner on the board index, and in the bar under the menu elsewhere.
+ */
+function veyora_search_form()
+{
+	global $context, $scripturl, $txt;
+
+	if (empty($context['allow_search']))
+		return;
+
+	$selected = !empty($context['current_topic']) ? 'current_topic' : (!empty($context['current_board']) ? 'current_board' : 'all');
+
+	echo '
+			<form id="search_form" class="vy_search" action="', $scripturl, '?action=search2" method="post" accept-charset="', $context['character_set'], '" role="search">
+				<label for="vy_search_input" class="vy_sr">', $txt['vy_search_label'], '</label>
+				<input type="search" name="search" id="vy_search_input" value="" placeholder="', $txt['vy_search_placeholder'], '">
+				<label for="vy_search_scope" class="vy_sr">', $txt['vy_search_scope'], '</label>
+				<select name="search_selection" id="vy_search_scope">
+					<option value="all"', ($selected == 'all' ? ' selected' : ''), '>', $txt['search_entireforum'], ' </option>';
+
+	if (!empty($context['current_topic']))
+		echo '
+					<option value="topic"', ($selected == 'current_topic' ? ' selected' : ''), '>', $txt['search_thistopic'], '</option>';
+
+	if (!empty($context['current_board']))
+		echo '
+					<option value="board"', ($selected == 'current_board' ? ' selected' : ''), '>', $txt['search_thisboard'], '</option>';
+
+	if (!empty($context['allow_memberlist']))
+		echo '
+					<option value="members"', ($selected == 'members' ? ' selected' : ''), '>', $txt['search_members'], ' </option>';
+
+	echo '
+				</select>';
+
+	if (!empty($context['current_topic']))
+		echo '
+				<input type="hidden" name="sd_topic" value="', $context['current_topic'], '">';
+	elseif (!empty($context['current_board']))
+		echo '
+				<input type="hidden" name="sd_brd" value="', $context['current_board'], '">';
+
+	echo '
+				<input type="submit" name="search2" value="', $txt['search'], '" class="button vy_btn_accent">
+				<input type="hidden" name="advanced" value="0">
+			</form>';
+}
+
+/**
+ * The main sub template above the content.
+ */
+function template_html_above()
+{
+	global $context, $scripturl, $txt, $modSettings, $settings;
+
+	echo '<!DOCTYPE html>
+<html class="veyora"', $context['right_to_left'] ? ' dir="rtl"' : '', !empty($txt['lang_locale']) ? ' lang="' . str_replace("_", "-", substr($txt['lang_locale'], 0, strcspn($txt['lang_locale'], "."))) . '"' : '', '>
+<head>
+	<meta charset="', $context['character_set'], '">';
+
+	template_css();
+	template_javascript();
+
+	echo '
+	<title>', $context['page_title_html_safe'], '</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="dark">';
+
+	foreach ($context['meta_tags'] as $meta_tag)
+	{
+		echo '
+	<meta';
+
+		foreach ($meta_tag as $meta_key => $meta_value)
+			echo ' ', $meta_key, '="', $meta_value, '"';
+
+		echo '>';
+	}
+
+	echo '
+	<meta name="theme-color" content="', $settings['vy_theme_colour'], '">';
+
+	if (!empty($context['robot_no_index']))
+		echo '
+	<meta name="robots" content="noindex">';
+
+	if (!empty($context['canonical_url']))
+		echo '
+	<link rel="canonical" href="', $context['canonical_url'], '">';
+
+	echo '
+	<link rel="help" href="', $scripturl, '?action=help">
+	<link rel="contents" href="', $scripturl, '">', ($context['allow_search'] ? '
+	<link rel="search" href="' . $scripturl . '?action=search">' : '');
+
+	if (!empty($modSettings['xmlnews_enable']) && (!empty($modSettings['allow_guestAccess']) || $context['user']['is_logged']))
+		echo '
+	<link rel="alternate" type="application/rss+xml" title="', $context['forum_name_html_safe'], ' - ', $txt['rss'], '" href="', $scripturl, '?action=.xml;type=rss2', !empty($context['current_board']) ? ';board=' . $context['current_board'] : '', '">
+	<link rel="alternate" type="application/atom+xml" title="', $context['forum_name_html_safe'], ' - ', $txt['atom'], '" href="', $scripturl, '?action=.xml;type=atom', !empty($context['current_board']) ? ';board=' . $context['current_board'] : '', '">';
+
+	if (!empty($context['links']['next']))
+		echo '
+	<link rel="next" href="', $context['links']['next'], '">';
+
+	if (!empty($context['links']['prev']))
+		echo '
+	<link rel="prev" href="', $context['links']['prev'], '">';
+
+	if (!empty($context['current_board']))
+		echo '
+	<link rel="index" href="', $scripturl, '?board=', $context['current_board'], '.0">';
+
+	echo $context['html_headers'];
+
+	echo '
+</head>
+<body id="', $context['browser_body_id'], '" class="action_', !empty($context['current_action']) ? $context['current_action'] : (!empty($context['current_board']) ?
+		'messageindex' : (!empty($context['current_topic']) ? 'display' : 'home')), !empty($context['current_board']) ? ' board_' . $context['current_board'] : '', '">
+<a class="vy_skip" href="#content_section">', $txt['vy_skip'], '</a>
+<div id="footerfix">';
+}
+
+/**
+ * The upper part of the main template layer: the top bar, the banner and the horizon.
+ */
+function template_body_above()
+{
+	global $context, $settings, $scripturl, $txt, $modSettings, $maintenance, $smcFunc;
+
+	echo '
+	<header id="top_section" class="vy_bar">
+		<div class="inner_wrap vy_bar_inner">
+			<h1 class="forumtitle vy_brand">
+				<a id="top" href="', $scripturl, '">', empty($context['header_logo_url_html_safe']) ? '<span class="vy_mark"></span><span class="vy_brand_name">' . $context['forum_name_html_safe'] . '</span>' : '<img src="' . $context['header_logo_url_html_safe'] . '" alt="' . $context['forum_name_html_safe'] . '">', '</a>
+			</h1>
+			<a class="mobile_user_menu vy_menu_toggle" href="javascript:void(0);">
+				<span class="menu_icon"></span>
+				<span class="text_menu">', $txt['mobile_user_menu'], '</span>
+			</a>
+			<nav id="main_menu" class="vy_nav" aria-label="', $txt['vy_main_nav'], '">
+				<div id="mobile_user_menu" class="popup_container">
+					<div class="popup_window description">
+						<div class="popup_heading">', $txt['mobile_user_menu'], '
+							<a href="javascript:void(0);" class="main_icons hide_popup"></a>
+						</div>
+						', template_menu(), '
+					</div>
+				</div>
+			</nav>';
+
+	// The member's own menus: profile, messages and alerts.
+	if ($context['user']['is_logged'])
+	{
+		echo '
+			<ul id="top_info" class="vy_user">';
+
+		if ($context['allow_pm'])
+			echo '
+				<li>
+					<a href="', $scripturl, '?action=pm"', !empty($context['self_pm']) ? ' class="active"' : '', ' id="pm_menu_top" title="', $txt['pm_short'], '">
+						<span class="main_icons inbox"></span>
+						<span class="textmenu">', $txt['pm_short'], '</span>', !empty($context['user']['unread_messages']) ? '
+						<span class="amt">' . $context['user']['unread_messages'] . '</span>' : '', '
+					</a>
+					<div id="pm_menu" class="top_menu scrollable"></div>
+				</li>';
+
+		echo '
+				<li>
+					<a href="', $scripturl, '?action=profile;area=showalerts;u=', $context['user']['id'], '"', !empty($context['self_alerts']) ? ' class="active"' : '', ' id="alerts_menu_top" title="', $txt['alerts'], '">
+						<span class="main_icons alerts"></span>
+						<span class="textmenu">', $txt['alerts'], '</span>', !empty($context['user']['alerts']) ? '
+						<span class="amt">' . $context['user']['alerts'] . '</span>' : '', '
+					</a>
+					<div id="alerts_menu" class="top_menu scrollable"></div>
+				</li>
+				<li class="vy_me">
+					<a href="', $scripturl, '?action=profile"', !empty($context['self_profile']) ? ' class="active"' : '', ' id="profile_menu_top">';
+
+		if (!empty($context['user']['avatar']))
+			echo $context['user']['avatar']['image'];
+		else
+			echo '<span class="vy_initials">', veyora_initials($context['user']['name']), '</span>';
+
+		echo '<span class="textmenu">', $context['user']['name'], '</span></a>
+					<div id="profile_menu" class="top_menu"></div>
+				</li>';
+
+		if (empty($settings['login_main_menu']))
+			echo '
+				<li id="nojs_logout">
+					<a href="', $scripturl, '?action=logout;', $context['session_var'], '=', $context['session_id'], '">', $txt['logout'], '</a>
+					<script>document.getElementById("nojs_logout").hidden = true;</script>
+				</li>';
+
+		echo '
+			</ul>';
+	}
+	elseif (empty($maintenance))
+	{
+		echo '
+			<ul id="top_info" class="vy_user">
+				<li class="button_login">
+					<a href="', $scripturl, '?action=login" class="', $context['current_action'] == 'login' ? 'active' : 'open', '" onclick="return reqOverlayDiv(this.href, ' . JavaScriptEscape($txt['login']) . ', \'login\');">
+						<span class="main_icons login"></span>
+						<span class="textmenu">', $txt['login'], '</span>
+					</a>
+				</li>';
+
+		if ($context['can_register'])
+			echo '
+				<li class="button_signup">
+					<a href="', $scripturl, '?action=signup" class="vy_btn_accent ', $context['current_action'] == 'signup' ? 'active' : 'open', '">
+						<span class="main_icons regcenter"></span>
+						<span class="textmenu">', $txt['register'], '</span>
+					</a>
+				</li>';
+
+		echo '
+			</ul>';
+	}
+	else
+		echo '
+			<ul class="vy_user welcome">
+				<li>', sprintf($txt['welcome_guest'], $context['forum_name_html_safe'], $scripturl . '?action=login', 'return true;'), '</li>
+			</ul>';
+
+	if (!empty($modSettings['userLanguage']) && !empty($context['languages']) && count($context['languages']) > 1)
+	{
+		echo '
+			<form id="languages_form" method="get" class="vy_lang">
+				<label for="language_select" class="vy_sr">', $txt['vy_language'], '</label>
+				<select id="language_select" name="language" onchange="this.form.submit()">';
+
+		foreach ($context['languages'] as $language)
+			echo '
+					<option value="', $language['filename'], '"', isset($context['user']['language']) && $context['user']['language'] == $language['filename'] ? ' selected="selected"' : '', '>', str_replace('-utf8', '', $language['name']), '</option>';
+
+		echo '
+				</select>
+				<noscript>
+					<input type="submit" value="', $txt['quick_mod_go'], '">
+				</noscript>
+			</form>';
+	}
+
+	echo '
+		</div><!-- .vy_bar_inner -->
+	</header><!-- #top_section -->';
+
+	// The welcome banner, on the board index only. Admins can change its words or turn it off in the theme settings.
+	$home = veyora_is_home();
+
+	if ($home && empty($settings['vy_hide_hero']))
+	{
+		$hero_title = !empty($settings['vy_hero_title']) ? $smcFunc['htmlspecialchars']($settings['vy_hero_title']) : $txt['vy_hero_title'];
+		$hero_accent = isset($settings['vy_hero_accent']) && $settings['vy_hero_accent'] !== '' ? $smcFunc['htmlspecialchars']($settings['vy_hero_accent']) : $txt['vy_hero_accent'];
+
+		echo '
+	<section id="header" class="vy_hero">
+		<div class="vy_hero_text">
+			<p class="vy_eyebrow">', veyora_greeting(), '</p>
+			<h2 class="vy_hero_title">', $hero_title, ' <em>', $hero_accent, '</em></h2>', !empty($settings['site_slogan']) ? '
+			<p id="siteslogan" class="vy_slogan">' . $settings['site_slogan'] . '</p>' : '', '
+		</div>';
+
+		veyora_search_form();
+
+		echo '
+	</section>';
+	}
+
+	echo '
+	<div class="vy_horizon"></div>
+	<div id="wrapper">
+		<div id="upper_section">
+			<div id="inner_section">
+				<div id="inner_wrap" class="vy_strip', !$context['user']['is_logged'] ? ' hide_720' : '', '">
+					<div class="user">
+						<time datetime="', smf_gmstrftime('%FT%TZ'), '">', $context['current_time'], '</time>';
+
+	if ($context['user']['is_logged'])
+		echo '
+						<ul class="unread_links">
+							<li>
+								<a href="', $scripturl, '?action=unread" title="', $txt['unread_since_visit'], '">', $txt['view_unread_category'], '</a>
+							</li>
+							<li>
+								<a href="', $scripturl, '?action=unreadreplies" title="', $txt['show_unread_replies'], '">', $txt['unread_replies'], '</a>
+							</li>
+						</ul>';
+
+	echo '
+					</div>';
+
+	if (!empty($settings['enable_news']) && !empty($context['random_news_line']))
+		echo '
+					<div class="news">
+						<h2>', $txt['news'], ': </h2>
+						<p>', $context['random_news_line'], '</p>
+					</div>';
+
+	// Away from the board index, the search sits on this strip.
+	if (!$home || !empty($settings['vy_hide_hero']))
+		veyora_search_form();
+
+	echo '
+				</div>';
+
+	theme_linktree();
+
+	echo '
+			</div><!-- #inner_section -->
+		</div><!-- #upper_section -->
+		<div id="content_section">
+			<div id="main_content_section">';
+}
+
+/**
+ * The stuff shown immediately below the main content, including the footer.
+ */
+function template_body_below()
+{
+	global $context, $txt, $scripturl, $modSettings;
+
+	echo '
+			</div><!-- #main_content_section -->
+		</div><!-- #content_section -->
+	</div><!-- #wrapper -->
+</div><!-- #footerfix -->
+	<footer id="footer" class="vy_footer">
+		<div class="inner_wrap">
+			<ul>
+				<li class="copyright">', theme_copyright(), '</li>
+				<li class="vy_credit">', $txt['vy_credit'], '</li>
+				<li class="vy_footer_links"><a href="', $scripturl, '?action=help">', $txt['help'], '</a>', (!empty($modSettings['requireAgreement'])) ? '<a href="' . $scripturl . '?action=agreement">' . $txt['terms_and_rules'] . '</a>' : '', '<a href="#top_section">', $txt['go_up'], '</a></li>
+			</ul>';
+
+	if ($context['show_load_time'])
+		echo '
+			<p>', sprintf($txt['page_created_full'], $context['load_time'], $context['load_queries']), '</p>';
+
+	echo '
+		</div>
+	</footer><!-- #footer -->';
+}
+
+/**
+ * This shows any deferred JavaScript and closes out the HTML.
+ */
+function template_html_below()
+{
+	template_javascript(true);
+
+	echo '
+</body>
+</html>';
+}
+
+/**
+ * One or two capital letters from a name, for members without an avatar.
+ *
+ * @param string $name The member's display name (already escaped)
+ * @return string
+ */
+function veyora_initials($name)
+{
+	global $smcFunc;
+
+	$plain = trim(un_htmlspecialchars(strip_tags((string) $name)));
+
+	if ($plain === '')
+		return '?';
+
+	$words = preg_split('~[\s_\-.]+~u', $plain, -1, PREG_SPLIT_NO_EMPTY);
+	$letters = $smcFunc['substr']($words[0], 0, 1);
+
+	if (count($words) > 1)
+		$letters .= $smcFunc['substr']($words[1], 0, 1);
+	else
+		$letters .= $smcFunc['substr']($words[0], 1, 1);
+
+	return $smcFunc['htmlspecialchars']($smcFunc['strtoupper']($letters));
+}
+
+/**
+ * Show a linktree. This is that thing that shows "My Community | General Category | General Discussion"..
+ *
+ * @param bool $force_show Whether to force showing it even if settings say otherwise
+ */
+function theme_linktree($force_show = false)
+{
+	global $context, $shown_linktree, $scripturl, $txt;
+
+	// If linktree is empty, just return - also allow an override.
+	if (empty($context['linktree']) || (!empty($context['dont_default_linktree']) && !$force_show))
+		return;
+
+	echo '
+				<div class="navigate_section">
+					<ul>';
+
+	// Each tree item has a URL and name. Some may have extra_before and extra_after.
+	foreach ($context['linktree'] as $link_num => $tree)
+	{
+		echo '
+						<li', ($link_num == count($context['linktree']) - 1) ? ' class="last"' : '', '>';
+
+		// Don't show a separator for the first one.
+		// Better here. Always points to the next level when the linktree breaks to a second line.
+		// Picked a better looking HTML entity, and added support for RTL plus a span for styling.
+		if ($link_num != 0)
+			echo '
+							<span class="dividers" aria-hidden="true"></span>';
+
+		// Show something before the link?
+		if (isset($tree['extra_before']))
+			echo $tree['extra_before'], ' ';
+
+		// Show the link, including a URL if it should have one.
+		if (isset($tree['url']))
+			echo '
+							<a href="' . $tree['url'] . '"><span>' . $tree['name'] . '</span></a>';
+		else
+			echo '
+							<span>' . $tree['name'] . '</span>';
+
+		// Show something after the link...?
+		if (isset($tree['extra_after']))
+			echo ' ', $tree['extra_after'];
+
+		echo '
+						</li>';
+	}
+
+	echo '
+					</ul>
+				</div><!-- .navigate_section -->';
+
+	$shown_linktree = true;
+}
+
+/**
+ * Show the menu up top. Something like [home] [help] [profile] [logout]...
+ */
+function template_menu()
+{
+	global $context;
+
+	echo '
+					<ul class="dropmenu menu_nav">';
+
+	// Note: Menu markup has been cleaned up to remove unnecessary spans and classes.
+	foreach ($context['menu_buttons'] as $act => $button)
+	{
+		echo '
+						<li class="button_', $act, '', !empty($button['sub_buttons']) ? ' subsections"' : '"', '>
+							<a', $button['active_button'] ? ' class="active"' : '', ' href="', $button['href'], '"', isset($button['target']) ? ' target="' . $button['target'] . '"' : '', isset($button['onclick']) ? ' onclick="' . $button['onclick'] . '"' : '', '>
+								', $button['icon'], '<span class="textmenu">', $button['title'], !empty($button['amt']) ? ' <span class="amt">' . $button['amt'] . '</span>' : '', '</span>
+							</a>';
+
+		// 2nd level menus
+		if (!empty($button['sub_buttons']))
+		{
+			echo '
+							<ul>';
+
+			foreach ($button['sub_buttons'] as $childbutton)
+			{
+				echo '
+								<li', !empty($childbutton['sub_buttons']) ? ' class="subsections"' : '', '>
+									<a href="', $childbutton['href'], '"', isset($childbutton['target']) ? ' target="' . $childbutton['target'] . '"' : '', isset($childbutton['onclick']) ? ' onclick="' . $childbutton['onclick'] . '"' : '', '>
+										', $childbutton['title'], !empty($childbutton['amt']) ? ' <span class="amt">' . $childbutton['amt'] . '</span>' : '', '
+									</a>';
+				// 3rd level menus :)
+				if (!empty($childbutton['sub_buttons']))
+				{
+					echo '
+									<ul>';
+
+					foreach ($childbutton['sub_buttons'] as $grandchildbutton)
+						echo '
+										<li>
+											<a href="', $grandchildbutton['href'], '"', isset($grandchildbutton['target']) ? ' target="' . $grandchildbutton['target'] . '"' : '', isset($grandchildbutton['onclick']) ? ' onclick="' . $grandchildbutton['onclick'] . '"' : '', '>
+												', $grandchildbutton['title'], !empty($grandchildbutton['amt']) ? ' <span class="amt">' . $grandchildbutton['amt'] . '</span>' : '', '
+											</a>
+										</li>';
+
+					echo '
+									</ul>';
+				}
+
+				echo '
+								</li>';
+			}
+			echo '
+							</ul>';
+		}
+		echo '
+						</li>';
+	}
+
+	echo '
+					</ul><!-- .menu_nav -->';
+}
+
+/**
+ * Generate a strip of buttons.
+ *
+ * @param array $button_strip An array with info for displaying the strip
+ * @param string $direction The direction
+ * @param array $strip_options Options for the button strip
+ */
+function template_button_strip($button_strip, $direction = '', $strip_options = array())
+{
+	global $context, $txt;
+
+	if (!is_array($strip_options))
+		$strip_options = array();
+
+	// Create the buttons...
+	$buttons = array();
+	foreach ($button_strip as $key => $value)
+	{
+		// As of 2.1, the 'test' for each button happens while the array is being generated. The extra 'test' check here is deprecated but kept for backward compatibility (update your mods, folks!)
+		if (!isset($value['test']) || !empty($context[$value['test']]))
+		{
+			if (!isset($value['id']))
+				$value['id'] = $key;
+
+			$button = '
+				<a class="button button_strip_' . $key . (!empty($value['active']) ? ' active' : '') . (isset($value['class']) ? ' ' . $value['class'] : '') . '" ' . (!empty($value['url']) ? 'href="' . $value['url'] . '"' : '') . ' ' . (isset($value['custom']) ? ' ' . $value['custom'] : '') . '>'.(!empty($value['icon']) ? '<span class="main_icons '.$value['icon'].'"></span>' : '').'' . $txt[$value['text']] . '</a>';
+
+			if (!empty($value['sub_buttons']))
+			{
+				$button .= '
+					<div class="top_menu dropmenu ' . $key . '_dropdown">
+						<div class="viewport">
+							<div class="overview">';
+				foreach ($value['sub_buttons'] as $element)
+				{
+					if (isset($element['test']) && empty($context[$element['test']]))
+						continue;
+
+					$button .= '
+								<a href="' . $element['url'] . '"><strong>' . $txt[$element['text']] . '</strong>';
+					if (isset($txt[$element['text'] . '_desc']))
+						$button .= '<br><span>' . $txt[$element['text'] . '_desc'] . '</span>';
+					$button .= '</a>';
+				}
+				$button .= '
+							</div><!-- .overview -->
+						</div><!-- .viewport -->
+					</div><!-- .top_menu -->';
+			}
+
+			$buttons[] = $button;
+		}
+	}
+
+	// No buttons? No button strip either.
+	if (empty($buttons))
+		return;
+
+	echo '
+		<div class="buttonlist', !empty($direction) ? ' float' . $direction : '', '"', (!empty($strip_options['id']) ? ' id="' . $strip_options['id'] . '"' : ''), '>
+			', implode('', $buttons), '
+		</div>';
+}
+
+/**
+ * Generate a list of quickbuttons.
+ *
+ * @param array $list_items An array with info for displaying the strip
+ * @param string $list_class Used for integration hooks and as a class name
+ * @param string $output_method The output method. If 'echo', simply displays the buttons, otherwise returns the HTML for them
+ * @return void|string Returns nothing unless output_method is something other than 'echo'
+ */
+function template_quickbuttons($list_items, $list_class = null, $output_method = 'echo')
+{
+	global $txt;
+
+	// Enable manipulation with hooks
+	if (!empty($list_class))
+		call_integration_hook('integrate_' . $list_class . '_quickbuttons', array(&$list_items));
+
+	// Make sure the list has at least one shown item
+	foreach ($list_items as $key => $li)
+	{
+		// Is there a sublist, and does it have any shown items
+		if ($key == 'more')
+		{
+			foreach ($li as $subkey => $subli)
+				if (isset($subli['show']) && !$subli['show'])
+					unset($list_items[$key][$subkey]);
+
+			if (empty($list_items[$key]))
+				unset($list_items[$key]);
+		}
+		// A normal list item
+		elseif (isset($li['show']) && !$li['show'])
+			unset($list_items[$key]);
+	}
+
+	// Now check if there are any items left
+	if (empty($list_items))
+		return;
+
+	// Print the quickbuttons
+	$output = '
+		<ul class="quickbuttons' . (!empty($list_class) ? ' quickbuttons_' . $list_class : '') . '">';
+
+	// This is used for a list item or a sublist item
+	$list_item_format = function($li)
+	{
+		$html = '
+			<li' . (!empty($li['class']) ? ' class="' . $li['class'] . '"' : '') . (!empty($li['id']) ? ' id="' . $li['id'] . '"' : '') . (!empty($li['custom']) ? ' ' . $li['custom'] : '') . '>';
+
+		if (isset($li['content']))
+			$html .= $li['content'];
+		else
+			$html .= '
+				<a href="' . (!empty($li['href']) ? $li['href'] : 'javascript:void(0);') . '"' . (!empty($li['javascript']) ? ' ' . $li['javascript'] : '') . '>
+					' . (!empty($li['icon']) ? '<span class="main_icons ' . $li['icon'] . '"></span>' : '') . (!empty($li['label']) ? $li['label'] : '') . '
+				</a>';
+
+		$html .= '
+			</li>';
+
+		return $html;
+	};
+
+	foreach ($list_items as $key => $li)
+	{
+		// Handle the sublist
+		if ($key == 'more')
+		{
+			$output .= '
+			<li class="post_options">
+				<a href="javascript:void(0);">' . $txt['post_options'] . '</a>
+				<ul>';
+
+			foreach ($li as $subli)
+				$output .= $list_item_format($subli);
+
+			$output .= '
+				</ul>
+			</li>';
+		}
+		// Ordinary list item
+		else
+			$output .= $list_item_format($li);
+	}
+
+	$output .= '
+		</ul><!-- .quickbuttons -->';
+
+	// There are a few spots where the result needs to be returned
+	if ($output_method == 'echo')
+		echo $output;
+	else
+		return $output;
+}
+
+/**
+ * The upper part of the maintenance warning box
+ */
+function template_maint_warning_above()
+{
+	global $txt, $context, $scripturl;
+
+	echo '
+	<div class="errorbox" id="errors">
+		<dl>
+			<dt>
+				<strong id="error_serious">', $txt['forum_in_maintenance'], '</strong>
+			</dt>
+			<dd class="error" id="error_list">
+				', sprintf($txt['maintenance_page'], $scripturl . '?action=admin;area=serversettings;' . $context['session_var'] . '=' . $context['session_id']), '
+			</dd>
+		</dl>
+	</div>';
+}
+
+/**
+ * The lower part of the maintenance warning box.
+ */
+function template_maint_warning_below()
+{
+
+}
+
+?>

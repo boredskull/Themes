@@ -1,0 +1,1911 @@
+/**
+ * Veyora - a twilight theme for SMF 2.1
+ *
+ * Loads straight after SMF's own index.css and restyles it: a deep indigo
+ * night, translucent "veil" panels, a gold horizon line and an elegant serif.
+ * The accent colour comes from css/index_{variant}.css. Phone and tablet
+ * rules are in veyora_responsive.css.
+ *
+ * @package Veyora
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+/* ==========================================================================
+   1. Fonts (Manrope and Cormorant Garamond, SIL Open Font License 1.1 - see fonts/)
+   ========================================================================== */
+
+@font-face {
+	font-family: "Veyora Sans";
+	src: url("../fonts/Manrope-Variable.woff") format("woff");
+	font-weight: 200 800;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Veyora Serif";
+	src: url("../fonts/CormorantGaramond-Variable.woff") format("woff");
+	font-weight: 300 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Veyora Serif";
+	src: url("../fonts/CormorantGaramond-Italic-Variable.woff") format("woff");
+	font-weight: 300 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* ==========================================================================
+   2. Tokens. Change these to retune the whole theme.
+   ========================================================================== */
+
+html.veyora {
+	/* The night sky */
+	--vy-night: #100e24;
+	--vy-deep: #17143a;
+	--vy-dusk: #2a2152;
+	--vy-pop: #1d1942;
+
+	/* Veils: translucent panels over the sky */
+	--vy-veil: rgb(255 255 255 / 0.045);
+	--vy-veil-2: rgb(255 255 255 / 0.07);
+	--vy-veil-hover: rgb(255 255 255 / 0.08);
+	--vy-field: rgb(11 10 26 / 0.6);
+	--vy-line: rgb(255 255 255 / 0.1);
+	--vy-line-2: rgb(255 255 255 / 0.16);
+	--vy-sheen: inset 0 1px 0 rgb(255 255 255 / 0.07);
+
+	/* Text */
+	--vy-text: #ece8f5;
+	--vy-soft: #dcd7ee;
+	--vy-muted: #b9b2d6;
+	--vy-faint: #6b6590;
+
+	/* Accents. index_{variant}.css sets these; these are the Ora values. */
+	--vy-accent: #f0c47e;
+	--vy-accent-hi: #ffe0a8;
+	--vy-accent-2: #d98ba6;
+	--vy-accent-2-ink: #f2c6d4;
+	--vy-on-accent: #100e24;
+	--vy-accent-soft: rgb(240 196 126 / 0.16);
+	--vy-accent-line: rgb(240 196 126 / 0.45);
+	--vy-glow: rgb(240 196 126 / 0.5);
+
+	/* Status */
+	--vy-good: #a8e2bf;
+	--vy-good-soft: rgb(143 214 170 / 0.14);
+	--vy-warn: #f5c98a;
+	--vy-warn-soft: rgb(245 201 138 / 0.12);
+	--vy-bad: #f3a5b5;
+	--vy-bad-soft: rgb(243 165 181 / 0.12);
+
+	/* Type */
+	--vy-sans: "Veyora Sans", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--vy-serif: "Veyora Serif", "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+	--vy-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+	/* Shape */
+	--vy-r-lg: 20px;
+	--vy-r-md: 14px;
+	--vy-r-sm: 10px;
+	--vy-pill: 999px;
+	--vy-shadow: 0 18px 48px rgb(4 3 14 / 0.45);
+	--vy-width: 1320px;
+	--vy-gutter: 40px;
+
+	color-scheme: dark;
+	background: var(--vy-night);
+	scroll-padding-top: 5rem;
+}
+
+/* ==========================================================================
+   3. Base
+   ========================================================================== */
+
+html.veyora body {
+	background:
+		radial-gradient(120% 42rem at 50% -6rem, var(--vy-dusk) 0%, var(--vy-deep) 48%, transparent 100%),
+		var(--vy-night);
+	background-repeat: no-repeat;
+	color: var(--vy-soft);
+	font: 15px/1.6 var(--vy-sans);
+	-webkit-font-smoothing: antialiased;
+}
+html.veyora ::selection {
+	background: var(--vy-accent);
+	color: var(--vy-on-accent);
+}
+html.veyora a,
+html.veyora a:visited {
+	color: var(--vy-text);
+	text-decoration: none;
+}
+html.veyora a:hover {
+	color: var(--vy-accent);
+	text-decoration: none;
+}
+html.veyora :focus-visible {
+	outline: 2px solid var(--vy-accent);
+	outline-offset: 2px;
+}
+html.veyora h1, html.veyora h2, html.veyora h3,
+html.veyora h4, html.veyora h5, html.veyora h6 {
+	color: var(--vy-text);
+}
+html.veyora strong, html.veyora .strong {
+	color: var(--vy-text);
+}
+html.veyora hr {
+	border: 0;
+	border-top: 1px solid var(--vy-line);
+	box-shadow: none;
+}
+html.veyora .vy_sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+html.veyora .vy_skip {
+	position: absolute;
+	left: 16px;
+	top: -60px;
+	z-index: 100;
+	padding: 10px 16px;
+	border-radius: var(--vy-r-sm);
+	background: var(--vy-accent);
+	color: var(--vy-on-accent);
+	font-weight: 700;
+}
+html.veyora .vy_skip:focus {
+	top: 12px;
+	color: var(--vy-on-accent);
+}
+html.veyora .vy_muted {
+	color: var(--vy-muted);
+}
+html.veyora [hidden] {
+	display: none;
+}
+
+/* Forms */
+html.veyora input,
+html.veyora button,
+html.veyora select,
+html.veyora textarea {
+	background: var(--vy-field);
+	color: var(--vy-text);
+	border: 1px solid var(--vy-line-2);
+	border-radius: var(--vy-r-sm);
+	box-shadow: none;
+	font-family: var(--vy-sans);
+	font-size: 0.95rem;
+}
+html.veyora input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+html.veyora select {
+	min-height: 2.4rem;
+	padding: 0.35rem 0.75rem;
+}
+html.veyora textarea {
+	padding: 0.6rem 0.75rem;
+}
+html.veyora input:hover, html.veyora textarea:hover,
+html.veyora select:hover, html.veyora button:hover {
+	border-color: var(--vy-accent-line);
+}
+html.veyora input:focus, html.veyora textarea:focus,
+html.veyora select:focus, html.veyora button:focus {
+	border-color: var(--vy-accent);
+	outline: none;
+	box-shadow: 0 0 0 3px var(--vy-accent-soft);
+}
+html.veyora input::placeholder,
+html.veyora textarea::placeholder {
+	color: var(--vy-faint);
+}
+html.veyora input[type="checkbox"],
+html.veyora input[type="radio"] {
+	accent-color: var(--vy-accent);
+}
+html.veyora select option {
+	background: var(--vy-pop);
+	color: var(--vy-text);
+}
+html.veyora input[disabled], html.veyora textarea[disabled],
+html.veyora select[disabled], html.veyora .button.disabled {
+	background: var(--vy-veil);
+	color: var(--vy-faint);
+}
+html.veyora fieldset {
+	border: 1px solid var(--vy-line);
+	border-radius: var(--vy-r-md);
+}
+html.veyora fieldset legend {
+	color: var(--vy-text);
+	font-weight: 700;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+/* SMF's sprite icons are dark on transparent; lift them for the night. */
+html.veyora .main_icons::before {
+	filter: invert(0.88) hue-rotate(180deg) brightness(1.1);
+}
+
+/* Collapse toggles: a thin chevron instead of SMF's light sprite. */
+html.veyora .toggle_up::before,
+html.veyora .toggle_down::before,
+html.veyora .toggle_up:hover::before,
+html.veyora .toggle_down:hover::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	margin: 0 6px;
+	background: none;
+	border: solid var(--vy-muted);
+	border-width: 2px 2px 0 0;
+	border-radius: 1px;
+	box-shadow: none;
+	transform: translateY(2px) rotate(-45deg);
+	vertical-align: middle;
+}
+html.veyora .toggle_down::before,
+html.veyora .toggle_down:hover::before {
+	transform: translateY(-2px) rotate(135deg);
+}
+html.veyora .toggle_up:hover::before,
+html.veyora .toggle_down:hover::before {
+	border-color: var(--vy-accent);
+}
+
+/* ==========================================================================
+   4. Top bar
+   ========================================================================== */
+
+html.veyora #top_section {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: rgb(16 14 36 / 0.72);
+	-webkit-backdrop-filter: blur(14px) saturate(1.2);
+	backdrop-filter: blur(14px) saturate(1.2);
+	border: 0;
+	border-bottom: 1px solid transparent;
+	box-shadow: none;
+	transition: border-color 0.3s, background-color 0.3s;
+}
+html.veyora.vy_scrolled #top_section {
+	border-bottom-color: var(--vy-line);
+	background: rgb(16 14 36 / 0.9);
+}
+html.veyora #top_section .vy_bar_inner {
+	max-width: var(--vy-width);
+	width: auto;
+	margin: 0 auto;
+	padding: 14px var(--vy-gutter);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 20px;
+}
+html.veyora #top_section::after {
+	display: none;
+}
+
+/* Brand */
+html.veyora h1.forumtitle.vy_brand {
+	padding: 0;
+	margin: 0;
+	flex: 0 1 auto;
+	font: 600 1.85rem/1.1 var(--vy-serif);
+	letter-spacing: 0.01em;
+}
+html.veyora h1.forumtitle a {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	color: var(--vy-text);
+	text-shadow: none;
+}
+html.veyora h1.forumtitle a:hover {
+	color: var(--vy-text);
+}
+html.veyora h1.forumtitle img {
+	max-height: 48px;
+	width: auto;
+}
+/* The mark: a circle with a horizon arc and a rising orb, drawn in CSS. */
+html.veyora .vy_mark {
+	position: relative;
+	flex: 0 0 34px;
+	width: 34px;
+	height: 34px;
+	border: 1.5px solid var(--vy-accent);
+	border-radius: 50%;
+	overflow: hidden;
+}
+html.veyora .vy_mark::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 9px;
+	width: 7px;
+	height: 7px;
+	margin-left: -3.5px;
+	border-radius: 50%;
+	background: var(--vy-accent);
+	box-shadow: 0 0 10px var(--vy-glow);
+}
+html.veyora .vy_mark::after {
+	content: "";
+	position: absolute;
+	left: -6px;
+	right: -6px;
+	top: 17px;
+	height: 30px;
+	border-top: 1.5px solid var(--vy-accent);
+	border-radius: 50% 50% 0 0;
+}
+
+/* Main menu: a pill strip */
+html.veyora #main_menu.vy_nav {
+	margin: 0 0 0 auto;
+	float: none;
+}
+html.veyora .dropmenu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 4px;
+	background: var(--vy-veil);
+	border: 1px solid var(--vy-line);
+	border-radius: var(--vy-pill);
+}
+html.veyora .dropmenu > li {
+	float: none;
+	margin: 0;
+	padding: 0;
+}
+html.veyora .dropmenu > li > a {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	border: 0;
+	border-radius: var(--vy-pill);
+	background: transparent;
+	color: var(--vy-soft);
+	font-weight: 600;
+	font-size: 0.92rem;
+	line-height: 1.3;
+	box-shadow: none;
+}
+html.veyora .dropmenu > li > a .main_icons {
+	display: none;
+}
+html.veyora .dropmenu > li:hover > a,
+html.veyora .dropmenu > li > a:focus {
+	background: var(--vy-veil-hover);
+	color: var(--vy-text);
+	border: 0;
+	box-shadow: none;
+}
+html.veyora .dropmenu a.active,
+html.veyora .dropmenu li a.active:hover,
+html.veyora .dropmenu li:hover a.active {
+	background: var(--vy-accent-soft);
+	color: var(--vy-accent);
+	font-weight: 700;
+	border: 0;
+	box-shadow: none;
+}
+
+/* Drop-downs and the member menus */
+html.veyora .dropmenu li ul,
+html.veyora .top_menu,
+html.veyora .post_options ul,
+html.veyora .quickbuttons li ul {
+	background: var(--vy-pop);
+	border: 1px solid var(--vy-line-2);
+	border-radius: var(--vy-r-md);
+	box-shadow: var(--vy-shadow);
+	color: var(--vy-soft);
+}
+html.veyora .dropmenu li ul {
+	padding: 6px;
+	margin-top: 6px;
+}
+html.veyora .dropmenu li li {
+	background: transparent;
+	border-radius: var(--vy-r-sm);
+}
+html.veyora .dropmenu li:hover li a,
+html.veyora .dropmenu li li a {
+	color: var(--vy-soft);
+	border-radius: var(--vy-r-sm);
+	padding: 7px 10px;
+}
+html.veyora .dropmenu li li:hover,
+html.veyora .dropmenu li li:hover > a,
+html.veyora .dropmenu li li a:focus,
+html.veyora .dropmenu li li a:hover {
+	background: var(--vy-veil-2);
+	color: var(--vy-accent);
+	border: 0;
+}
+html.veyora .top_menu .profile_user_links li a,
+html.veyora .top_menu a {
+	color: var(--vy-soft);
+}
+html.veyora .top_menu a:hover {
+	color: var(--vy-accent);
+}
+html.veyora .pm_unread, html.veyora .alerts_unread,
+html.veyora .unread_notify {
+	background: var(--vy-accent-soft);
+}
+html.veyora .unread_notify:hover {
+	background: var(--vy-veil-hover);
+}
+
+/* Member area: round buttons and the avatar pill */
+html.veyora #top_info.vy_user {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0;
+	margin: 0;
+	float: none;
+}
+html.veyora #top_info > li[hidden] {
+	display: none;
+}
+html.veyora #top_info > li {
+	position: relative;
+	float: none;
+	margin: 0;
+}
+html.veyora #top_info > li > a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 42px;
+	min-height: 42px;
+	padding: 0 12px;
+	border: 1px solid var(--vy-line-2);
+	border-radius: var(--vy-pill);
+	background: var(--vy-veil);
+	color: var(--vy-text);
+	font-weight: 600;
+	box-shadow: none;
+}
+html.veyora #top_info > li:hover > a,
+html.veyora #top_info > li > a:focus,
+html.veyora #top_info > li > a.open,
+html.veyora #top_info a.active {
+	background: var(--vy-veil-hover);
+	border-color: var(--vy-accent-line);
+	color: var(--vy-text);
+	box-shadow: none;
+}
+html.veyora #pm_menu_top,
+html.veyora #alerts_menu_top {
+	padding: 0;
+	width: 42px;
+}
+html.veyora #pm_menu_top .main_icons,
+html.veyora #alerts_menu_top .main_icons {
+	display: inline-block;
+}
+html.veyora #pm_menu_top .textmenu,
+html.veyora #alerts_menu_top .textmenu {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+html.veyora #top_info .amt,
+html.veyora .amt {
+	background: var(--vy-accent-2);
+	color: var(--vy-on-accent);
+	border-radius: var(--vy-pill);
+	font-weight: 700;
+	box-shadow: none;
+}
+html.veyora #pm_menu_top .amt,
+html.veyora #alerts_menu_top .amt {
+	position: absolute;
+	top: -4px;
+	right: -4px;
+	min-width: 18px;
+	padding: 0 5px;
+	line-height: 18px;
+	font-size: 0.72rem;
+}
+html.veyora #top_info li .active .amt,
+html.veyora .dropmenu li .active .amt {
+	background: var(--vy-accent);
+	color: var(--vy-on-accent);
+}
+html.veyora .vy_me > a {
+	padding: 3px 14px 3px 3px;
+}
+html.veyora #profile_menu_top::after {
+	content: "";
+}
+html.veyora #profile_menu_top > img.avatar,
+html.veyora .vy_me .vy_initials {
+	width: 34px;
+	height: 34px;
+	margin: 0;
+	float: none;
+	border-radius: 50%;
+	object-fit: cover;
+}
+html.veyora .vy_me .vy_initials,
+html.veyora .vy_orb .vy_initials {
+	display: grid;
+	place-items: center;
+	background: linear-gradient(135deg, var(--vy-accent), var(--vy-accent-2));
+	color: var(--vy-on-accent);
+	font-weight: 800;
+	font-size: 0.78rem;
+	letter-spacing: 0.02em;
+}
+html.veyora #top_info .button_signup > a {
+	background: var(--vy-accent);
+	color: var(--vy-on-accent);
+	border-color: var(--vy-accent);
+}
+html.veyora #top_info .button_signup > a:hover {
+	background: var(--vy-accent-hi);
+	color: var(--vy-on-accent);
+}
+html.veyora #top_info .button_login .main_icons,
+html.veyora #top_info .button_signup .main_icons {
+	display: none;
+}
+html.veyora #pm_menu, html.veyora #alerts_menu, html.veyora #profile_menu {
+	left: auto;
+	right: 0;
+	top: calc(100% + 8px);
+}
+html.veyora #languages_form.vy_lang {
+	margin: 0;
+	padding: 0;
+	float: none;
+}
+
+/* ==========================================================================
+   5. Welcome banner and horizon
+   ========================================================================== */
+
+html.veyora #header.vy_hero {
+	max-width: var(--vy-width);
+	width: auto;
+	margin: 0 auto;
+	padding: 64px var(--vy-gutter) 40px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 28px 40px;
+}
+html.veyora #header.vy_hero::after {
+	display: none;
+}
+html.veyora .vy_hero_text {
+	flex: 999 1 560px;
+	min-width: 0;
+}
+html.veyora .vy_eyebrow {
+	margin: 0 0 12px;
+	font-size: 0.78rem;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: var(--vy-muted);
+}
+html.veyora .vy_hero_title {
+	margin: 0;
+	font: 500 clamp(2.6rem, 5.4vw, 4.4rem)/1.02 var(--vy-serif);
+	color: var(--vy-text);
+	text-wrap: balance;
+}
+html.veyora .vy_hero_title em {
+	display: block;
+	font-style: italic;
+	color: var(--vy-accent);
+}
+html.veyora #siteslogan.vy_slogan {
+	margin: 14px 0 0;
+	padding: 0;
+	font-size: 1.05rem;
+	color: var(--vy-muted);
+}
+
+/* Quick search: a single field with a scope picker */
+html.veyora #search_form.vy_search {
+	float: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0;
+	margin: 0;
+}
+html.veyora #header .vy_search {
+	flex: 1 1 380px;
+}
+html.veyora .vy_search input[type="search"] {
+	flex: 1 1 200px;
+	min-width: 0;
+	min-height: 48px;
+	padding: 0 18px;
+	border-radius: var(--vy-r-md);
+	background: var(--vy-veil-2);
+}
+html.veyora .vy_search select {
+	flex: 0 1 auto;
+	min-height: 48px;
+	max-width: 11rem;
+	border-radius: var(--vy-r-md);
+	background-color: var(--vy-veil);
+}
+html.veyora .vy_search .button {
+	min-height: 48px;
+	padding: 0 22px;
+	border-radius: var(--vy-r-md);
+}
+html.veyora #inner_wrap .vy_search input[type="search"],
+html.veyora #inner_wrap .vy_search select,
+html.veyora #inner_wrap .vy_search .button {
+	min-height: 40px;
+}
+
+/* The horizon: one line of light under the banner. */
+html.veyora .vy_horizon {
+	height: 1px;
+	max-width: calc(var(--vy-width) - 80px);
+	margin: 0 auto;
+	background: linear-gradient(90deg, transparent, var(--vy-accent-line) 18%, var(--vy-accent) 50%, var(--vy-accent-line) 82%, transparent);
+	box-shadow: 0 0 18px 1px var(--vy-glow);
+	opacity: 0.85;
+}
+
+/* ==========================================================================
+   6. Frame: wrapper, strip, link tree, footer
+   ========================================================================== */
+
+html.veyora #wrapper {
+	max-width: var(--vy-width);
+	width: auto;
+	margin: 0 auto;
+	padding: 0 var(--vy-gutter);
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+html.veyora #upper_section {
+	padding: 20px 0 0;
+}
+html.veyora #inner_section {
+	padding: 0;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+html.veyora #inner_wrap.vy_strip {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 20px;
+	margin: 0 0 14px;
+	padding: 0;
+	border: 0;
+}
+html.veyora .user {
+	padding: 0;
+	color: var(--vy-muted);
+	font-size: 0.86rem;
+}
+html.veyora .user .unread_links a {
+	color: var(--vy-accent);
+	font-weight: 600;
+}
+html.veyora #inner_wrap .news {
+	flex: 1 1 260px;
+	max-width: none;
+	padding: 0;
+	color: var(--vy-muted);
+	font-size: 0.86rem;
+}
+html.veyora #inner_wrap .news h2 {
+	font: italic 600 1.1rem/1 var(--vy-serif);
+	color: var(--vy-accent);
+}
+html.veyora #inner_wrap .vy_search {
+	margin-left: auto;
+	flex: 0 1 460px;
+}
+html.veyora .navigate_section {
+	float: none;
+	padding: 0;
+	margin: 0 0 22px;
+}
+html.veyora .navigate_section ul {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	font-size: 0.88rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 0;
+}
+html.veyora .navigate_section ul li {
+	float: none;
+	padding: 0;
+	margin: 0;
+	color: var(--vy-muted);
+	text-shadow: none;
+}
+html.veyora .navigate_section ul li a {
+	color: var(--vy-muted);
+}
+html.veyora .navigate_section ul li a:hover {
+	color: var(--vy-accent);
+}
+html.veyora .navigate_section ul li.last,
+html.veyora .navigate_section ul li.last a {
+	color: var(--vy-text);
+	font-weight: 600;
+}
+html.veyora .navigate_section .dividers {
+	display: inline-block;
+	margin: 0 10px;
+	color: var(--vy-faint);
+}
+html.veyora .navigate_section .dividers::before {
+	content: "/";
+}
+html.veyora .navigate_section ul li .dividers {
+	color: var(--vy-faint);
+}
+
+html.veyora #content_section {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 0;
+}
+html.veyora #main_content_section {
+	padding: 0 0 56px;
+}
+
+html.veyora #footer.vy_footer {
+	margin-top: 24px;
+	padding: 0;
+	background: transparent;
+	border-top: 1px solid var(--vy-line);
+	color: var(--vy-muted);
+}
+html.veyora #footer .inner_wrap {
+	max-width: var(--vy-width);
+	width: auto;
+	margin: 0 auto;
+	padding: 24px var(--vy-gutter) 40px;
+}
+html.veyora #footer ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 24px;
+}
+html.veyora #footer li,
+html.veyora #footer p,
+html.veyora #footer a {
+	color: var(--vy-muted);
+	font-size: 0.84rem;
+	float: none;
+}
+html.veyora #footer a:hover {
+	color: var(--vy-accent);
+}
+html.veyora .vy_footer_links {
+	margin-left: auto;
+	display: flex;
+	gap: 18px;
+}
+html.veyora #footer .vy_footer_links a {
+	display: inline-block;
+}
+
+/* ==========================================================================
+   7. Board index: chapters, cards and the side column
+   ========================================================================== */
+
+html.veyora .vy_index {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 32px;
+	counter-reset: vy-chapter;
+}
+html.veyora .vy_index_main {
+	flex: 999 1 640px;
+	min-width: 0;
+}
+html.veyora .vy_index_side {
+	flex: 1 1 300px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+html.veyora .boardindex_table {
+	margin: 0;
+}
+
+/* Chapter headings */
+html.veyora .vy_cat {
+	margin: 0 0 40px;
+	counter-increment: vy-chapter;
+}
+html.veyora .vy_cat_head,
+html.veyora .vy_cat_head.collapsed {
+	margin: 0 0 16px;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+html.veyora .vy_cat_head h3.catbg {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-height: 44px;
+	padding: 0;
+	margin: 0;
+	background: transparent;
+	font: 600 2rem/1.1 var(--vy-serif);
+	text-transform: none;
+}
+html.veyora .vy_cat_num::before {
+	content: counter(vy-chapter, lower-roman) ".";
+	font: italic 500 1.4rem/1 var(--vy-serif);
+	color: var(--vy-accent);
+}
+html.veyora .vy_cat_name,
+html.veyora .vy_cat_name a,
+html.veyora h3.catbg a:hover {
+	color: var(--vy-text);
+}
+html.veyora .vy_cat_head h3.catbg::after {
+	content: "";
+	flex: 1 1 auto;
+	order: 3;
+	height: 1px;
+	background: var(--vy-line);
+}
+html.veyora .vy_cat_toggle {
+	order: 4;
+	float: none;
+	display: inline-grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	cursor: pointer;
+	border-radius: 50%;
+}
+html.veyora .vy_cat_toggle:hover {
+	background: var(--vy-veil-2);
+}
+html.veyora .vy_cat_head .desc {
+	margin: 6px 0 0;
+	padding: 0;
+	color: var(--vy-muted);
+	font-size: 0.92rem;
+}
+html.veyora .cat_bar .desc a {
+	color: var(--vy-accent);
+}
+
+/* Board cards */
+html.veyora .vy_cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 16px;
+}
+html.veyora .up_contain.vy_card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	gap: 14px;
+	margin: 0;
+	padding: 22px;
+	overflow: visible;
+	background: var(--vy-veil);
+	border: 1px solid var(--vy-line);
+	border-radius: var(--vy-r-lg);
+	box-shadow: var(--vy-sheen);
+	transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+html.veyora .up_contain.vy_card:hover {
+	transform: translateY(-2px);
+	background: var(--vy-veil-2);
+	border-color: var(--vy-line-2);
+}
+html.veyora .up_contain.vy_card.vy_is_new {
+	border-color: var(--vy-accent-line);
+	background:
+		radial-gradient(70% 90px at 0 0, var(--vy-accent-soft), transparent),
+		var(--vy-veil);
+}
+html.veyora .vy_card .board_icon,
+html.veyora .vy_card .info,
+html.veyora .vy_card .board_stats,
+html.veyora .vy_card .lastpost {
+	display: block;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+	align-self: stretch;
+	font-size: 0.9rem;
+}
+html.veyora .up_contain.vy_card > * {
+	min-width: 0;
+}
+html.veyora .vy_card_top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+}
+html.veyora .vy_card .board_icon a.vy_light {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	width: auto;
+	height: auto;
+	background: none;
+	font-size: 0.72rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--vy-muted);
+}
+html.veyora .vy_light_dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--vy-faint);
+}
+html.veyora .vy_light.board_on .vy_light_dot,
+html.veyora .vy_light.board_on2 .vy_light_dot {
+	background: var(--vy-accent);
+	box-shadow: 0 0 12px var(--vy-glow);
+}
+html.veyora .vy_light.board_redirect .vy_light_dot {
+	background: transparent;
+	border: 1.5px solid var(--vy-accent-2);
+}
+html.veyora .vy_light.board_on .vy_light_text,
+html.veyora .vy_light.board_on2 .vy_light_text {
+	color: var(--vy-accent);
+}
+html.veyora .vy_card .board_stats {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin-left: auto;
+}
+html.veyora .boardindex_table .vy_card .board_stats p,
+html.veyora .vy_counts {
+	display: flex;
+	gap: 12px;
+	margin: 0;
+	border: 0;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	column-gap: 12px;
+	row-gap: 0;
+	padding: 0;
+	color: var(--vy-muted);
+	font-size: 0.82rem;
+	white-space: nowrap;
+}
+html.veyora .vy_counts strong {
+	color: var(--vy-text);
+	font-weight: 700;
+}
+html.veyora .vy_card_title {
+	margin: 0 0 6px;
+	font-size: 1.15rem;
+	line-height: 1.3;
+}
+html.veyora .vy_card .info .subject,
+html.veyora .info .subject {
+	color: var(--vy-text);
+	font-weight: 700;
+	font-size: inherit;
+}
+html.veyora .vy_card .info .subject::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: var(--vy-r-lg);
+}
+html.veyora .vy_card a:not(.subject),
+html.veyora .vy_card .moderation_link {
+	position: relative;
+	z-index: 1;
+}
+html.veyora .vy_card:hover .info .subject {
+	color: var(--vy-accent);
+}
+html.veyora .board_description {
+	color: #c9c3e2;
+	line-height: 1.55;
+}
+html.veyora .vy_card .moderators {
+	margin: 8px 0 0;
+	color: var(--vy-muted);
+	font-size: 0.82rem;
+}
+html.veyora .vy_card .lastpost {
+	margin-top: auto;
+	padding-top: 14px;
+	border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+html.veyora .vy_last {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	min-width: 0;
+}
+html.veyora .vy_last_empty {
+	color: var(--vy-faint);
+	font-style: italic;
+}
+html.veyora .vy_last_text {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+html.veyora .vy_last_subject a {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+html.veyora .vy_last_subject {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+html.veyora .vy_last_meta {
+	color: var(--vy-muted);
+	font-size: 0.8rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+html.veyora .vy_last_meta a {
+	color: var(--vy-muted);
+}
+html.veyora .vy_last_meta a:hover {
+	color: var(--vy-accent);
+}
+
+/* Orbs: round avatars with a soft glow */
+html.veyora .vy_orb {
+	flex: 0 0 auto;
+	display: inline-grid;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	overflow: hidden;
+	box-shadow: 0 0 0 2px rgb(255 255 255 / 0.05);
+}
+html.veyora .vy_orb img.avatar,
+html.veyora .vy_orb .vy_initials {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	object-fit: cover;
+	font-size: 0.66rem;
+}
+html.veyora .vy_hue_1 .vy_initials { background: linear-gradient(135deg, #d98ba6, #a874c9); }
+html.veyora .vy_hue_2 .vy_initials { background: linear-gradient(135deg, #8fb8f0, #7c8fe0); }
+html.veyora .vy_hue_3 .vy_initials { background: linear-gradient(135deg, #a8e2bf, #6fb6b0); }
+
+/* Child boards as chips */
+html.veyora .vy_card .vy_children {
+	padding: 0;
+	border: 0;
+	width: auto;
+}
+html.veyora .vy_chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+html.veyora .vy_chips li {
+	display: inline-flex;
+}
+html.veyora .vy_chips a {
+	display: inline-block;
+	padding: 4px 11px;
+	border-radius: var(--vy-pill);
+	background: var(--vy-veil-2);
+	color: var(--vy-soft);
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+html.veyora .vy_chips a:hover {
+	background: var(--vy-accent-soft);
+	color: var(--vy-accent);
+}
+html.veyora .vy_chips .vy_chip_new a,
+html.veyora .vy_chips a.board_new_posts {
+	background: var(--vy-accent-soft);
+	color: var(--vy-accent);
+}
+html.veyora .mark_read {
+	margin-top: -16px;
+}
+
+/* Side column panels */
+html.veyora .vy_panel {
+	padding: 24px;
+	border-radius: var(--vy-r-lg);
+	background: var(--vy-veil);
+	border: 1px solid var(--vy-line);
+	box-shadow: var(--vy-sheen);
+}
+html.veyora .vy_panel_title {
+	margin: 0 0 16px;
+	font: 600 1.6rem/1.15 var(--vy-serif);
+	color: var(--vy-text);
+}
+html.veyora .vy_panel_title a {
+	color: var(--vy-text);
+}
+html.veyora .vy_panel_title a:hover {
+	color: var(--vy-accent);
+}
+html.veyora .vy_panel_note {
+	font: 500 0.72rem/1 var(--vy-sans);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--vy-muted);
+}
+html.veyora .vy_panel_note::before {
+	content: "\00B7\00A0";
+}
+html.veyora .vy_timeline {
+	list-style: none;
+	margin: 0;
+	padding: 0 0 0 18px;
+	border-left: 1px solid var(--vy-accent-line);
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+html.veyora .vy_timeline li {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+}
+html.veyora .vy_timeline li::before {
+	content: "";
+	position: absolute;
+	left: -23px;
+	top: 7px;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--vy-accent);
+	box-shadow: 0 0 0 3px var(--vy-night);
+}
+html.veyora .vy_timeline li:first-child::before {
+	box-shadow: 0 0 0 3px var(--vy-night), 0 0 14px var(--vy-glow);
+}
+html.veyora .vy_tl_subject {
+	font-weight: 600;
+	line-height: 1.4;
+}
+html.veyora .vy_tl_meta,
+html.veyora .vy_tl_time {
+	color: var(--vy-muted);
+	font-size: 0.82rem;
+}
+html.veyora .vy_tl_meta a {
+	color: var(--vy-muted);
+}
+html.veyora .vy_tl_meta a:hover {
+	color: var(--vy-accent);
+}
+html.veyora .vy_people {
+	margin: 12px 0;
+}
+html.veyora .vy_people a {
+	background: var(--vy-veil-2);
+}
+html.veyora .vy_online_counts,
+html.veyora .vy_online_records,
+html.veyora .vy_stats_line,
+html.veyora .vy_panel .membergroups {
+	margin: 0 0 8px;
+	font-size: 0.86rem;
+	line-height: 1.55;
+}
+html.veyora .vy_stats_line:last-child,
+html.veyora .vy_online_records {
+	margin-bottom: 0;
+}
+html.veyora .vy_list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	font-size: 0.88rem;
+}
+html.veyora .vy_list_label {
+	display: block;
+	font-size: 0.72rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--vy-muted);
+}
+html.veyora .birthday, html.veyora .event,
+html.veyora .holiday > span {
+	color: var(--vy-accent-2-ink);
+}
+
+/* ==========================================================================
+   8. SMF's shared parts: bars, veils, buttons, notices, lists
+   ========================================================================== */
+
+/* Category and title bars become serif headings on a veil */
+html.veyora div.cat_bar,
+html.veyora .title_bar {
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	margin-bottom: 10px;
+}
+html.veyora h3.catbg, html.veyora h3.catbg a,
+html.veyora h3.titlebg, html.veyora h4.titlebg, html.veyora .titlebg,
+html.veyora h3.subbg, html.veyora h4.subbg, html.veyora .subbg {
+	background: transparent;
+	color: var(--vy-text);
+	border: 0;
+	text-shadow: none;
+	font-family: var(--vy-serif);
+	font-weight: 600;
+	font-size: 1.5rem;
+	line-height: 1.2;
+	padding: 6px 0;
+}
+html.veyora .titlebg a, html.veyora .subbg a {
+	color: var(--vy-text);
+}
+html.veyora .sub_bar {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+html.veyora .cat_bar .desc,
+html.veyora .cat_bar strong {
+	color: var(--vy-muted);
+}
+
+/* Veils */
+html.veyora .windowbg,
+html.veyora .generic_list_wrapper,
+html.veyora .roundframe,
+html.veyora .information,
+html.veyora .up_contain,
+html.veyora .popup_content {
+	background: var(--vy-veil);
+	color: var(--vy-soft);
+	border: 1px solid var(--vy-line);
+	border-radius: var(--vy-r-lg);
+	box-shadow: var(--vy-sheen);
+}
+html.veyora .windowbg:nth-of-type(even),
+html.veyora .windowbg:nth-of-type(odd),
+html.veyora .bg.even, html.veyora .bg.odd,
+html.veyora .stripes:nth-of-type(even),
+html.veyora .stripes:nth-of-type(odd) {
+	background: var(--vy-veil);
+}
+html.veyora .windowbg:target {
+	background: var(--vy-accent-soft);
+	border-color: var(--vy-accent-line);
+}
+html.veyora .windowbg.sticky {
+	background: rgb(240 196 126 / 0.07);
+	border-color: var(--vy-accent-line);
+}
+html.veyora .windowbg.locked {
+	background: rgb(185 178 214 / 0.06);
+}
+html.veyora .windowbg.sticky.locked {
+	background: rgb(240 196 126 / 0.05);
+}
+html.veyora .windowbg.approvetopic,
+html.veyora .windowbg.approvepost,
+html.veyora .approvebg, html.veyora .approvebg2 {
+	background: var(--vy-bad-soft);
+	border-color: rgb(243 165 181 / 0.35);
+}
+html.veyora .information {
+	color: var(--vy-muted);
+}
+html.veyora .roundframe {
+	padding: 18px 22px;
+}
+html.veyora tr.windowbg,
+html.veyora tr.windowbg:nth-of-type(even),
+html.veyora tr.windowbg:nth-of-type(odd) {
+	border-radius: 0;
+	box-shadow: none;
+	border-width: 0 0 1px;
+}
+html.veyora tr.windowbg:hover {
+	background: var(--vy-veil-hover);
+}
+html.veyora .table_grid {
+	border-collapse: separate;
+	border-spacing: 0;
+}
+html.veyora .table_grid th,
+html.veyora .title_bar th,
+html.veyora .windowbg th {
+	color: var(--vy-muted);
+	font-size: 0.78rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	font-weight: 600;
+}
+html.veyora .table_grid td {
+	border-color: var(--vy-line);
+}
+html.veyora dl.settings dt,
+html.veyora dl.settings dd {
+	color: var(--vy-soft);
+}
+
+/* Buttons */
+html.veyora .button,
+html.veyora .quickbuttons > li > a,
+html.veyora .inline_mod_check,
+html.veyora input[type="submit"],
+html.veyora input[type="button"],
+html.veyora button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 2.4rem;
+	padding: 0 16px;
+	border: 1px solid var(--vy-line-2);
+	border-radius: var(--vy-r-md);
+	background: var(--vy-veil);
+	color: var(--vy-text);
+	font: 600 0.9rem/1 var(--vy-sans);
+	text-transform: none;
+	box-shadow: none;
+	cursor: pointer;
+}
+html.veyora .button:hover, html.veyora .button:focus,
+html.veyora .quickbuttons > li:hover > a,
+html.veyora .quickbuttons > li > a:focus,
+html.veyora input[type="submit"]:hover,
+html.veyora input[type="button"]:hover,
+html.veyora button:hover {
+	background: var(--vy-veil-hover);
+	border-color: var(--vy-accent-line);
+	color: var(--vy-accent);
+	box-shadow: none;
+}
+html.veyora .button.active,
+html.veyora .vy_btn_accent,
+html.veyora input.vy_btn_accent,
+html.veyora a.vy_btn_accent,
+html.veyora input[type="submit"].button_submit,
+html.veyora .buttonlist .button_strip_reply,
+html.veyora .buttonlist .button_strip_new_topic {
+	background: var(--vy-accent);
+	border-color: var(--vy-accent);
+	color: var(--vy-on-accent);
+}
+html.veyora .button.active:hover, html.veyora .button.active:focus,
+html.veyora .vy_btn_accent:hover,
+html.veyora input.vy_btn_accent:hover,
+html.veyora .buttonlist .button_strip_reply:hover,
+html.veyora .buttonlist .button_strip_new_topic:hover {
+	background: var(--vy-accent-hi);
+	border-color: var(--vy-accent-hi);
+	color: var(--vy-on-accent);
+}
+html.veyora .buttonlist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+html.veyora .buttonlist .button {
+	margin: 0;
+}
+html.veyora .quickbuttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+html.veyora .quickbuttons > li {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+html.veyora .quickbuttons > li > a {
+	min-height: 36px;
+	padding: 0 12px;
+	font-size: 0.84rem;
+	border-radius: var(--vy-r-sm);
+	background: transparent;
+}
+html.veyora .post_options ul a,
+html.veyora .quickbuttons li ul li a {
+	color: var(--vy-soft);
+	border-radius: var(--vy-r-sm);
+}
+html.veyora .post_options ul a:hover,
+html.veyora .post_options ul a:focus,
+html.veyora .quickbuttons li ul li a:hover {
+	background: var(--vy-veil-2);
+	color: var(--vy-accent);
+}
+
+/* Page links */
+html.veyora .pagesection {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 10px 0;
+}
+html.veyora .pagelinks {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	color: var(--vy-muted);
+}
+html.veyora .pagelinks .pages {
+	margin-right: 6px;
+	font-size: 0.78rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+html.veyora .pagelinks .nav_page,
+html.veyora .pagelinks .current_page,
+html.veyora .pagelinks .expand_pages {
+	display: inline-grid;
+	place-items: center;
+	min-width: 34px;
+	height: 34px;
+	padding: 0 8px;
+	border-radius: var(--vy-pill);
+	font-weight: 600;
+}
+html.veyora .pagelinks .nav_page:hover {
+	background: var(--vy-veil-2);
+}
+html.veyora .current_page {
+	background: var(--vy-accent-soft);
+	color: var(--vy-accent);
+	font-family: var(--vy-sans);
+}
+html.veyora .current_page::before,
+html.veyora .current_page::after {
+	content: none;
+}
+
+/* Notices */
+html.veyora .errorbox,
+html.veyora .noticebox,
+html.veyora .infobox,
+html.veyora .descbox {
+	border-radius: var(--vy-r-md);
+	border: 1px solid var(--vy-line);
+	color: var(--vy-soft);
+	box-shadow: none;
+}
+html.veyora .errorbox {
+	background-color: var(--vy-bad-soft);
+	border-color: rgb(243 165 181 / 0.35);
+}
+html.veyora .noticebox {
+	background-color: var(--vy-warn-soft);
+	border-color: rgb(245 201 138 / 0.35);
+}
+html.veyora .infobox {
+	background-color: var(--vy-good-soft);
+	border-color: rgb(143 214 170 / 0.35);
+}
+html.veyora .descbox {
+	background-color: var(--vy-veil);
+}
+html.veyora .errorbox::before, html.veyora .noticebox::before, html.veyora .infobox::before {
+	filter: invert(0.88) hue-rotate(180deg);
+}
+html.veyora .new_posts, html.veyora a.new_posts,
+html.veyora a.new_posts:visited {
+	background: var(--vy-accent);
+	color: var(--vy-on-accent);
+	border-radius: var(--vy-pill);
+	font-weight: 700;
+	text-shadow: none;
+}
+html.veyora .highlight {
+	background: var(--vy-accent-soft);
+	color: var(--vy-accent);
+}
+html.veyora .valid_input { background: var(--vy-good-soft); }
+html.veyora .invalid_input { background: var(--vy-bad-soft); }
+
+/* Popups, tooltips, suggestions */
+html.veyora .popup_container {
+	background: rgb(6 5 16 / 0.6);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+}
+html.veyora .popup_window,
+html.veyora #main_menu .popup_window,
+html.veyora #genericmenu .popup_window,
+html.veyora #adm_submenus .popup_window {
+	background: var(--vy-pop);
+	color: var(--vy-soft);
+	border: 1px solid var(--vy-line-2);
+	border-radius: var(--vy-r-lg);
+	box-shadow: var(--vy-shadow);
+}
+html.veyora .popup_heading {
+	color: var(--vy-text);
+	font: 600 1.3rem/1.3 var(--vy-serif);
+	background: transparent;
+}
+html.veyora #tooltip,
+html.veyora .tooltip {
+	background: var(--vy-text);
+	color: var(--vy-night);
+	border: 0;
+	border-radius: var(--vy-r-sm);
+	box-shadow: var(--vy-shadow);
+}
+html.veyora .auto_suggest_div,
+html.veyora .atwho-view {
+	background: var(--vy-pop);
+	border: 1px solid var(--vy-line-2);
+	border-radius: var(--vy-r-sm);
+	color: var(--vy-soft);
+	box-shadow: var(--vy-shadow);
+}
+html.veyora .auto_suggest_item_hover,
+html.veyora .atwho-view .cur {
+	background: var(--vy-accent-soft);
+	color: var(--vy-accent);
+}
+html.veyora .atwho-view strong,
+html.veyora .atwho-view .cur strong,
+html.veyora .atwho-view .cur small,
+html.veyora .atwho-view small {
+	color: inherit;
+}
+html.veyora #ajax_in_progress {
+	background: var(--vy-pop);
+	color: var(--vy-text);
+	border: 1px solid var(--vy-line-2);
+	border-radius: var(--vy-r-md);
+}
+
+/* Progress bars */
+html.veyora .generic_bar, html.veyora .progress_bar {
+	background: var(--vy-veil-2);
+	border: 0;
+	border-radius: var(--vy-pill);
+	overflow: hidden;
+}
+html.veyora .generic_bar .bar, html.veyora .progress_bar .bar {
+	background: var(--vy-accent);
+	box-shadow: none;
+}
+
+/* Admin and profile menus */
+html.veyora #admin_menu, html.veyora .generic_menu {
+	background: transparent;
+}
+html.veyora .dropmenu li li a.chosen,
+html.veyora .dropmenu li .chosen {
+	color: var(--vy-accent);
+	font-weight: 700;
+}
+html.veyora #pick_theme .selected {
+	background: var(--vy-accent-soft);
+}
+html.veyora .counter {
+	color: var(--vy-accent);
+}
+html.veyora .list_posts {
+	border-color: var(--vy-line);
+}
+html.veyora .boardslist a {
+	color: var(--vy-soft);
+}
+
+/* ==========================================================================
+   9. Topic lists (message index, unread, recent)
+   ========================================================================== */
+
+html.veyora #topic_container .windowbg,
+html.veyora #topic_container .windowbg:nth-of-type(even),
+html.veyora #topic_container .windowbg:nth-of-type(odd) {
+	margin: 0 0 8px;
+	padding: 12px 16px;
+	border-radius: var(--vy-r-md);
+	align-items: center;
+}
+html.veyora #topic_container .windowbg:hover {
+	background: var(--vy-veil-2);
+	border-color: var(--vy-line-2);
+}
+html.veyora #topic_container .info .message_index_title a,
+html.veyora #topic_container .info span a {
+	color: var(--vy-text);
+	font-weight: 700;
+}
+html.veyora #topic_container .info span a:hover {
+	color: var(--vy-accent);
+}
+html.veyora #topic_container .info .smalltext,
+html.veyora #topic_container .info p,
+html.veyora #topic_container .board_stats,
+html.veyora #topic_container .lastpost {
+	color: var(--vy-muted);
+}
+html.veyora #topic_container .lastpost img.avatar {
+	border-radius: 50%;
+}
+html.veyora #topic_header {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	color: var(--vy-muted);
+	font-size: 0.78rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+html.veyora #topic_header a {
+	color: var(--vy-muted);
+}
+html.veyora #description_board,
+html.veyora #display_head p {
+	color: var(--vy-muted);
+}
+
+/* ==========================================================================
+   10. Topic view: posts on a thread line, orbs for avatars
+   ========================================================================== */
+
+html.veyora #display_head h2.display_title {
+	font: 500 clamp(2rem, 4vw, 3.2rem)/1.08 var(--vy-serif);
+	color: var(--vy-text);
+}
+html.veyora #forumposts .cat_bar {
+	margin-bottom: 18px;
+}
+html.veyora #forumposts .windowbg {
+	position: relative;
+	margin: 0 0 22px;
+	padding: 22px 26px;
+	border-radius: var(--vy-r-lg);
+}
+html.veyora #forumposts .windowbg:first-of-type {
+	border-color: var(--vy-accent-line);
+}
+html.veyora .post_wrapper {
+	gap: 0 26px;
+}
+html.veyora .poster {
+	color: var(--vy-muted);
+}
+html.veyora .poster h4,
+html.veyora .poster h4 a {
+	color: var(--vy-text);
+	font-weight: 700;
+	font-size: 1.05rem;
+}
+html.veyora .poster h4 a:hover {
+	color: var(--vy-accent);
+}
+html.veyora .poster .avatar img.avatar,
+html.veyora .poster li.avatar img {
+	width: 72px;
+	height: 72px;
+	max-width: none;
+	border-radius: 50%;
+	object-fit: cover;
+	box-shadow: 0 0 0 4px rgb(255 255 255 / 0.05), 0 0 26px var(--vy-glow);
+}
+html.veyora .poster .membergroup,
+html.veyora .poster .title,
+html.veyora .poster .postcount,
+html.veyora .poster .blurb {
+	color: var(--vy-muted);
+	font-size: 0.82rem;
+}
+html.veyora .poster .membergroup {
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	font-size: 0.72rem;
+}
+html.veyora .poster li.poster_online a {
+	color: var(--vy-good);
+}
+html.veyora .keyinfo .postinfo a,
+html.veyora .keyinfo .postinfo a strong {
+	color: var(--vy-muted);
+}
+html.veyora .keyinfo .postinfo .modified {
+	color: var(--vy-faint);
+}
+html.veyora .keyinfo h5 a,
+html.veyora .subject_title a {
+	color: var(--vy-text);
+}
+html.veyora .page_number {
+	color: var(--vy-accent);
+}
+html.veyora .inner {
+	border-top: 1px solid var(--vy-line);
+	box-shadow: none;
+	color: var(--vy-soft);
+	line-height: 1.75;
+	font-size: 1rem;
+}
+html.veyora .signature, html.veyora .attachments,
+html.veyora .under_message, html.veyora .custom_fields_above_signature,
+html.veyora .custom_fields_below_signature {
+	border-color: var(--vy-line);
+	color: var(--vy-muted);
+}
+html.veyora .moderatorbar {
+	color: var(--vy-muted);
+}
+html.veyora .poster .poster_ip,
+html.veyora .poster .poster_ip a {
+	color: var(--vy-faint);
+	font-size: 0.78rem;
+}
+html.veyora .keyinfo h5,
+html.veyora .keyinfo h5 a {
+	font-size: 1rem;
+}
+html.veyora .keyinfo .postinfo {
+	color: var(--vy-muted);
+}
+html.veyora #display_head {
+	padding: 26px 30px;
+}
+html.veyora #display_head h2.display_title {
+	margin: 0 0 6px;
+}
+html.veyora #quickreply_options,
+html.veyora #quickreply .roundframe {
+	border: 1px dashed var(--vy-accent-line);
+}
+
+/* Quotes, code and links inside posts */
+html.veyora blockquote,
+html.veyora .bbc_standard_quote,
+html.veyora .bbc_alternate_quote {
+	margin: 12px 0;
+	padding: 14px 18px;
+	background: var(--vy-field);
+	border: 0;
+	border-left: 2px solid var(--vy-accent);
+	border-radius: 0 var(--vy-r-md) var(--vy-r-md) 0;
+	box-shadow: none;
+	color: #d8d2ec;
+	font-family: var(--vy-serif);
+	font-style: italic;
+	font-size: 1.15rem;
+	line-height: 1.5;
+}
+html.veyora blockquote cite {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--vy-muted);
+	border: 0;
+	font: 600 0.78rem/1.3 var(--vy-sans);
+	font-style: normal;
+	letter-spacing: 0.06em;
+}
+html.veyora blockquote cite::before {
+	content: "\201C\00A0";
+	color: var(--vy-accent);
+}
+html.veyora blockquote blockquote {
+	font-size: 1rem;
+}
+html.veyora .codeheader, html.veyora .quoteheader {
+	color: var(--vy-muted);
+}
+html.veyora .bbc_code,
+html.veyora code.bbc_code {
+	background: #0b0a1a;
+	color: var(--vy-accent);
+	border: 1px solid var(--vy-line);
+	border-radius: var(--vy-r-sm);
+	font-family: var(--vy-mono);
+	font-size: 0.86rem;
+}
+html.veyora .bbc_link:link,
+html.veyora .bbc_link:visited {
+	color: var(--vy-accent);
+	border-bottom: 0;
+	text-decoration: underline;
+	text-decoration-color: var(--vy-accent-line);
+	text-underline-offset: 3px;
+}
+html.veyora .bbc_link:hover {
+	color: var(--vy-accent-hi);
+	text-decoration-color: var(--vy-accent-hi);
+}
+
+/* The editor */
+html.veyora .sceditor-container,
+html.veyora .sceditor-toolbar {
+	background: var(--vy-veil);
+	border-color: var(--vy-line-2);
+}
+
+/* Motion: keep it still for anyone who asks. */
+@media (prefers-reduced-motion: reduce) {
+	html.veyora *, html.veyora *::before, html.veyora *::after {
+		transition: none !important;
+		animation: none !important;
+	}
+	html.veyora .up_contain.vy_card:hover {
+		transform: none;
+	}
+}

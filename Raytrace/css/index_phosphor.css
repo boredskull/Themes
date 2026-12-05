@@ -1,0 +1,15 @@
+/**
+ * Raytrace - the phosphor accent. Every tint is worked out from these two colours.
+ *
+ * @package Raytrace
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+:root {
+	--rt-accent: #2a8a4c;
+	--rt-on-accent: #fff;
+}

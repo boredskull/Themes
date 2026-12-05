@@ -1,0 +1,16 @@
+/**
+ * Nordhavn - Heather: moorland purple.
+ *
+ * @package Nordhavn
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+html.Nordhavn {
+	--nv-accent: light-dark(#7a4e9c, #bf9be0);
+	--nv-accent-ink: light-dark(#6a4089, #d2b6ec);
+	--nv-accent-soft: light-dark(rgb(122 78 156 / 0.08), rgb(191 155 224 / 0.13));
+}

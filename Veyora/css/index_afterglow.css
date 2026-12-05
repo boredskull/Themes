@@ -1,0 +1,20 @@
+/**
+ * Veyora - Afterglow: dusky rose, the sky just after the sun has gone.
+ *
+ * @package Veyora
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+html.veyora {
+	--vy-accent: #e79bb5;
+	--vy-accent-hi: #f6c4d5;
+	--vy-accent-2: #f0c47e;
+	--vy-accent-2-ink: #ffe0a8;
+	--vy-accent-soft: rgb(231 155 181 / 0.16);
+	--vy-accent-line: rgb(231 155 181 / 0.45);
+	--vy-glow: rgb(231 155 181 / 0.5);
+}

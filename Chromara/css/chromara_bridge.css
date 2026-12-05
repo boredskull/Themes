@@ -1,0 +1,464 @@
+/*
+	Chromara - colour bridge (SMF 2.1)
+	Maps the hard-coded greys and whites of the default index.css and admin.css
+	onto Chromara's colour tokens, so both variants reach every page, including
+	ones the theme does not restyle by hand. Loaded before chromara.css.
+	Admin rules are prefixed with "html body" so they win over admin.css,
+	which SMF loads later.
+*/
+
+/* index.css */
+body {
+	background: var(--ch-surface-2);
+	color: var(--ch-ink-soft);
+}
+::selection {
+	color: var(--ch-ink);
+}
+input, button, select, textarea {
+	color: var(--ch-ink);
+	background: var(--ch-surface);
+	border-color: var(--ch-line);
+}
+input:hover, textarea:hover, button:hover, select:hover {
+	border-color: var(--ch-line);
+}
+textarea:hover {
+	background: var(--ch-surface);
+}
+input:focus, textarea:focus, button:focus, select:focus {
+	background: var(--ch-surface);
+}
+fieldset {
+	border-color: var(--ch-line);
+}
+fieldset legend {
+	color: var(--ch-ink-soft);
+}
+strong, .strong {
+	color: var(--ch-ink);
+}
+h1, h2, h3, h4, h5, h6 {
+	color: var(--ch-ink);
+}
+input[disabled], textarea[disabled], select[disabled], .button.disabled, .button[disabled]:hover {
+	background: var(--ch-surface-2);
+	color: var(--ch-ink-soft);
+	border-color: var(--ch-line);
+}
+hr {
+	background: var(--ch-surface);
+}
+a, a:visited {
+	color: var(--ch-ink-soft);
+}
+blockquote {
+	border-color: var(--ch-line);
+	border-left-color: var(--ch-line);
+	border-right-color: var(--ch-line);
+}
+blockquote cite::before {
+	color: var(--ch-ink-soft);
+}
+.bbc_standard_quote {
+	background-color: var(--ch-surface-2);
+}
+.bbc_alternate_quote {
+	background-color: var(--ch-surface-2);
+}
+.bbc_code {
+	background: var(--ch-surface-2);
+	border-color: var(--ch-line);
+	border-top-color: var(--ch-line);
+	border-bottom-color: var(--ch-line);
+}
+.codeheader, .quoteheader {
+	color: var(--ch-ink-soft);
+}
+.bbc_link {
+	border-bottom-color: var(--ch-line);
+}
+.toggle_up::before, .toggle_down::before {
+	border-color: var(--ch-line);
+}
+#ajax_in_progress {
+	background: var(--ch-surface);
+}
+.auto_suggest_div {
+	border-color: var(--ch-line);
+}
+.auto_suggest_item {
+	background: var(--ch-surface-2);
+}
+.dropmenu li strong {
+	color: var(--ch-ink);
+}
+.dropmenu li a.active:hover, .dropmenu li:hover a.active {
+	color: var(--ch-ink);
+}
+.pm_unread, .alerts_unread {
+	border-top-color: var(--ch-line);
+}
+.unread_notify {
+	border-bottom-color: var(--ch-line);
+}
+.unread_notify:hover {
+	background: var(--ch-surface-2);
+}
+.dropmenu li ul, .top_menu {
+	border-color: var(--ch-line);
+	border-left-color: var(--ch-line);
+	border-top-color: var(--ch-line);
+	background: var(--ch-surface);
+}
+.dropmenu li:hover li a, .dropmenu li li a {
+	color: var(--ch-ink-soft);
+}
+.dropmenu li li:hover > a, .dropmenu li li a:focus, .dropmenu li li a:hover {
+	color: var(--ch-ink);
+	border-color: var(--ch-line);
+	border-top-color: var(--ch-line);
+}
+.button, .quickbuttons > li > a, .inline_mod_check {
+	color: var(--ch-ink);
+	border-color: var(--ch-line);
+}
+.pagesection .button {
+	color: var(--ch-ink-soft);
+}
+.button:hover, .button:focus, .quickbuttons > li:hover > a, .quickbuttons > li > a:focus {
+	color: var(--ch-ink);
+	border-color: var(--ch-line);
+}
+#wrapper {
+	background: var(--ch-surface);
+	border-color: var(--ch-line);
+}
+#top_section {
+	border-bottom-color: var(--ch-line);
+	background: var(--ch-surface);
+}
+#inner_wrap {
+	border-bottom-color: var(--ch-line);
+}
+.navigate_section ul {
+	border-color: var(--ch-line);
+}
+.navigate_section ul li {
+	color: var(--ch-ink);
+}
+#footer {
+	border-top-color: var(--ch-line);
+}
+.quickbuttons > li > a, .inline_mod_check {
+	color: var(--ch-ink);
+}
+.post_options ul {
+	background: var(--ch-surface);
+	border-color: var(--ch-line);
+	border-left-color: var(--ch-line);
+	border-top-color: var(--ch-line);
+}
+.post_options ul a:hover, .post_options ul a:focus {
+	border-color: var(--ch-line);
+}
+.coppa_contact {
+	background: var(--ch-surface);
+	color: var(--ch-ink);
+}
+.valid_input {
+	background: var(--ch-surface);
+}
+.invalid_input {
+	background: var(--ch-surface);
+}
+.errorfile_table {
+	background: var(--ch-surface-2);
+}
+.errorbox {
+	background-color: var(--ch-surface-2);
+}
+.noticebox {
+	color: var(--ch-ink-soft);
+}
+.infobox {
+	color: var(--ch-ink);
+	background: var(--ch-surface-2);
+}
+.descbox {
+	border-color: var(--ch-line);
+}
+.generic_bar, .progress_bar {
+	border-color: var(--ch-line);
+	background: var(--ch-surface);
+	color: var(--ch-ink);
+}
+.progress_bar {
+	color: var(--ch-ink);
+}
+#detailedinfo dl, #tracking dl {
+	border-bottom-color: var(--ch-line);
+}
+#detailedinfo dt, #tracking dt {
+	color: var(--ch-ink);
+}
+.activity_stats li span {
+	background: var(--ch-surface-2);
+}
+.counter {
+	color: var(--ch-ink);
+}
+.list_posts {
+	border-top-color: var(--ch-line);
+}
+.boardslist a {
+	border-bottom-color: var(--ch-line);
+}
+#pick_theme .selected {
+	background: var(--ch-surface-2);
+}
+#personal_messages .capacity_bar {
+	background: var(--ch-surface-2);
+	border-color: var(--ch-line);
+}
+#personal_messages .capacity_bar span {
+	border-right-color: var(--ch-line);
+}
+dl.addrules dt.floatleft {
+	color: var(--ch-ink);
+}
+.unread_pm {
+	background: var(--ch-surface-2);
+}
+#helpmain {
+	border-color: var(--ch-line);
+}
+.tooltip {
+	color: var(--ch-ink);
+	background: var(--ch-surface);
+	border-color: var(--ch-line);
+}
+.popup_content {
+	color: var(--ch-ink);
+	border-color: var(--ch-line);
+	border-bottom-color: var(--ch-line);
+}
+.generic_list_wrapper, .windowbg, .approvebg, .approvebg2 {
+	background: var(--ch-surface-2);
+	border-color: var(--ch-line);
+}
+.windowbg:nth-of-type(even), .bg.even {
+	background: var(--ch-surface-2);
+}
+.windowbg:nth-of-type(odd), .bg.odd {
+	background: var(--ch-surface);
+}
+.windowbg:target {
+	background: var(--ch-surface-2);
+}
+tr.windowbg:hover {
+	background: var(--ch-surface-2);
+}
+.windowbg.locked {
+	background: var(--ch-surface-2);
+}
+.windowbg.sticky {
+	background: var(--ch-surface-2);
+}
+.windowbg.sticky.locked {
+	background: var(--ch-surface-2);
+}
+.generic_list_wrapper table.table_grid {
+	border-bottom-color: var(--ch-line);
+}
+.approvebg {
+	color: var(--ch-ink);
+	background: var(--ch-surface-2);
+}
+.approvebg2 {
+	color: var(--ch-ink);
+	background: var(--ch-surface);
+}
+.boardindex_table .board_stats p {
+	border-left-color: var(--ch-line);
+	border-right-color: var(--ch-line);
+}
+.up_contain {
+	border-color: var(--ch-line);
+}
+.children {
+	border-top-color: var(--ch-line);
+}
+#info_center .sub_bar {
+	border-top-color: var(--ch-line);
+}
+#ic_recentposts td {
+	border-top-color: var(--ch-line);
+}
+#ic_recentposts .recenttime strong {
+	color: var(--ch-ink-soft);
+}
+.keyinfo .postinfo .modified {
+	color: var(--ch-ink);
+}
+.subject_title a {
+	color: var(--ch-ink);
+}
+.inner {
+	border-top-color: var(--ch-line);
+}
+#post_draft_options {
+	background: var(--ch-surface);
+	border-color: var(--ch-line);
+	border-left-color: var(--ch-line);
+}
+#post_draft_options .settings dd, #post_draft_options .settings dt {
+	border-top-color: var(--ch-line);
+}
+#post_draft_options .settings strong {
+	color: var(--ch-ink-soft);
+}
+.signature, .attachments, .under_message, .custom_fields_above_signature, .custom_fields_below_signature {
+	border-top-color: var(--ch-line);
+}
+.errorfile_table td {
+	background: var(--ch-surface);
+}
+.errorfile_table .file_line {
+	background: var(--ch-surface-2);
+}
+.roundframe {
+	background: var(--ch-surface);
+	border-color: var(--ch-line);
+}
+.title_bar {
+	border-color: var(--ch-line);
+	background: var(--ch-surface);
+	color: var(--ch-ink-soft);
+}
+.sub_bar {
+	border-bottom-color: var(--ch-line);
+}
+h3.titlebg, h4.titlebg, .titlebg, h3.subbg, h4.subbg, .subbg {
+	color: var(--ch-ink-soft);
+}
+.titlebg a, .subbg a {
+	color: var(--ch-ink-soft);
+}
+.information {
+	background: var(--ch-surface);
+	border-color: var(--ch-line);
+}
+#topic_icons .information, #messageindex .information {
+	border-top-color: var(--ch-line);
+}
+.atwho-view {
+	background: var(--ch-surface);
+	border-color: var(--ch-line);
+}
+.atwho-view ul li {
+	border-bottom-color: var(--ch-line);
+}
+.atwho-view small {
+	color: var(--ch-ink-soft);
+}
+.off {
+	border-color: var(--ch-line);
+}
+.dropmenu li ul, .top_menu, .dropmenu li li:hover, .button, .dropmenu li li:hover > a, .dropmenu li li a:focus, .dropmenu li li a:hover, #top_section, .quickbuttons > li, .quickbuttons li ul, .quickbuttons li ul li a:hover, .quickbuttons ul li a:focus, .inline_mod_check, .popup_window, #inner_section, .post_options ul, .post_options ul a:hover, .post_options ul a:focus, .notify_dropdown a:hover, .notify_dropdown a:focus {
+	background: var(--ch-surface);
+}
+.button:hover, #search_form .button:hover, .quickbuttons li:hover {
+	background: var(--ch-surface);
+}
+.navigate_section ul, .popup_content, .up_contain {
+	background: var(--ch-surface);
+}
+.notify_dropdown a:hover, .notify_dropdown a:focus {
+	border-color: var(--ch-line);
+}
+#display_head p {
+	color: var(--ch-ink-soft);
+}
+.stripes:nth-of-type(even) {
+	background-color: var(--ch-surface-2);
+}
+.stripes:nth-of-type(odd) {
+	background-color: var(--ch-surface-2);
+}
+.alternative {
+	background-color: var(--ch-surface-2);
+}
+.alternative2 {
+	background-color: var(--ch-surface-2);
+}
+.backtrace:not(:last-child) {
+	border-bottom-color: var(--ch-line);
+}
+
+/* admin.css */
+html body .action_admin .table_grid td {
+	border-color: var(--ch-line);
+}
+html body .table_caption, html body tr.table_caption td {
+	color: var(--ch-ink);
+}
+html body legend {
+	color: var(--ch-ink);
+}
+html body .search_results li {
+	border-bottom-color: var(--ch-line);
+}
+html body .search_results li a strong {
+	color: var(--ch-ink-soft);
+}
+html body #smfAnnouncements dd {
+	border-top-color: var(--ch-line);
+}
+html body fieldset.admin_group legend {
+	background: var(--ch-surface-2);
+	border-color: var(--ch-line);
+}
+html body #package_list li {
+	border-color: var(--ch-line);
+}
+html body .package_section {
+	border-color: var(--ch-line);
+}
+html body .perm_no_change {
+	background-color: var(--ch-surface-2);
+}
+html body #manage_boards li.windowbg {
+	border-color: var(--ch-line);
+}
+html body #manage_boards li.windowbg:last-child {
+	border-bottom-color: var(--ch-line);
+}
+html body #manage_boards li#recycle_board {
+	background-color: var(--ch-surface-2);
+}
+html body #manage_boards li.redirect_board, html body #manage_boards li.redirect_board:hover {
+	background-color: var(--ch-surface-2);
+}
+html body .denyboards_layout .board:hover {
+	background: var(--ch-surface-2);
+}
+html body .perm_boards li {
+	border-color: var(--ch-line);
+}
+html body .perm_boards li:first-child {
+	border-top-color: var(--ch-line);
+}
+html body .perm_groups {
+	background-color: var(--ch-surface);
+}
+html body ul.moderation_notes li {
+	border-bottom-color: var(--ch-line);
+}
+html body .report_results th {
+	border-left-color: var(--ch-line);
+	border-right-color: var(--ch-line);
+}
+html body .move_smileys a:hover img {
+	border-color: var(--ch-line);
+}

@@ -1,0 +1,206 @@
+/**
+ * Nordhavn - phone and tablet rules. Loads after SMF's responsive.css.
+ *
+ * @package Nordhavn
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+/* Tablets */
+@media (max-width: 900px) {
+	html.Nordhavn {
+		--nv-gutter: 24px;
+	}
+	html.Nordhavn #search_form.nv_search {
+		flex: 1 1 100%;
+		margin: 0;
+	}
+	html.Nordhavn .nv_search input[type="search"],
+	html.Nordhavn .nv_search input[type="search"]:focus {
+		flex: 1 1 auto;
+		width: auto;
+	}
+	html.Nordhavn #topic_container .nv_topic,
+	html.Nordhavn #topic_container .nv_topic:nth-of-type(even),
+	html.Nordhavn #topic_container .nv_topic:nth-of-type(odd) {
+		grid-template-columns: 22px minmax(0, 1fr) 64px 120px;
+	}
+}
+
+/* Phones: SMF's own menu popup takes over the words. */
+@media (max-width: 720px) {
+	html.Nordhavn {
+		--nv-gutter: 16px;
+	}
+	html.Nordhavn #top_section .nv_bar_inner {
+		min-height: 54px;
+		gap: 8px 14px;
+	}
+	html.Nordhavn h1.forumtitle.nv_brand {
+		flex: 1 1 auto;
+		font-size: 1.4rem;
+	}
+	html.Nordhavn .nv_tools,
+	html.Nordhavn #top_info.nv_user {
+		gap: 12px;
+	}
+	html.Nordhavn .nv_me .textmenu {
+		display: none;
+	}
+	html.Nordhavn a.mobile_user_menu.nv_menu_toggle {
+		order: 3;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin: 0;
+		padding: 6px 0;
+		background: none;
+		border: 0;
+		color: var(--nv-ink);
+		font: 600 1.05rem/1 var(--nv-display);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+	html.Nordhavn #main_menu.nv_nav {
+		flex: 0 0 auto;
+	}
+	html.Nordhavn #main_menu #mobile_user_menu .popup_window {
+		padding: 10px 16px 16px;
+		background: var(--nv-surface);
+		border: 2px solid var(--nv-line-2);
+		border-radius: 12px;
+		box-shadow: 0 24px 64px rgb(0 0 0 / 0.2);
+	}
+	html.Nordhavn #mobile_user_menu .dropmenu {
+		flex-direction: column;
+		gap: 0;
+	}
+	html.Nordhavn #mobile_user_menu .dropmenu > li > a {
+		padding: 12px 4px;
+		border-bottom: 2px dotted var(--nv-line-2);
+		color: var(--nv-ink);
+	}
+	html.Nordhavn #mobile_user_menu .dropmenu > li > a.active::after {
+		display: none;
+	}
+	html.Nordhavn #mobile_user_menu .dropmenu > li > a.active {
+		color: var(--nv-accent-ink);
+	}
+	html.Nordhavn .nv_search select {
+		display: none;
+	}
+	html.Nordhavn #header.nv_hero {
+		padding-top: 30px;
+	}
+
+	/* Tiles: one column. */
+	html.Nordhavn .nv_tiles {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+	}
+	html.Nordhavn .up_contain.nv_row {
+		padding: 20px 18px 16px;
+	}
+	html.Nordhavn .nv_row .board_stats,
+	html.Nordhavn .nv_row .lastpost {
+		display: block;
+		min-height: 0;
+	}
+	html.Nordhavn .nv_big {
+		font-size: 2.1rem;
+	}
+
+	/* Topics: replies and last activity on one line under the subject. */
+	html.Nordhavn #topic_container .nv_topic,
+	html.Nordhavn #topic_container .nv_topic:nth-of-type(even),
+	html.Nordhavn #topic_container .nv_topic:nth-of-type(odd) {
+		grid-template-columns: 18px minmax(0, 1fr) auto;
+		grid-template-areas:
+			"mark info info"
+			". replies last";
+		gap: 8px 10px;
+		padding: 14px 14px;
+	}
+	html.Nordhavn #topic_container .nv_mark { grid-area: mark; }
+	html.Nordhavn #topic_container .info { grid-area: info; padding: 0; }
+	html.Nordhavn #topic_container .nv_topic .nv_replies {
+		grid-area: replies;
+		display: flex;
+		gap: 5px;
+		align-items: baseline;
+		text-align: left;
+	}
+	html.Nordhavn #topic_container .nv_replies .nv_num {
+		font-size: 1.15rem;
+	}
+	html.Nordhavn #topic_container .nv_replies .nv_num_label {
+		margin: 0;
+	}
+	html.Nordhavn #topic_container .lastpost {
+		grid-area: last;
+		display: block;
+	}
+	html.Nordhavn #topic_container .lastpost .nv_last {
+		flex-direction: row;
+		align-items: baseline;
+	}
+	html.Nordhavn #messageindex .board_icon.nv_mark {
+		display: block;
+	}
+	html.Nordhavn #topic_container .moderation {
+		display: none;
+	}
+
+	/* Posts: the poster becomes a row above the panel, the tail points up. */
+	html.Nordhavn .post_wrapper {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	html.Nordhavn .poster {
+		grid-column: 1;
+		grid-row: auto;
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		gap: 4px 10px;
+		margin: 0 0 14px;
+		padding: 0;
+		text-align: left;
+	}
+	html.Nordhavn .poster .user_info > li {
+		display: none;
+	}
+	html.Nordhavn .poster .user_info > li.avatar,
+	html.Nordhavn .poster .user_info > li.membergroup {
+		display: block;
+	}
+	html.Nordhavn .poster .user_info > li.avatar {
+		margin: 0;
+	}
+	html.Nordhavn .poster li.avatar img.avatar,
+	html.Nordhavn .poster img.avatar {
+		width: 44px;
+		height: 44px;
+	}
+	html.Nordhavn .postarea,
+	html.Nordhavn .moderatorbar {
+		grid-column: 1;
+	}
+	html.Nordhavn .postarea {
+		padding: 16px 16px 14px;
+		border-left-width: 2px;
+		border-top: 5px solid var(--nv-accent);
+	}
+	html.Nordhavn .postarea::before {
+		left: 16px;
+		top: -17px;
+		border: 10px solid transparent;
+		border-bottom: 12px solid var(--nv-accent);
+		border-top: 0;
+	}
+	html.Nordhavn .nv_footer_links {
+		margin-left: 0;
+	}
+}

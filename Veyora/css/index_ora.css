@@ -1,0 +1,20 @@
+/**
+ * Veyora - Ora: warm gold, the last light on the horizon. The default.
+ *
+ * @package Veyora
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+html.veyora {
+	--vy-accent: #f0c47e;
+	--vy-accent-hi: #ffe0a8;
+	--vy-accent-2: #d98ba6;
+	--vy-accent-2-ink: #f2c6d4;
+	--vy-accent-soft: rgb(240 196 126 / 0.16);
+	--vy-accent-line: rgb(240 196 126 / 0.45);
+	--vy-glow: rgb(240 196 126 / 0.5);
+}

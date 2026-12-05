@@ -1,0 +1,20 @@
+/**
+ * Veyora - Tidewater: cool blue, moonlight on water.
+ *
+ * @package Veyora
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+html.veyora {
+	--vy-accent: #8fb8f0;
+	--vy-accent-hi: #c2dafb;
+	--vy-accent-2: #b9a3ee;
+	--vy-accent-2-ink: #ddd0fb;
+	--vy-accent-soft: rgb(143 184 240 / 0.16);
+	--vy-accent-line: rgb(143 184 240 / 0.45);
+	--vy-glow: rgb(143 184 240 / 0.5);
+}

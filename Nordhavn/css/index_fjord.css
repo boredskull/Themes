@@ -1,0 +1,16 @@
+/**
+ * Nordhavn - Fjord: cold water blue.
+ *
+ * @package Nordhavn
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+html.Nordhavn {
+	--nv-accent: light-dark(#2c6a9a, #7fb4e3);
+	--nv-accent-ink: light-dark(#245a84, #a3c9ee);
+	--nv-accent-soft: light-dark(rgb(44 106 154 / 0.08), rgb(127 180 227 / 0.13));
+}

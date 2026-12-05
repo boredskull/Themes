@@ -1,0 +1,16 @@
+/**
+ * Nordhavn - Lingonberry: a deep berry red. The default.
+ *
+ * @package Nordhavn
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+html.Nordhavn {
+	--nv-accent: light-dark(#b3354a, #ec7d90);
+	--nv-accent-ink: light-dark(#9a2c3f, #f39aaa);
+	--nv-accent-soft: light-dark(rgb(179 53 74 / 0.08), rgb(236 125 144 / 0.13));
+}

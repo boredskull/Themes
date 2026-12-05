@@ -1,0 +1,1584 @@
+/*
+	Chromara - an SMF 2.1 theme by BoredSkull
+	https://boredskull.net
+
+	An eight-hue spectrum runs through the whole forum: every category, topic
+	row and post picks up the next colour in the cycle, and everything inside
+	it (icons, links, stats, avatar rings) follows that one --hue value.
+
+	Colour tokens live in index_light.css and index_dark.css (theme variants).
+	This file holds the layout and the component styles only.
+
+	Fonts: Outfit and Nunito, both SIL Open Font License 1.1 (see /fonts).
+*/
+
+/* ---------------------------------------------------------------------------
+	1. Fonts
+--------------------------------------------------------------------------- */
+@font-face {
+	font-family: "Chromara Outfit";
+	src: url(../fonts/outfit-variable.woff) format("woff");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Chromara Nunito";
+	src: url(../fonts/nunito-variable.woff) format("woff");
+	font-weight: 200 1000;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Chromara Nunito";
+	src: url(../fonts/nunito-italic-variable.woff) format("woff");
+	font-weight: 200 1000;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* ---------------------------------------------------------------------------
+	2. Fallback tokens (overridden by the variant files)
+--------------------------------------------------------------------------- */
+:root {
+	--ch-1: #5b55c2;
+	--ch-2: #1e9be8;
+	--ch-3: #e8661a;
+	--ch-4: #e1255a;
+	--ch-5: #7f8f22;
+	--ch-6: #2b7f45;
+	--ch-7: #12a58e;
+	--ch-8: #1aa7d6;
+	--ch-bg: #f6f4f0;
+	--ch-bg-dots: rgba(31, 29, 41, 0.05);
+	--ch-surface: #ffffff;
+	--ch-surface-2: #f3f0eb;
+	--ch-surface-3: #ebe7e0;
+	--ch-ink: #1f1d29;
+	--ch-ink-soft: #5c5967;
+	--ch-ink-faint: #8b8796;
+	--ch-line: #e4dfd7;
+	--ch-on-hue: #ffffff;
+	--ch-bar: #1f1d29;
+	--ch-bar-ink: #f4f2ee;
+	--ch-bar-soft: #a9a5b5;
+	--ch-shadow: 0 1px 2px rgba(31, 29, 41, 0.06), 0 8px 24px rgba(31, 29, 41, 0.06);
+	--ch-shadow-lift: 0 2px 4px rgba(31, 29, 41, 0.08), 0 14px 34px rgba(31, 29, 41, 0.10);
+	--ch-tint: 12%;
+	--ch-code-bg: #1f1d29;
+	--ch-code-ink: #e9e6f2;
+
+	--ch-font-head: "Chromara Outfit", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	--ch-font-body: "Chromara Nunito", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	--ch-radius: 16px;
+	--ch-radius-sm: 10px;
+	--ch-pill: 999px;
+	--ch-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+	/* The colour everything inherits unless a parent picks another */
+	--hue: var(--ch-1);
+	--hue-soft: color-mix(in srgb, var(--hue) var(--ch-tint), var(--ch-surface));
+	--hue-line: color-mix(in srgb, var(--hue) 35%, var(--ch-line));
+}
+
+/* Recalculate the derived tints wherever --hue changes */
+*, ::before, ::after {
+	--hue-soft: color-mix(in srgb, var(--hue) var(--ch-tint), var(--ch-surface));
+	--hue-line: color-mix(in srgb, var(--hue) 35%, var(--ch-line));
+}
+
+/* ---------------------------------------------------------------------------
+	3. The spectrum cycle
+--------------------------------------------------------------------------- */
+#boardindex_table .main_container:nth-of-type(8n+1),
+#topic_container .windowbg:nth-of-type(8n+1),
+#forumposts .windowbg:nth-of-type(8n+1),
+.dropmenu > li:nth-child(8n+1),
+#info_center .sub_bar:nth-of-type(8n+1) { --hue: var(--ch-1); }
+
+#boardindex_table .main_container:nth-of-type(8n+2),
+#topic_container .windowbg:nth-of-type(8n+2),
+#forumposts .windowbg:nth-of-type(8n+2),
+.dropmenu > li:nth-child(8n+2),
+#info_center .sub_bar:nth-of-type(8n+2) { --hue: var(--ch-2); }
+
+#boardindex_table .main_container:nth-of-type(8n+3),
+#topic_container .windowbg:nth-of-type(8n+3),
+#forumposts .windowbg:nth-of-type(8n+3),
+.dropmenu > li:nth-child(8n+3),
+#info_center .sub_bar:nth-of-type(8n+3) { --hue: var(--ch-3); }
+
+#boardindex_table .main_container:nth-of-type(8n+4),
+#topic_container .windowbg:nth-of-type(8n+4),
+#forumposts .windowbg:nth-of-type(8n+4),
+.dropmenu > li:nth-child(8n+4),
+#info_center .sub_bar:nth-of-type(8n+4) { --hue: var(--ch-4); }
+
+#boardindex_table .main_container:nth-of-type(8n+5),
+#topic_container .windowbg:nth-of-type(8n+5),
+#forumposts .windowbg:nth-of-type(8n+5),
+.dropmenu > li:nth-child(8n+5),
+#info_center .sub_bar:nth-of-type(8n+5) { --hue: var(--ch-5); }
+
+#boardindex_table .main_container:nth-of-type(8n+6),
+#topic_container .windowbg:nth-of-type(8n+6),
+#forumposts .windowbg:nth-of-type(8n+6),
+.dropmenu > li:nth-child(8n+6),
+#info_center .sub_bar:nth-of-type(8n+6) { --hue: var(--ch-6); }
+
+#boardindex_table .main_container:nth-of-type(8n+7),
+#topic_container .windowbg:nth-of-type(8n+7),
+#forumposts .windowbg:nth-of-type(8n+7),
+.dropmenu > li:nth-child(8n+7),
+#info_center .sub_bar:nth-of-type(8n+7) { --hue: var(--ch-7); }
+
+#boardindex_table .main_container:nth-of-type(8n+8),
+#topic_container .windowbg:nth-of-type(8n+8),
+#forumposts .windowbg:nth-of-type(8n+8),
+.dropmenu > li:nth-child(8n+8),
+#info_center .sub_bar:nth-of-type(8n+8) { --hue: var(--ch-8); }
+
+/* ---------------------------------------------------------------------------
+	4. Base
+--------------------------------------------------------------------------- */
+html {
+	background: var(--ch-bg);
+}
+body {
+	background-color: var(--ch-bg);
+	background-image: radial-gradient(var(--ch-bg-dots) 1px, transparent 1.2px);
+	background-size: 22px 22px;
+	color: var(--ch-ink);
+	font-family: var(--ch-font-body);
+	font-size: 87.5%;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+body, input, button, select, textarea {
+	font-family: var(--ch-font-body);
+}
+h1, h2, h3, h4, h5, h6,
+.catbg, .titlebg, .subbg, .display_title, #top_subject {
+	font-family: var(--ch-font-head);
+	letter-spacing: -0.01em;
+}
+a:link, a:visited {
+	color: color-mix(in srgb, var(--hue) 80%, var(--ch-ink));
+	text-decoration: none;
+	transition: color 0.15s var(--ch-ease);
+}
+a:hover {
+	color: var(--ch-ink);
+	text-decoration: underline;
+	text-decoration-color: var(--hue);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+::selection {
+	background: color-mix(in srgb, var(--ch-2) 30%, transparent);
+}
+hr {
+	border-color: var(--ch-line);
+}
+strong, .strong {
+	font-weight: 750;
+}
+.smalltext, .smalltext a {
+	color: var(--ch-ink-soft);
+}
+
+/* Form controls */
+input, select, textarea, button {
+	color: var(--ch-ink);
+}
+input[type="text"], input[type="password"], input[type="email"], input[type="search"],
+input[type="url"], input[type="number"], input[type="tel"], input[type="date"],
+input[type="time"], select, textarea, .sceditor-container {
+	background: var(--ch-surface);
+	border: 1px solid var(--ch-line);
+	border-radius: var(--ch-radius-sm);
+	padding: 0.45em 0.7em;
+	box-shadow: none;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+input[type="text"], input[type="password"], input[type="email"], input[type="search"],
+input[type="url"], input[type="number"], input[type="tel"], input[type="date"],
+input[type="time"], select {
+	height: auto;
+	min-height: 2.3em;
+	line-height: 1.4;
+	padding-top: 0.3em;
+	padding-bottom: 0.3em;
+}
+select[size] {
+	min-height: 0;
+}
+hr {
+	height: 1px;
+	background: var(--ch-line);
+	box-shadow: none;
+}
+fieldset {
+	border-color: var(--ch-line);
+	border-radius: var(--ch-radius-sm);
+}
+fieldset legend {
+	color: var(--ch-ink);
+}
+input:focus, select:focus, textarea:focus {
+	outline: none;
+	border-color: var(--hue);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--hue) 22%, transparent);
+}
+input[type="checkbox"], input[type="radio"] {
+	accent-color: var(--hue);
+}
+
+/* ---------------------------------------------------------------------------
+	5. Top bar
+--------------------------------------------------------------------------- */
+#top_section {
+	background: var(--ch-bar);
+	border: 0;
+	box-shadow: none;
+	color: var(--ch-bar-ink);
+}
+#top_section .inner_wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	padding: 6px 0;
+}
+#top_section .inner_wrap::after {
+	display: none;
+}
+#top_info {
+	flex: 1 1 auto;
+	padding: 0;
+}
+#top_info > li > a,
+#top_section .welcome {
+	color: var(--ch-bar-ink);
+}
+#top_info > li > a {
+	border-radius: var(--ch-pill);
+	padding: 5px 12px;
+	border: 1px solid transparent;
+	transition: background 0.15s, border-color 0.15s;
+}
+#top_info > li > a:hover,
+#top_info > li > a.open,
+#top_info a.active {
+	background: rgba(255, 255, 255, 0.08);
+	border-color: rgba(255, 255, 255, 0.12);
+	color: var(--ch-bar-ink);
+	text-decoration: none;
+}
+#top_info .amt, .dropmenu .amt {
+	background: var(--ch-4);
+	color: #fff;
+	font-family: var(--ch-font-head);
+	font-weight: 600;
+	border-radius: var(--ch-pill);
+	box-shadow: none;
+}
+#profile_menu_top > img.avatar {
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px var(--ch-2);
+}
+#search_form, #languages_form {
+	padding: 0;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+#top_section input[type="search"],
+#top_section select {
+	background: rgba(255, 255, 255, 0.07);
+	border-color: rgba(255, 255, 255, 0.14);
+	color: var(--ch-bar-ink);
+	border-radius: var(--ch-pill);
+	padding: 4px 12px;
+}
+#top_section select option {
+	color: var(--ch-ink);
+	background: var(--ch-surface);
+}
+#top_section input[type="search"] {
+	width: 14em;
+}
+#top_section input[type="search"]:focus {
+	--hue: var(--ch-2);
+	background: rgba(255, 255, 255, 0.12);
+}
+#search_form .button {
+	--hue: var(--ch-2);
+	background: var(--hue);
+	border-color: var(--hue);
+	color: #fff;
+}
+
+/* Popups dropped from the top bar */
+.top_menu {
+	background: var(--ch-surface);
+	border: 1px solid var(--ch-line);
+	border-radius: var(--ch-radius);
+	box-shadow: var(--ch-shadow-lift);
+	color: var(--ch-ink);
+	padding: 8px;
+}
+
+/* ---------------------------------------------------------------------------
+	6. Header and spectrum ribbon
+--------------------------------------------------------------------------- */
+#header {
+	flex-wrap: wrap;
+	align-items: flex-end;
+	padding: 34px 0 0;
+	gap: 6px 20px;
+}
+#header::after {
+	display: none;
+}
+h1.forumtitle {
+	font-family: var(--ch-font-head);
+	font-size: 2.6em;
+	font-weight: 750;
+	line-height: 1.05;
+	letter-spacing: -0.035em;
+	padding: 0;
+}
+h1.forumtitle a, h1.forumtitle a:link, h1.forumtitle a:visited {
+	color: var(--ch-ink);
+	text-shadow: none;
+}
+h1.forumtitle a:hover {
+	text-decoration: none;
+	color: var(--ch-1);
+}
+h1.forumtitle img {
+	max-height: 70px;
+}
+#siteslogan {
+	font-family: var(--ch-font-head);
+	font-size: 1.15em;
+	font-weight: 400;
+	color: var(--ch-ink-soft);
+	padding: 0 0 6px;
+}
+img#smflogo {
+	margin: 0 0 4px;
+	height: 34px;
+	opacity: 0.8;
+}
+.chroma_ribbon {
+	flex: 1 0 100%;
+	display: flex;
+	gap: 6px;
+	margin: 18px 0 0;
+	height: 8px;
+}
+.chroma_ribbon span {
+	flex: 1 1 0;
+	border-radius: var(--ch-pill);
+	transform-origin: left center;
+	animation: chroma_grow 0.7s var(--ch-ease) both;
+}
+.chroma_ribbon span:nth-child(1) { background: var(--ch-1); animation-delay: 0s; }
+.chroma_ribbon span:nth-child(2) { background: var(--ch-2); animation-delay: 0.05s; }
+.chroma_ribbon span:nth-child(3) { background: var(--ch-3); animation-delay: 0.1s; }
+.chroma_ribbon span:nth-child(4) { background: var(--ch-4); animation-delay: 0.15s; }
+.chroma_ribbon span:nth-child(5) { background: var(--ch-5); animation-delay: 0.2s; }
+.chroma_ribbon span:nth-child(6) { background: var(--ch-6); animation-delay: 0.25s; }
+.chroma_ribbon span:nth-child(7) { background: var(--ch-7); animation-delay: 0.3s; }
+.chroma_ribbon span:nth-child(8) { background: var(--ch-8); animation-delay: 0.35s; }
+@keyframes chroma_grow {
+	from { transform: scaleX(0); opacity: 0; }
+	to { transform: scaleX(1); opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+	7. Wrapper, user strip, menu, linktree
+--------------------------------------------------------------------------- */
+#wrapper {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	border-radius: 0;
+	margin-top: 18px;
+}
+#upper_section {
+	padding: 0;
+}
+#inner_section {
+	background: var(--ch-surface);
+	border: 1px solid var(--ch-line);
+	border-radius: var(--ch-radius);
+	box-shadow: var(--ch-shadow);
+	padding: 10px 14px;
+}
+#inner_wrap {
+	border-bottom: 1px dashed var(--ch-line);
+	padding-bottom: 8px;
+	margin-bottom: 8px;
+}
+.user, .user time, .user .unread_links a {
+	color: var(--ch-ink-soft);
+	font-size: 0.95em;
+}
+.user .unread_links a {
+	--hue: var(--ch-7);
+	font-weight: 700;
+	color: var(--hue);
+}
+#inner_wrap .news {
+	color: var(--ch-ink-soft);
+}
+#inner_wrap .news h2 {
+	--hue: var(--ch-3);
+	color: var(--hue);
+	font-size: 1em;
+}
+
+/* Main menu: each item gets its own hue */
+#main_menu {
+	padding: 2px 0;
+}
+.dropmenu li a, .dropmenu li a.active {
+	text-shadow: none;
+}
+.dropmenu li a, .dropmenu > li > a {
+	font-family: var(--ch-font-head);
+	font-weight: 500;
+	font-size: 1.02em;
+	color: var(--ch-ink);
+	background: transparent;
+	border: 0;
+	border-radius: var(--ch-pill);
+	padding: 5px 14px 5px 12px;
+	box-shadow: none;
+	transition: background 0.15s, color 0.15s;
+}
+.dropmenu > li > a .main_icons {
+	display: none;
+}
+.dropmenu > li > a::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin: 0 8px 1px 0;
+	border-radius: 50%;
+	background: var(--hue);
+	vertical-align: middle;
+	transition: transform 0.2s var(--ch-ease);
+}
+.dropmenu > li:hover > a, .dropmenu > li > a:focus,
+.dropmenu > li > a:hover {
+	background: var(--hue-soft);
+	color: var(--ch-ink);
+	text-decoration: none;
+	box-shadow: none;
+}
+.dropmenu > li:hover > a::before {
+	transform: scale(1.35);
+}
+.dropmenu a.active, .dropmenu li a.active:hover, .dropmenu li:hover a.active {
+	background: var(--hue);
+	color: var(--ch-on-hue);
+	font-weight: 600;
+	box-shadow: none;
+}
+.dropmenu a.active::before {
+	background: var(--ch-on-hue);
+}
+.dropmenu li ul {
+	background: var(--ch-surface);
+	border: 1px solid var(--ch-line);
+	border-top: 3px solid var(--hue);
+	border-radius: 0 0 var(--ch-radius-sm) var(--ch-radius-sm);
+	box-shadow: var(--ch-shadow-lift);
+	padding: 6px;
+}
+.dropmenu li li a, .dropmenu li:hover li a {
+	border-radius: 8px;
+	color: var(--ch-ink);
+	font-family: var(--ch-font-body);
+	font-size: 0.95em;
+	font-weight: 500;
+}
+.dropmenu li li a::before {
+	display: none;
+}
+.dropmenu li li:hover > a, .dropmenu li li a:focus, .dropmenu li li a:hover {
+	background: var(--hue-soft);
+	color: var(--ch-ink);
+	text-decoration: none;
+}
+.dropmenu li li:hover {
+	background: transparent;
+}
+
+/* Linktree */
+.navigate_section {
+	padding: 10px 2px 0;
+}
+.navigate_section ul {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 0;
+}
+.navigate_section ul li {
+	font-size: 0.95em;
+}
+.navigate_section ul li a, .navigate_section ul li em {
+	color: var(--ch-ink-soft);
+	font-weight: 600;
+}
+.navigate_section ul li:last-child a {
+	color: var(--ch-ink);
+}
+.navigate_section ul li .dividers {
+	color: var(--ch-ink-faint);
+	font-size: 0.8em;
+	margin: 0 4px;
+}
+.navigate_section ul li .dividers::before {
+	content: "";
+}
+
+/* Content area */
+#content_section {
+	background: transparent;
+	padding: 18px 0 0;
+	border-radius: 0;
+}
+#main_content_section {
+	padding: 0;
+}
+
+/* ---------------------------------------------------------------------------
+	8. Generic surfaces: bars, frames, windows
+--------------------------------------------------------------------------- */
+div.cat_bar, .cat_bar.collapsed, .cat_bar.cat_bar_round {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	text-shadow: none;
+	border-radius: 0;
+	padding: 0;
+}
+.cat_bar h3, h3.catbg {
+	font-family: var(--ch-font-head);
+	color: var(--ch-ink);
+	font-size: 1.35em;
+	font-weight: 650;
+	padding: 6px 2px 10px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	overflow: visible;
+}
+h3.catbg::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 12px;
+	height: 12px;
+	border-radius: 4px;
+	background: var(--hue);
+	box-shadow: 0 0 0 4px var(--hue-soft);
+}
+h3.catbg, h3.catbg a, h3.catbg a:hover, h3.catbg a:link, h3.catbg a:visited {
+	color: var(--ch-ink);
+	text-shadow: none;
+}
+h3.catbg a:hover {
+	color: var(--hue);
+}
+h3.catbg .main_icons::before, h3.catbg .icon {
+	filter: none;
+}
+.cat_bar .desc {
+	color: var(--ch-ink-soft);
+	font-size: 0.95em;
+	margin: -6px 0 10px 24px;
+}
+.cat_bar .desc a {
+	color: var(--hue);
+}
+
+div.title_bar, h3.titlebg, h4.titlebg, .titlebg, h3.subbg, h4.subbg, .subbg {
+	font-family: var(--ch-font-head);
+	background: var(--ch-surface-2);
+	color: var(--ch-ink);
+	border: 0;
+	box-shadow: none;
+	text-shadow: none;
+	border-radius: var(--ch-radius-sm);
+}
+div.title_bar {
+	border: 1px solid var(--ch-line);
+	border-radius: var(--ch-radius-sm);
+}
+.titlebg, .subbg {
+	font-weight: 650;
+}
+.titlebg a, .subbg a, .title_bar a {
+	color: var(--ch-ink);
+}
+.title_bar th, .windowbg th {
+	font-family: var(--ch-font-head);
+}
+
+.roundframe, .generic_list_wrapper, .windowbg, .approvebg, .approvebg2,
+.windowbg:nth-of-type(even), .windowbg:nth-of-type(odd), .bg.even, .bg.odd {
+	background: var(--ch-surface);
+	color: var(--ch-ink);
+	border: 1px solid var(--ch-line);
+	border-radius: var(--ch-radius);
+	box-shadow: var(--ch-shadow);
+}
+.roundframe {
+	padding: 16px 18px;
+}
+.windowbg:target {
+	background: var(--hue-soft);
+	box-shadow: 0 0 0 2px var(--hue), var(--ch-shadow);
+}
+tr.windowbg {
+	box-shadow: none;
+	border-radius: 0;
+}
+tr.windowbg:hover {
+	background: var(--ch-surface-2);
+}
+.windowbg.sticky {
+	--hue: var(--ch-3);
+	background: color-mix(in srgb, var(--ch-3) 9%, var(--ch-surface));
+}
+.windowbg.locked {
+	background: var(--ch-surface-2);
+}
+.windowbg.locked .info a.subject, .windowbg.locked .info > div > span a {
+	color: var(--ch-ink-soft);
+}
+.windowbg.sticky.locked {
+	background: color-mix(in srgb, var(--ch-3) 6%, var(--ch-surface-2));
+}
+.windowbg.approvetopic, .windowbg.approvepost, .approvebg, .approvebg2 {
+	--hue: var(--ch-4);
+	background: color-mix(in srgb, var(--ch-4) 10%, var(--ch-surface));
+}
+
+.description, .information, .noticebox, .errorbox, .infobox, .successbox {
+	border-radius: var(--ch-radius-sm);
+	box-shadow: none;
+}
+.description, .information {
+	background: var(--ch-surface-2);
+	border: 1px solid var(--ch-line);
+	color: var(--ch-ink);
+}
+.noticebox, .errorbox, .infobox, .successbox {
+	border: 0;
+	border-left: 5px solid var(--hue);
+	background: var(--hue-soft);
+	color: var(--ch-ink);
+}
+.noticebox { --hue: var(--ch-3); }
+.errorbox { --hue: var(--ch-4); }
+.infobox { --hue: var(--ch-2); }
+.successbox { --hue: var(--ch-6); }
+
+/* Tables */
+table.table_grid {
+	border-collapse: separate;
+	border-spacing: 0;
+}
+table.table_grid thead th, .table_grid tr.title_bar th {
+	background: var(--ch-surface-2);
+	color: var(--ch-ink);
+	border: 0;
+	font-family: var(--ch-font-head);
+	font-weight: 600;
+}
+table.table_grid td {
+	border-color: var(--ch-line);
+}
+
+/* ---------------------------------------------------------------------------
+	9. Buttons and page links
+--------------------------------------------------------------------------- */
+a.button:link, a.button:visited, .quickbuttons > li > a:link, .quickbuttons > li > a:visited,
+.button, .quickbuttons > li > a, .inline_mod_check,
+input[type="submit"], input[type="button"], input[type="reset"], button.button {
+	background: var(--ch-surface);
+	color: var(--ch-ink);
+	border: 1px solid var(--ch-line);
+	border-radius: var(--ch-pill);
+	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+	font-family: var(--ch-font-head);
+	font-weight: 500;
+	padding: 0 14px;
+	height: auto;
+	min-height: 30px;
+	line-height: 28px;
+	transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s var(--ch-ease);
+}
+.button:hover, .button:focus,
+.quickbuttons > li:hover > a, .quickbuttons > li > a:focus,
+input[type="submit"]:hover, input[type="button"]:hover {
+	background: var(--hue-soft);
+	border-color: var(--hue-line);
+	color: var(--ch-ink);
+	text-decoration: none;
+	transform: translateY(-1px);
+}
+.button.active, .button.active:hover, .button.active:focus,
+a.button.active:link, a.button.active:visited,
+input[type="submit"].button, button[type="submit"].button {
+	background: var(--hue);
+	border-color: var(--hue);
+	color: var(--ch-on-hue);
+}
+input[type="submit"].button:hover, button[type="submit"].button:hover {
+	background: color-mix(in srgb, var(--hue) 85%, var(--ch-ink));
+	color: var(--ch-on-hue);
+}
+.buttonlist {
+	gap: 6px;
+}
+.cat_bar .button {
+	background: var(--ch-surface);
+	color: var(--ch-ink);
+}
+.quickbuttons {
+	gap: 4px;
+}
+.quickbuttons > li > a, .quickbuttons > li:first-child > a,
+.quickbuttons > li:last-child > a, .quickbuttons > li:only-child > a {
+	border-radius: var(--ch-pill);
+	margin: 0;
+}
+.quickbuttons ul, .post_options ul, .buttonlist ul {
+	background: var(--ch-surface);
+	border: 1px solid var(--ch-line);
+	border-radius: var(--ch-radius-sm);
+	box-shadow: var(--ch-shadow-lift);
+}
+
+.pagesection {
+	align-items: center;
+}
+.pagelinks .pages {
+	color: var(--ch-ink-soft);
+	font-family: var(--ch-font-head);
+	margin-right: 4px;
+}
+.nav_page, .current_page, .expand_pages {
+	display: inline-block;
+	min-width: 28px;
+	padding: 2px 8px;
+	text-align: center;
+	border-radius: var(--ch-pill);
+	font-family: var(--ch-font-head);
+	font-weight: 500;
+}
+.nav_page:hover {
+	background: var(--hue-soft);
+	text-decoration: none;
+}
+.current_page {
+	background: var(--ch-ink);
+	color: var(--ch-bg);
+	font-weight: 650;
+}
+.current_page::before, .current_page::after {
+	content: none;
+}
+
+/* ---------------------------------------------------------------------------
+	10. Board index
+--------------------------------------------------------------------------- */
+.main_container {
+	margin-bottom: 30px;
+}
+#boardindex_table .main_container > div:not(.cat_bar) {
+	background: var(--ch-surface);
+	border: 1px solid var(--ch-line);
+	border-radius: var(--ch-radius);
+	box-shadow: var(--ch-shadow);
+	overflow: hidden;
+	position: relative;
+}
+/* the hue spine down the left of each category card */
+#boardindex_table .main_container > div:not(.cat_bar)::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 5px;
+	background: var(--hue);
+}
+.boardindex_table .up_contain,
+#boardindex_table .up_contain {
+	background: transparent;
+	border: 0;
+	border-bottom: 1px solid var(--ch-line);
+	border-radius: 0;
+	box-shadow: none;
+	margin: 0;
+	padding: 10px 14px 10px 10px;
+	transition: background 0.2s;
+}
+#boardindex_table .up_contain:last-child {
+	border-bottom: 0;
+}
+#boardindex_table .up_contain:hover {
+	background: color-mix(in srgb, var(--hue) 5%, var(--ch-surface));
+}
+
+/* CSS board icons replace the sprite */
+.board_icon a {
+	background: none;
+	width: 42px;
+	height: 42px;
+	border-radius: 13px;
+	position: relative;
+	box-sizing: border-box;
+	transition: transform 0.2s var(--ch-ease);
+}
+.board_icon a:hover {
+	transform: rotate(-6deg) scale(1.05);
+}
+.board_icon a.board_on {
+	background: var(--hue);
+	box-shadow: 0 6px 14px color-mix(in srgb, var(--hue) 35%, transparent);
+}
+.board_icon a.board_on::after, .board_icon a.board_on2::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 12px;
+	height: 12px;
+	margin: -6px 0 0 -6px;
+	border-radius: 50%;
+	background: var(--ch-on-hue);
+}
+.board_icon a.board_on2 {
+	background: color-mix(in srgb, var(--hue) 55%, var(--ch-surface));
+}
+.board_icon a.board_off {
+	background: var(--hue-soft);
+	border: 2px solid color-mix(in srgb, var(--hue) 45%, transparent);
+}
+.board_icon a.board_redirect {
+	background: transparent;
+	border: 2px dashed color-mix(in srgb, var(--hue) 60%, transparent);
+}
+.board_icon a.board_redirect::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 10px;
+	height: 10px;
+	margin: -6px 0 0 -7px;
+	border-top: 2px solid var(--hue);
+	border-right: 2px solid var(--hue);
+	transform: rotate(45deg);
+}
+
+.info .subject, .info a.subject, .info a.subject:visited {
+	font-family: var(--ch-font-head);
+	font-size: 1.18em;
+	font-weight: 600;
+	color: var(--ch-ink);
+	letter-spacing: -0.01em;
+}
+.info a.subject:hover {
+	color: var(--hue);
+	text-decoration: none;
+}
+.board_description {
+	color: var(--ch-ink-soft);
+	margin-top: 1px;
+}
+.moderators {
+	color: var(--ch-ink-faint);
+	font-size: 0.9em;
+}
+.boardindex_table .board_stats p {
+	border: 0;
+	color: var(--ch-ink-soft);
+	line-height: 1.35;
+}
+.board_stats {
+	font-family: var(--ch-font-head);
+}
+.board_stats p strong, .board_stats strong {
+	color: var(--ch-ink);
+	font-weight: 650;
+}
+.lastpost {
+	color: var(--ch-ink-soft);
+}
+.lastpost p {
+	line-height: 1.45;
+}
+.lastpost .avatar, .board_stats .avatar, .lastpost img.avatar {
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px var(--ch-surface), 0 0 0 4px var(--hue);
+}
+.children {
+	border: 0;
+	background: transparent;
+	padding: 4px 0 0 52px;
+	flex: 1 0 100%;
+}
+.children p {
+	color: var(--ch-ink-faint);
+	font-size: 0.92em;
+}
+.children p > strong:first-child {
+	color: var(--ch-ink-soft);
+}
+.children span a {
+	display: inline-block;
+	padding: 1px 9px;
+	margin: 2px 0;
+	border-radius: var(--ch-pill);
+	background: var(--ch-surface-2);
+	color: var(--ch-ink);
+	font-weight: 600;
+}
+.children span a:hover {
+	background: var(--hue-soft);
+	text-decoration: none;
+}
+.children .board_new_posts, .children span.strong a {
+	background: var(--hue);
+	color: var(--ch-on-hue);
+}
+a.new_posts, .new_posts, a.new_posts:visited {
+	background: var(--ch-4);
+	color: #fff;
+	border-radius: var(--ch-pill);
+	font-family: var(--ch-font-head);
+	font-size: 0.75em;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 1px 7px;
+}
+.moderation_link.amt {
+	background: var(--ch-4);
+	border-radius: var(--ch-pill);
+}
+
+.mark_read {
+	margin-top: -10px;
+}
+
+/* Info centre */
+#info_center {
+	--hue: var(--ch-ink);
+	padding: 0;
+	overflow: hidden;
+}
+#info_center > .title_bar {
+	background: transparent;
+	border: 0;
+	border-bottom: 1px solid var(--ch-line);
+	border-radius: 0;
+	padding: 4px 6px;
+}
+#info_center > .title_bar h3 {
+	background: transparent;
+	font-size: 1.25em;
+}
+#upshrinkHeaderIC {
+	padding: 0 18px 12px;
+}
+#info_center .sub_bar, #info_center .sub_bar h4 {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 14px 0 6px;
+}
+#info_center .sub_bar h4.subbg {
+	background: transparent;
+	padding: 0;
+	font-size: 1.05em;
+	border-radius: 0;
+}
+#info_center .sub_bar h4.subbg a {
+	color: var(--hue);
+}
+#info_center .sub_bar .main_icons {
+	display: none;
+}
+#info_center .sub_bar h4.subbg::before {
+	content: "";
+	display: inline-block;
+	width: 18px;
+	height: 4px;
+	margin: 0 8px 3px 0;
+	border-radius: var(--ch-pill);
+	background: var(--hue);
+	vertical-align: middle;
+}
+#info_center p.inline, #info_center p {
+	color: var(--ch-ink-soft);
+}
+#ic_recentposts {
+	background: transparent;
+}
+#ic_recentposts tr.windowbg {
+	background: transparent;
+	border: 0;
+}
+#ic_recentposts td, #ic_recentposts th {
+	border-bottom: 1px solid var(--ch-line);
+	background: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+	11. Message index
+--------------------------------------------------------------------------- */
+#display_head, .display_title {
+	margin: 4px 0 10px;
+}
+.display_title, #top_subject {
+	font-size: 1.9em;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	color: var(--ch-ink);
+}
+#display_head p, #messageindex .information {
+	color: var(--ch-ink-soft);
+}
+#messageindex {
+	background: var(--ch-surface);
+	border: 1px solid var(--ch-line);
+	border-radius: var(--ch-radius);
+	box-shadow: var(--ch-shadow);
+	overflow: hidden;
+}
+#topic_header {
+	background: var(--ch-surface-2);
+	border: 0;
+	border-bottom: 1px solid var(--ch-line);
+	border-radius: 0;
+	color: var(--ch-ink-soft);
+}
+#topic_header div, #topic_header a {
+	color: var(--ch-ink-soft);
+	font-family: var(--ch-font-head);
+	font-weight: 500;
+	font-size: 0.92em;
+}
+#topic_container .windowbg {
+	background: var(--ch-surface);
+	border: 0;
+	border-bottom: 1px solid var(--ch-line);
+	border-radius: 0;
+	box-shadow: inset 4px 0 0 var(--hue);
+	transition: background 0.2s, box-shadow 0.2s;
+}
+#topic_container .windowbg:last-child {
+	border-bottom: 0;
+}
+#topic_container .windowbg:hover {
+	background: color-mix(in srgb, var(--hue) 5%, var(--ch-surface));
+	box-shadow: inset 7px 0 0 var(--hue);
+}
+#topic_container .windowbg.sticky {
+	background: color-mix(in srgb, var(--ch-3) 7%, var(--ch-surface));
+}
+#topic_container .windowbg.locked {
+	background: var(--ch-surface-2);
+	box-shadow: inset 4px 0 0 var(--ch-ink-faint);
+}
+#topic_container .board_icon img {
+	margin-top: 4px;
+}
+#topic_container .board_icon .avatar, #topic_container .avatar {
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px var(--ch-surface), 0 0 0 4px var(--hue);
+}
+#topic_container .info a, #topic_container .info .preview a {
+	font-family: var(--ch-font-head);
+	font-weight: 600;
+	font-size: 1.08em;
+	color: var(--ch-ink);
+}
+#topic_container .info a:hover {
+	color: var(--hue);
+}
+#topic_container .info .smalltext a, #topic_container .info p a {
+	font-family: var(--ch-font-body);
+	font-size: 1em;
+	font-weight: 600;
+	color: var(--ch-ink-soft);
+}
+#topic_container .board_stats {
+	font-family: var(--ch-font-head);
+	color: var(--ch-ink-soft);
+}
+#topic_container .lastpost a {
+	color: var(--hue);
+	font-weight: 600;
+}
+.topic_pages, .topic_pages a {
+	color: var(--ch-ink-faint);
+	font-size: 0.88em;
+}
+#topic_container .icons .main_icons {
+	opacity: 0.75;
+}
+#topic_icons .information {
+	background: transparent;
+	border: 0;
+}
+
+/* ---------------------------------------------------------------------------
+	12. Topic view (posts)
+--------------------------------------------------------------------------- */
+#forumposts .cat_bar {
+	margin-bottom: 4px;
+}
+#forumposts .windowbg {
+	margin: 0 0 16px;
+	padding: 0;
+	overflow: visible;
+	border-radius: var(--ch-radius);
+	box-shadow: var(--ch-shadow);
+}
+#forumposts .windowbg:hover {
+	box-shadow: var(--ch-shadow-lift);
+}
+.post_wrapper {
+	display: grid;
+	grid-template-columns: 170px minmax(0, 1fr);
+	align-items: stretch;
+}
+.post_wrapper > .poster {
+	grid-row: 1 / span 2;
+	float: none;
+	width: auto;
+}
+.post_wrapper > .postarea, .post_wrapper > .moderatorbar {
+	grid-column: 2;
+}
+#forumposts .moderatorbar {
+	padding: 0 20px 12px;
+}
+#forumposts .quickbuttons, .quickbuttons > li {
+	background: none;
+	box-shadow: none;
+}
+.keyinfo h5 strong, .keyinfo .smalltext strong {
+	color: var(--ch-ink);
+}
+.poster {
+	background: linear-gradient(180deg, var(--hue-soft), transparent 70%);
+	border-right: 1px solid var(--ch-line);
+	border-radius: var(--ch-radius) 0 0 var(--ch-radius);
+	padding: 18px 14px;
+	text-align: center;
+}
+.poster h4 {
+	font-family: var(--ch-font-head);
+	font-size: 1.15em;
+	font-weight: 650;
+}
+.poster h4 a, .poster h4 a:visited {
+	color: var(--hue);
+}
+.poster img.avatar, .poster li.avatar img {
+	border-radius: 22px;
+	box-shadow: 0 0 0 3px var(--ch-surface), 0 0 0 6px var(--hue);
+	margin: 10px auto 4px;
+}
+.poster li.membergroup {
+	display: inline-block;
+	background: var(--hue);
+	color: var(--ch-on-hue);
+	border-radius: var(--ch-pill);
+	padding: 0 10px;
+	font-family: var(--ch-font-head);
+	font-size: 0.85em;
+	font-weight: 600;
+}
+.poster li.title, .poster li.postgroup, .poster li.postcount, .poster li.blurb {
+	color: var(--ch-ink-soft);
+	font-size: 0.92em;
+}
+.poster li.postcount {
+	font-family: var(--ch-font-head);
+}
+.poster .on, .poster .off {
+	box-shadow: 0 0 0 2px var(--ch-surface);
+}
+.poster .on {
+	background: var(--ch-6);
+}
+#forumposts .user_info {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+.quickbuttons_wrap {
+	background: transparent;
+}
+.postarea {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+	padding: 14px 20px 10px;
+}
+#forumposts .moderatorbar {
+	margin-left: 0;
+}
+.keyinfo {
+	border-bottom: 1px solid var(--ch-line);
+	padding-bottom: 8px;
+	margin-bottom: 4px;
+}
+.keyinfo h5, .keyinfo h5 a, .keyinfo h5 span.page_number {
+	font-family: var(--ch-font-head);
+	color: var(--ch-ink-soft);
+	font-weight: 500;
+	font-size: 0.95em;
+}
+.keyinfo .page_number {
+	background: var(--hue-soft);
+	color: var(--ch-ink);
+	border-radius: var(--ch-pill);
+	padding: 0 8px;
+}
+.keyinfo .postinfo, .keyinfo .postinfo a {
+	color: var(--ch-ink-faint);
+}
+.post {
+	margin-top: 10px;
+}
+.inner, .list_posts {
+	box-shadow: none;
+	font-size: 1.07em;
+	line-height: 1.75;
+	color: var(--ch-ink);
+	border-top: 0;
+	padding: 4px 0 8px;
+}
+.inner a, .inner a:visited, .list_posts a {
+	color: color-mix(in srgb, var(--hue) 85%, var(--ch-ink));
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--hue) 40%, transparent);
+	text-underline-offset: 3px;
+}
+.under_message, .moderatorbar {
+	border-top: 1px dashed var(--ch-line);
+	padding-top: 6px;
+}
+.signature, .custom_fields_above_signature, .attachments {
+	border-top: 1px solid var(--ch-line);
+	color: var(--ch-ink-soft);
+	font-size: 0.93em;
+}
+.smflikebutton a, .like_count {
+	color: var(--ch-ink-soft);
+}
+.smflikebutton .main_icons.like + span, .smflikebutton a:hover {
+	color: var(--ch-4);
+}
+#forumposts .windowbg .quickbuttons > li > a {
+	background: transparent;
+	border-color: transparent;
+}
+#forumposts .windowbg .quickbuttons > li > a:hover {
+	background: var(--hue-soft);
+	border-color: var(--hue-line);
+}
+.post_separator {
+	display: none;
+}
+.attachments img, .attached img {
+	border-radius: 8px;
+}
+
+/* BBC */
+blockquote.bbc_standard_quote, blockquote.bbc_alternate_quote {
+	background: var(--ch-surface-2);
+	border: 0;
+	border-left: 4px solid var(--hue);
+	border-radius: 0 var(--ch-radius-sm) var(--ch-radius-sm) 0;
+	box-shadow: none;
+	color: var(--ch-ink);
+	font-size: 0.97em;
+	padding: 10px 16px;
+	margin: 10px 0;
+}
+blockquote.bbc_alternate_quote {
+	background: var(--ch-surface-3);
+}
+blockquote cite {
+	color: var(--ch-ink-soft);
+	font-family: var(--ch-font-head);
+	font-style: normal;
+	font-weight: 600;
+	border-bottom: 1px dashed var(--ch-line);
+	margin-bottom: 6px;
+	padding-bottom: 4px;
+}
+blockquote cite::before {
+	content: none;
+}
+.codeheader, .quoteheader {
+	color: var(--ch-ink-soft);
+	font-family: var(--ch-font-head);
+}
+code.bbc_code, .bbc_code {
+	background: var(--ch-code-bg);
+	color: var(--ch-code-ink);
+	border: 0;
+	border-radius: var(--ch-radius-sm);
+	padding: 12px 14px;
+	box-shadow: inset 0 3px 0 var(--hue);
+}
+.bbc_link:link, .bbc_link:visited {
+	border-bottom: 0;
+}
+.spoiler_head, .sp-head {
+	color: var(--hue);
+	font-weight: 700;
+}
+
+/* Quick reply and post form */
+#quickreply .roundframe, #postmodify .roundframe, #post_header {
+	border-radius: var(--ch-radius);
+}
+#quickreply_options {
+	padding-top: 6px;
+}
+.sceditor-container, .sceditor-toolbar {
+	border-radius: var(--ch-radius-sm);
+}
+.sceditor-toolbar {
+	background: var(--ch-surface-2);
+	border-color: var(--ch-line);
+}
+#post_confirm_buttons {
+	--hue: var(--ch-1);
+}
+
+/* ---------------------------------------------------------------------------
+	13. Generic menus (profile / admin / moderation)
+--------------------------------------------------------------------------- */
+#adm_submenus, .generic_menu, #admin_menu {
+	--hue: var(--ch-1);
+}
+#admin_menu .dropmenu > li > a::before, .generic_menu .dropmenu > li > a::before {
+	display: none;
+}
+.generic_menu .dropmenu > li > a, #admin_menu .dropmenu > li > a {
+	padding: 4px 12px;
+}
+#adm_submenus .dropmenu li a, #adm_submenus .dropmenu li a.active {
+	border-radius: var(--ch-pill);
+}
+.profile_user_avatar img.avatar, #basicinfo .avatar {
+	border-radius: 26px;
+	box-shadow: 0 0 0 3px var(--ch-surface), 0 0 0 6px var(--ch-2);
+}
+#basicinfo, #detailedinfo {
+	border-radius: var(--ch-radius);
+}
+.generic_bar, .progress_bar {
+	background: var(--ch-surface-2);
+	border: 0;
+	border-radius: var(--ch-pill);
+}
+.generic_bar .bar, .progress_bar .bar {
+	background: linear-gradient(90deg, var(--ch-1), var(--ch-2), var(--ch-7));
+	border-radius: var(--ch-pill);
+	box-shadow: none;
+}
+.statsbar .bar {
+	background: var(--ch-2);
+	border-radius: var(--ch-pill);
+}
+
+/* Popups and overlays */
+.popup_window {
+	background: var(--ch-surface);
+	color: var(--ch-ink);
+	border-radius: var(--ch-radius);
+	box-shadow: var(--ch-shadow-lift);
+}
+.popup_heading {
+	font-family: var(--ch-font-head);
+	font-weight: 650;
+	color: var(--ch-ink);
+}
+.popup_content {
+	color: var(--ch-ink);
+}
+
+/* ---------------------------------------------------------------------------
+	14. Footer
+--------------------------------------------------------------------------- */
+#footer {
+	background: var(--ch-bar);
+	color: var(--ch-bar-soft);
+	margin-top: 40px;
+	padding: 0;
+	position: relative;
+}
+#footer::before {
+	content: "";
+	display: block;
+	height: 5px;
+	background: linear-gradient(90deg,
+		var(--ch-1) 0 12.5%, var(--ch-2) 12.5% 25%, var(--ch-3) 25% 37.5%, var(--ch-4) 37.5% 50%,
+		var(--ch-5) 50% 62.5%, var(--ch-6) 62.5% 75%, var(--ch-7) 75% 87.5%, var(--ch-8) 87.5% 100%);
+}
+#footer .inner_wrap {
+	padding: 18px 0;
+}
+#footer ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 18px;
+}
+#footer li, #footer p, #footer a {
+	color: var(--ch-bar-soft);
+}
+#footer a:hover {
+	color: var(--ch-bar-ink);
+	text-decoration-color: var(--ch-2);
+}
+#footer li.floatright {
+	order: 3;
+	margin-left: auto;
+}
+#footer li.theme_credit a {
+	color: var(--ch-bar-ink);
+	font-weight: 700;
+}
+#footer p {
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+/* ---------------------------------------------------------------------------
+	15. Small screens
+--------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+	#header {
+		padding-top: 20px;
+	}
+	h1.forumtitle {
+		font-size: 1.9em;
+	}
+	.display_title, #top_subject {
+		font-size: 1.45em;
+	}
+	.chroma_ribbon {
+		gap: 4px;
+		height: 6px;
+		margin-top: 12px;
+	}
+	#top_section input[type="search"] {
+		width: 100%;
+	}
+	.mobile_user_menu {
+		font-family: var(--ch-font-head);
+		color: var(--ch-ink);
+	}
+	.children {
+		padding-left: 0;
+	}
+	.post_wrapper {
+		display: block;
+	}
+	.poster {
+		border-right: 0;
+		border-bottom: 1px solid var(--ch-line);
+		border-radius: var(--ch-radius) var(--ch-radius) 0 0;
+		padding: 12px 14px;
+		text-align: left;
+	}
+	.poster img.avatar, .poster li.avatar img {
+		margin: 0;
+	}
+	.postarea {
+		padding: 12px 14px 8px;
+	}
+	#footer li.floatright {
+		margin-left: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chroma_ribbon span {
+		animation: none;
+	}
+	.board_icon a:hover, .button:hover {
+		transform: none;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+	16. Clean-up of default colours that do not follow the tokens
+--------------------------------------------------------------------------- */
+#content_section strong, #content_section b {
+	color: inherit;
+}
+.lastpost strong, .board_stats strong, .keyinfo strong {
+	color: var(--ch-ink);
+}
+.navigate_section ul li a, .navigate_section ul li span, .navigate_section ul li em {
+	text-shadow: none;
+}
+.lastpost, .board_stats, .board_stats p {
+	color: var(--ch-ink-soft);
+}
+legend, label, dt, dd, .righttext, .centertext, .table_grid td {
+	color: inherit;
+}
+
+input[type="file"] {
+	color: var(--ch-ink-soft);
+}
+input[type="file"]::file-selector-button {
+	background: var(--ch-surface-2);
+	color: var(--ch-ink);
+	border: 1px solid var(--ch-line);
+	border-radius: var(--ch-pill);
+	padding: 3px 12px;
+	margin-right: 8px;
+	font-family: var(--ch-font-head);
+	cursor: pointer;
+}
+html body fieldset.admin_group legend {
+	background: var(--ch-surface-2);
+	border-color: var(--ch-line);
+	color: var(--ch-ink);
+	border-radius: var(--ch-pill);
+	padding: 1px 10px;
+	font-family: var(--ch-font-head);
+}
+fieldset.admin_group a {
+	color: var(--ch-ink);
+}
+#detailedinfo dt, #tracking dt {
+	color: var(--ch-ink-soft);
+}
+#basicinfo h4, #basicinfo h4 span.position {
+	color: var(--ch-ink);
+}

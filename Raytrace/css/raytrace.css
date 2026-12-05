@@ -1,0 +1,3581 @@
+/**
+ * Raytrace for SMF 2.1
+ *
+ * Loaded straight after SMF's index.css. The accent colour comes from
+ * css/index_{variant}.css; everything else is worked out from it here.
+ * Phone and tablet rules are in raytrace_responsive.css.
+ *
+ * @package Raytrace
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+/* ==========================================================================
+   1. Fonts (Inter Tight and JetBrains Mono, SIL Open Font License 1.1 - see fonts/)
+   ========================================================================== */
+
+@font-face {
+	font-family: "Raytrace Sans";
+	src: url("../fonts/InterTight-Variable.woff") format("woff");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Raytrace Sans";
+	src: url("../fonts/InterTight-Italic-Variable.woff") format("woff");
+	font-weight: 100 900;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Raytrace Mono";
+	src: url("../fonts/JetBrainsMono-Variable.woff") format("woff");
+	font-weight: 100 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* ==========================================================================
+   2. Tokens
+   ========================================================================== */
+
+:root {
+	--rt-accent: #0a7ea4;
+	--rt-on-accent: #fff;
+
+	--rt-font: "Raytrace Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--rt-display: "Raytrace Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--rt-mono: "Raytrace Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+	--rt-bg: light-dark(#f1f2ee, #0a0f14);
+	--rt-surface: light-dark(#fbfbf8, #0f161d);
+	--rt-surface-2: light-dark(#f5f6f2, #131c24);
+	--rt-surface-3: light-dark(#e9ebe6, #18232d);
+	--rt-text: light-dark(#141a20, #e3eaf0);
+	--rt-muted: light-dark(#56606a, #8fa0ae);
+	--rt-faint: light-dark(#8a939b, #5b6b78);
+	--rt-line: light-dark(rgb(20 26 32 / 0.14), rgb(140 200 230 / 0.13));
+	--rt-line-strong: light-dark(rgb(20 26 32 / 0.32), rgb(140 200 230 / 0.28));
+	--rt-grid: light-dark(rgb(10 110 150 / 0.07), rgb(70 200 240 / 0.055));
+	--rt-grid-major: light-dark(rgb(10 110 150 / 0.13), rgb(70 200 240 / 0.1));
+	--rt-ink: light-dark(#141a20, #cfe3ef);
+
+	--rt-accent-ink: light-dark(color-mix(in oklab, var(--rt-accent) 82%, #000), color-mix(in oklab, var(--rt-accent) 62%, #fff));
+	--rt-accent-soft: light-dark(color-mix(in oklab, var(--rt-accent) 11%, #fff), color-mix(in oklab, var(--rt-accent) 20%, #15181d));
+	--rt-accent-line: color-mix(in oklab, var(--rt-accent) 38%, transparent);
+	--rt-accent-glow: color-mix(in oklab, var(--rt-accent) 22%, transparent);
+
+	--rt-good: light-dark(#18794e, #4cc38a);
+	--rt-warn: light-dark(#9a6700, #e5b454);
+	--rt-bad: light-dark(#c4291c, #ff7b6e);
+	--rt-bad-soft: light-dark(#fdecea, #3a1b18);
+	--rt-warn-soft: light-dark(#fff6dd, #352a12);
+
+	--rt-radius: 2px;
+	--rt-radius-sm: 2px;
+	--rt-pill: 2px;
+	--rt-shadow: none;
+	--rt-shadow-lift: 0 0 0 1px var(--rt-accent-line);
+	--rt-shadow-pop: 0 24px 60px -18px light-dark(rgb(16 22 32 / 0.35), rgb(0 0 0 / 0.85)), 0 0 0 1px var(--rt-line);
+
+	--rt-gap: 16px;
+	--rt-pad: 18px;
+	--rt-bar-h: 64px;
+	--rt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--rt-width: 1280px;
+}
+
+html.raytrace[data-rt-mode="auto"] { color-scheme: light dark; }
+html.raytrace[data-rt-mode="light"] { color-scheme: light; }
+html.raytrace[data-rt-mode="dark"] { color-scheme: dark; }
+
+html.raytrace[data-rt-density="compact"] {
+	--rt-gap: 10px;
+	--rt-pad: 12px;
+	--rt-bar-h: 56px;
+	--rt-radius: 14px;
+}
+html.raytrace[data-rt-fonts="system"] {
+	--rt-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--rt-display: system-ui, -apple-system, "Segoe UI", sans-serif;
+	--rt-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* ==========================================================================
+   3. Base
+   ========================================================================== */
+
+html.raytrace {
+	background: var(--rt-bg);
+	scroll-padding-top: calc(var(--rt-bar-h) + 16px);
+	accent-color: var(--rt-accent);
+}
+.raytrace body {
+	background:
+		linear-gradient(var(--rt-grid-major) 1px, transparent 1px) -1px -1px / 160px 160px,
+		linear-gradient(90deg, var(--rt-grid-major) 1px, transparent 1px) -1px -1px / 160px 160px,
+		linear-gradient(var(--rt-grid) 1px, transparent 1px) -1px -1px / 32px 32px,
+		linear-gradient(90deg, var(--rt-grid) 1px, transparent 1px) -1px -1px / 32px 32px,
+		var(--rt-bg);
+	color: var(--rt-text);
+	font: 400 15px/1.55 var(--rt-font);
+	font-optical-sizing: auto;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	position: relative;
+}
+html.raytrace[data-rt-density="compact"] body {
+	font-size: 14px;
+}
+/* A grid layer kept from the base; Raytrace draws its sheet grid on the body instead (section 11). */
+.raytrace body::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: 760px;
+	background-image:
+		linear-gradient(var(--rt-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--rt-grid) 1px, transparent 1px);
+	background-size: 32px 32px;
+	background-position: -1px -1px;
+	-webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+	mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+	pointer-events: none;
+	z-index: 0;
+}
+.raytrace #footerfix, .raytrace #footer {
+	position: relative;
+	z-index: 1;
+}
+
+.raytrace a:link, .raytrace a:visited {
+	color: var(--rt-accent-ink);
+	text-decoration: none;
+}
+.raytrace a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+.raytrace :focus-visible {
+	outline: 2px solid var(--rt-accent);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+.raytrace ::selection {
+	background: color-mix(in oklab, var(--rt-accent) 30%, transparent);
+}
+.raytrace strong, .raytrace b {
+	font-weight: 650;
+}
+.raytrace hr {
+	border: 0;
+	border-top: 1px solid var(--rt-line);
+}
+.rt_js .rt_nojs,
+.rt_js #top_info > li.rt_nojs {
+	display: none;
+}
+
+/* Skip link */
+.rt_skip {
+	position: absolute;
+	left: 12px;
+	top: -100px;
+	z-index: 1000;
+	background: var(--rt-accent);
+	padding: 10px 16px;
+	border-radius: var(--rt-pill);
+	font-weight: 600;
+}
+.raytrace a.rt_skip:link, .raytrace a.rt_skip:visited {
+	color: var(--rt-on-accent);
+}
+.rt_skip:focus {
+	top: 10px;
+}
+
+/* Small mask icons used by the theme */
+.rt_icon {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	-webkit-mask: var(--rt-i) center / contain no-repeat;
+	mask: var(--rt-i) center / contain no-repeat;
+	flex: none;
+}
+.rt_icon_display {
+	--rt-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h9M17 7h3M4 17h3M11 17h9'/%3E%3Ccircle cx='15' cy='7' r='2.2'/%3E%3Ccircle cx='9' cy='17' r='2.2'/%3E%3C/svg%3E");
+}
+.rt_icon_close {
+	--rt-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   4. Page frame
+   ========================================================================== */
+
+.raytrace #top_section .inner_wrap,
+.raytrace #wrapper,
+.raytrace #header,
+.raytrace #footer .inner_wrap {
+	max-width: var(--rt-width);
+	width: 92%;
+}
+.raytrace #wrapper {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	position: relative;
+	z-index: 1;
+}
+.raytrace #upper_section {
+	padding: 0;
+}
+.raytrace #inner_section {
+	padding: 6px 0 0;
+	background: none;
+}
+.raytrace #content_section {
+	background: none;
+}
+.raytrace #main_content_section {
+	padding: 6px 0 24px;
+}
+
+/* ---------- The command bar ---------- */
+
+.raytrace #top_section {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	border: 0;
+	box-shadow: none;
+	background: none;
+	view-transition-name: rt-bar;
+}
+/* The glass sits on a pseudo-element, so the bar never traps fixed popups. */
+.raytrace #top_section::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: color-mix(in oklab, var(--rt-surface) 72%, transparent);
+	-webkit-backdrop-filter: saturate(1.6) blur(18px);
+	backdrop-filter: saturate(1.6) blur(18px);
+	border-bottom: 1px solid var(--rt-line);
+}
+.raytrace #top_section::after {
+	display: none;
+}
+.raytrace #top_section .inner_wrap {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	min-height: var(--rt-bar-h);
+}
+.raytrace h1.forumtitle {
+	padding: 0;
+	margin: 0;
+	flex: none;
+	font: 700 1.12rem/1 var(--rt-font);
+	letter-spacing: -0.01em;
+}
+.raytrace h1.forumtitle a {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--rt-text);
+	text-shadow: none;
+	text-decoration: none;
+}
+.raytrace h1.forumtitle img {
+	max-height: calc(var(--rt-bar-h) - 22px);
+	width: auto;
+	display: block;
+}
+/* The mark (restyled as a crosshair in section 11). */
+.rt_mark {
+	width: 30px;
+	height: 30px;
+	border-radius: 9px;
+	background:
+		linear-gradient(var(--rt-on-accent), var(--rt-on-accent)) 7px 7px / 7px 7px no-repeat,
+		linear-gradient(color-mix(in oklab, var(--rt-on-accent) 55%, transparent), color-mix(in oklab, var(--rt-on-accent) 55%, transparent)) 16px 7px / 7px 7px no-repeat,
+		linear-gradient(color-mix(in oklab, var(--rt-on-accent) 55%, transparent), color-mix(in oklab, var(--rt-on-accent) 55%, transparent)) 7px 16px / 7px 7px no-repeat,
+		linear-gradient(var(--rt-on-accent), var(--rt-on-accent)) 16px 16px / 7px 7px no-repeat,
+		linear-gradient(135deg, var(--rt-accent), color-mix(in oklab, var(--rt-accent) 60%, #000));
+	box-shadow: 0 6px 16px -6px var(--rt-accent);
+	flex: none;
+}
+
+/* Main menu */
+.raytrace #main_menu {
+	flex: 1 1 0;
+	min-width: 0;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	justify-content: center;
+	float: none;
+	container: rt-menu / inline-size;
+}
+.raytrace #main_menu .popup_window {
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.raytrace .dropmenu {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 2px;
+	padding: 0;
+	margin: 0;
+}
+.raytrace .dropmenu > li {
+	float: none;
+	margin: 0;
+	padding: 0;
+}
+.raytrace .dropmenu > li > a {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 8px 13px;
+	border: 0;
+	border-radius: var(--rt-pill);
+	color: var(--rt-muted);
+	font-weight: 550;
+	line-height: 1.2;
+	background: none;
+	box-shadow: none;
+	transition: background-color 0.15s, color 0.15s;
+}
+.raytrace .dropmenu > li > a .main_icons {
+	opacity: 0.75;
+}
+.raytrace .dropmenu > li:hover > a,
+.raytrace .dropmenu > li > a:focus,
+.raytrace .dropmenu > li > a:hover {
+	background: var(--rt-surface-3);
+	color: var(--rt-text);
+	border: 0;
+	box-shadow: none;
+	text-decoration: none;
+}
+.raytrace .dropmenu > li > a.active,
+.raytrace .dropmenu li a.active:hover,
+.raytrace .dropmenu li:hover a.active {
+	background: var(--rt-accent-soft);
+	color: var(--rt-accent-ink);
+	border: 0;
+	box-shadow: none;
+	font-weight: 650;
+}
+/*
+ * When the menu runs out of room, items fold down to their icons and open up
+ * again on hover, on focus and for the current page. How much room is "enough"
+ * depends on how many items the menu has (mods add their own), so count them.
+ */
+.raytrace .dropmenu > li > a .textmenu {
+	display: inline-block;
+	white-space: nowrap;
+	transition: max-width 0.3s var(--rt-ease), opacity 0.2s;
+}
+@container rt-menu (max-width: 460px) {
+	.raytrace .dropmenu > li > a .textmenu { max-width: 0; opacity: 0; overflow: hidden; }
+}
+@container rt-menu (max-width: 590px) {
+	.raytrace .dropmenu:has(> li:nth-child(5)) > li > a .textmenu { max-width: 0; opacity: 0; overflow: hidden; }
+}
+@container rt-menu (max-width: 800px) {
+	.raytrace .dropmenu:has(> li:nth-child(7)) > li > a .textmenu { max-width: 0; opacity: 0; overflow: hidden; }
+}
+@container rt-menu (max-width: 1000px) {
+	.raytrace .dropmenu:has(> li:nth-child(9)) > li > a .textmenu { max-width: 0; opacity: 0; overflow: hidden; }
+}
+.raytrace .dropmenu > li > a .textmenu {
+	vertical-align: middle;
+}
+.raytrace .dropmenu:has(> li:nth-child(1)) > li:hover > a .textmenu,
+.raytrace .dropmenu:has(> li:nth-child(1)) > li > a:focus-visible .textmenu,
+.raytrace .dropmenu:has(> li:nth-child(1)) > li > a.active .textmenu {
+	max-width: 14em;
+	opacity: 1;
+}
+.raytrace .dropmenu > li > a .textmenu:has(.amt) {
+	overflow: visible;
+}
+
+.raytrace .dropmenu li .amt, .raytrace #top_info li .amt, .raytrace .amt {
+	background: var(--rt-accent);
+	color: var(--rt-on-accent);
+	border-radius: var(--rt-pill);
+	box-shadow: none;
+	font-weight: 700;
+	padding: 0 6px;
+	min-width: 18px;
+	text-align: center;
+	line-height: 18px;
+	font-size: 11px;
+}
+.raytrace .dropmenu li a.active .amt, .raytrace .dropmenu li:hover a.active .amt {
+	background: var(--rt-accent-ink);
+	color: var(--rt-surface);
+}
+
+/* Sub-menus and the member menus */
+.raytrace .dropmenu li ul,
+.raytrace .top_menu {
+	background: var(--rt-surface);
+	border: 0;
+	border-radius: 16px;
+	box-shadow: var(--rt-shadow-pop);
+	padding: 6px;
+	margin-top: 8px;
+	color: var(--rt-text);
+}
+.raytrace .dropmenu li ul {
+	min-width: 230px;
+}
+.raytrace .dropmenu li ul::before {
+	/* keeps the hover alive across the gap above the card */
+	content: "";
+	position: absolute;
+	inset: -10px 0 auto 0;
+	height: 10px;
+}
+.raytrace .dropmenu li li {
+	width: 100%;
+	border: 0;
+}
+.raytrace .dropmenu li:hover li a, .raytrace .dropmenu li li a {
+	color: var(--rt-text);
+	background: none;
+	border-radius: 10px;
+	padding: 8px 12px;
+	border: 0;
+}
+.raytrace .dropmenu li li:hover > a,
+.raytrace .dropmenu li li a:focus,
+.raytrace .dropmenu li li a:hover,
+.raytrace .dropmenu li li a.chosen {
+	background: var(--rt-accent-soft);
+	color: var(--rt-accent-ink);
+	text-decoration: none;
+}
+.raytrace .dropmenu li li:hover {
+	background: none;
+}
+.raytrace .dropmenu li ul ul {
+	margin: -6px 0 0 6px;
+}
+
+/* Tools on the right */
+.rt_tools {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: none;
+}
+
+.raytrace #search_form.rt_search {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 4px 0 12px;
+	margin: 0;
+	height: 40px;
+	width: 210px;
+	border-radius: var(--rt-pill);
+	background: var(--rt-surface-3);
+	border: 1px solid transparent;
+	transition: width 0.25s var(--rt-ease), background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+	float: none;
+}
+.raytrace #search_form.rt_search:focus-within {
+	width: 380px;
+	background: var(--rt-surface);
+	border-color: var(--rt-accent-line);
+	box-shadow: 0 0 0 4px var(--rt-accent-glow);
+}
+.raytrace #search_form .main_icons.search {
+	opacity: 0.55;
+	flex: none;
+}
+.raytrace #search_form input[type="search"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	padding: 0;
+	height: 36px;
+	color: var(--rt-text);
+	font: inherit;
+}
+.raytrace #search_form input[type="search"]:focus {
+	outline: none;
+	box-shadow: none;
+}
+.raytrace #search_form select,
+.raytrace #search_form input[type="submit"] {
+	display: none;
+}
+.raytrace #search_form:focus-within select {
+	display: block;
+	border: 0;
+	background-color: var(--rt-surface-3);
+	border-radius: var(--rt-pill);
+	height: 30px;
+	padding: 0 8px;
+	font-size: 0.82em;
+	max-width: 120px;
+	box-shadow: none;
+}
+.raytrace #search_form:focus-within input[type="submit"] {
+	display: block;
+	height: 30px;
+	padding: 0 12px;
+	margin: 0;
+	background: var(--rt-accent);
+	color: var(--rt-on-accent);
+	border: 0;
+	font-weight: 650;
+}
+
+.raytrace #languages_form {
+	margin: 0;
+	padding: 0;
+	float: none;
+}
+.raytrace #languages_form select {
+	height: 40px;
+	border-radius: var(--rt-pill);
+	padding: 0 10px;
+}
+
+.raytrace #top_info {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 0;
+	margin: 0;
+	float: none;
+	line-height: 1;
+}
+.raytrace #top_info > li {
+	position: relative;
+	float: none;
+	margin: 0;
+}
+.raytrace #top_info > li > a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 40px;
+	height: 40px;
+	padding: 0 10px;
+	border-radius: var(--rt-pill);
+	color: var(--rt-text);
+	background: none;
+	border: 0;
+	box-shadow: none;
+	text-decoration: none;
+	position: relative;
+	transition: background-color 0.15s;
+}
+.raytrace #top_info > li > a:hover,
+.raytrace #top_info > li > a.active,
+.raytrace #top_info > li > a.open {
+	background: var(--rt-surface-3);
+	border: 0;
+	box-shadow: none;
+}
+.raytrace #pm_menu_top .textmenu,
+.raytrace #alerts_menu_top .textmenu {
+	display: none;
+}
+.raytrace #pm_menu_top .main_icons,
+.raytrace #alerts_menu_top .main_icons {
+	display: inline-block;
+}
+.raytrace #pm_menu_top .amt,
+.raytrace #alerts_menu_top .amt {
+	position: absolute;
+	top: 2px;
+	right: 0;
+	box-shadow: 0 0 0 2px var(--rt-surface);
+}
+.raytrace #profile_menu_top {
+	padding: 0 4px;
+	font-weight: 600;
+}
+.raytrace #profile_menu_top .textmenu {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+.raytrace #profile_menu_top > img.avatar {
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	float: none;
+	border-radius: 50%;
+	object-fit: cover;
+	box-shadow: 0 0 0 2px var(--rt-surface), 0 0 0 3.5px var(--rt-accent-line);
+}
+.raytrace #pm_menu, .raytrace #alerts_menu, .raytrace #profile_menu {
+	left: auto;
+	right: 0;
+	top: 100%;
+	padding: 6px;
+}
+.raytrace #top_info.rt_guest .button_login a,
+.raytrace #top_info.rt_guest .button_signup a {
+	padding: 0 16px;
+	font-weight: 650;
+}
+.raytrace #top_info.rt_guest .button_signup a {
+	background: var(--rt-accent);
+	color: var(--rt-on-accent);
+}
+.raytrace #top_info.rt_guest .button_signup a:hover {
+	background: color-mix(in oklab, var(--rt-accent) 88%, #000);
+}
+.raytrace #top_info.rt_guest .main_icons {
+	display: none;
+}
+
+/* The Display button */
+.rt_display_btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--rt-pill);
+	background: none;
+	color: var(--rt-text);
+	cursor: pointer;
+	anchor-name: --rt-display;
+	transition: background-color 0.15s, transform 0.2s var(--rt-ease);
+}
+.rt_display_btn:hover {
+	background: var(--rt-surface-3);
+}
+.rt_display_btn:active {
+	transform: scale(0.94);
+}
+.rt_display_btn .textmenu {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.raytrace a.mobile_user_menu {
+	display: none;
+}
+
+/* ---------- The Display panel (popover) ---------- */
+
+.rt_panel {
+	position: fixed;
+	inset: auto;
+	top: calc(var(--rt-bar-h) + 6px);
+	right: 4vw;
+	margin: 0;
+	width: min(360px, calc(100vw - 24px));
+	max-height: calc(100dvh - var(--rt-bar-h) - 24px);
+	overflow: auto;
+	padding: 16px;
+	border: 0;
+	border-radius: 22px;
+	background: var(--rt-surface);
+	color: var(--rt-text);
+	box-shadow: var(--rt-shadow-pop);
+	opacity: 0;
+	transform: translateY(-8px) scale(0.98);
+	transform-origin: top right;
+	transition: opacity 0.2s var(--rt-ease), transform 0.25s var(--rt-ease), overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+}
+@supports (anchor-name: --a) {
+	.rt_panel {
+		position-anchor: --rt-display;
+		top: calc(anchor(bottom) + 10px);
+		right: anchor(right);
+		position-try-fallbacks: flip-inline;
+	}
+}
+.rt_panel:popover-open {
+	opacity: 1;
+	transform: none;
+}
+@starting-style {
+	.rt_panel:popover-open {
+		opacity: 0;
+		transform: translateY(-8px) scale(0.98);
+	}
+}
+.rt_panel_head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+.rt_panel_title {
+	font: 650 1.05rem/1.2 var(--rt-display);
+	color: var(--rt-text);
+}
+.rt_panel_close, .rt_peek_close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--rt-pill);
+	background: var(--rt-surface-3);
+	color: var(--rt-muted);
+	cursor: pointer;
+}
+.rt_panel_close .rt_icon, .rt_peek_close .rt_icon {
+	width: 16px;
+	height: 16px;
+}
+.rt_panel_close:hover, .rt_peek_close:hover {
+	color: var(--rt-text);
+}
+.rt_panel_form {
+	display: grid;
+	gap: 12px;
+}
+.rt_seg {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+}
+.rt_seg legend {
+	padding: 0;
+	margin-bottom: 6px;
+	font-size: 0.78rem;
+	font-weight: 650;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--rt-muted);
+}
+.rt_seg_track {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	gap: 3px;
+	padding: 3px;
+	border-radius: 13px;
+	background: var(--rt-surface-3);
+}
+.rt_seg label {
+	position: relative;
+	display: block;
+	cursor: pointer;
+}
+.rt_seg input {
+	position: absolute;
+	opacity: 0;
+	inset: 0;
+	margin: 0;
+	cursor: pointer;
+}
+.rt_seg label span {
+	display: block;
+	padding: 7px 6px;
+	border-radius: 10px;
+	text-align: center;
+	font-size: 0.88rem;
+	font-weight: 550;
+	color: var(--rt-muted);
+	transition: background-color 0.18s, color 0.18s, box-shadow 0.18s;
+}
+.rt_seg label:hover span {
+	color: var(--rt-text);
+}
+.rt_seg input:checked + span {
+	background: var(--rt-surface);
+	color: var(--rt-text);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 0 0 1px var(--rt-line);
+}
+.rt_seg input:focus-visible + span {
+	outline: 2px solid var(--rt-accent);
+	outline-offset: 1px;
+}
+.rt_panel_note {
+	margin: 14px 0 0;
+	font-size: 0.82rem;
+	color: var(--rt-muted);
+}
+.raytrace a.rt_panel_more {
+	display: inline-block;
+	margin-top: 8px;
+	font-size: 0.86rem;
+	font-weight: 600;
+}
+
+/* ---------- Reading progress (topic pages) ---------- */
+
+#rt_progress {
+	display: none;
+}
+@supports (animation-timeline: scroll()) {
+	#rt_progress {
+		display: block;
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3px;
+		z-index: 60;
+		background: linear-gradient(90deg, var(--rt-accent), color-mix(in oklab, var(--rt-accent) 50%, #fff));
+		transform-origin: 0 50%;
+		transform: scaleX(0);
+		animation: rt-progress linear both;
+		animation-timeline: scroll(root block);
+		view-transition-name: rt-progress;
+	}
+	/* The bar firms up once the page has scrolled. */
+	.raytrace #top_section::before {
+		animation: rt-bar-solid linear both;
+		animation-timeline: scroll(root block);
+		animation-range: 0 160px;
+	}
+}
+@keyframes rt-progress {
+	to { transform: scaleX(1); }
+}
+@keyframes rt-bar-solid {
+	to {
+		background: color-mix(in oklab, var(--rt-surface) 90%, transparent);
+		box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.45);
+	}
+}
+
+/* ---------- Welcome banner (board index) ---------- */
+
+.raytrace #header {
+	display: block;
+	padding: 0;
+	position: relative;
+	z-index: 1;
+}
+.raytrace #header::after {
+	display: none;
+}
+.raytrace #header.rt_hero {
+	padding: 46px 0 18px;
+}
+.rt_hero_title {
+	margin: 0;
+	font: 800 clamp(2.1rem, 1.2rem + 3.2vw, 3.6rem)/1.02 var(--rt-display);
+	letter-spacing: -0.025em;
+	background: linear-gradient(100deg, var(--rt-text) 30%, var(--rt-accent-ink));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	text-wrap: balance;
+}
+.raytrace #siteslogan {
+	margin: 12px 0 0;
+	padding: 0;
+	font-size: 1.12rem;
+	color: var(--rt-muted);
+	max-width: 60ch;
+	text-wrap: pretty;
+}
+.rt_hero_welcome {
+	margin: 14px 0 0;
+	color: var(--rt-muted);
+}
+
+/* ---------- Info row and breadcrumbs ---------- */
+
+.raytrace #inner_wrap {
+	border: 0;
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 0.88rem;
+	color: var(--rt-muted);
+}
+.raytrace .user {
+	padding: 6px 0;
+	font-size: 1em;
+}
+.raytrace #inner_wrap .news {
+	padding: 6px 0;
+	gap: 8px;
+	max-width: 55%;
+	font-size: 1em;
+}
+.raytrace #inner_wrap .news h2 {
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	padding: 3px 8px;
+	border-radius: var(--rt-pill);
+	background: var(--rt-accent-soft);
+	color: var(--rt-accent-ink);
+}
+.raytrace #inner_wrap .news p {
+	padding: 0;
+}
+
+.raytrace .navigate_section {
+	padding: 0;
+	margin: 0 0 6px;
+}
+/* On the board index the trail is just the forum name, which the banner already shows. */
+.raytrace #header.rt_hero ~ #wrapper .navigate_section {
+	display: none;
+}
+.raytrace .navigate_section ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+	background: none;
+	font-size: 0.88rem;
+	overflow: visible;
+}
+.raytrace .navigate_section ul li {
+	float: none;
+	padding: 0;
+	color: var(--rt-muted);
+	text-shadow: none;
+	line-height: 1.3;
+	display: flex;
+	align-items: center;
+}
+.raytrace .navigate_section ul li a,
+.raytrace .navigate_section ul li em {
+	margin: 0;
+	padding: 5px 10px;
+	border-radius: var(--rt-pill);
+	color: var(--rt-muted);
+}
+.raytrace .navigate_section ul li a:hover {
+	background: var(--rt-surface-3);
+	color: var(--rt-text);
+	text-decoration: none;
+}
+.raytrace .navigate_section a:hover span {
+	text-decoration: none;
+}
+.raytrace .navigate_section ul li span {
+	margin: 0;
+}
+.raytrace .navigate_section ul li.last a,
+.raytrace .navigate_section ul li.last em {
+	color: var(--rt-text);
+	font-weight: 600;
+}
+.raytrace .navigate_section ul li .dividers {
+	color: var(--rt-faint);
+	font: 600 0.8rem/1 var(--rt-font);
+	padding: 0 2px;
+}
+.raytrace .navigate_section ul li .board_moderators a {
+	padding: 5px 2px;
+}
+
+/* ==========================================================================
+   5. Shared building blocks
+   ========================================================================== */
+
+.raytrace .generic_list_wrapper,
+.raytrace .windowbg,
+.raytrace .roundframe,
+.raytrace .approvebg,
+.raytrace .approvebg2,
+.raytrace .information,
+.raytrace .description:not(.popup_window),
+.raytrace .noticebox,
+.raytrace .infobox,
+.raytrace .errorbox,
+.raytrace .plainbox {
+	background: var(--rt-surface);
+	color: var(--rt-text);
+	border: 1px solid var(--rt-line);
+	border-radius: var(--rt-radius);
+	box-shadow: var(--rt-shadow);
+}
+.raytrace .windowbg,
+.raytrace .generic_list_wrapper {
+	padding: var(--rt-pad) calc(var(--rt-pad) + 4px);
+	margin: var(--rt-gap) 0 0;
+}
+.raytrace .windowbg:nth-of-type(even), .raytrace .bg.even,
+.raytrace .windowbg:nth-of-type(odd), .raytrace .bg.odd {
+	background: var(--rt-surface);
+}
+.raytrace .windowbg:target {
+	background: color-mix(in oklab, var(--rt-accent) 7%, var(--rt-surface));
+	border-color: var(--rt-accent-line);
+}
+.raytrace tr.windowbg:hover {
+	background: var(--rt-surface-2);
+}
+.raytrace .windowbg.sticky {
+	background: color-mix(in oklab, var(--rt-accent) 6%, var(--rt-surface));
+	border-color: var(--rt-accent-line);
+}
+.raytrace .windowbg.locked {
+	background: var(--rt-surface-2);
+}
+.raytrace .windowbg.sticky.locked {
+	background: color-mix(in oklab, var(--rt-accent) 4%, var(--rt-surface-2));
+}
+.raytrace .windowbg.approvetopic,
+.raytrace .windowbg.approvepost,
+.raytrace .approvebg,
+.raytrace .approvebg2 {
+	background: var(--rt-warn-soft);
+	color: var(--rt-text);
+}
+.raytrace .roundframe {
+	padding: var(--rt-pad) calc(var(--rt-pad) + 4px);
+	margin: var(--rt-gap) 0 0;
+}
+.raytrace .information, .raytrace .description:not(.popup_window) {
+	padding: 12px 16px;
+	margin: 0 0 var(--rt-gap);
+	color: var(--rt-muted);
+	box-shadow: none;
+}
+.raytrace .noticebox, .raytrace .infobox, .raytrace .errorbox {
+	padding: 12px 16px 12px 42px;
+	background-position: 14px 50%;
+	box-shadow: none;
+}
+.raytrace .errorbox {
+	background-color: var(--rt-bad-soft);
+	border-color: color-mix(in oklab, var(--rt-bad) 35%, transparent);
+}
+.raytrace .noticebox {
+	background-color: var(--rt-warn-soft);
+	border-color: color-mix(in oklab, var(--rt-warn) 35%, transparent);
+}
+.raytrace .infobox {
+	background-color: color-mix(in oklab, var(--rt-good) 10%, var(--rt-surface));
+	border-color: color-mix(in oklab, var(--rt-good) 35%, transparent);
+}
+
+/* Section headers */
+.raytrace .cat_bar,
+.raytrace .title_bar {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	margin-top: calc(var(--rt-gap) + 6px);
+}
+.raytrace .cat_bar {
+	background: linear-gradient(120deg, var(--rt-accent), color-mix(in oklab, var(--rt-accent) 70%, #1a1033));
+	border-radius: var(--rt-radius) var(--rt-radius) 0 0;
+}
+.raytrace h3.catbg, .raytrace h4.catbg,
+.raytrace .catbg {
+	color: var(--rt-on-accent);
+	font: 650 1rem/1.3 var(--rt-font);
+	padding: 12px 18px;
+	min-height: 0;
+	text-shadow: none;
+	background: none;
+}
+.raytrace h3.catbg a:link, .raytrace h3.catbg a:visited,
+.raytrace h4.catbg a:link, .raytrace h4.catbg a:visited,
+.raytrace .catbg a:link, .raytrace .catbg a:visited {
+	color: var(--rt-on-accent);
+}
+.raytrace .cat_bar + .windowbg,
+.raytrace .cat_bar + .roundframe,
+.raytrace .cat_bar + form > .windowbg:first-child,
+.raytrace .cat_bar + .information {
+	margin-top: 0;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+.raytrace .title_bar {
+	margin-top: var(--rt-gap);
+}
+.raytrace h3.titlebg, .raytrace h4.titlebg, .raytrace .titlebg,
+.raytrace h3.subbg, .raytrace h4.subbg {
+	color: var(--rt-text);
+	font: 650 0.98rem/1.3 var(--rt-font);
+	padding: 8px 4px;
+	text-shadow: none;
+	background: none;
+	border: 0;
+}
+.raytrace .titlebg a:link, .raytrace .titlebg a:visited,
+.raytrace .subbg a:link, .raytrace .subbg a:visited {
+	color: var(--rt-text);
+}
+.raytrace .sub_bar {
+	background: none;
+	border: 0;
+	border-bottom: 1px solid var(--rt-line);
+	box-shadow: none;
+	margin: 10px 0 8px;
+}
+
+/* Buttons */
+.raytrace .button,
+.raytrace .quickbuttons > li > a,
+.raytrace .inline_mod_check,
+.raytrace input[type="submit"],
+.raytrace input[type="button"],
+.raytrace input[type="reset"],
+.raytrace button.button {
+	text-transform: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: auto;
+	min-height: 34px;
+	padding: 6px 14px;
+	border: 1px solid var(--rt-line-strong);
+	border-radius: var(--rt-pill);
+	background: var(--rt-surface);
+	color: var(--rt-text);
+	font: 600 0.88rem/1.2 var(--rt-font);
+	box-shadow: 0 1px 1px rgb(0 0 0 / 0.04);
+	text-shadow: none;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.raytrace .button:hover, .raytrace .button:focus,
+.raytrace .quickbuttons > li > a:hover,
+.raytrace input[type="submit"]:hover,
+.raytrace input[type="button"]:hover,
+.raytrace input[type="reset"]:hover {
+	background: var(--rt-surface-3);
+	color: var(--rt-text);
+	border-color: var(--rt-line-strong);
+	text-decoration: none;
+}
+.raytrace .button:active, .raytrace input[type="submit"]:active {
+	transform: translateY(1px);
+}
+.raytrace .button.active,
+.raytrace input[type="submit"].button,
+.raytrace input[type="submit"]:not([class]),
+.raytrace .buttonlist .button.active {
+	background: var(--rt-accent);
+	border-color: transparent;
+	color: var(--rt-on-accent);
+}
+.raytrace .button.active:hover, .raytrace .button.active:focus,
+.raytrace input[type="submit"].button:hover,
+.raytrace input[type="submit"]:not([class]):hover {
+	background: color-mix(in oklab, var(--rt-accent) 88%, #000);
+	color: var(--rt-on-accent);
+	border-color: transparent;
+}
+.raytrace a.button:link, .raytrace a.button:visited {
+	color: var(--rt-text);
+}
+.raytrace a.button.active:link, .raytrace a.button.active:visited {
+	color: var(--rt-on-accent);
+}
+.raytrace .buttonlist, .raytrace .buttonrow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.raytrace .buttonrow .button {
+	margin: 0;
+	border-radius: var(--rt-pill);
+}
+.raytrace .cat_bar .button {
+	border-color: transparent;
+}
+
+/* Quick buttons on posts */
+.raytrace .quickbuttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 0;
+	margin: 0;
+}
+.raytrace .quickbuttons > li {
+	float: none;
+	border: 0;
+	background: none;
+}
+.raytrace .quickbuttons > li > a {
+	min-height: 30px;
+	padding: 4px 11px;
+	border-color: transparent;
+	background: none;
+	color: var(--rt-muted);
+	box-shadow: none;
+}
+.raytrace .quickbuttons > li > a:hover {
+	background: var(--rt-surface-3);
+	color: var(--rt-text);
+	border-color: transparent;
+}
+.raytrace .quickbuttons li ul,
+.raytrace .quickbuttons li:hover ul {
+	background: var(--rt-surface);
+	border: 0;
+	border-radius: 14px;
+	box-shadow: var(--rt-shadow-pop);
+	padding: 6px;
+}
+.raytrace .quickbuttons li ul li a {
+	border-radius: 9px;
+	color: var(--rt-text);
+}
+.raytrace .quickbuttons li ul li a:hover {
+	background: var(--rt-accent-soft);
+	color: var(--rt-accent-ink);
+}
+
+/* Page index */
+.raytrace .pagesection {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 10px 0;
+}
+.raytrace .pagelinks {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 3px;
+	float: none;
+}
+.raytrace .pagelinks .pages {
+	color: var(--rt-muted);
+	font-size: 0.86rem;
+	margin-right: 4px;
+}
+.raytrace .pagelinks .nav_page,
+.raytrace .pagelinks .current_page,
+.raytrace .pagelinks .expand_pages {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 9px;
+	border-radius: var(--rt-pill);
+	font-weight: 600;
+	font-size: 0.86rem;
+	font-variant-numeric: tabular-nums;
+}
+.raytrace .pagelinks .nav_page:hover {
+	background: var(--rt-surface-3);
+	text-decoration: none;
+}
+.raytrace .pagelinks .current_page {
+	background: var(--rt-accent);
+	color: var(--rt-on-accent);
+}
+
+/* Forms */
+.raytrace input[type="text"],
+.raytrace input[type="search"]:not(#search_form input),
+.raytrace input[type="email"],
+.raytrace input[type="url"],
+.raytrace input[type="number"],
+.raytrace input[type="password"],
+.raytrace input[type="tel"],
+.raytrace input[type="date"],
+.raytrace input[type="time"],
+.raytrace select,
+.raytrace textarea {
+	background-color: var(--rt-surface);
+	color: var(--rt-text);
+	border: 1px solid var(--rt-line-strong);
+	border-radius: var(--rt-radius-sm);
+	box-shadow: none;
+	padding: 7px 10px;
+	font: inherit;
+	font-size: 0.95em;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+.raytrace select {
+	padding-right: 26px;
+}
+.raytrace input[type="text"]:focus,
+.raytrace input[type="email"]:focus,
+.raytrace input[type="url"]:focus,
+.raytrace input[type="number"]:focus,
+.raytrace input[type="password"]:focus,
+.raytrace select:focus,
+.raytrace textarea:focus {
+	outline: none;
+	border-color: var(--rt-accent);
+	box-shadow: 0 0 0 4px var(--rt-accent-glow);
+}
+.raytrace fieldset {
+	border-color: var(--rt-line);
+	border-radius: var(--rt-radius-sm);
+}
+.raytrace dl.settings dt, .raytrace dl.settings dd {
+	color: var(--rt-text);
+}
+.raytrace .smalltext, .raytrace .smalltext a {
+	color: var(--rt-muted);
+}
+
+/* Tables */
+.raytrace .table_grid {
+	border-collapse: separate;
+	border-spacing: 0;
+	width: 100%;
+}
+.raytrace .table_grid th,
+.raytrace .title_bar th,
+.raytrace .windowbg th {
+	background: var(--rt-surface-2);
+	color: var(--rt-muted);
+	font-weight: 650;
+	font-size: 0.84rem;
+	border: 0;
+	border-bottom: 1px solid var(--rt-line);
+	text-shadow: none;
+	padding: 10px;
+}
+.raytrace .table_grid th:first-child { border-top-left-radius: 12px; }
+.raytrace .table_grid th:last-child { border-top-right-radius: 12px; }
+.raytrace .table_grid td {
+	border-bottom: 1px solid var(--rt-line);
+	padding: 9px 10px;
+}
+.raytrace .table_grid tr.windowbg {
+	box-shadow: none;
+	border-radius: 0;
+}
+
+/* Popups and overlays */
+.raytrace .popup_container {
+	background: rgb(10 12 16 / 0.42);
+}
+.raytrace #main_menu .popup_container {
+	background: none;
+}
+.raytrace .popup_window {
+	background: var(--rt-surface);
+	color: var(--rt-text);
+	border: 0;
+	border-radius: 22px;
+	box-shadow: var(--rt-shadow-pop);
+	padding: 6px 10px 12px;
+}
+.raytrace .popup_heading {
+	color: var(--rt-text);
+	font: 650 1.02rem/1.3 var(--rt-display);
+	padding: 12px 8px;
+}
+.raytrace .popup_content {
+	color: var(--rt-text);
+	border: 1px solid var(--rt-line);
+	border-radius: 14px;
+	box-shadow: none;
+	background: var(--rt-surface-2);
+}
+.raytrace #profile_menu .profile_user_avatar img {
+	border-radius: 50%;
+}
+.raytrace #profile_menu .profile_user_info,
+.raytrace #profile_menu .profile_user_links {
+	color: var(--rt-text);
+}
+.raytrace .profile_user_links li a {
+	border-radius: 9px;
+}
+.raytrace #tooltip,
+.raytrace .tooltip {
+	background: var(--rt-text);
+	color: var(--rt-surface);
+	border: 0;
+	border-radius: 10px;
+	box-shadow: var(--rt-shadow-lift);
+	font-size: 0.85rem;
+}
+
+/* Code, quotes, spoilers */
+.raytrace blockquote.bbc_standard_quote,
+.raytrace blockquote.bbc_alternate_quote {
+	background: var(--rt-surface-2);
+	border: 0;
+	border-left: 3px solid var(--rt-accent);
+	border-radius: 0 12px 12px 0;
+	box-shadow: none;
+	color: var(--rt-text);
+	padding: 10px 14px;
+}
+.raytrace blockquote cite {
+	color: var(--rt-muted);
+	border-bottom: 0;
+	font-style: normal;
+	font-weight: 600;
+}
+.raytrace .codeheader, .raytrace .quoteheader {
+	color: var(--rt-muted);
+}
+.raytrace code.bbc_code {
+	background: light-dark(#f7f8fa, #0b0d10);
+	color: var(--rt-text);
+	border: 1px solid var(--rt-line);
+	border-radius: 12px;
+	font-family: var(--rt-mono);
+	font-size: 0.88em;
+}
+.raytrace .bbc_link:link, .raytrace .bbc_link:visited {
+	color: var(--rt-accent-ink);
+	border-bottom: 0;
+	text-decoration: underline;
+	text-decoration-color: var(--rt-accent-line);
+	text-underline-offset: 3px;
+}
+
+/* SMF's sprite icons are dark on transparent; lift them in dark mode. */
+@media (prefers-color-scheme: dark) {
+	html.raytrace[data-rt-mode="auto"] .main_icons::before { filter: invert(0.85) hue-rotate(180deg); }
+}
+html.raytrace[data-rt-mode="dark"] .main_icons::before { filter: invert(0.85) hue-rotate(180deg); }
+
+/* ==========================================================================
+   6. Board index
+   ========================================================================== */
+
+.raytrace .boardindex_table .main_container {
+	margin-bottom: 30px;
+}
+.raytrace #boardindex_table .cat_bar {
+	background: none;
+	margin: 0 0 12px;
+	padding: 0 2px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 12px;
+	border-radius: 0;
+}
+.raytrace #boardindex_table h3.catbg {
+	flex: 1 1 auto;
+	padding: 0;
+	font: 700 1.35rem/1.25 var(--rt-display);
+	letter-spacing: -0.01em;
+	color: var(--rt-text);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.raytrace #boardindex_table h3.catbg a:link,
+.raytrace #boardindex_table h3.catbg a:visited {
+	color: var(--rt-text);
+}
+.raytrace #boardindex_table h3.catbg::before {
+	content: "";
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+	background: var(--rt-accent);
+	box-shadow: 0 0 0 4px var(--rt-accent-glow);
+	flex: none;
+	order: -1;
+}
+.raytrace #boardindex_table .cat_bar .desc {
+	text-shadow: none;
+	flex: 1 0 100%;
+	margin: 4px 0 0;
+	padding-left: 20px;
+	box-sizing: border-box;
+	color: var(--rt-muted);
+	font-size: 0.92rem;
+}
+.raytrace #boardindex_table .cat_bar .toggle_up,
+.raytrace #boardindex_table .cat_bar .toggle_down {
+	order: 3;
+	margin: 0 0 0 auto;
+	opacity: 0.6;
+}
+.raytrace #boardindex_table .cat_bar.collapsed {
+	margin-bottom: 0;
+	opacity: 0.75;
+}
+
+/* Board icons, drawn in CSS: a speech tile, filled with the accent when there is something new. */
+.raytrace .board_icon a {
+	position: relative;
+	display: block;
+	width: 46px;
+	height: 46px;
+	border-radius: 15px;
+	background: var(--rt-surface-3);
+	transition: transform 0.25s var(--rt-ease), background-color 0.2s;
+}
+.raytrace .board_icon a::before {
+	content: "";
+	position: absolute;
+	inset: 12px;
+	background: var(--rt-faint);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.6 3.8c-.6.5-1.4.1-1.4-.7V5.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.6 3.8c-.6.5-1.4.1-1.4-.7V5.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.raytrace .board_icon a.board_on,
+.raytrace .board_icon a.board_on2 {
+	background: linear-gradient(140deg, var(--rt-accent), color-mix(in oklab, var(--rt-accent) 65%, #000));
+	box-shadow: 0 8px 18px -8px var(--rt-accent);
+}
+.raytrace .board_icon a.board_on::before,
+.raytrace .board_icon a.board_on2::before {
+	background: var(--rt-on-accent);
+}
+.raytrace .board_icon a.board_on::after,
+.raytrace .board_icon a.board_on2::after {
+	content: "";
+	position: absolute;
+	top: -3px;
+	right: -3px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--rt-accent);
+	box-shadow: 0 0 0 3px var(--rt-surface);
+}
+.raytrace .board_icon a.board_on2 {
+	background: linear-gradient(140deg, color-mix(in oklab, var(--rt-accent) 75%, #fff), var(--rt-accent));
+}
+.raytrace .board_icon a.board_redirect::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E");
+}
+
+/* ---------- Tiles (the default "bento" layout) ---------- */
+
+html.raytrace[data-rt-layout="bento"] #boardindex_table [id^="category_"][id$="_boards"] {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+	grid-auto-flow: dense;
+	gap: var(--rt-gap);
+	container: rt-cat / inline-size;
+}
+/* SMF's category toggle (jQuery) shows the boards again with an inline display: block; keep the grid. */
+html.raytrace[data-rt-layout="bento"] #boardindex_table [id^="category_"][id$="_boards"][style]:not([style*="none"]) {
+	display: grid !important;
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain {
+	container: rt-tile / inline-size;
+	position: relative;
+	display: grid;
+	grid-template-columns: 46px minmax(0, 1fr);
+	grid-template-rows: auto auto auto 1fr auto;
+	grid-template-areas:
+		"icon info"
+		"stats stats"
+		"kids kids"
+		". ."
+		"last last";
+	column-gap: 14px;
+	row-gap: 0;
+	margin: 0;
+	padding: var(--rt-pad);
+	background: var(--rt-surface);
+	border: 1px solid var(--rt-line);
+	border-radius: var(--rt-radius);
+	box-shadow: var(--rt-shadow);
+	overflow: hidden;
+	transition: transform 0.3s var(--rt-ease), box-shadow 0.3s var(--rt-ease), border-color 0.2s;
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:hover {
+	transform: translateY(-3px);
+	box-shadow: var(--rt-shadow-lift);
+	border-color: var(--rt-accent-line);
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:hover .board_icon a {
+	transform: rotate(-6deg) scale(1.05);
+}
+/* Something new inside: a soft accent wash in the corner. */
+html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:has(.board_on, .board_on2) {
+	background:
+		radial-gradient(260px 160px at 100% 0%, var(--rt-accent-glow), transparent 70%),
+		var(--rt-surface);
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .board_icon {
+	grid-area: icon;
+	width: auto;
+	padding: 0;
+	text-align: left;
+	align-self: start;
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .info {
+	grid-area: info;
+	width: auto;
+	padding: 0;
+	align-self: center;
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .board_stats {
+	grid-area: stats;
+	width: auto;
+	margin: 12px 0 0;
+	padding: 0;
+	text-align: left;
+	display: block;
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .lastpost {
+	grid-area: last;
+	width: auto;
+	padding: 12px 0 0;
+	margin: 14px 0 0;
+	border-top: 1px solid var(--rt-line);
+	display: block;
+	align-self: end;
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .children {
+	grid-area: kids;
+	width: auto;
+	border: 0;
+	padding: 0;
+	margin: 12px 0 0;
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .lastpost:not(:has(*)) {
+	display: none;
+}
+
+/* The first board in each category is a feature tile, two tiles wide when there is room. */
+@container rt-cat (min-width: 640px) {
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) {
+		grid-column: span 2;
+		grid-template-columns: 58px minmax(0, 1fr) auto;
+		grid-template-rows: auto auto 1fr auto;
+		grid-template-areas:
+			"icon info stats"
+			"icon kids kids"
+			"icon . ."
+			"icon last last";
+		column-gap: 18px;
+		padding: calc(var(--rt-pad) + 6px);
+	}
+	/* A fading raytrace fills the feature tile. */
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child)::after {
+		content: "";
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		width: 62%;
+		height: 78%;
+		background-image:
+			linear-gradient(var(--rt-accent-line) 1px, transparent 1px),
+			linear-gradient(90deg, var(--rt-accent-line) 1px, transparent 1px);
+		background-size: 22px 22px;
+		background-position: right bottom;
+		-webkit-mask-image: radial-gradient(farthest-corner at 100% 100%, rgb(0 0 0 / 0.55), transparent 70%);
+		mask-image: radial-gradient(farthest-corner at 100% 100%, rgb(0 0 0 / 0.55), transparent 70%);
+		pointer-events: none;
+		z-index: 0;
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) > * {
+		position: relative;
+		z-index: 1;
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) .board_icon a {
+		width: 58px;
+		height: 58px;
+		border-radius: 18px;
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) .board_icon a::before {
+		inset: 15px;
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) .info .subject {
+		font: 700 1.5rem/1.15 var(--rt-display);
+		letter-spacing: -0.015em;
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) .board_description {
+		font-size: 1rem;
+		-webkit-line-clamp: 3;
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) .board_stats {
+		align-self: start;
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) .rt_last_avatar img.avatar {
+		width: 42px;
+		height: 42px;
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) .rt_last_text {
+		font-size: 0.95rem;
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) .rt_stats {
+		gap: 22px;
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) .rt_num {
+		font-size: 1.7rem;
+	}
+}
+
+/* Tile contents adapt to the width of their own tile. */
+@container rt-tile (max-width: 300px) {
+	.rt_last_avatar { display: none; }
+	.rt_stats { gap: 14px; }
+}
+
+/* Tile and row contents */
+.raytrace #boardindex_table .info .subject {
+	display: inline-block;
+	font: 650 1.08rem/1.25 var(--rt-font);
+	color: var(--rt-text);
+	letter-spacing: -0.005em;
+}
+.raytrace #boardindex_table .info a.subject:hover {
+	color: var(--rt-accent-ink);
+	text-decoration: none;
+}
+.raytrace .board_description {
+	margin-top: 3px;
+	color: var(--rt-muted);
+	font-size: 0.92rem;
+	line-height: 1.45;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.raytrace #boardindex_table .moderators {
+	margin-top: 4px;
+	font-size: 0.82rem;
+	color: var(--rt-faint);
+}
+.raytrace #boardindex_table .moderation_link {
+	margin-left: 6px;
+	vertical-align: 2px;
+}
+.raytrace #boardindex_table .board_stats p {
+	border: 0;
+	padding: 0;
+	margin: 0;
+}
+.rt_stats {
+	display: flex;
+	gap: 18px;
+	margin: 0;
+}
+.rt_stat {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+.rt_num {
+	font: 700 1.28rem/1.1 var(--rt-font);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.02em;
+	color: var(--rt-text);
+}
+.rt_lbl {
+	font-size: 0.74rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--rt-faint);
+}
+.rt_last {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	min-width: 0;
+}
+.rt_last_avatar {
+	flex: none;
+	line-height: 0;
+}
+.rt_last_avatar img.avatar {
+	width: 34px;
+	height: 34px;
+	max-width: none;
+	max-height: none;
+	border-radius: 50%;
+	object-fit: cover;
+}
+.rt_last_text {
+	display: grid;
+	min-width: 0;
+	margin: 0;
+	line-height: 1.35;
+	font-size: 0.88rem;
+}
+.rt_last_label {
+	display: none;
+}
+.rt_last_topic {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	font-weight: 600;
+}
+.raytrace .rt_last_topic a:link, .raytrace .rt_last_topic a:visited {
+	color: var(--rt-text);
+}
+.raytrace .rt_last_topic a:hover {
+	color: var(--rt-accent-ink);
+}
+.rt_last_meta {
+	color: var(--rt-muted);
+	font-size: 0.92em;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.rt_dot {
+	display: inline-block;
+	width: 3px;
+	height: 3px;
+	border-radius: 50%;
+	background: currentColor;
+	vertical-align: middle;
+	margin: 0 4px;
+	opacity: 0.7;
+}
+.rt_last_none {
+	color: var(--rt-faint);
+	font-size: 0.88rem;
+}
+
+/* Child boards as chips */
+.raytrace #boardindex_table .children p {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-size: 0.84rem;
+}
+.raytrace #boardindex_table .children p > strong {
+	color: var(--rt-faint);
+	font-weight: 600;
+	margin-right: 2px;
+}
+.raytrace .children span::after,
+.raytrace .children span:last-of-type::after {
+	content: none;
+}
+.raytrace #boardindex_table .children p > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+.raytrace #boardindex_table .children p > span > a:not(.new_posts):not(.moderation_link) {
+	padding: 3px 10px;
+	border-radius: var(--rt-pill);
+	background: var(--rt-surface-3);
+	color: var(--rt-text);
+	font-weight: 550;
+}
+.raytrace #boardindex_table .children p > span > a:not(.new_posts):not(.moderation_link):hover {
+	background: var(--rt-accent-soft);
+	color: var(--rt-accent-ink);
+	text-decoration: none;
+}
+.raytrace #boardindex_table .children p > span.strong > a.board_new_posts {
+	background: var(--rt-accent-soft);
+	color: var(--rt-accent-ink);
+}
+
+/* "New" badges */
+.raytrace .new_posts,
+.raytrace a.new_posts:link,
+.raytrace a.new_posts:visited {
+	display: inline-block;
+	padding: 1px 7px;
+	border-radius: var(--rt-pill);
+	background: var(--rt-accent);
+	color: var(--rt-on-accent);
+	font-size: 0.68rem;
+	font-weight: 750;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	line-height: 1.6;
+	vertical-align: 2px;
+}
+
+/* ---------- List layout (Display panel > Board index > List) ---------- */
+
+html.raytrace[data-rt-layout="list"] #boardindex_table [id^="category_"][id$="_boards"] {
+	background: var(--rt-surface);
+	border: 1px solid var(--rt-line);
+	border-radius: var(--rt-radius);
+	box-shadow: var(--rt-shadow);
+	overflow: hidden;
+}
+html.raytrace[data-rt-layout="list"] #boardindex_table .up_contain {
+	display: grid;
+	grid-template-columns: 46px minmax(0, 1fr) 170px minmax(0, 260px);
+	grid-template-areas:
+		"icon info stats last"
+		". kids kids kids";
+	align-items: center;
+	column-gap: 18px;
+	row-gap: 6px;
+	margin: 0;
+	padding: var(--rt-pad) calc(var(--rt-pad) + 4px);
+	border: 0;
+	border-top: 1px solid var(--rt-line);
+	border-radius: 0;
+	background: none;
+	transition: background-color 0.15s;
+}
+html.raytrace[data-rt-layout="list"] #boardindex_table .up_contain:first-child {
+	border-top: 0;
+}
+html.raytrace[data-rt-layout="list"] #boardindex_table .up_contain:hover {
+	background: var(--rt-surface-2);
+}
+html.raytrace[data-rt-layout="list"] #boardindex_table .board_icon { grid-area: icon; width: auto; padding: 0; }
+html.raytrace[data-rt-layout="list"] #boardindex_table .info { grid-area: info; width: auto; padding: 0; }
+html.raytrace[data-rt-layout="list"] #boardindex_table .board_stats { grid-area: stats; width: auto; margin: 0; padding: 0; text-align: left; }
+html.raytrace[data-rt-layout="list"] #boardindex_table .lastpost { grid-area: last; width: auto; padding: 0; margin: 0; }
+html.raytrace[data-rt-layout="list"] #boardindex_table .children { grid-area: kids; width: auto; border: 0; padding: 0; }
+html.raytrace[data-rt-layout="list"] .rt_num { font-size: 1.05rem; }
+
+.raytrace .mark_read {
+	display: flex;
+	justify-content: flex-end;
+	margin: 0 0 var(--rt-gap);
+}
+
+/* ---------- Info center: the forum's pulse ---------- */
+
+.raytrace #info_center.rt_pulse {
+	margin-top: 14px;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.raytrace #info_center .title_bar {
+	margin: 0 0 12px;
+	padding: 0 2px;
+}
+.raytrace #info_center h3.titlebg {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0;
+	font: 700 1.35rem/1.25 var(--rt-display);
+	letter-spacing: -0.01em;
+}
+.raytrace #info_center h3.titlebg::before {
+	content: "";
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+	background: var(--rt-accent);
+	box-shadow: 0 0 0 4px var(--rt-accent-glow);
+	flex: none;
+}
+.raytrace #info_center h3.titlebg a:link,
+.raytrace #info_center h3.titlebg a:visited {
+	color: var(--rt-text);
+}
+.raytrace #info_center #upshrink_ic {
+	margin-left: auto;
+	opacity: 0.6;
+	cursor: pointer;
+}
+/* The info center toggle (jQuery) shows it again with an inline display: block; keep the grid. */
+.rt_pulse_grid[style]:not([style*="none"]) {
+	display: grid !important;
+}
+.rt_pulse_grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--rt-gap);
+	container: rt-pulse / inline-size;
+}
+.rt_ic {
+	grid-column: span 6;
+	min-width: 0;
+	padding: var(--rt-pad) calc(var(--rt-pad) + 4px);
+	background: var(--rt-surface);
+	border: 1px solid var(--rt-line);
+	border-radius: var(--rt-radius);
+	box-shadow: var(--rt-shadow);
+}
+/* The figures run across the whole width; the rest share the row. */
+.rt_ic.rt_ic_stats {
+	grid-column: 1 / -1;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--rt-gap);
+}
+.rt_ic.rt_ic_stats > .sub_bar {
+	display: none;
+}
+/* Figures first, then who's online beside the recent posts, then the calendar. Mods' blocks follow, two to a row. */
+.rt_ic_stats { order: -3; }
+.rt_ic_online { grid-column: span 7; order: -2; }
+.rt_ic_recent { grid-column: span 5; order: -2; }
+.rt_ic_calendar { grid-column: 1 / -1; order: -1; }
+.rt_ic_online:not(:has(~ .rt_ic_recent)):not(.rt_ic_recent ~ *) { grid-column: 1 / -1; }
+@container rt-pulse (max-width: 760px) {
+	.rt_ic, .rt_ic_online, .rt_ic_recent, .rt_ic_calendar { grid-column: 1 / -1; }
+}
+
+.raytrace .rt_ic .sub_bar {
+	margin: 0 0 10px;
+	border: 0;
+}
+.raytrace .rt_ic h4.subbg {
+	padding: 0;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.raytrace .rt_ic h4.subbg,
+.raytrace .rt_ic h4.subbg a:link,
+.raytrace .rt_ic h4.subbg a:visited {
+	color: var(--rt-muted);
+}
+.raytrace .rt_ic h4.subbg .main_icons {
+	display: none;
+}
+.raytrace .rt_ic p.inline {
+	padding: 0;
+	line-height: 1.7;
+}
+
+/* Figures */
+.rt_figures {
+	grid-column: 1 / span 8;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--rt-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.rt_figure {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 4px;
+	min-height: 118px;
+	padding: var(--rt-pad);
+	background: var(--rt-surface);
+	border: 1px solid var(--rt-line);
+	border-radius: var(--rt-radius);
+	box-shadow: var(--rt-shadow);
+	overflow: hidden;
+}
+.rt_figure > a {
+	display: contents;
+}
+.rt_figure .rt_num {
+	font: 800 clamp(1.5rem, 1rem + 1.6vw, 2.3rem)/1 var(--rt-display);
+	letter-spacing: -0.03em;
+	color: var(--rt-text);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.rt_figure:first-child {
+	background:
+		linear-gradient(var(--rt-accent-line) 1px, transparent 1px) right bottom / 18px 18px,
+		linear-gradient(90deg, var(--rt-accent-line) 1px, transparent 1px) right bottom / 18px 18px,
+		linear-gradient(140deg, var(--rt-accent), color-mix(in oklab, var(--rt-accent) 62%, #000));
+	border-color: transparent;
+}
+.rt_figure:first-child .rt_num,
+.rt_figure:first-child .rt_lbl {
+	color: var(--rt-on-accent);
+}
+.rt_figure:first-child .rt_lbl {
+	opacity: 0.8;
+}
+.rt_figure_live {
+	background: radial-gradient(160px 110px at 100% 0%, color-mix(in oklab, var(--rt-good) 16%, transparent), transparent 70%), var(--rt-surface);
+}
+
+/* A live dot that breathes (motion: full) */
+.rt_live {
+	position: relative;
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--rt-good);
+	flex: none;
+}
+.rt_live::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background: var(--rt-good);
+	opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+	html.raytrace[data-rt-motion="full"] .rt_live::after {
+		animation: rt-breathe 2s ease-out infinite;
+	}
+}
+@keyframes rt-breathe {
+	0% { opacity: 0.6; transform: scale(1); }
+	100% { opacity: 0; transform: scale(2.8); }
+}
+
+/* Latest post, newest member, links */
+.rt_ic_cards {
+	grid-column: 9 / -1;
+	display: grid;
+	grid-template-rows: 1fr 1fr auto;
+	gap: 8px;
+	min-width: 0;
+}
+.rt_ic_card {
+	display: grid;
+	align-content: center;
+	gap: 1px;
+	min-width: 0;
+	margin: 0;
+	padding: 10px 16px;
+	background: var(--rt-surface);
+	border: 1px solid var(--rt-line);
+	border-radius: 14px;
+	box-shadow: var(--rt-shadow);
+}
+.rt_ic_card_main {
+	font-weight: 650;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.raytrace .rt_ic_card_main a:link, .raytrace .rt_ic_card_main a:visited {
+	color: var(--rt-text);
+}
+.raytrace .rt_ic_card_main a:hover {
+	color: var(--rt-accent-ink);
+}
+.rt_ic_card_sub {
+	font-size: 0.84rem;
+	color: var(--rt-muted);
+}
+.rt_ic_card.rt_ic_more {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	padding: 8px 16px;
+	background: none;
+	border-style: dashed;
+	box-shadow: none;
+	font-size: 0.86rem;
+	font-weight: 600;
+}
+@container rt-pulse (max-width: 980px) {
+	.rt_figures, .rt_ic_cards { grid-column: 1 / -1; }
+	.rt_ic_cards { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+	.rt_ic_card.rt_ic_more { grid-column: 1 / -1; }
+}
+@container rt-pulse (max-width: 560px) {
+	.rt_figures { grid-template-columns: 1fr 1fr; }
+	.rt_figure { min-height: 92px; }
+	.rt_ic_cards { grid-template-columns: 1fr; }
+}
+
+/* Who's online */
+.rt_online_counts {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	font-weight: 600;
+}
+.rt_online_counts a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.raytrace .rt_online_counts a:link, .raytrace .rt_online_counts a:visited {
+	color: var(--rt-text);
+}
+.rt_online_label {
+	margin: 0 0 6px;
+	font-size: 0.8rem;
+	color: var(--rt-faint);
+}
+.rt_online_list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 14px;
+	padding: 0;
+	list-style: none;
+}
+.rt_online_list li > a,
+.rt_online_list li > em > a,
+.rt_online_list li > strong > a {
+	display: inline-block;
+	padding: 3px 11px;
+	border-radius: var(--rt-pill);
+	background: var(--rt-surface-3);
+	font-size: 0.86rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+.rt_online_list li > a:hover,
+.rt_online_list li > em > a:hover,
+.rt_online_list li > strong > a:hover {
+	background: var(--rt-accent-soft);
+}
+.raytrace .rt_ic .membergroups {
+	margin: 0 0 12px;
+	font-size: 0.84rem;
+}
+.rt_records {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 22px;
+	margin: 0;
+	padding: 12px 0 0;
+	border-top: 1px solid var(--rt-line);
+	list-style: none;
+	font-size: 0.9rem;
+}
+.rt_records strong {
+	color: var(--rt-text);
+}
+.rt_records li {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+}
+.rt_records .rt_lbl {
+	font-size: 0.7rem;
+}
+.rt_records_date {
+	color: var(--rt-muted);
+	font-size: 0.84rem;
+}
+
+/* Recent posts */
+.raytrace #ic_recentposts,
+.rt_recent {
+	width: auto;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: rt-recent;
+}
+.rt_recent li {
+	display: grid;
+	gap: 1px;
+	padding: 8px 0 8px 34px;
+	border-top: 1px solid var(--rt-line);
+	position: relative;
+	counter-increment: rt-recent;
+	min-width: 0;
+}
+.rt_recent li:first-child {
+	border-top: 0;
+	padding-top: 0;
+}
+.rt_recent li::before {
+	content: counter(rt-recent);
+	position: absolute;
+	left: 0;
+	top: 9px;
+	width: 22px;
+	height: 22px;
+	border-radius: 7px;
+	background: var(--rt-accent-soft);
+	color: var(--rt-accent-ink);
+	font-size: 0.74rem;
+	font-weight: 750;
+	display: grid;
+	place-items: center;
+}
+.rt_recent li:first-child::before {
+	top: 1px;
+}
+.rt_recent_subject {
+	font-weight: 650;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.raytrace .rt_recent_subject a:link, .raytrace .rt_recent_subject a:visited {
+	color: var(--rt-text);
+}
+.rt_recent_meta {
+	font-size: 0.82rem;
+	color: var(--rt-muted);
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* Calendar */
+.raytrace .rt_ic_calendar p.inline {
+	margin: 0 0 8px;
+}
+.raytrace .rt_ic_calendar .holiday > span,
+.raytrace .rt_ic_calendar .birthday,
+.raytrace .rt_ic_calendar .event {
+	display: inline-block;
+	margin-right: 6px;
+	padding: 1px 9px;
+	border-radius: var(--rt-pill);
+	background: var(--rt-accent-soft);
+	color: var(--rt-accent-ink);
+	font-size: 0.78rem;
+	font-weight: 700;
+}
+
+/* ==========================================================================
+   7. Message index
+   ========================================================================== */
+
+.raytrace #display_head {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	padding: 18px 2px 4px;
+	margin: 0 0 6px;
+	color: var(--rt-muted);
+}
+.raytrace #display_head .display_title {
+	font: 750 clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem)/1.12 var(--rt-display);
+	letter-spacing: -0.02em;
+	color: var(--rt-text);
+	margin: 0 0 4px;
+	text-wrap: balance;
+	width: fit-content;
+}
+.raytrace #display_head p {
+	margin: 0;
+}
+.rt_vt_hero {
+	view-transition-name: rt-hero;
+}
+
+.raytrace #topic_header {
+	display: none;
+}
+.raytrace #messageindex .title_bar {
+	margin-top: 4px;
+}
+.raytrace #topic_container {
+	display: grid;
+	gap: 8px;
+}
+.raytrace #topic_container > .windowbg {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr) 120px minmax(0, 200px);
+	align-items: center;
+	column-gap: 16px;
+	margin: 0;
+	padding: 14px 18px;
+	border-radius: 16px;
+	transition: transform 0.25s var(--rt-ease), box-shadow 0.25s var(--rt-ease), border-color 0.2s;
+}
+.raytrace #topic_container > .windowbg:has(.moderation) {
+	grid-template-columns: 40px minmax(0, 1fr) 120px minmax(0, 200px) auto;
+}
+.raytrace #topic_container > .windowbg:hover {
+	transform: translateX(3px);
+	border-color: var(--rt-accent-line);
+}
+.raytrace #topic_container .board_icon {
+	width: auto;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 13px;
+	background: var(--rt-surface-3);
+	position: relative;
+}
+.raytrace #topic_container .board_icon img {
+	opacity: 0.75;
+}
+.raytrace #topic_container .board_icon .main_icons.profile_sm {
+	position: absolute;
+	right: -4px;
+	bottom: -4px;
+	transform: scale(0.8);
+}
+.raytrace #topic_container .info {
+	width: auto;
+	padding: 0;
+	display: block;
+}
+.raytrace .message_index_title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	font-size: 1.02rem;
+	font-weight: 650;
+}
+.raytrace .message_index_title a:link,
+.raytrace .message_index_title a:visited {
+	color: var(--rt-text);
+}
+.raytrace .message_index_title a:hover {
+	color: var(--rt-accent-ink);
+	text-decoration: none;
+}
+.raytrace #topic_container .info p.floatleft {
+	float: none;
+	margin: 2px 0 0;
+	color: var(--rt-muted);
+	font-size: 0.86rem;
+}
+.raytrace #topic_container .icons {
+	margin-left: 8px;
+	opacity: 0.6;
+}
+.raytrace #topic_container .board_stats {
+	width: auto;
+	margin: 0;
+	font-size: 0.84rem;
+	color: var(--rt-muted);
+	text-align: left;
+	line-height: 1.5;
+}
+.raytrace #topic_container .lastpost {
+	width: auto;
+	padding: 0;
+	font-size: 0.84rem;
+	color: var(--rt-muted);
+	line-height: 1.45;
+}
+.raytrace #topic_container .lastpost a:first-child {
+	font-weight: 600;
+}
+.raytrace .topic_pages {
+	font-size: 0.82rem;
+}
+
+/* Peek button */
+.rt_peek_btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 2px 10px;
+	border: 1px solid var(--rt-accent-line);
+	border-radius: var(--rt-pill);
+	background: var(--rt-accent-soft);
+	color: var(--rt-accent-ink);
+	font: 650 0.74rem/1.5 var(--rt-font);
+	letter-spacing: 0.02em;
+	cursor: pointer;
+	opacity: 0;
+	transform: translateX(-4px);
+	transition: opacity 0.18s, transform 0.25s var(--rt-ease), background-color 0.15s;
+}
+.rt_peek_btn::before {
+	content: "";
+	width: 12px;
+	height: 12px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.windowbg:hover .rt_peek_btn,
+.windowbg:focus-within .rt_peek_btn {
+	opacity: 1;
+	transform: none;
+}
+.rt_peek_btn:hover {
+	background: var(--rt-accent);
+	color: var(--rt-on-accent);
+	border-color: transparent;
+}
+@media (hover: none) {
+	.rt_peek_btn {
+		opacity: 1;
+		transform: none;
+	}
+}
+html[data-rt-peek="off"] .rt_peek_btn {
+	display: none;
+}
+
+/* Peek sheet */
+.rt_peek {
+	position: fixed;
+	inset: 0 0 0 auto;
+	margin: 0;
+	width: min(600px, 100vw);
+	height: 100dvh;
+	max-width: 100vw;
+	max-height: none;
+	padding: 0;
+	border: 0;
+	border-left: 1px solid var(--rt-line);
+	background: var(--rt-surface);
+	color: var(--rt-text);
+	box-shadow: -30px 0 80px -30px rgb(0 0 0 / 0.5);
+	flex-direction: column;
+	transform: translateX(100%);
+	transition: transform 0.35s var(--rt-ease), overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+}
+.rt_peek[open] {
+	display: flex;
+	transform: none;
+}
+@starting-style {
+	.rt_peek[open] {
+		transform: translateX(100%);
+	}
+}
+.rt_peek::backdrop {
+	background: rgb(8 10 14 / 0.4);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+	opacity: 0;
+	transition: opacity 0.3s, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+.rt_peek[open]::backdrop {
+	opacity: 1;
+}
+@starting-style {
+	.rt_peek[open]::backdrop {
+		opacity: 0;
+	}
+}
+.rt_peek_head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 22px 24px 12px;
+	border-bottom: 1px solid var(--rt-line);
+}
+.rt_peek_subject {
+	margin: 0;
+	font: 700 1.4rem/1.2 var(--rt-display);
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+.rt_peek_author {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 24px 0;
+	color: var(--rt-muted);
+	font-size: 0.88rem;
+}
+.rt_peek_author img.avatar {
+	width: 36px;
+	height: 36px;
+	max-width: none;
+	max-height: none;
+	border-radius: 50%;
+	object-fit: cover;
+}
+.rt_peek_author strong {
+	color: var(--rt-text);
+}
+.rt_peek_loading,
+.rt_peek_error {
+	margin: 0;
+	padding: 24px;
+	color: var(--rt-muted);
+}
+.rt_peek_loading::before {
+	content: "";
+	display: block;
+	height: 10px;
+	width: 60%;
+	margin-bottom: 14px;
+	border-radius: 6px;
+	background: linear-gradient(90deg, var(--rt-surface-3), var(--rt-surface-2), var(--rt-surface-3));
+	background-size: 200% 100%;
+	animation: rt-shimmer 1.2s linear infinite;
+}
+@keyframes rt-shimmer {
+	to { background-position: -200% 0; }
+}
+.raytrace .rt_peek_body.inner {
+	flex: 1 1 auto;
+	overflow: auto;
+	padding: 18px 24px;
+	margin: 0;
+	border: 0;
+	font-size: 1rem;
+	line-height: 1.65;
+	overscroll-behavior: contain;
+}
+.raytrace .rt_peek_body .inner {
+	padding: 0;
+	margin: 0;
+	border: 0;
+	min-height: 0;
+}
+.rt_peek_foot {
+	display: flex;
+	gap: 8px;
+	padding: 14px 24px 20px;
+	border-top: 1px solid var(--rt-line);
+	margin-top: auto;
+}
+.raytrace a.button.rt_peek_open:link,
+.raytrace a.button.rt_peek_open:visited {
+	background: var(--rt-accent);
+	color: var(--rt-on-accent);
+	border-color: transparent;
+}
+.rt_peek [hidden] {
+	display: none;
+}
+
+/* ==========================================================================
+   8. Topics
+   ========================================================================== */
+
+.raytrace #display_head .display_title .main_icons {
+	vertical-align: 4px;
+	margin-left: 6px;
+}
+.raytrace #forumposts .cat_bar {
+	display: none;
+}
+.raytrace #forumposts .windowbg {
+	margin: var(--rt-gap) 0 0;
+	padding: 0;
+	overflow: visible;
+}
+.raytrace #forumposts form > .windowbg:first-of-type {
+	border-color: var(--rt-accent-line);
+	box-shadow: 0 0 0 4px var(--rt-accent-glow), var(--rt-shadow);
+}
+.raytrace .post_wrapper {
+	display: grid;
+	grid-template-columns: var(--rt-poster-w, 210px) minmax(0, 1fr);
+	grid-template-rows: 1fr auto;
+}
+.raytrace .post_wrapper::after {
+	content: none;
+}
+.raytrace .poster {
+	float: none;
+	width: auto;
+	grid-column: 1;
+	grid-row: 1 / span 2;
+	padding: calc(var(--rt-pad) + 4px) 18px;
+	border-right: 1px solid var(--rt-line);
+	background: var(--rt-surface-2);
+	border-radius: var(--rt-radius) 0 0 var(--rt-radius);
+	position: relative;
+}
+/* The author card stays in view while a long post scrolls past. */
+.raytrace .poster > * {
+	position: relative;
+}
+@supports (position: sticky) {
+	.raytrace .poster {
+		align-self: stretch;
+	}
+	.raytrace .poster > ul,
+	.raytrace .poster > h4 {
+		position: sticky;
+	}
+	.raytrace .poster > h4 {
+		top: calc(var(--rt-bar-h) + 14px);
+		z-index: 2;
+	}
+	.raytrace .poster > ul.user_info {
+		top: calc(var(--rt-bar-h) + 48px);
+	}
+}
+.raytrace .poster h4 {
+	font-size: 1.02rem;
+	font-weight: 700;
+	margin: 0 0 8px;
+	padding: 0;
+	background: var(--rt-surface-2);
+}
+.raytrace .poster h4 a:link, .raytrace .poster h4 a:visited {
+	color: var(--rt-text);
+}
+.raytrace .poster .avatar img.avatar,
+.raytrace .poster li.avatar img {
+	width: 96px;
+	height: 96px;
+	max-width: 100%;
+	border-radius: 24px;
+	object-fit: cover;
+	box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+}
+.raytrace .poster li {
+	color: var(--rt-muted);
+	font-size: 0.85rem;
+	line-height: 1.5;
+}
+.raytrace .poster li.membergroup {
+	display: inline-block;
+	margin: 6px 0 2px;
+	padding: 2px 9px;
+	border-radius: var(--rt-pill);
+	background: var(--rt-accent-soft);
+	color: var(--rt-accent-ink);
+	font-weight: 650;
+	font-size: 0.76rem;
+}
+.raytrace .poster .on, .raytrace .poster .off {
+	vertical-align: middle;
+}
+.raytrace .postarea {
+	grid-column: 2;
+	min-width: 0;
+	margin: 0;
+	padding: 14px calc(var(--rt-pad) + 6px) 12px;
+	display: flex;
+	flex-direction: column;
+}
+.raytrace .keyinfo {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 2px 0 10px;
+	border-bottom: 1px solid var(--rt-line);
+}
+.raytrace .keyinfo .messageicon {
+	display: none;
+}
+.raytrace .keyinfo .postinfo {
+	color: var(--rt-muted);
+	font-size: 0.86rem;
+}
+.raytrace .keyinfo .postinfo a.smalltext {
+	font-weight: 600;
+}
+.raytrace .keyinfo .page_number {
+	margin-left: auto;
+	color: var(--rt-faint);
+	font-size: 0.8rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.raytrace .keyinfo h5 {
+	display: none;
+}
+.raytrace .postarea .inner,
+.raytrace .post .inner {
+	padding: 14px 0 6px;
+	border: 0;
+	font-size: 1.02rem;
+	line-height: 1.7;
+	color: var(--rt-text);
+	min-height: 60px;
+}
+.raytrace .moderatorbar {
+	grid-column: 2;
+	margin: 0;
+	padding: 0 calc(var(--rt-pad) + 6px) 12px;
+}
+.raytrace .under_message {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: auto;
+	padding-top: 8px;
+}
+.raytrace .smflikebutton,
+.raytrace ul.floatleft.smalltext {
+	float: none;
+}
+.raytrace .signature {
+	border-top: 1px dashed var(--rt-line-strong);
+	margin-top: 10px;
+	padding-top: 10px;
+	color: var(--rt-muted);
+	font-size: 0.88rem;
+}
+.raytrace .attachments {
+	border-top: 1px solid var(--rt-line);
+}
+.raytrace #quickreply .roundframe,
+.raytrace #quickreply_options {
+	margin-top: 0;
+}
+.raytrace .sceditor-container,
+.raytrace .sceditor-toolbar {
+	border-color: var(--rt-line-strong);
+}
+.raytrace .sceditor-container {
+	border-radius: 14px;
+	overflow: hidden;
+}
+.raytrace .sceditor-toolbar {
+	background: var(--rt-surface-2);
+}
+.raytrace .sceditor-button:hover,
+.raytrace .sceditor-button.active {
+	background: var(--rt-surface-3);
+	box-shadow: none;
+}
+
+/* Posts rise into place as they scroll in (motion: full). */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		html.raytrace[data-rt-motion="full"] #forumposts .windowbg {
+			animation: rt-rise linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 60%;
+		}
+		html.raytrace[data-rt-motion="full"] #boardindex_table .up_contain {
+			animation: rt-rise linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 45%;
+		}
+	}
+}
+@keyframes rt-rise {
+	from {
+		opacity: 0;
+		translate: 0 24px;
+		scale: 0.985;
+	}
+}
+
+/* ==========================================================================
+   9. Footer
+   ========================================================================== */
+
+.raytrace #footer {
+	margin: 40px 0 0;
+	padding: 26px 0 34px;
+	background: none;
+	border-top: 1px solid var(--rt-line);
+	view-transition-name: rt-foot;
+}
+.raytrace #footer ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 24px;
+	margin: 0;
+	padding: 0;
+}
+.raytrace #footer li, .raytrace #footer p, .raytrace #footer a {
+	color: var(--rt-muted);
+	font-size: 0.86rem;
+}
+.raytrace #footer a:hover {
+	color: var(--rt-text);
+}
+.raytrace #footer li.floatright {
+	float: none;
+	order: 3;
+}
+.rt_footer_links {
+	display: flex;
+	gap: 16px;
+}
+.raytrace #footer li.copyright {
+	order: 1;
+}
+.raytrace #footer li.rt_credit {
+	order: 2;
+	margin-right: auto;
+}
+.raytrace #footer p {
+	margin: 12px 0 0;
+}
+
+/* ==========================================================================
+   10. Page transitions (cross-document View Transitions)
+   ========================================================================== */
+
+@view-transition {
+	navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+	@view-transition {
+		navigation: none;
+	}
+}
+::view-transition-old(root) {
+	animation: 140ms ease-in both lt-vt-out;
+}
+::view-transition-new(root) {
+	animation: 300ms var(--rt-ease) both rt-vt-in;
+}
+::view-transition-group(rt-hero) {
+	animation-duration: 420ms;
+	animation-timing-function: var(--rt-ease);
+}
+::view-transition-old(rt-hero),
+::view-transition-new(rt-hero) {
+	height: 100%;
+	object-fit: none;
+	object-position: left center;
+}
+@keyframes lt-vt-out {
+	to {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
+@keyframes rt-vt-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+/* ==========================================================================
+   11. The drawing: crop marks, ruler, coordinates, dimension lines,
+       title blocks, the crosshair ray, the parts list and detail frames.
+       Everything here sits on top of the sections above.
+   ========================================================================== */
+
+/* The sheet grid is drawn on the body itself (section 3), across the whole page. */
+.raytrace body::before {
+	display: none;
+}
+
+/* Crop marks: four corner ticks drawn as background layers, used on every panel. */
+html.raytrace {
+	--rt-tick: 14px;
+	--rt-tick-w: 1.5px;
+	--rt-crop:
+		linear-gradient(var(--rt-ink), var(--rt-ink)) 0 0 / var(--rt-tick) var(--rt-tick-w) no-repeat,
+		linear-gradient(var(--rt-ink), var(--rt-ink)) 0 0 / var(--rt-tick-w) var(--rt-tick) no-repeat,
+		linear-gradient(var(--rt-ink), var(--rt-ink)) 100% 0 / var(--rt-tick) var(--rt-tick-w) no-repeat,
+		linear-gradient(var(--rt-ink), var(--rt-ink)) 100% 0 / var(--rt-tick-w) var(--rt-tick) no-repeat,
+		linear-gradient(var(--rt-ink), var(--rt-ink)) 0 100% / var(--rt-tick) var(--rt-tick-w) no-repeat,
+		linear-gradient(var(--rt-ink), var(--rt-ink)) 0 100% / var(--rt-tick-w) var(--rt-tick) no-repeat,
+		linear-gradient(var(--rt-ink), var(--rt-ink)) 100% 100% / var(--rt-tick) var(--rt-tick-w) no-repeat,
+		linear-gradient(var(--rt-ink), var(--rt-ink)) 100% 100% / var(--rt-tick-w) var(--rt-tick) no-repeat;
+	/* The ray: a crosshair through the cursor plus a faint glow. raytrace.js sets --rt-x and --rt-y. */
+	--rt-x: -100px;
+	--rt-y: -100px;
+	--rt-ray:
+		linear-gradient(90deg, transparent calc(var(--rt-x) - 0.5px), var(--rt-accent-line) calc(var(--rt-x) - 0.5px), var(--rt-accent-line) calc(var(--rt-x) + 0.5px), transparent calc(var(--rt-x) + 0.5px)),
+		linear-gradient(180deg, transparent calc(var(--rt-y) - 0.5px), var(--rt-accent-line) calc(var(--rt-y) - 0.5px), var(--rt-accent-line) calc(var(--rt-y) + 0.5px), transparent calc(var(--rt-y) + 0.5px)),
+		radial-gradient(220px 220px at var(--rt-x) var(--rt-y), var(--rt-accent-glow), transparent 70%);
+}
+
+/* Panels that carry the drawing frame: tiles, info cards, posts, topic rows' list and blocks. */
+html.raytrace #boardindex_table .up_contain,
+html.raytrace .rt_detail,
+html.raytrace #info_center .rt_ic_card,
+html.raytrace .rt_titleblock,
+html.raytrace .roundframe,
+html.raytrace .generic_list_wrapper,
+html.raytrace #topic_container {
+	background: var(--rt-crop), var(--rt-surface);
+	border: 1px solid var(--rt-line);
+	border-radius: 0;
+	box-shadow: none;
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:hover {
+	transform: none;
+	box-shadow: none;
+	border-color: var(--rt-line-strong);
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:hover .board_icon a {
+	transform: none;
+}
+/* Something new inside: an accent frame instead of a glow. */
+html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:has(.board_on, .board_on2) {
+	--rt-ink: var(--rt-accent);
+	background: var(--rt-crop), var(--rt-surface);
+	border-color: var(--rt-accent-line);
+}
+/* The ray shows while the cursor is over a panel. */
+html.raytrace[data-rt-motion="full"] #boardindex_table .up_contain:hover,
+html.raytrace[data-rt-motion="full"] .rt_detail:hover,
+html.raytrace[data-rt-motion="full"] #info_center .rt_ic_card:hover {
+	background: var(--rt-ray), var(--rt-crop), var(--rt-surface);
+}
+
+/* Type: labels, figures and metadata in monospace capitals. */
+html.raytrace .rt_num,
+html.raytrace .rt_lbl,
+html.raytrace .rt_last_label,
+html.raytrace .rt_last_meta,
+html.raytrace #boardindex_table .cat_bar .catbg,
+html.raytrace .pagelinks,
+html.raytrace .button,
+html.raytrace .dropmenu > li > a,
+html.raytrace .navigate_section,
+html.raytrace .user,
+html.raytrace #footer {
+	font-family: var(--rt-mono);
+}
+html.raytrace .rt_lbl,
+html.raytrace .rt_last_label,
+html.raytrace .dropmenu > li > a,
+html.raytrace .button {
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+html.raytrace .dropmenu > li > a,
+html.raytrace .button {
+	font-size: 0.78rem;
+}
+html.raytrace h1, html.raytrace h2, html.raytrace h3,
+html.raytrace .rt_hero_title,
+html.raytrace .display_title {
+	letter-spacing: -0.025em;
+}
+
+/* ---------- Ruler and coordinates ---------- */
+
+html.raytrace .rt_ruler {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	max-width: var(--rt-width);
+	margin: 0 auto;
+	padding: 0 24px;
+	height: 22px;
+	font: 500 0.66rem/22px var(--rt-mono);
+	color: var(--rt-muted);
+	background:
+		repeating-linear-gradient(90deg, var(--rt-line-strong) 0 1px, transparent 1px 8px) 24px 100% / calc(100% - 48px) 5px no-repeat,
+		linear-gradient(var(--rt-line-strong), var(--rt-line-strong)) 24px 100% / calc(100% - 48px) 1px no-repeat;
+}
+html.raytrace .rt_ruler span {
+	padding-left: 6px;
+	border-left: 1px solid var(--rt-line-strong);
+}
+html.raytrace .rt_coords {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	margin: 0;
+	padding: 4px 10px;
+	border: 1px solid var(--rt-line);
+	font: 500 0.72rem/1.2 var(--rt-mono);
+	color: var(--rt-muted);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+html.raytrace .rt_coords span {
+	color: var(--rt-accent-ink);
+	font-weight: 700;
+}
+html.raytrace .rt_coords output {
+	min-width: 4ch;
+	color: var(--rt-text);
+}
+
+/* ---------- Board index: sheets, callouts, dimension lines, title blocks ---------- */
+
+html.raytrace #boardindex_table .main_container {
+	counter-reset: rt-callout;
+}
+html.raytrace #boardindex_table {
+	counter-reset: rt-sheet;
+}
+html.raytrace #boardindex_table .cat_bar {
+	counter-increment: rt-sheet;
+}
+html.raytrace #boardindex_table .cat_bar .catbg::before {
+	content: counter(rt-sheet, decimal-leading-zero) " /";
+	margin-right: 10px;
+	color: var(--rt-accent-ink);
+	font-weight: 700;
+}
+html.raytrace #boardindex_table .cat_bar .catbg {
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-size: 0.95rem;
+}
+/* Numbered balloons, like callouts on a drawing. */
+html.raytrace #boardindex_table .up_contain {
+	counter-increment: rt-callout;
+}
+html.raytrace #boardindex_table .up_contain > .board_stats::before {
+	content: counter(rt-callout);
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border: 1.5px solid var(--rt-ink);
+	border-radius: 50%;
+	font: 700 0.72rem/1 var(--rt-mono);
+	color: var(--rt-ink);
+	background: var(--rt-surface);
+}
+html.raytrace #boardindex_table .up_contain:has(.board_on, .board_on2) > .board_stats::before {
+	background: var(--rt-accent);
+	border-color: var(--rt-accent);
+	color: var(--rt-on-accent);
+}
+/* Dimension lines: |<— n —>| scaled to the busiest board in the category. */
+html.raytrace .rt_dim {
+	position: relative;
+	display: block;
+	width: 0;
+	height: 14px;
+	margin: 10px 0 6px;
+	color: var(--rt-muted);
+}
+html.raytrace .rt_dim.rt_w0 { display: none; }
+html.raytrace .rt_dim.rt_w1 { width: 10%; }
+html.raytrace .rt_dim.rt_w2 { width: 20%; }
+html.raytrace .rt_dim.rt_w3 { width: 30%; }
+html.raytrace .rt_dim.rt_w4 { width: 40%; }
+html.raytrace .rt_dim.rt_w5 { width: 50%; }
+html.raytrace .rt_dim.rt_w6 { width: 60%; }
+html.raytrace .rt_dim.rt_w7 { width: 70%; }
+html.raytrace .rt_dim.rt_w8 { width: 80%; }
+html.raytrace .rt_dim.rt_w9 { width: 90%; }
+html.raytrace .rt_dim.rt_w10 { width: 100%; }
+html.raytrace .rt_dim {
+	min-width: 64px;
+	background:
+		linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat,
+		linear-gradient(currentColor, currentColor) 0 0 / 1px 100% no-repeat,
+		linear-gradient(currentColor, currentColor) 100% 0 / 1px 100% no-repeat;
+}
+html.raytrace .rt_dim::before,
+html.raytrace .rt_dim::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	width: 0;
+	height: 0;
+	margin-top: -3.5px;
+	border: 3.5px solid transparent;
+}
+html.raytrace .rt_dim::before {
+	left: 1px;
+	border-left: 7px solid currentColor;
+	transform: scaleX(-1);
+	transform-origin: 3.5px 50%;
+	left: -6px;
+}
+html.raytrace .rt_dim::after {
+	right: 1px;
+	border-left: 7px solid currentColor;
+}
+html.raytrace .rt_dim_label {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	padding: 0 6px;
+	background: var(--rt-surface);
+	font: 600 0.68rem/1 var(--rt-mono);
+	color: var(--rt-text);
+	white-space: nowrap;
+}
+html.raytrace #boardindex_table .up_contain:has(.board_on, .board_on2) .rt_dim {
+	color: var(--rt-accent-ink);
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .board_stats {
+	position: static;
+}
+/* The title block: a small ruled table in the corner of each sheet. */
+html.raytrace .rt_titleblock {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, auto)) minmax(0, 1fr);
+	margin: 0;
+	padding: 0;
+	font-family: var(--rt-mono);
+}
+html.raytrace #boardindex_table .rt_titleblock {
+	grid-column: 1 / -1;
+	justify-self: end;
+	width: min(100%, 640px);
+}
+html.raytrace .rt_titleblock > div {
+	padding: 7px 12px;
+	border-left: 1px solid var(--rt-line);
+}
+html.raytrace .rt_titleblock > div:first-child {
+	border-left: 0;
+}
+html.raytrace .rt_titleblock dt {
+	margin: 0;
+	font-size: 0.6rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--rt-muted);
+}
+html.raytrace .rt_titleblock dd {
+	margin: 2px 0 0;
+	font-size: 0.86rem;
+	font-weight: 600;
+	color: var(--rt-text);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+html.raytrace .rt_titleblock > div:first-child dd {
+	color: var(--rt-accent-ink);
+}
+html.raytrace[data-rt-layout="list"] #boardindex_table .rt_titleblock {
+	margin-top: var(--rt-gap);
+}
+
+/* ---------- Topic and board headers: a drawing title ---------- */
+
+html.raytrace .rt_drawing_head {
+	position: relative;
+	padding: 22px 24px;
+	background: var(--rt-crop), var(--rt-surface);
+	border: 1px solid var(--rt-line);
+	border-radius: 0;
+	box-shadow: none;
+}
+html.raytrace .rt_titleblock_topic {
+	margin-top: 14px;
+	width: fit-content;
+	max-width: 100%;
+	border: 1px solid var(--rt-line);
+	background: var(--rt-surface-2);
+}
+
+/* ---------- Message index: the parts list ---------- */
+
+html.raytrace #messageindex #topic_header {
+	font: 600 0.66rem/1.2 var(--rt-mono);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--rt-muted);
+	border-radius: 0;
+	background: var(--rt-surface-3);
+	border: 1px solid var(--rt-line);
+	border-bottom: 0;
+}
+html.raytrace #messageindex #topic_header a {
+	color: var(--rt-muted);
+}
+html.raytrace #topic_container {
+	padding: 0;
+	gap: 0;
+}
+html.raytrace #topic_container > .windowbg,
+html.raytrace #topic_container > .windowbg:nth-of-type(even),
+html.raytrace #topic_container > .windowbg:nth-of-type(odd) {
+	margin: 0;
+	border: 0;
+	border-bottom: 1px solid var(--rt-line);
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	transform: none;
+}
+html.raytrace #topic_container > .windowbg:last-child {
+	border-bottom: 0;
+}
+html.raytrace #topic_container > .windowbg:hover {
+	background: var(--rt-ray), color-mix(in oklab, var(--rt-accent) 4%, transparent);
+	transform: none;
+	box-shadow: none;
+}
+html.raytrace #topic_container > .windowbg.rt_unread {
+	box-shadow: inset 3px 0 0 var(--rt-accent);
+}
+html.raytrace #topic_container > .windowbg.sticky {
+	background: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in oklab, var(--rt-accent) 6%, transparent) 6px 7px);
+}
+html.raytrace #topic_container .rt_item {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+}
+html.raytrace .rt_item_no {
+	font: 600 0.8rem/1 var(--rt-mono);
+	color: var(--rt-muted);
+	font-variant-numeric: tabular-nums;
+}
+html.raytrace .rt_unread .rt_item_no {
+	color: var(--rt-accent-ink);
+}
+/* The revision triangle on unread topics. */
+html.raytrace .rt_rev_mark::before {
+	content: "\25B2";
+	font: 700 0.7rem/1 var(--rt-mono);
+	color: var(--rt-accent);
+}
+html.raytrace #topic_container .board_stats,
+html.raytrace #topic_container .lastpost {
+	font-family: var(--rt-mono);
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+}
+html.raytrace #topic_container .message_index_title a {
+	font-weight: 650;
+	letter-spacing: -0.01em;
+}
+
+/* ---------- Topics: detail-view frames ---------- */
+
+html.raytrace #forumposts .rt_detail {
+	padding: 0;
+	margin: 0 0 22px;
+	overflow: visible;
+}
+html.raytrace .rt_detail_strip {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 14px;
+	padding: 8px 18px;
+	border-bottom: 1px solid var(--rt-line);
+	background: var(--rt-surface-2);
+	font: 500 0.7rem/1.4 var(--rt-mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--rt-muted);
+}
+html.raytrace .rt_detail_ref {
+	padding: 2px 8px;
+	background: var(--rt-ink);
+	color: var(--rt-surface);
+	font-weight: 700;
+}
+html.raytrace .rt_detail:first-of-type .rt_detail_ref,
+html.raytrace .rt_detail:target .rt_detail_ref {
+	background: var(--rt-accent);
+	color: var(--rt-on-accent);
+}
+html.raytrace .rt_detail_author {
+	color: var(--rt-text);
+	font-weight: 700;
+}
+html.raytrace .rt_detail_time {
+	margin-left: auto;
+	font-variant-numeric: tabular-nums;
+}
+html.raytrace .rt_detail_rev {
+	color: var(--rt-warn);
+}
+html.raytrace .rt_detail .post_wrapper {
+	padding: 18px;
+}
+html.raytrace .rt_detail .poster .avatar img.avatar,
+html.raytrace .rt_detail .poster img.avatar {
+	border-radius: 0;
+	outline: 1px solid var(--rt-line-strong);
+	outline-offset: 3px;
+}
+/* Quotes as section views: a hatched band down the side. */
+html.raytrace blockquote.bbc_standard_quote,
+html.raytrace blockquote.bbc_alternate_quote {
+	border: 1px solid var(--rt-line);
+	border-left: 0;
+	border-radius: 0;
+	padding-left: 26px;
+	background:
+		repeating-linear-gradient(-45deg, var(--rt-accent-line) 0 1px, transparent 1px 5px) 0 0 / 12px 100% no-repeat,
+		var(--rt-surface-2);
+}
+html.raytrace blockquote cite {
+	font-family: var(--rt-mono);
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--rt-accent-ink);
+}
+/* Code with a line ruler down the gutter. */
+html.raytrace code.bbc_code {
+	border-radius: 0;
+	padding-left: 3.2em;
+	line-height: 1.7;
+	background:
+		repeating-linear-gradient(180deg, var(--rt-line) 0 1px, transparent 1px 1.7em) 0 calc(0.6em - 1px) / 2.4em 100% no-repeat,
+		linear-gradient(var(--rt-line-strong), var(--rt-line-strong)) 2.4em 0 / 1px 100% no-repeat,
+		var(--rt-surface-3);
+	font-family: var(--rt-mono);
+}
+
+/* ---------- Footer as a status bar ---------- */
+
+html.raytrace #footer {
+	font-size: 0.74rem;
+	letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.raytrace #boardindex_table .up_contain:hover,
+	html.raytrace .rt_detail:hover,
+	html.raytrace #info_center .rt_ic_card:hover,
+	html.raytrace #topic_container > .windowbg:hover {
+		background: var(--rt-crop), var(--rt-surface);
+	}
+}
+
+/* ---------- Corrections to Lattice's shapes for the drawing ---------- */
+
+/* The mark: a crosshair in a square, like a drawing's origin. */
+html.raytrace .rt_mark {
+	border-radius: 0;
+	box-shadow: none;
+	border: 1.5px solid var(--rt-ink);
+	background:
+		linear-gradient(var(--rt-accent), var(--rt-accent)) 50% 50% / 1.5px 100% no-repeat,
+		linear-gradient(var(--rt-accent), var(--rt-accent)) 50% 50% / 100% 1.5px no-repeat,
+		radial-gradient(circle at 50% 50%, transparent 5px, var(--rt-ink) 5px, var(--rt-ink) 6.5px, transparent 6.5px),
+		var(--rt-surface);
+}
+/* The sheet number replaces Lattice's category dot. */
+html.raytrace #boardindex_table h3.catbg::before {
+	width: auto;
+	height: auto;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+/* Board icons as outlined symbols in a square frame. */
+html.raytrace .board_icon a,
+html.raytrace .board_icon a.board_on,
+html.raytrace .board_icon a.board_on2 {
+	border-radius: 0;
+	background: var(--rt-surface);
+	border: 1.5px solid var(--rt-line-strong);
+	box-shadow: none;
+}
+html.raytrace .board_icon a::before {
+	background: var(--rt-muted);
+}
+html.raytrace .board_icon a.board_on,
+html.raytrace .board_icon a.board_on2 {
+	border-color: var(--rt-accent);
+}
+html.raytrace .board_icon a.board_on::before,
+html.raytrace .board_icon a.board_on2::before {
+	background: var(--rt-accent);
+}
+html.raytrace .board_icon a.board_on::after,
+html.raytrace .board_icon a.board_on2::after {
+	border-radius: 0;
+	width: 8px;
+	height: 8px;
+	top: -4px;
+	right: -4px;
+	box-shadow: none;
+	transform: rotate(45deg);
+}
+/* Balloons sit on the tile's top edge, like callouts on a frame line. */
+html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain {
+	overflow: visible;
+}
+html.raytrace #boardindex_table .up_contain > .board_stats::before {
+	top: -14px;
+	right: 18px;
+	z-index: 1;
+}
+/* Figures in the info centre: plain framed cells, the figure in monospace. */
+html.raytrace .rt_figure,
+html.raytrace .rt_figure:first-child {
+	background: var(--rt-crop), var(--rt-surface);
+	border: 1px solid var(--rt-line);
+	border-radius: 0;
+	box-shadow: none;
+}
+html.raytrace .rt_figure:first-child .rt_num,
+html.raytrace .rt_figure .rt_num {
+	font-family: var(--rt-mono);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--rt-text);
+}
+html.raytrace .rt_figure:first-child .rt_num {
+	color: var(--rt-accent-ink);
+}
+html.raytrace .rt_figure:first-child .rt_lbl {
+	color: var(--rt-muted);
+}
+html.raytrace .rt_figure::after,
+html.raytrace .rt_figure::before {
+	display: none;
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain,
+html.raytrace[data-rt-layout="list"] #boardindex_table .up_contain {
+	background: var(--rt-crop), var(--rt-surface);
+	border-radius: 0;
+	box-shadow: none;
+}
+html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain .board_stats,
+html.raytrace[data-rt-layout="bento"] #boardindex_table .up_contain:first-child:not(:only-child) .board_stats {
+	position: static;
+}
+
+/* The parts list gets its column headings back, on the same grid as the rows. */
+html.raytrace #messageindex #topic_header {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr) 120px minmax(0, 200px);
+	align-items: center;
+	column-gap: 16px;
+	margin: 0;
+	padding: 9px 18px;
+}
+html.raytrace #messageindex #topic_header:has(.moderation) {
+	grid-template-columns: 40px minmax(0, 1fr) 120px minmax(0, 200px) auto;
+}
+html.raytrace #messageindex #topic_header > div {
+	width: auto;
+	padding: 0;
+	text-align: left;
+}
+html.raytrace #messageindex #topic_header .main_icons {
+	transform: scale(0.7);
+}
+html.raytrace #topic_container {
+	gap: 0;
+	border-top: 0;
+}
+html.raytrace #topic_container .board_icon.rt_item {
+	height: auto;
+	border-radius: 0;
+	background: none;
+	justify-content: flex-start;
+	align-self: start;
+	padding-top: 2px;
+}
+html.raytrace #topic_container .rt_item .main_icons.profile_sm {
+	position: static;
+	transform: scale(0.75);
+	opacity: 0.6;
+}

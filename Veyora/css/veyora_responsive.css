@@ -1,0 +1,143 @@
+/**
+ * Veyora - phone and tablet rules. Loads after SMF's responsive.css.
+ *
+ * @package Veyora
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+/* Tablets: the side column drops under the boards. */
+@media (max-width: 1024px) {
+	html.veyora {
+		--vy-gutter: 28px;
+	}
+	html.veyora .vy_index_side {
+		flex-basis: 100%;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		align-items: start;
+	}
+}
+
+/* Phones: SMF's own menu popup takes over the pill strip. */
+@media (max-width: 720px) {
+	html.veyora {
+		--vy-gutter: 16px;
+	}
+	html.veyora body {
+		font-size: 15px;
+	}
+	html.veyora #top_section .vy_bar_inner {
+		padding-top: 10px;
+		padding-bottom: 10px;
+		gap: 10px;
+	}
+	html.veyora h1.forumtitle.vy_brand {
+		flex: 1 1 auto;
+		font-size: 1.45rem;
+	}
+	html.veyora .vy_mark {
+		flex-basis: 28px;
+		width: 28px;
+		height: 28px;
+	}
+	html.veyora .vy_mark::before {
+		top: 7px;
+	}
+	html.veyora .vy_mark::after {
+		top: 14px;
+	}
+	html.veyora #top_info.vy_user {
+		order: 2;
+	}
+	html.veyora .vy_me .textmenu,
+	html.veyora #top_info .button_login .textmenu {
+		display: none;
+	}
+	html.veyora .vy_me > a {
+		padding: 3px;
+	}
+	html.veyora #top_info .button_login > a {
+		width: 42px;
+		padding: 0;
+	}
+	html.veyora #top_info .button_login .main_icons {
+		display: inline-block;
+	}
+	html.veyora a.mobile_user_menu.vy_menu_toggle {
+		order: 3;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 42px;
+		padding: 0 14px;
+		margin: 0;
+		border: 1px solid var(--vy-line-2);
+		border-radius: var(--vy-pill);
+		background: var(--vy-veil);
+		color: var(--vy-text);
+		font-weight: 600;
+	}
+	html.veyora .menu_icon {
+		filter: invert(0.88) hue-rotate(180deg);
+	}
+	html.veyora #main_menu.vy_nav {
+		margin: 0;
+		order: 4;
+	}
+	html.veyora #mobile_user_menu .dropmenu {
+		flex-direction: column;
+		border-radius: var(--vy-r-md);
+		background: transparent;
+		border: 0;
+		padding: 0;
+	}
+	html.veyora #mobile_user_menu .dropmenu > li > a {
+		border-radius: var(--vy-r-sm);
+		padding: 12px 14px;
+	}
+	html.veyora #mobile_user_menu .dropmenu > li > a .main_icons {
+		display: inline-block;
+	}
+	html.veyora #header.vy_hero {
+		padding-top: 36px;
+		padding-bottom: 28px;
+	}
+	html.veyora .vy_search select {
+		display: none;
+	}
+	html.veyora #inner_wrap .vy_search {
+		flex-basis: 100%;
+		margin: 0;
+	}
+	html.veyora .vy_cards {
+		grid-template-columns: 1fr;
+	}
+	html.veyora .up_contain.vy_card {
+		padding: 18px;
+	}
+	html.veyora .vy_card .board_stats {
+		display: block;
+	}
+	html.veyora .vy_card .lastpost {
+		display: block;
+		min-height: 0;
+	}
+	html.veyora .vy_cat_head h3.catbg {
+		font-size: 1.6rem;
+	}
+	html.veyora #forumposts .windowbg {
+		padding: 16px;
+	}
+	html.veyora .poster .avatar img.avatar,
+	html.veyora .poster li.avatar img {
+		width: 48px;
+		height: 48px;
+	}
+	html.veyora .vy_footer_links {
+		margin-left: 0;
+	}
+}

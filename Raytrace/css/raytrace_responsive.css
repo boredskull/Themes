@@ -1,0 +1,286 @@
+/**
+ * Raytrace for SMF 2.1 - tablets and phones.
+ * Loaded after SMF's responsive.css.
+ *
+ * @package Raytrace
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+/* Smaller desktops and tablets */
+@media (max-width: 1180px) {
+	.raytrace #search_form.rt_search {
+		width: 170px;
+	}
+	.raytrace #search_form.rt_search:focus-within {
+		width: 300px;
+	}
+}
+
+@media (max-width: 900px) {
+	.raytrace #profile_menu_top .textmenu {
+		display: none;
+	}
+	.raytrace #profile_menu_top {
+		padding: 0 4px;
+	}
+	.raytrace #top_section .inner_wrap {
+		gap: 10px;
+	}
+	html.raytrace[data-rt-layout="list"] #boardindex_table .up_contain {
+		grid-template-columns: 46px minmax(0, 1fr) minmax(0, 220px);
+		grid-template-areas:
+			"icon info last"
+			". kids kids";
+	}
+	html.raytrace[data-rt-layout="list"] #boardindex_table .board_stats {
+		display: none;
+	}
+	.raytrace #topic_container > .windowbg {
+		grid-template-columns: 40px minmax(0, 1fr) minmax(0, 170px);
+	}
+	.raytrace #topic_container > .windowbg .board_stats {
+		display: none;
+	}
+	.raytrace .post_wrapper {
+		--rt-poster-w: 170px;
+	}
+}
+
+/* SMF hides its own search box here, so Raytrace does too. */
+@media (max-width: 720px) {
+	.raytrace #top_section .inner_wrap,
+	.raytrace #wrapper,
+	.raytrace #header,
+	.raytrace #footer .inner_wrap {
+		width: auto;
+		margin-left: 14px;
+		margin-right: 14px;
+	}
+	.raytrace #header.rt_hero {
+		padding: 28px 0 10px;
+	}
+	.raytrace #siteslogan {
+		display: block !important;
+		font-size: 1rem;
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table .board_stats,
+	.raytrace #boardindex_table .board_stats {
+		display: block;
+	}
+	.raytrace .lastpost {
+		min-height: 0;
+	}
+	.raytrace .up_contain .lastpost {
+		border-top: 1px solid var(--rt-line);
+	}
+	html.raytrace[data-rt-layout="list"] #boardindex_table .up_contain {
+		grid-template-columns: 46px minmax(0, 1fr);
+		grid-template-areas:
+			"icon info"
+			"icon last"
+			". kids";
+	}
+	html.raytrace[data-rt-layout="list"] #boardindex_table .board_stats {
+		display: none;
+	}
+	html.raytrace[data-rt-layout="list"] #boardindex_table .lastpost {
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	/* Topic lists: title, starter and the latest post. */
+	.raytrace #topic_container > .windowbg,
+	.raytrace #topic_container > .windowbg:has(.moderation) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		padding: 12px 14px;
+	}
+	.raytrace #topic_container > .windowbg:hover {
+		transform: none;
+	}
+	.raytrace #messageindex .info, .raytrace .info_block {
+		width: auto;
+		padding: 0;
+	}
+
+	/* Posts: the author becomes a row above the post. */
+	.raytrace .post_wrapper {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto;
+	}
+	.raytrace .poster,
+	.raytrace .postarea,
+	.raytrace .moderatorbar {
+		grid-column: 1;
+		grid-row: auto;
+	}
+	.raytrace .poster {
+		width: auto;
+		padding: 14px 16px 10px;
+		border-right: 0;
+		border-bottom: 1px solid var(--rt-line);
+		border-radius: var(--rt-radius) var(--rt-radius) 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 12px;
+	}
+	.raytrace .poster > h4,
+	.raytrace .poster > ul.user_info {
+		position: relative;
+		top: auto;
+	}
+	.raytrace .poster h4 {
+		margin: 0;
+	}
+	.raytrace .poster .avatar img.avatar,
+	.raytrace .poster li.avatar img {
+		width: 40px;
+		height: 40px;
+		border-radius: 13px;
+	}
+	.raytrace .poster li.membergroup {
+		margin: 0;
+	}
+	.raytrace .postarea {
+		padding: 10px 16px 10px;
+	}
+	.raytrace .keyinfo {
+		border-bottom-color: var(--rt-line);
+	}
+	.raytrace .moderatorbar {
+		padding: 0 16px 10px;
+	}
+
+	.raytrace #footer ul {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.raytrace #footer li.rt_credit {
+		margin-right: 0;
+	}
+}
+
+/* Phones: the main menu moves into SMF's menu popup, opened from the bar. */
+@media (max-width: 560px) {
+	.raytrace #main_menu {
+		flex: 0 0 auto;
+		order: 5;
+	}
+	.raytrace a.mobile_user_menu {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		margin: 0;
+		border-radius: var(--rt-pill);
+		background: var(--rt-surface-3);
+		color: var(--rt-text);
+	}
+	.raytrace a.mobile_user_menu .text_menu {
+		display: none;
+	}
+	.raytrace .menu_icon {
+		margin: 0;
+		filter: none;
+	}
+	.raytrace .rt_name {
+		display: none;
+	}
+	.raytrace #top_section .inner_wrap {
+		justify-content: space-between;
+	}
+	.raytrace #top_info > li > a {
+		min-width: 38px;
+		padding: 0 8px;
+	}
+	.raytrace #main_menu #mobile_user_menu.popup_container {
+		background: rgb(10 12 16 / 0.42);
+	}
+	.raytrace #mobile_user_menu .popup_window {
+		width: calc(100vw - 24px);
+		top: 70px;
+		background: var(--rt-surface);
+		border-radius: 22px;
+		box-shadow: var(--rt-shadow-pop);
+		padding: 6px 12px 14px;
+	}
+	.raytrace #mobile_user_menu .popup_heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.raytrace #mobile_user_menu .dropmenu {
+		flex-direction: column;
+		gap: 2px;
+	}
+	.raytrace #main_menu #mobile_user_menu .dropmenu > li > a {
+		display: flex;
+		gap: 12px;
+		padding: 11px 14px;
+		border-radius: 14px;
+		font-size: 1rem;
+	}
+	.raytrace #main_menu #mobile_user_menu .dropmenu > li > a .main_icons {
+		margin: 0;
+	}
+	.raytrace #mobile_user_menu .dropmenu:has(> li) > li > a .textmenu {
+		max-width: none;
+		opacity: 1;
+		overflow: visible;
+	}
+	.raytrace #mobile_user_menu .dropmenu li ul {
+		position: static;
+		box-shadow: none;
+		background: var(--rt-surface-2);
+		margin: 2px 0 6px 18px;
+	}
+	.raytrace .rt_panel {
+		right: 12px;
+		left: 12px;
+		width: auto;
+	}
+	@supports (anchor-name: --a) {
+		.raytrace .rt_panel {
+			position-anchor: none;
+			top: calc(var(--rt-bar-h) + 8px);
+			right: 12px;
+		}
+	}
+	html.raytrace[data-rt-layout="bento"] #boardindex_table [id^="category_"][id$="_boards"] {
+		gap: 10px;
+	}
+	.rt_peek {
+		width: 100vw;
+		border-left: 0;
+	}
+}
+
+/* Raytrace: no cursor on touch screens, so no coordinate readout; title blocks wrap. */
+@media (hover: none), (max-width: 720px) {
+	html.raytrace .rt_coords {
+		display: none;
+	}
+}
+@media (max-width: 720px) {
+	html.raytrace .rt_titleblock {
+		grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+	}
+	html.raytrace #boardindex_table .rt_titleblock {
+		width: 100%;
+	}
+	html.raytrace .rt_ruler {
+		padding: 0 12px;
+	}
+	html.raytrace #messageindex #topic_header {
+		display: none;
+	}
+	html.raytrace .rt_detail_time {
+		margin-left: 0;
+	}
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!DOCTYPE theme-info SYSTEM "http://www.simplemachines.org/xml/theme-info">
+<theme-info xmlns="http://www.simplemachines.org/xml/theme-info" xmlns:smf="http://www.simplemachines.org/">
+	<!-- Unique identifier for this theme. -->
+	<id>boredskull:chromara</id>
+	<!-- Version of this theme. -->
+	<version>1.0.0</version>
+	<!-- The SMF versions this theme was designed for. -->
+	<install for="2.1 - 2.1.99" />
+	<!-- Theme name. -->
+	<name>Chromara</name>
+	<!-- Author. -->
+	<author name="BoredSkull">https://boredskull.net</author>
+	<!-- Website. -->
+	<website>https://boredskull.net</website>
+	<!-- Template layers to use, defaults to "html,body". -->
+	<layers>html,body</layers>
+	<!-- Templates to load on startup. Default is "index". -->
+	<templates>index</templates>
+	<!-- Images directory, relative to the theme. -->
+	<images>images</images>
+</theme-info>

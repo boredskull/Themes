@@ -1,0 +1,31 @@
+/* Chromara - Nightfall variant tokens */
+:root {
+	--ch-1: #8f89ff;
+	--ch-2: #46b8ff;
+	--ch-3: #ff8a3d;
+	--ch-4: #ff4f80;
+	--ch-5: #b6c94a;
+	--ch-6: #4fc277;
+	--ch-7: #2fd6b7;
+	--ch-8: #4fd0f7;
+
+	--ch-bg: #121119;
+	--ch-bg-dots: rgba(255, 255, 255, 0.035);
+	--ch-surface: #1b1a24;
+	--ch-surface-2: #22212d;
+	--ch-surface-3: #2b2a38;
+	--ch-ink: #ecebf3;
+	--ch-ink-soft: #aeabbd;
+	--ch-ink-faint: #7f7c90;
+	--ch-line: #2f2e3d;
+	--ch-on-hue: #121119;
+	--ch-bar: #0b0a10;
+	--ch-bar-ink: #ecebf3;
+	--ch-bar-soft: #8f8ca1;
+	--ch-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
+	--ch-shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 14px 34px rgba(0, 0, 0, 0.35);
+	--ch-tint: 18%;
+	--ch-code-bg: #0b0a10;
+	--ch-code-ink: #e9e6f2;
+	color-scheme: dark;
+}
