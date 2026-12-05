@@ -4,7 +4,7 @@
 	<!-- Unique identifier for this theme. -->
 	<id>boredskull:chromara</id>
 	<!-- Version of this theme. -->
-	<version>1.0.0</version>
+	<version>1.0.2</version>
 	<!-- The SMF versions this theme was designed for. -->
 	<install for="2.1 - 2.1.99" />
 	<!-- Theme name. -->

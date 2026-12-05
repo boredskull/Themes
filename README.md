@@ -10,7 +10,7 @@ Free themes for Simple Machines Forum (SMF) 2.1. Each folder contains one comple
 | [Aurora](Aurora/) | 1.0.0 | [Preview](Aurora/images/thumbnail.png) | [Readme](Aurora/README.txt) |
 | [Bloc](Bloc/) | 1.0.0 | [Preview](Bloc/images/thumbnail.png) | [Readme](Bloc/README.txt) |
 | [Canopy](Canopy/) | 1.0.1 | [Preview](Canopy/images/thumbnail.png) | [Readme](Canopy/README.txt) |
-| [Chromara](Chromara/) | 1.0.0 | [Preview](Chromara/images/thumbnail.png) | [Readme](Chromara/readme.txt) |
+| [Chromara](Chromara/) | 1.0.2 | [Preview](Chromara/images/thumbnail.png) | [Readme](Chromara/readme.txt) |
 | [Ezio](Ezio/) | 1.0.0 | [Preview](Ezio/images/thumbnail.png) | [Readme](Ezio/readme.txt) |
 | [Halftone](Halftone/) | 1.0.1 | [Preview](Halftone/images/thumbnail.png) | [Readme](Halftone/README.txt) |
 | [Kiln](Kiln/) | 1.0.0 | [Preview](Kiln/images/thumbnail.png) | [Readme](Kiln/README.txt) |

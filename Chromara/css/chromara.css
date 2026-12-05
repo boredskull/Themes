@@ -318,6 +318,13 @@ input[type="checkbox"], input[type="radio"] {
 	border-color: var(--hue);
 	color: #fff;
 }
+/* The bridge whitens every button on hover, which hid the white label here */
+#search_form .button:hover,
+#search_form .button:focus {
+	background: color-mix(in srgb, var(--hue) 82%, #000);
+	border-color: color-mix(in srgb, var(--hue) 82%, #000);
+	color: #fff;
+}
 
 /* Popups dropped from the top bar */
 .top_menu {
@@ -327,6 +334,12 @@ input[type="checkbox"], input[type="radio"] {
 	box-shadow: var(--ch-shadow-lift);
 	color: var(--ch-ink);
 	padding: 8px;
+}
+/* A fixed width rather than the full stretch of #top_info, capped on small screens */
+#top_info .top_menu {
+	width: 380px;
+	max-width: calc(100vw - 20px);
+	box-sizing: border-box;
 }
 
 /* ---------------------------------------------------------------------------
@@ -474,8 +487,11 @@ img#smflogo {
 	vertical-align: middle;
 	transition: transform 0.2s var(--ch-ease);
 }
+/* SMF's index.css adds a 1px border on hover; keep it at 0 so the button
+   doesn't grow, wrap the menu onto a second line and flicker. */
 .dropmenu > li:hover > a, .dropmenu > li > a:focus,
 .dropmenu > li > a:hover {
+	border: 0;
 	background: var(--hue-soft);
 	color: var(--ch-ink);
 	text-decoration: none;
@@ -485,6 +501,7 @@ img#smflogo {
 	transform: scale(1.35);
 }
 .dropmenu a.active, .dropmenu li a.active:hover, .dropmenu li:hover a.active {
+	border: 0;
 	background: var(--hue);
 	color: var(--ch-on-hue);
 	font-weight: 600;
