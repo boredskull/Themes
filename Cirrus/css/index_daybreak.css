@@ -1,0 +1,17 @@
+/*
+ * Cirrus 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
+ * Sky: Daybreak, a clear morning sky. The accent pair and three clouds; everything else follows from them.
+ */
+:root {
+	--c-accent: #3a86c8;
+	--c-accent-2: #8a7cf0;
+	--c-cloud-1: #cfe7ff;
+	--c-cloud-2: #ffe4d8;
+	--c-cloud-3: #e6defd;
+}
+@supports (color: light-dark(#000, #fff)) {
+	:root {
+		--c-accent: light-dark(#3a86c8, #6fb1ec);
+		--c-accent-2: light-dark(#8a7cf0, #a99cff);
+	}
+}

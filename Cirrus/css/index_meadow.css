@@ -1,0 +1,17 @@
+/*
+ * Cirrus 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
+ * Sky: Meadow, mint, sage and open air. The accent pair and three clouds; everything else follows from them.
+ */
+:root {
+	--c-accent: #2b9575;
+	--c-accent-2: #3d8fc4;
+	--c-cloud-1: #d3f3e5;
+	--c-cloud-2: #eef8d0;
+	--c-cloud-3: #d6ebff;
+}
+@supports (color: light-dark(#000, #fff)) {
+	:root {
+		--c-accent: light-dark(#2b9575, #5fd0a8);
+		--c-accent-2: light-dark(#3d8fc4, #72b8ea);
+	}
+}

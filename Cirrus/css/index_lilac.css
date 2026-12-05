@@ -1,0 +1,17 @@
+/*
+ * Cirrus 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
+ * Sky: Lilac, dusk-lit lavender. The accent pair and three clouds; everything else follows from them.
+ */
+:root {
+	--c-accent: #7a62d6;
+	--c-accent-2: #c45ea8;
+	--c-cloud-1: #e6defd;
+	--c-cloud-2: #ffdff0;
+	--c-cloud-3: #d8e9ff;
+}
+@supports (color: light-dark(#000, #fff)) {
+	:root {
+		--c-accent: light-dark(#7a62d6, #a894ff);
+		--c-accent-2: light-dark(#c45ea8, #ea8fcf);
+	}
+}

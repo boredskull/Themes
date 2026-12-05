@@ -1,0 +1,378 @@
+/*
+ * Cirrus 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
+ * Smaller screens. Loads after SMF's responsive.css, so it can undo the parts Cirrus redesigns.
+ */
+
+/* Posts narrow by their own width, not the window's: the poster folds into a header row. */
+@container post (max-width: 640px) {
+	.cirrus .post_wrapper {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.cirrus .post_wrapper > *,
+	.cirrus .post_wrapper > .poster {
+		grid-column: 1;
+		grid-row: auto;
+	}
+	.cirrus .poster {
+		position: relative;
+		top: auto;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-start;
+		text-align: left;
+		gap: 2px 10px;
+		margin-bottom: 12px;
+	}
+	.cirrus .poster li.avatar {
+		margin: 0;
+	}
+	.cirrus .poster li.avatar img.avatar {
+		width: 44px;
+		height: 44px;
+		border-radius: 15px;
+	}
+	.cirrus .poster h4 {
+		justify-content: flex-start;
+	}
+	.cirrus .poster .user_info > li:not(.avatar):not(.title):not(.membergroup) {
+		display: none;
+	}
+}
+
+
+@media (max-width: 1100px) {
+	.c_hero {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.c_tile_welcome,
+	.c_tile_halo {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+	.c_tile_welcome {
+		min-height: 220px;
+	}
+	.c_stat {
+		grid-row: auto;
+		grid-column: auto;
+	}
+	.cirrus #boardindex_table .c_shelf {
+		grid-template-columns: 180px minmax(0, 1fr);
+		gap: 0 24px;
+	}
+}
+
+@media (max-width: 1024px) {
+	.cirrus .c_search input[type="search"] {
+		width: 130px;
+	}
+	.cirrus .c_search input[type="search"]:focus {
+		width: 190px;
+	}
+	.cirrus #topic_header.title_bar,
+	.cirrus .c_topic {
+		grid-template-columns: 50px minmax(0, 1fr) 150px 170px;
+	}
+}
+
+@media (max-width: 855px) {
+	.c_orb_text {
+		display: none;
+	}
+	.c_orb {
+		padding: 0 4px;
+	}
+	.cirrus #boardindex_table .c_shelf {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 14px;
+		padding: 26px 0;
+	}
+	.cirrus .c_shelf_head.cat_bar {
+		position: static;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 12px;
+	}
+	.c_shelf_no {
+		font-size: 2rem;
+	}
+	.cirrus .c_shelf_head .desc {
+		flex-basis: 100%;
+		margin: 0;
+	}
+	.cirrus #topic_header.title_bar,
+	.cirrus .c_topic,
+	.cirrus #topic_header.title_bar:has(.moderation),
+	.cirrus #topic_container:has(.moderation) .c_topic {
+		grid-template-columns: 46px minmax(0, 1fr) 150px;
+	}
+	.cirrus .c_topic .lastpost,
+	.cirrus #topic_header .lastpost {
+		display: none;
+	}
+	.cirrus .c_topic .board_stats {
+		display: flex;
+	}
+	.cirrus .c_topic .moderation,
+	.cirrus #topic_header .moderation {
+		grid-column: 3;
+		justify-self: end;
+	}
+}
+
+
+@media (max-width: 720px) {
+	.cirrus #wrapper,
+	.c_capsule .inner_wrap,
+	.c_hero,
+	.cirrus #footer .inner_wrap {
+		width: calc(100% - 20px);
+	}
+	.cirrus #top_section.c_capsule {
+		top: 8px;
+		margin-top: 8px;
+	}
+	.c_capsule .inner_wrap,
+	html.c_scrolled .c_capsule .inner_wrap {
+		height: 56px;
+		gap: 6px;
+		padding: 0 6px 0 4px;
+		max-width: none;
+	}
+	.cirrus .c_capsule #header {
+		padding-left: 8px;
+		flex: 1 1 auto;
+	}
+	.cirrus .c_capsule h1.forumtitle {
+		font-size: 1.05rem;
+	}
+	.c_tools {
+		margin-left: 0;
+	}
+	.cirrus #top_info.c_chips #profile_menu_top .textmenu {
+		display: none;
+	}
+	.cirrus #top_info.c_chips > li > a {
+		padding: 0 7px;
+		min-width: 36px;
+	}
+	/* Narrow screens: Log in and Sign up become icon chips (the welcome tile has full buttons).
+	   The labels stay for screen readers. */
+	.cirrus #top_info.c_chips.c_guest .textmenu {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	.cirrus #top_info.c_chips.c_guest > li > a {
+		width: 40px;
+		padding: 0;
+	}
+	.c_hero {
+		gap: 10px;
+		margin-top: 16px;
+	}
+	.c_tile {
+		padding: 18px 20px;
+		border-radius: var(--c-r-l);
+	}
+	.c_tile_welcome {
+		padding: 22px 22px;
+	}
+	.c_stat {
+		min-height: 96px;
+	}
+	.c_stat_num {
+		font-size: 1.7rem;
+	}
+	.c_cards,
+	.cirrus .c_childgrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.cirrus .c_card.up_contain {
+		padding: 18px 18px 16px;
+	}
+	.cirrus .c_head {
+		padding: 22px 22px 20px;
+		border-radius: var(--c-r-l);
+	}
+	.cirrus .c_head .display_title {
+		padding-right: 0;
+	}
+	.cirrus #topic_container {
+		padding: 4px;
+		border-radius: var(--c-r-l);
+	}
+	.cirrus #footer .inner_wrap {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+		padding: 22px 20px 18px;
+	}
+	.cirrus #main_content_section .navigate_section {
+		display: block !important;
+	}
+	.cirrus #topic_header.title_bar {
+		display: none;
+	}
+	.cirrus #topic_header.title_bar:has(.titlebg) {
+		display: block;
+	}
+	.cirrus .c_topic,
+	.cirrus #topic_container:has(.moderation) .c_topic {
+		grid-template-columns: 40px minmax(0, 1fr) auto;
+		gap: 6px 12px;
+		padding: 12px 14px;
+	}
+	.cirrus #messageindex .c_topic .board_icon {
+		display: block;
+		grid-row: 1 / span 2;
+		align-self: start;
+		width: 40px;
+		height: 40px;
+	}
+	.cirrus .c_topic .board_icon .c_avatar {
+		width: 40px;
+		height: 40px;
+	}
+	.cirrus #messageindex .c_topic .info {
+		grid-column: 2 / -1;
+		padding: 0;
+		width: auto;
+	}
+	.cirrus .c_topic .board_stats {
+		grid-column: 2;
+		flex-direction: row;
+		align-items: center;
+		gap: 10px;
+	}
+	.cirrus .c_topic .c_meter {
+		flex: 1 1 60px;
+		max-width: 120px;
+	}
+	.cirrus .c_topic .moderation {
+		grid-column: 3;
+		grid-row: 2;
+	}
+	.cirrus #topic_container .c_topic:hover {
+		transform: none;
+	}
+
+	/* Posts: SMF trims the poster list here; Cirrus keeps the avatar and drops SMF's dots. */
+	.cirrus .user_info {
+		display: contents;
+	}
+	.cirrus .user_info li::before {
+		content: none;
+	}
+	.cirrus .user_info li.avatar {
+		display: block;
+	}
+	.cirrus #forumposts .c_post {
+		padding: 16px 16px 12px;
+		border-radius: var(--c-r-l);
+	}
+	.cirrus .inner {
+		padding: 0 0 4px;
+	}
+	.cirrus .keyinfo {
+		margin-top: 0;
+		padding-top: 0;
+	}
+	.cirrus .keyinfo .postinfo .smalltext,
+	.cirrus .keyinfo .page_number {
+		opacity: 1;
+	}
+
+	/* Mobile action buttons (SMF's popups for topic and board actions) */
+	.cirrus .mobile_buttons {
+		display: flex;
+		gap: 6px;
+		margin: 0 0 0 auto;
+	}
+	.cirrus #mobile_action .button,
+	.cirrus #mobile_moderation .button {
+		width: 100%;
+		margin: 2px 0;
+		border-radius: var(--c-r-m);
+		justify-content: flex-start;
+		text-indent: 0;
+		line-height: 1.2;
+		min-height: 44px;
+	}
+	.cirrus #forumposts .c_post {
+		padding: 18px 16px 14px;
+	}
+}
+
+/* Phones: the halo grows to fill the screen; labels stay readable. */
+@media (max-width: 560px) {
+	.c_wheel {
+		--s: min(96vw, 80vh);
+		--item: 64px;
+	}
+	.c_wheel_item {
+		gap: 3px;
+		font-size: 0.62rem;
+	}
+	.c_wheel_glyph {
+		width: 36px;
+		height: 36px;
+	}
+	.c_wheel_label {
+		max-width: 74px;
+	}
+	.c_wheel_key {
+		display: none;
+	}
+	.c_wheel_core {
+		width: 50%;
+		padding: 5%;
+	}
+	.c_wheel_hint {
+		display: none;
+	}
+	.c_wheel_subs a {
+		padding: 2px 8px;
+		font-size: 0.68rem;
+	}
+	.c_wheel_close {
+		top: 14px;
+		right: 14px;
+	}
+	.cirrus .c_capsule h1.forumtitle .c_brand_name {
+		max-width: 34vw;
+	}
+	.cirrus #pm_menu,
+	.cirrus #alerts_menu,
+	.cirrus #profile_menu {
+		position: fixed;
+		top: 74px;
+		left: 10px;
+		right: 10px;
+		width: auto;
+	}
+	.c_hero_title {
+		margin-top: 12px;
+	}
+	.c_tile_halo {
+		gap: 14px;
+	}
+	.c_mini_wheel {
+		width: 64px;
+		height: 64px;
+	}
+}
+
+@media (max-width: 400px) {
+	.c_brand_mark {
+		display: none;
+	}
+	.c_mode {
+		width: 34px;
+	}
+}

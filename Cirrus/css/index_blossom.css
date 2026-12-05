@@ -1,0 +1,17 @@
+/*
+ * Cirrus 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
+ * Sky: Blossom, pink cloud at sunrise. The accent pair and three clouds; everything else follows from them.
+ */
+:root {
+	--c-accent: #cf5a82;
+	--c-accent-2: #e58a52;
+	--c-cloud-1: #ffdbe6;
+	--c-cloud-2: #ffe9d2;
+	--c-cloud-3: #ece0ff;
+}
+@supports (color: light-dark(#000, #fff)) {
+	:root {
+		--c-accent: light-dark(#cf5a82, #f08aae);
+		--c-accent-2: light-dark(#e58a52, #f5ae7e);
+	}
+}

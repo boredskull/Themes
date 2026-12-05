@@ -11,6 +11,7 @@ Free themes for Simple Machines Forum (SMF) 2.1. Each folder contains one comple
 | [Bloc](Bloc/) | 1.0.0 | [Preview](Bloc/images/thumbnail.png) | [Readme](Bloc/README.txt) |
 | [Canopy](Canopy/) | 1.0.1 | [Preview](Canopy/images/thumbnail.png) | [Readme](Canopy/README.txt) |
 | [Chromara](Chromara/) | 1.0.2 | [Preview](Chromara/images/thumbnail.png) | [Readme](Chromara/readme.txt) |
+| [Cirrus](Cirrus/) | 1.0.1 | [Preview](Cirrus/images/thumbnail.png) | [Readme](Cirrus/README.txt) |
 | [Ezio](Ezio/) | 1.0.0 | [Preview](Ezio/images/thumbnail.png) | [Readme](Ezio/readme.txt) |
 | [Halftone](Halftone/) | 1.0.1 | [Preview](Halftone/images/thumbnail.png) | [Readme](Halftone/README.txt) |
 | [Kiln](Kiln/) | 1.0.0 | [Preview](Kiln/images/thumbnail.png) | [Readme](Kiln/README.txt) |
