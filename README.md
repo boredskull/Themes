@@ -1,0 +1,44 @@
+# BoredSkull Themes
+
+Free themes for Simple Machines Forum (SMF) 2.1. Each folder contains one complete theme. Open a preview to see the design or read the theme notes for its features and settings.
+
+| Theme | Version | Preview | Theme notes |
+|---|---|---|---|
+| [8bit](8bit/) | 1.1.0 | [Preview](8bit/images/thumbnail.png) | [Readme](8bit/README.txt) |
+| [Altaïr](Altair/) | 1.0.0 | [Preview](Altair/images/thumbnail.png) | [Readme](Altair/readme.txt) |
+| [Atelier](Atelier/) | 1.0.0 | [Preview](Atelier/images/thumbnail.png) | [Readme](Atelier/README.txt) |
+| [Aurora](Aurora/) | 1.0.0 | [Preview](Aurora/images/thumbnail.png) | [Readme](Aurora/README.txt) |
+| [Bloc](Bloc/) | 1.0.0 | [Preview](Bloc/images/thumbnail.png) | [Readme](Bloc/README.txt) |
+| [Canopy](Canopy/) | 1.0.1 | [Preview](Canopy/images/thumbnail.png) | [Readme](Canopy/README.txt) |
+| [Chromara](Chromara/) | 1.0.0 | [Preview](Chromara/images/thumbnail.png) | [Readme](Chromara/readme.txt) |
+| [Ezio](Ezio/) | 1.0.0 | [Preview](Ezio/images/thumbnail.png) | [Readme](Ezio/readme.txt) |
+| [Halftone](Halftone/) | 1.0.1 | [Preview](Halftone/images/thumbnail.png) | [Readme](Halftone/README.txt) |
+| [Kiln](Kiln/) | 1.0.0 | [Preview](Kiln/images/thumbnail.png) | [Readme](Kiln/README.txt) |
+| [Lattice](Lattice/) | 1.0.0 | [Preview](Lattice/images/thumbnail.png) | [Readme](Lattice/README.txt) |
+| [Loomis](Loomis/) | 1.0.0 | [Preview](Loomis/images/thumbnail.png) | [Readme](Loomis/README.txt) |
+| [Misthios](Misthios/) | 1.0.0 | [Preview](Misthios/images/thumbnail.png) | [Readme](Misthios/readme.txt) |
+| [Nordhavn](Nordhavn/) | 1.0.0 | [Preview](Nordhavn/images/thumbnail.png) | [Readme](Nordhavn/README.txt) |
+| [Prism](Prism/) | 1.0.1 | [Preview](Prism/images/thumbnail.png) | [Readme](Prism/README.txt) |
+| [Raytrace](Raytrace/) | 1.0.0 | [Preview](Raytrace/images/thumbnail.png) | [Readme](Raytrace/README.txt) |
+| [Saor Alba](SaorAlba/) | 1.1.1 | [Preview](SaorAlba/images/thumbnail.png) | [Readme](SaorAlba/README.txt) |
+| [Sounding](Sounding/) | 1.0.1 | [Preview](Sounding/images/thumbnail.png) | [Readme](Sounding/README.txt) |
+| [Tangent](Tangent/) | 1.0.0 | [Preview](Tangent/images/thumbnail.png) | [Readme](Tangent/README.txt) |
+| [Terrane](Terrane/) | 1.0.0 | [Preview](Terrane/images/thumbnail.png) | [Readme](Terrane/README.txt) |
+| [Veyora](Veyora/) | 1.0.0 | [Preview](Veyora/images/thumbnail.png) | [Readme](Veyora/README.txt) |
+| [Wisp](Wisp/) | 1.0.0 | [Preview](Wisp/images/thumbnail.png) | [Readme](Wisp/README.txt) |
+
+## Install a theme
+
+If you already have an individual theme ZIP, open **Admin → Configuration → Themes and Layout → Install a New Theme** and upload it. Select the installed theme in your account’s theme picker to try it.
+
+GitHub’s **Download ZIP** includes the entire collection. Extract it, open the folder of the theme you want, and ZIP its contents so that `theme_info.xml` sits at the top level of the new archive.
+
+From a Git checkout, you can also make an individual ZIP with one command. This example packages Prism from the current commit. Substitute the exact folder name from the catalogue to package another theme.
+
+```sh
+git archive --format=zip --output=Prism.zip HEAD:Prism
+```
+
+## Licences and support
+
+Each theme includes its own licence. Keep the notices bundled with the theme, including any licences for fonts or other assets. For theme downloads and support, visit [BoredSkull](https://boredskull.net).
