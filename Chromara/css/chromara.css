@@ -341,6 +341,14 @@ input[type="checkbox"], input[type="radio"] {
 	max-width: calc(100vw - 20px);
 	box-sizing: border-box;
 }
+/* My Messages and Alerts use SMF's custom scrollbar, which measures the box
+   before the list loads; it needs content-box or the list collapses to a sliver.
+   360px content + 8px/10px padding + 2px border = the same 380px as above. */
+#top_info .top_menu.scrollable {
+	box-sizing: content-box;
+	width: 360px;
+	max-width: calc(100vw - 40px);
+}
 
 /* ---------------------------------------------------------------------------
 	6. Header and spectrum ribbon
