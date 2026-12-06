@@ -1,0 +1,3896 @@
+/*
+ * Tessera 1.0.0 — your forum, arranged by you.
+ * An SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see LICENSE.txt.
+ * Poppins and Source Sans 3 are bundled under the SIL Open Font License 1.1 (fonts/OFL-*.txt).
+ *
+ * Contents
+ *  1. Fonts and the palette: one hue (a class on <html>) becomes every colour, light and dark
+ *  2. Base
+ *  3. The bar: brand, the one-row menu, search, chips, the colour button
+ *  4. Your colours (the personalise popover)
+ *  5. News line and breadcrumbs
+ *  6. Shared surfaces: frames, bars, buttons, forms, popups, notices
+ *  7. Generated artwork: board tiles and faceless members
+ *  8. The home screen: greeting, pins, widgets, boards, arranging
+ *  9. Info centre
+ * 10. Board and topic headings, the topic inbox
+ * 11. The conversation: bubbles, faces, cards, day dividers
+ * 12. Quick reply and the reply pill
+ * 13. Footer
+ * 14. Dark touches and fixes for SMF's own rules
+ */
+
+/* ------------------------------------------------------------------ 1. Fonts and the palette */
+@font-face {
+	font-family: "Tessera Display";
+	src: url(../fonts/Poppins-Medium.woff) format("woff");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Tessera Display";
+	src: url(../fonts/Poppins-Bold.woff) format("woff");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Tessera Sans";
+	src: url(../fonts/SourceSans3-Variable.woff) format("woff");
+	font-weight: 200 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Tessera Sans";
+	src: url(../fonts/SourceSans3-Italic-Variable.woff) format("woff");
+	font-weight: 200 900;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* The hue (0 - 350 in steps of ten, or graphite) is a class on <html>; it only sets two numbers. */
+:root {
+	--ts-h: 250;
+	--ts-c: 0.15;
+	--ts-gc: var(--ts-c);
+}
+html.tessera.ts_hmono {
+	--ts-h: 255;
+	--ts-c: 0.012;
+	--ts-gc: 0.045;
+}
+html.tessera.ts_h0 { --ts-h: 0; }
+html.tessera.ts_h10 { --ts-h: 10; }
+html.tessera.ts_h20 { --ts-h: 20; }
+html.tessera.ts_h30 { --ts-h: 30; }
+html.tessera.ts_h40 { --ts-h: 40; }
+html.tessera.ts_h50 { --ts-h: 50; }
+html.tessera.ts_h60 { --ts-h: 60; }
+html.tessera.ts_h70 { --ts-h: 70; }
+html.tessera.ts_h80 { --ts-h: 80; }
+html.tessera.ts_h90 { --ts-h: 90; }
+html.tessera.ts_h100 { --ts-h: 100; }
+html.tessera.ts_h110 { --ts-h: 110; }
+html.tessera.ts_h120 { --ts-h: 120; }
+html.tessera.ts_h130 { --ts-h: 130; }
+html.tessera.ts_h140 { --ts-h: 140; }
+html.tessera.ts_h150 { --ts-h: 150; }
+html.tessera.ts_h160 { --ts-h: 160; }
+html.tessera.ts_h170 { --ts-h: 170; }
+html.tessera.ts_h180 { --ts-h: 180; }
+html.tessera.ts_h190 { --ts-h: 190; }
+html.tessera.ts_h200 { --ts-h: 200; }
+html.tessera.ts_h210 { --ts-h: 210; }
+html.tessera.ts_h220 { --ts-h: 220; }
+html.tessera.ts_h230 { --ts-h: 230; }
+html.tessera.ts_h240 { --ts-h: 240; }
+html.tessera.ts_h250 { --ts-h: 250; }
+html.tessera.ts_h260 { --ts-h: 260; }
+html.tessera.ts_h270 { --ts-h: 270; }
+html.tessera.ts_h280 { --ts-h: 280; }
+html.tessera.ts_h290 { --ts-h: 290; }
+html.tessera.ts_h300 { --ts-h: 300; }
+html.tessera.ts_h310 { --ts-h: 310; }
+html.tessera.ts_h320 { --ts-h: 320; }
+html.tessera.ts_h330 { --ts-h: 330; }
+html.tessera.ts_h340 { --ts-h: 340; }
+html.tessera.ts_h350 { --ts-h: 350; }
+
+/* Older browsers (no OKLCH or light-dark()): a light palette from the same hue in HSL. */
+:root {
+	--ts-accent: hsl(calc(var(--ts-h) * 1deg) 62% 48%);
+	--ts-accent-strong: hsl(calc(var(--ts-h) * 1deg) 66% 40%);
+	--ts-on-accent: #fff;
+	--ts-link: hsl(calc(var(--ts-h) * 1deg) 60% 38%);
+	--ts-bg: hsl(calc(var(--ts-h) * 1deg) 18% 96.5%);
+	--ts-surface: #fff;
+	--ts-surface-2: hsl(calc(var(--ts-h) * 1deg) 16% 94.5%);
+	--ts-surface-3: hsl(calc(var(--ts-h) * 1deg) 14% 90.5%);
+	--ts-line: rgba(20, 28, 45, 0.09);
+	--ts-line-strong: rgba(20, 28, 45, 0.16);
+	--ts-text: #1c2230;
+	--ts-text-2: #535c6e;
+	--ts-text-3: #858d9c;
+	--ts-mine: hsl(calc(var(--ts-h) * 1deg) 70% 93%);
+	--ts-mine-edge: hsl(calc(var(--ts-h) * 1deg) 55% 84%);
+	--ts-wash: hsl(calc(var(--ts-h) * 1deg) 70% 50% / 0.08);
+	--ts-shade: rgba(20, 28, 45, 0.06);
+	--ts-shade-strong: rgba(20, 28, 45, 0.14);
+	--ts-ok: #1e9a6c;
+	--ts-warn: #c3860f;
+	--ts-bad: #d0475a;
+
+	--ts-font: "Tessera Sans", "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--ts-display: "Tessera Display", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--ts-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+	--ts-r-xl: 26px;
+	--ts-r-l: 20px;
+	--ts-r-m: 14px;
+	--ts-r-s: 10px;
+	--ts-r-pill: 999px;
+
+	--ts-shadow-1: 0 1px 2px var(--ts-shade), 0 4px 14px -8px var(--ts-shade-strong);
+	--ts-shadow-2: 0 2px 6px var(--ts-shade), 0 16px 36px -18px var(--ts-shade-strong);
+	--ts-shadow-3: 0 12px 28px -12px var(--ts-shade-strong), 0 36px 80px -32px var(--ts-shade-strong);
+
+	--ts-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--ts-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+	--ts-fast: 0.16s;
+	--ts-mid: 0.32s;
+
+	--ts-bar-h: 64px;
+}
+
+/* Modern browsers: OKLCH keeps every hue at the same perceived lightness, so any colour a member
+   picks gives the same contrast. light-dark() picks the light or dark value from color-scheme. */
+@supports (color: oklch(0.5 0.1 200)) and (color: light-dark(#000, #fff)) {
+	:root {
+		--ts-n: calc(0.004 + var(--ts-c) * 0.06);
+		--ts-accent: light-dark(oklch(0.55 var(--ts-c) var(--ts-h)), oklch(0.76 calc(var(--ts-c) * 0.85) var(--ts-h)));
+		--ts-accent-strong: light-dark(oklch(0.47 var(--ts-c) var(--ts-h)), oklch(0.84 calc(var(--ts-c) * 0.7) var(--ts-h)));
+		--ts-on-accent: light-dark(#fff, oklch(0.18 0.03 var(--ts-h)));
+		--ts-link: light-dark(oklch(0.47 calc(var(--ts-c) * 0.95) var(--ts-h)), oklch(0.8 calc(var(--ts-c) * 0.75) var(--ts-h)));
+		--ts-bg: light-dark(oklch(0.972 var(--ts-n) var(--ts-h)), oklch(0.17 var(--ts-n) var(--ts-h)));
+		--ts-surface: light-dark(oklch(0.997 calc(var(--ts-n) * 0.35) var(--ts-h)), oklch(0.215 var(--ts-n) var(--ts-h)));
+		--ts-surface-2: light-dark(oklch(0.955 var(--ts-n) var(--ts-h)), oklch(0.255 var(--ts-n) var(--ts-h)));
+		--ts-surface-3: light-dark(oklch(0.922 var(--ts-n) var(--ts-h)), oklch(0.3 var(--ts-n) var(--ts-h)));
+		--ts-line: light-dark(oklch(0.25 0.03 var(--ts-h) / 0.09), oklch(0.95 0.03 var(--ts-h) / 0.09));
+		--ts-line-strong: light-dark(oklch(0.25 0.03 var(--ts-h) / 0.17), oklch(0.95 0.03 var(--ts-h) / 0.17));
+		--ts-text: light-dark(oklch(0.22 0.02 var(--ts-h)), oklch(0.95 0.01 var(--ts-h)));
+		--ts-text-2: light-dark(oklch(0.45 0.025 var(--ts-h)), oklch(0.76 0.02 var(--ts-h)));
+		--ts-text-3: light-dark(oklch(0.6 0.02 var(--ts-h)), oklch(0.6 0.02 var(--ts-h)));
+		--ts-mine: light-dark(oklch(0.94 calc(var(--ts-c) * 0.3) var(--ts-h)), oklch(0.31 calc(var(--ts-c) * 0.42) var(--ts-h)));
+		--ts-mine-edge: light-dark(oklch(0.86 calc(var(--ts-c) * 0.45) var(--ts-h)), oklch(0.41 calc(var(--ts-c) * 0.5) var(--ts-h)));
+		--ts-wash: light-dark(oklch(0.55 var(--ts-c) var(--ts-h) / 0.08), oklch(0.76 var(--ts-c) var(--ts-h) / 0.12));
+		--ts-shade: light-dark(oklch(0.25 0.03 var(--ts-h) / 0.06), rgba(0, 0, 0, 0.3));
+		--ts-shade-strong: light-dark(oklch(0.25 0.04 var(--ts-h) / 0.15), rgba(0, 0, 0, 0.55));
+		--ts-ok: light-dark(#1e9a6c, #57d3a3);
+		--ts-warn: light-dark(#c3860f, #f0c062);
+		--ts-bad: light-dark(#d0475a, #ff8b98);
+	}
+}
+
+/* The mode only changes color-scheme; every colour above follows it. */
+html.tessera,
+html.tessera[data-ts-mode="light"] {
+	color-scheme: light;
+}
+html.tessera[data-ts-mode="dark"] {
+	color-scheme: dark;
+}
+html.tessera[data-ts-mode="auto"] {
+	color-scheme: light dark;
+}
+
+/* Real springs, where the browser can draw them. */
+@supports (transition-timing-function: linear(0, 1)) {
+	:root {
+		--ts-spring: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001);
+	}
+}
+
+/* ------------------------------------------------------------------ 2. Base */
+html.tessera {
+	background: var(--ts-bg);
+	scroll-padding-top: calc(var(--ts-bar-h) + 16px);
+	-webkit-text-size-adjust: 100%;
+	accent-color: var(--ts-accent);
+}
+html.tessera.ts_mode_shift,
+html.tessera.ts_mode_shift * {
+	transition: background-color var(--ts-mid) var(--ts-ease), color var(--ts-mid) var(--ts-ease), border-color var(--ts-mid) var(--ts-ease) !important;
+}
+.tessera body {
+	background: var(--ts-bg);
+	color: var(--ts-text);
+	font: 430 1rem/1.6 var(--ts-font);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+.tessera ::selection {
+	background: color-mix(in srgb, var(--ts-accent) 26%, transparent);
+	color: inherit;
+}
+.tessera a,
+.tessera a:visited {
+	color: var(--ts-link);
+	text-decoration: none;
+	transition: color var(--ts-fast) var(--ts-ease);
+}
+.tessera a:hover {
+	color: var(--ts-accent-strong);
+	text-decoration: none;
+}
+.tessera :focus-visible {
+	outline: 2px solid var(--ts-accent);
+	outline-offset: 2px;
+	border-radius: 8px;
+}
+.tessera strong,
+.tessera .strong,
+.tessera b {
+	font-weight: 680;
+	color: inherit;
+}
+.tessera hr {
+	border: 0;
+	border-top: 1px solid var(--ts-line);
+}
+.tessera code,
+.tessera pre,
+.tessera .bbc_code,
+.tessera .monospace {
+	font-family: var(--ts-mono);
+}
+.tessera .smalltext,
+.tessera .smalltext a {
+	color: var(--ts-text-2);
+}
+.tessera h1,
+.tessera h2,
+.tessera h3,
+.tessera h4,
+.tessera h5,
+.tessera h6 {
+	color: inherit;
+}
+.ts_sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+html:not(.ts_js) .ts_js_only,
+html.ts_js .ts_nojs,
+html.ts_js #top_info > li.ts_nojs {
+	display: none;
+}
+.ts_skip {
+	position: absolute;
+	top: -100px;
+	left: 12px;
+	z-index: 200;
+	padding: 10px 16px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-text);
+	color: var(--ts-surface) !important;
+	font-weight: 650;
+}
+.ts_skip:focus {
+	top: 10px;
+}
+
+/* Page shell */
+.tessera #footerfix {
+	display: flex;
+	flex-direction: column;
+	flex: 1 0 auto;
+}
+.tessera #wrapper {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	width: calc(100% - 40px);
+	max-width: 1280px;
+	margin: 0 auto;
+}
+.tessera #upper_section {
+	padding: 6px 0 0;
+}
+.tessera #inner_section {
+	background: none;
+	padding: 0;
+	border-radius: 0;
+}
+.tessera #inner_section::after {
+	display: none;
+}
+.tessera #main_content_section {
+	padding: 10px 0 40px;
+}
+.tessera #content_section {
+	width: 100%;
+}
+
+/* ------------------------------------------------------------------ 3. The bar */
+.tessera #top_section.ts_bar {
+	position: sticky;
+	top: 0;
+	z-index: 60;
+	padding: 0;
+	background: color-mix(in srgb, var(--ts-bg) 82%, transparent);
+	-webkit-backdrop-filter: blur(18px) saturate(1.6);
+	backdrop-filter: blur(18px) saturate(1.6);
+	border-bottom: 1px solid transparent;
+	transition: border-color var(--ts-mid) var(--ts-ease), box-shadow var(--ts-mid) var(--ts-ease);
+}
+html.tessera.ts_scrolled #top_section.ts_bar {
+	border-bottom-color: var(--ts-line);
+	box-shadow: 0 8px 24px -20px var(--ts-shade-strong);
+}
+.tessera #top_section.ts_bar .inner_wrap {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	width: calc(100% - 40px);
+	max-width: 1280px;
+	height: var(--ts-bar-h);
+	margin: 0 auto;
+	padding: 0;
+}
+.tessera .ts_bar #header {
+	flex: none;
+	width: auto;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+}
+.tessera .ts_bar h1.forumtitle {
+	margin: 0;
+	padding: 0;
+	font: 700 1.12rem/1 var(--ts-display);
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}
+.tessera .ts_bar h1.forumtitle a {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--ts-text);
+}
+.tessera .ts_bar h1.forumtitle img {
+	max-height: 40px;
+	width: auto;
+}
+.ts_brand_name {
+	max-width: 22ch;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.ts_mark {
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 11px;
+	font: 700 1rem/1 var(--ts-display);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 4px 12px -6px var(--ts-shade-strong);
+}
+
+/* The menu: one row, always. tessera.js folds what does not fit into "More". */
+.tessera .ts_nav {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+}
+.tessera #ts_menu.dropmenu {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 2px;
+	margin: 0;
+	padding: 4px;
+	overflow: hidden;
+	width: max-content;
+	max-width: 100%;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface-2);
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+}
+/* Dropdowns need to escape the row while it is not overflowing. */
+.tessera #ts_menu.dropmenu:hover,
+.tessera #ts_menu.dropmenu:focus-within {
+	overflow: visible;
+}
+.tessera #ts_menu.dropmenu > li {
+	position: relative;
+	flex: none;
+	float: none;
+	margin: 0;
+	padding: 0;
+	width: auto;
+}
+.tessera #ts_menu.dropmenu > li[hidden] {
+	display: none;
+}
+.tessera #ts_menu.dropmenu > li > a {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	height: 36px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: var(--ts-r-pill);
+	background: none;
+	box-shadow: none;
+	color: var(--ts-text-2);
+	font: 600 0.9rem/1 var(--ts-font);
+	white-space: nowrap;
+	text-shadow: none;
+	transition: background-color var(--ts-fast) var(--ts-ease), color var(--ts-fast) var(--ts-ease);
+}
+.tessera #ts_menu.dropmenu > li > a .main_icons {
+	display: none;
+}
+.tessera #ts_menu.dropmenu > li:hover > a,
+.tessera #ts_menu.dropmenu > li > a:focus-visible,
+.tessera #ts_menu.dropmenu > li.sfhover > a {
+	background: var(--ts-surface);
+	color: var(--ts-text);
+	box-shadow: 0 1px 3px var(--ts-shade);
+}
+.tessera #ts_menu.dropmenu > li > a.active,
+.tessera #ts_menu.dropmenu > li.ts_more_active > a {
+	background: var(--ts-accent);
+	color: var(--ts-on-accent);
+	box-shadow: 0 6px 14px -8px var(--ts-accent);
+}
+.tessera #ts_menu.dropmenu > li > a .amt {
+	margin-left: 2px;
+}
+.tessera #ts_menu.dropmenu > li > a.active .amt {
+	background: var(--ts-on-accent);
+	color: var(--ts-accent);
+}
+.ts_dots {
+	display: inline-block;
+	width: 16px;
+	height: 4px;
+	background: radial-gradient(circle, currentColor 1.6px, transparent 2.2px) 0 50% / 6px 4px repeat-x;
+}
+
+/* Dropdowns from the menu (SMF's own markup). */
+.tessera #ts_menu.dropmenu li ul {
+	top: calc(100% + 8px);
+	left: 0;
+	min-width: 220px;
+	padding: 6px;
+	margin: 0;
+	z-index: 90;
+}
+.tessera #ts_menu.dropmenu li ul li {
+	width: 100%;
+	float: none;
+	margin: 0;
+}
+.tessera #ts_menu.dropmenu li ul li a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border: 0;
+	border-radius: var(--ts-r-s);
+	color: var(--ts-text-2);
+	font-weight: 550;
+	white-space: nowrap;
+}
+.tessera #ts_menu.dropmenu li ul li a:hover,
+.tessera #ts_menu.dropmenu li ul li a:focus-visible {
+	background: var(--ts-surface-2);
+	color: var(--ts-text);
+}
+/* Third level: SMF moves it off-screen with left: -9999px; Tessera shows it beside its parent on hover. */
+.tessera #ts_menu.dropmenu li ul ul {
+	display: none;
+	top: -6px;
+	left: 100%;
+	margin: 0 0 0 6px;
+}
+.tessera #ts_menu.dropmenu li li:hover > ul,
+.tessera #ts_menu.dropmenu li li:focus-within > ul {
+	display: block;
+}
+.tessera #ts_menu.dropmenu li li.subsections > a::after {
+	content: "";
+	position: static;
+	width: 6px;
+	height: 6px;
+	margin-left: auto;
+	padding: 0;
+	border-top: 1.5px solid currentColor;
+	border-right: 1.5px solid currentColor;
+	transform: rotate(45deg);
+	opacity: 0.6;
+}
+/* Items folded into "More" become rows, and their own lists open beside them. */
+.tessera #ts_menu .ts_more {
+	margin-left: auto;
+}
+.tessera #ts_menu .ts_more > ul {
+	left: auto;
+	right: 0;
+}
+.tessera #ts_menu li.ts_moved > a {
+	height: auto;
+	padding: 8px 12px;
+	border-radius: var(--ts-r-s);
+	background: none;
+	box-shadow: none;
+	color: var(--ts-text-2);
+	font-weight: 600;
+}
+.tessera #ts_menu li.ts_moved > a .main_icons {
+	display: inline-block;
+}
+.tessera #ts_menu li.ts_moved > a.active {
+	color: var(--ts-accent-strong);
+	background: var(--ts-wash);
+}
+.tessera #ts_menu li.ts_moved > ul {
+	top: -6px;
+	left: auto;
+	right: 100%;
+	margin: 0 6px 0 0;
+}
+.tessera #ts_menu li.ts_moved.subsections > a::after {
+	transform: rotate(-135deg);
+}
+
+/* Tools on the right: search, the member's chips, the colour button. */
+.ts_tools {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex: none;
+	margin-left: auto;
+}
+.tessera #search_form.ts_search {
+	position: relative;
+	display: flex;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+}
+.tessera .ts_search > .main_icons {
+	position: absolute;
+	left: 13px;
+	top: 50%;
+	transform: translateY(-50%);
+	opacity: 0.55;
+	pointer-events: none;
+}
+.tessera #search_form.ts_search input[type="search"] {
+	width: 160px;
+	height: 40px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 14px 0 38px;
+	border: 0;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface-2);
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+	color: var(--ts-text);
+	font: 500 0.92rem/1 var(--ts-font);
+	transition: width var(--ts-mid) var(--ts-spring), box-shadow var(--ts-fast) var(--ts-ease), background-color var(--ts-fast) var(--ts-ease);
+}
+.tessera #search_form.ts_search input[type="search"]::placeholder {
+	color: var(--ts-text-3);
+}
+.tessera #search_form.ts_search input[type="search"]:focus {
+	width: 240px;
+	outline: none;
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ts-accent) 50%, transparent), 0 0 0 4px var(--ts-wash);
+}
+.ts_search_go {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 38px;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+.tessera .ts_search_go:focus {
+	background: none;
+}
+.tessera #languages_form {
+	margin: 0;
+	padding: 0;
+}
+.tessera #languages_form select {
+	height: 40px;
+	border-radius: var(--ts-r-pill);
+}
+
+.tessera #top_info.ts_chips {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	line-height: 1;
+}
+.tessera #top_info.ts_chips > li {
+	position: relative;
+	flex: none;
+	float: none;
+	margin: 0;
+}
+.tessera #top_info.ts_chips > li > a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 40px;
+	min-width: 40px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--ts-r-pill);
+	background: none;
+	box-shadow: none;
+	color: var(--ts-text-2);
+	font: 600 0.9rem/1 var(--ts-font);
+	text-shadow: none;
+	white-space: nowrap;
+}
+.tessera #top_info.ts_chips > li:hover > a,
+.tessera #top_info.ts_chips > li > a:focus-visible,
+.tessera #top_info.ts_chips > li > a.open,
+.tessera #top_info.ts_chips > li > a.active {
+	background: var(--ts-surface-2);
+	color: var(--ts-text);
+}
+.tessera #top_info.ts_chips .textmenu {
+	display: none;
+}
+.tessera #top_info.ts_chips.ts_guestchips .textmenu {
+	display: inline;
+}
+.tessera #top_info.ts_chips .main_icons {
+	display: inline-block;
+	flex: none;
+	width: auto;
+	max-width: none;
+	margin: 0;
+}
+.tessera #top_info.ts_chips .amt,
+.tessera #top_info.ts_chips li .active .amt {
+	position: absolute;
+	top: 3px;
+	right: 1px;
+	min-width: 17px;
+	height: 17px;
+	padding: 0 4px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-accent);
+	color: var(--ts-on-accent);
+	font: 700 0.66rem/17px var(--ts-font);
+	text-align: center;
+	box-shadow: 0 0 0 2px var(--ts-bg);
+}
+.tessera #profile_menu_top .ts_avatar {
+	width: 32px;
+	height: 32px;
+	font-size: 0.85rem;
+}
+.tessera #profile_menu_top::after {
+	display: none;
+}
+.tessera #top_info.ts_chips > li.button_signup > a,
+.tessera #top_info.ts_chips > li.button_signup > a.open,
+.tessera #top_info.ts_chips > li.button_signup:hover > a {
+	background: var(--ts-accent);
+	color: var(--ts-on-accent);
+}
+.tessera #top_info.ts_chips .welcome {
+	padding: 0 8px;
+	color: var(--ts-text-2);
+	font-size: 0.86rem;
+	line-height: 1.3;
+}
+.tessera #pm_menu,
+.tessera #alerts_menu,
+.tessera #profile_menu {
+	top: calc(100% + 12px);
+	right: 0;
+	left: auto;
+	padding: 0;
+}
+
+/* The colour button: a small wheel of the member's own hue. */
+.ts_personal_btn {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	cursor: pointer;
+}
+.tessera .ts_personal_btn:hover,
+.tessera .ts_personal_btn:focus {
+	background: var(--ts-surface-2);
+}
+.ts_swatch {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 50% 50%, var(--ts-accent) 0 40%, transparent 41%),
+		conic-gradient(from 0deg, var(--ts-accent), var(--ts-mine-edge), var(--ts-accent-strong), var(--ts-accent));
+	box-shadow: 0 0 0 2px var(--ts-surface), 0 0 0 3px var(--ts-line-strong);
+	transition: transform var(--ts-mid) var(--ts-spring);
+}
+.ts_personal_btn:hover .ts_swatch {
+	transform: rotate(60deg) scale(1.08);
+}
+
+/* ------------------------------------------------------------------ 4. Your colours */
+.ts_personal {
+	width: min(360px, calc(100vw - 24px));
+	padding: 20px;
+	margin: 0;
+	border: 0;
+	border-radius: var(--ts-r-xl);
+	background: var(--ts-surface);
+	color: var(--ts-text);
+	box-shadow: inset 0 0 0 1px var(--ts-line), var(--ts-shadow-3);
+	inset: calc(var(--ts-bar-h) + 6px) max(12px, calc((100vw - 1280px) / 2)) auto auto;
+	overflow: visible;
+}
+.ts_personal::backdrop {
+	background: transparent;
+}
+.ts_personal:popover-open {
+	animation: ts-pop var(--ts-mid) var(--ts-spring) both;
+}
+@keyframes ts-pop {
+	from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+	to { opacity: 1; transform: none; }
+}
+.ts_personal_head h2 {
+	margin: 0 0 4px;
+	font: 700 1.1rem/1.2 var(--ts-display);
+	letter-spacing: -0.01em;
+}
+.ts_personal_head p {
+	margin: 0 0 14px;
+	color: var(--ts-text-2);
+	font-size: 0.9rem;
+	line-height: 1.45;
+}
+.ts_preview {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin: 0 0 16px;
+	padding: 14px;
+	border-radius: var(--ts-r-l);
+	background: var(--ts-bg);
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+}
+.ts_preview_bubble {
+	padding: 6px 11px;
+	border-radius: 14px 14px 14px 5px;
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+	color: var(--ts-text);
+	font-size: 0.84rem;
+	line-height: 1.3;
+}
+.ts_preview_them {
+	justify-self: start;
+}
+.ts_preview_mine {
+	grid-column: 2;
+	grid-row: 2;
+	justify-self: end;
+	border-radius: 14px 5px 14px 14px;
+	background: var(--ts-mine);
+	box-shadow: inset 0 0 0 1px var(--ts-mine-edge);
+}
+.ts_preview_label {
+	grid-column: 1 / -1;
+	margin: 4px 0 -2px;
+	color: var(--ts-text-3);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.ts_preview_tiles {
+	grid-column: 1 / -1;
+	display: flex;
+	gap: 8px;
+}
+.ts_preview_tiles .ts_gen {
+	flex: 1;
+	height: 34px;
+	border-radius: 10px;
+}
+.ts_field_label {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin: 0 0 8px;
+	color: var(--ts-text-2);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.ts_field_label output {
+	color: var(--ts-text);
+	font-size: 0.86rem;
+	letter-spacing: 0;
+	text-transform: none;
+}
+.tessera .ts_hue_range {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	height: 26px;
+	margin: 0 0 12px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--ts-r-pill);
+	background: linear-gradient(90deg, hsl(345 70% 60%), hsl(15 75% 58%), hsl(40 80% 55%), hsl(70 65% 50%), hsl(110 50% 48%), hsl(160 55% 42%), hsl(185 60% 42%), hsl(200 70% 50%), hsl(220 70% 56%), hsl(245 65% 62%), hsl(275 55% 60%), hsl(310 55% 58%), hsl(340 65% 60%));
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+	cursor: pointer;
+}
+@supports (background: linear-gradient(in oklch longer hue 90deg, red, red)) {
+	.tessera .ts_hue_range {
+		background: linear-gradient(in oklch longer hue 90deg, oklch(0.68 0.15 0), oklch(0.68 0.15 359.9));
+	}
+}
+.tessera .ts_hue_range.ts_range_mono {
+	filter: grayscale(1);
+	opacity: 0.6;
+}
+.ts_hue_range::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 26px;
+	height: 26px;
+	border: 4px solid #fff;
+	border-radius: 50%;
+	background: var(--ts-accent);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.ts_hue_range::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	border: 4px solid #fff;
+	border-radius: 50%;
+	background: var(--ts-accent);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.ts_row {
+	display: flex;
+	gap: 6px;
+	margin: 0 0 18px;
+}
+.tessera .ts_chipbtn,
+.tessera .ts_segment button,
+.tessera .ts_close {
+	min-height: 34px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface-2);
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+	color: var(--ts-text);
+	font: 600 0.86rem/1 var(--ts-font);
+	cursor: pointer;
+	transition: background-color var(--ts-fast) var(--ts-ease), color var(--ts-fast) var(--ts-ease);
+}
+.tessera .ts_chipbtn:hover,
+.tessera .ts_segment button:hover {
+	background: var(--ts-surface-3);
+}
+.tessera .ts_chipbtn[aria-pressed="true"] {
+	background: var(--ts-text);
+	color: var(--ts-surface);
+}
+.ts_segment {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 4px;
+	margin: 0 0 18px;
+	padding: 4px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface-2);
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+}
+.tessera .ts_segment button {
+	background: none;
+	box-shadow: none;
+}
+.tessera .ts_segment button[aria-checked="true"] {
+	background: var(--ts-surface);
+	box-shadow: 0 1px 3px var(--ts-shade-strong);
+}
+.tessera .ts_close {
+	width: 100%;
+	background: var(--ts-accent);
+	color: var(--ts-on-accent);
+	box-shadow: none;
+}
+.tessera .ts_close:hover {
+	background: var(--ts-accent-strong);
+}
+
+/* Browsers without the Popover API: the panel and the poster cards open with a class instead. */
+@supports not selector(:popover-open) {
+	.ts_personal,
+	.ts_card {
+		display: none;
+	}
+	.ts_personal.ts_open {
+		display: block;
+		position: fixed;
+		z-index: 100;
+	}
+	.ts_card.ts_open {
+		display: block;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		z-index: 30;
+	}
+}
+
+/* ------------------------------------------------------------------ 5. News line and breadcrumbs */
+.ts_newsline {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: calc(100% - 40px);
+	max-width: 1280px;
+	margin: 14px auto 0;
+	padding: 10px 16px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+	color: var(--ts-text-2);
+	font-size: 0.92rem;
+}
+.ts_newsline p {
+	margin: 0;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ts_chip {
+	flex: none;
+	padding: 4px 10px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-wash);
+	color: var(--ts-accent-strong);
+	font-size: 0.72rem;
+	font-weight: 750;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.tessera .navigate_section {
+	padding: 12px 0 4px;
+	margin: 0;
+}
+.tessera .navigate_section ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.tessera .navigate_section ul li {
+	display: inline-flex;
+	align-items: center;
+	float: none;
+	margin: 0;
+	padding: 0;
+	font-size: 0.9rem;
+	color: var(--ts-text-3);
+}
+.tessera .navigate_section ul li a {
+	text-shadow: none;
+	padding: 3px 8px;
+	border-radius: var(--ts-r-pill);
+	color: var(--ts-text-2);
+	font-weight: 550;
+	white-space: normal;
+}
+.tessera .navigate_section ul li a:hover {
+	background: var(--ts-surface-2);
+	color: var(--ts-text);
+	text-decoration: none;
+}
+.tessera .navigate_section ul li.last > a,
+.tessera .navigate_section ul li.last > span {
+	color: var(--ts-text);
+	font-weight: 650;
+}
+.tessera .navigate_section .dividers {
+	width: 6px;
+	height: 6px;
+	margin: 0 4px;
+	border-top: 1.5px solid var(--ts-text-3);
+	border-right: 1.5px solid var(--ts-text-3);
+	transform: rotate(45deg);
+	opacity: 0.6;
+}
+.tessera .navigate_section .dividers::before,
+.tessera .navigate_section .dividers::after {
+	display: none;
+}
+[dir="rtl"] .tessera .navigate_section .dividers {
+	transform: rotate(-135deg);
+}
+/* ------------------------------------------------------------------ 6. Shared surfaces */
+.tessera .windowbg,
+.tessera .generic_list_wrapper,
+.tessera .approvebg,
+.tessera .approvebg2,
+.tessera .roundframe,
+.tessera .information,
+.tessera .descbox {
+	background: var(--ts-surface);
+	color: var(--ts-text);
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-r-l);
+	box-shadow: var(--ts-shadow-1);
+	padding: 16px 20px;
+}
+.tessera .windowbg:nth-of-type(even),
+.tessera .windowbg:nth-of-type(odd),
+.tessera .bg.even,
+.tessera .bg.odd {
+	background: var(--ts-surface);
+}
+.tessera .windowbg:target {
+	background: var(--ts-mine);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--ts-accent) 45%, transparent), var(--ts-shadow-2);
+}
+.tessera .approvebg,
+.tessera .approvebg2,
+.tessera .windowbg.approvetopic,
+.tessera .windowbg.approvepost {
+	background: color-mix(in srgb, var(--ts-warn) 10%, var(--ts-surface));
+}
+.tessera .information {
+	margin: 0 0 14px;
+}
+.tessera .information a:not(.button) {
+	font-weight: 600;
+}
+.tessera .descbox {
+	background: var(--ts-surface-2);
+}
+.tessera .stripes:nth-of-type(odd),
+.tessera .alternative {
+	background: var(--ts-surface-2);
+}
+.tessera .stripes:nth-of-type(even),
+.tessera .alternative2 {
+	background: var(--ts-surface);
+}
+
+/* Bars become quiet headings. */
+.tessera div.cat_bar {
+	display: flow-root;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	text-shadow: none;
+	padding: 0;
+	margin: 0 0 10px;
+}
+.tessera .cat_bar h3,
+.tessera h3.catbg {
+	padding: 4px 4px;
+	font: 700 1.22rem/1.3 var(--ts-font);
+	letter-spacing: -0.015em;
+	color: var(--ts-text);
+	overflow: visible;
+	/* Contains floated parts (theme names, buttons, toggles) without clipping them. */
+	display: flow-root;
+}
+.tessera h3.catbg a,
+.tessera h3.catbg a:hover {
+	color: var(--ts-text);
+}
+.tessera .cat_bar .desc,
+.tessera .cat_bar .desc a {
+	color: var(--ts-text-2);
+	font-size: 0.86rem;
+	margin: 0 4px 4px;
+}
+.tessera .title_bar {
+	display: flow-root;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	margin: 14px 0 8px;
+	color: var(--ts-text-2);
+}
+.tessera h3.titlebg,
+.tessera h4.titlebg,
+.tessera .titlebg,
+.tessera h3.subbg,
+.tessera h4.subbg,
+.tessera .subbg {
+	font: 650 1rem/1.35 var(--ts-font);
+	color: var(--ts-text);
+	padding: 4px 4px;
+	letter-spacing: -0.01em;
+}
+.tessera .titlebg a,
+.tessera .subbg a {
+	color: inherit;
+}
+.tessera .sub_bar {
+	border: 0;
+	box-shadow: none;
+	margin: 14px 0 6px;
+}
+.tessera .sub_bar .subbg {
+	font-size: 0.74rem;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--ts-text-3);
+	padding: 0;
+}
+.tessera .title_bar + .windowbg,
+.tessera .title_bar + .roundframe {
+	margin-top: 0;
+	border-radius: var(--ts-r-l);
+}
+.tessera .main_icons.toggle_up::before,
+.tessera .toggle_up::before,
+.tessera .toggle_down::before {
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--ts-surface-2) url(../images/icons/toggle.png) no-repeat 50% 5px / 17px;
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+	transition: transform var(--ts-mid) var(--ts-spring), background-color var(--ts-fast) var(--ts-ease);
+}
+.tessera .toggle_down::before {
+	background-position: 50% -12px;
+}
+.tessera .toggle_up:hover::before,
+.tessera .toggle_down:hover::before {
+	background-color: var(--ts-surface-3);
+	box-shadow: inset 0 0 0 1px var(--ts-line-strong);
+	transform: scale(1.08);
+}
+
+/* Buttons */
+.tessera .button,
+.tessera .quickbuttons > li > a,
+.tessera .inline_mod_check {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 0 14px;
+	border: 1px solid var(--ts-line-strong);
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface);
+	box-shadow: 0 1px 2px var(--ts-shade);
+	color: var(--ts-text);
+	font: 600 0.82rem/1 var(--ts-font);
+	text-transform: none;
+	letter-spacing: 0;
+	transition: background-color var(--ts-fast) var(--ts-ease), border-color var(--ts-fast) var(--ts-ease), color var(--ts-fast) var(--ts-ease), transform var(--ts-mid) var(--ts-spring), box-shadow var(--ts-mid) var(--ts-ease);
+}
+.tessera .button:hover,
+.tessera .button:focus,
+.tessera #search_form .button:hover,
+.tessera .quickbuttons > li:hover > a,
+.tessera .quickbuttons > li > a:focus {
+	background: var(--ts-surface-2);
+	border-color: var(--ts-line-strong);
+	color: var(--ts-text);
+	box-shadow: 0 4px 12px -6px var(--ts-shade-strong);
+	transform: translateY(-1px);
+}
+.tessera .button:active {
+	transform: translateY(0) scale(0.98);
+}
+.tessera .button .main_icons::before {
+	margin-right: 0;
+}
+.tessera .button.active,
+.tessera .button_strip_new_topic,
+.tessera .button_strip_reply,
+.tessera .button_strip_post_poll,
+.tessera input.button[type="submit"]:not([name="search2"]):not(.qaction),
+.tessera button.button[type="submit"] {
+	background: var(--ts-accent);
+	border-color: transparent;
+	color: var(--ts-on-accent);
+	font-weight: 650;
+	text-shadow: none;
+	box-shadow: 0 6px 16px -8px var(--ts-accent);
+}
+.tessera .button.active:hover,
+.tessera .button.active:focus,
+.tessera .button_strip_new_topic:hover,
+.tessera .button_strip_reply:hover,
+.tessera .button_strip_post_poll:hover,
+.tessera input.button[type="submit"]:not([name="search2"]):not(.qaction):hover,
+.tessera button.button[type="submit"]:hover {
+	background: var(--ts-accent-strong);
+	color: var(--ts-on-accent);
+	border-color: transparent;
+	box-shadow: 0 10px 22px -10px var(--ts-accent);
+}
+.tessera .button.active .main_icons::before,
+.tessera .button_strip_new_topic .main_icons::before,
+.tessera .button_strip_reply .main_icons::before {
+	filter: brightness(0) invert(1);
+}
+.tessera .button.disabled,
+.tessera .button[disabled],
+.tessera .button[disabled]:hover {
+	opacity: 0.5;
+	transform: none;
+	box-shadow: none;
+}
+.tessera .buttonlist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 0;
+}
+.tessera .buttonlist .button {
+	margin: 0;
+}
+.tessera .buttonrow .button {
+	margin: 0 -1px 0 0;
+	border-radius: 0;
+}
+.tessera .buttonrow .button:first-child {
+	border-radius: var(--ts-r-pill) 0 0 var(--ts-r-pill);
+}
+.tessera .buttonrow .button:last-child {
+	border-radius: 0 var(--ts-r-pill) var(--ts-r-pill) 0;
+}
+
+/* Page links */
+.tessera .pagesection {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	overflow: visible;
+	padding: 6px 0;
+	margin: 12px 0 4px;
+}
+.tessera #main_content_section .pagesection {
+	margin: 12px 0 4px;
+}
+.tessera .pagesection::after {
+	display: none;
+}
+.tessera .pagesection .pagelinks {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px;
+	float: none;
+	padding: 0;
+	order: -1;
+}
+.tessera .pagesection .buttonlist {
+	float: none;
+	margin-left: auto;
+}
+.tessera .pagelinks .button {
+	min-height: 30px;
+	padding: 0 12px;
+}
+.tessera .pages {
+	margin: 0 4px 0 8px;
+	color: var(--ts-text-3);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+.tessera .pages::after {
+	content: "";
+}
+.tessera .nav_page,
+.tessera .current_page,
+.tessera .expand_pages {
+	display: inline-grid;
+	place-items: center;
+	min-width: 30px;
+	height: 30px;
+	padding: 0 8px;
+	border-radius: var(--ts-r-pill);
+	font: 600 0.84rem/1 var(--ts-font);
+	color: var(--ts-text-2);
+	transition: background-color var(--ts-fast) var(--ts-ease), color var(--ts-fast) var(--ts-ease);
+}
+.tessera a.nav_page:hover {
+	background: var(--ts-surface-2);
+	color: var(--ts-text);
+}
+.tessera .current_page {
+	background: var(--ts-text);
+	color: var(--ts-surface);
+}
+.tessera .current_page::before,
+.tessera .current_page::after {
+	content: "";
+}
+.tessera .topic_pages .nav_page,
+.tessera .topic_pages .current_page {
+	min-width: 22px;
+	height: 22px;
+	padding: 0 6px;
+	font-size: 0.74rem;
+	background: var(--ts-surface-2);
+	color: var(--ts-text-2);
+}
+
+/* "New" marks and counters */
+.tessera .new_posts,
+.tessera a.new_posts,
+.tessera a.new_posts:visited {
+	display: inline-flex;
+	align-items: center;
+	top: 0;
+	height: 18px;
+	padding: 0 7px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-accent);
+	color: var(--ts-on-accent);
+	font: 700 0.66rem/1 var(--ts-font);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	opacity: 1;
+	vertical-align: middle;
+}
+.tessera .amt {
+	padding: 0 6px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-accent);
+	color: var(--ts-on-accent);
+	font-weight: 700;
+}
+.tessera a.moderation_link,
+.tessera a.moderation_link:visited {
+	background: var(--ts-bad);
+	color: #fff;
+}
+
+/* Forms */
+.tessera input,
+.tessera button,
+.tessera select,
+.tessera textarea {
+	font-family: var(--ts-font);
+	color: var(--ts-text);
+}
+.tessera input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="file"]):not([type="color"]):not([type="range"]),
+.tessera select,
+.tessera textarea {
+	min-height: 34px;
+	padding: 5px 12px;
+	border: 1px solid var(--ts-line-strong);
+	border-radius: var(--ts-r-s);
+	background-color: var(--ts-surface);
+	box-shadow: none;
+	transition: border-color var(--ts-fast) var(--ts-ease), box-shadow var(--ts-mid) var(--ts-ease);
+}
+.tessera textarea {
+	padding: 10px 12px;
+	line-height: 1.6;
+}
+.tessera input:not([type="checkbox"]):not([type="radio"]):focus,
+.tessera select:focus,
+.tessera textarea:focus,
+.tessera textarea:hover {
+	border-color: color-mix(in srgb, var(--ts-accent) 55%, transparent);
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--ts-accent) 14%, transparent);
+	outline: 0;
+}
+.tessera input[type="checkbox"],
+.tessera input[type="radio"] {
+	accent-color: var(--ts-accent);
+	background: none;
+}
+.tessera input[disabled],
+.tessera textarea[disabled],
+.tessera select[disabled] {
+	background: var(--ts-surface-2);
+	opacity: 0.7;
+}
+.tessera input[type="submit"],
+.tessera input[type="button"],
+.tessera button {
+	cursor: pointer;
+}
+.tessera fieldset {
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-r-m);
+	padding: 10px 14px;
+}
+.tessera legend {
+	padding: 0 6px;
+	font-weight: 650;
+}
+
+/* Tables */
+.tessera table.table_grid {
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-r-m);
+	overflow: hidden;
+	background: var(--ts-surface);
+}
+.tessera .table_grid thead th,
+.tessera .table_grid .title_bar th,
+.tessera tr.title_bar th {
+	background: var(--ts-surface-2);
+	color: var(--ts-text-2);
+	font-size: 0.8rem;
+	font-weight: 650;
+	padding: 9px 10px;
+	border: 0;
+}
+.tessera table.table_grid td {
+	padding: 9px 10px;
+	border-top: 1px solid var(--ts-line);
+}
+.tessera tr.windowbg,
+.tessera tr.windowbg:nth-of-type(even),
+.tessera tr.windowbg:nth-of-type(odd) {
+	background: transparent;
+}
+.tessera tr.windowbg:hover {
+	background: var(--ts-surface-2);
+}
+
+/* Popups and floating menus */
+.tessera .popup_window,
+.tessera .top_menu,
+.tessera .dropmenu li ul,
+.tessera .quickbuttons li ul,
+.tessera .post_options ul,
+.tessera .atwho-view {
+	background: var(--ts-surface);
+	color: var(--ts-text);
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-r-l);
+	box-shadow: var(--ts-shadow-3);
+}
+.tessera .top_menu {
+	padding: 8px;
+	margin-top: 8px;
+	animation: ts-pop var(--ts-mid) var(--ts-spring) both;
+}
+.tessera .popup_window {
+	padding: 14px;
+}
+.tessera .popup_heading {
+	font-weight: 650;
+	padding: 4px 4px 10px;
+	color: var(--ts-text);
+}
+.tessera .popup_container {
+	background: color-mix(in srgb, #000 35%, transparent);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+}
+.tessera #profile_menu .profile_user_info a,
+.tessera .top_menu .unread_notify {
+	color: var(--ts-text);
+}
+.tessera .top_menu .unread {
+	background: var(--ts-wash);
+}
+.tessera .unread_notify,
+.tessera .unread_notify:hover {
+	border-radius: var(--ts-r-s);
+	background: none;
+}
+.tessera .unread_notify:hover {
+	background: var(--ts-surface-2);
+}
+.tessera #profile_menu .profile_user_links li {
+	border-radius: var(--ts-r-s);
+}
+.tessera .quickbuttons li ul li a:hover,
+.tessera .quickbuttons ul li a:focus,
+.tessera .post_options ul a:hover,
+.tessera .post_options ul a:focus,
+.tessera .notify_dropdown a:hover,
+.tessera .notify_dropdown a:focus {
+	background: var(--ts-surface-2);
+	border-radius: var(--ts-r-s);
+}
+
+/* Generic dropmenus outside the dock (admin, profile and moderation areas). */
+.tessera #adm_submenus,
+.tessera .generic_menu {
+	overflow: visible;
+}
+.tessera .dropmenu:not(.menu_nav) > li > a {
+	border: 0;
+	border-radius: var(--ts-r-pill);
+	padding: 4px 12px;
+	color: var(--ts-text-2);
+	font-weight: 600;
+}
+.tessera .dropmenu:not(.menu_nav) > li:hover > a,
+.tessera .dropmenu:not(.menu_nav) > li > a:focus {
+	background: var(--ts-surface-2);
+	color: var(--ts-text);
+	border: 0;
+	box-shadow: none;
+	text-shadow: none;
+}
+.tessera .dropmenu:not(.menu_nav) a.active,
+.tessera .dropmenu:not(.menu_nav) li a.active:hover,
+.tessera .dropmenu:not(.menu_nav) li:hover a.active {
+	background: var(--ts-text);
+	border: 0;
+	color: var(--ts-surface);
+	text-shadow: none;
+	box-shadow: none;
+}
+.tessera .dropmenu:not(.menu_nav) li li a,
+.tessera .dropmenu:not(.menu_nav) li:hover li a {
+	color: var(--ts-text-2);
+	border-radius: var(--ts-r-s);
+}
+.tessera .dropmenu:not(.menu_nav) li li:hover > a,
+.tessera .dropmenu:not(.menu_nav) li li a:hover {
+	background: var(--ts-surface-2);
+	color: var(--ts-text);
+	border: 0;
+}
+.tessera .dropmenu li li:hover {
+	background: none;
+}
+
+/* Notices */
+.tessera .errorbox,
+.tessera .noticebox,
+.tessera .infobox {
+	border: 0;
+	border-radius: var(--ts-r-m);
+	padding: 12px 16px 12px 44px;
+	color: var(--ts-text);
+	box-shadow: inset 4px 0 0 var(--ts-c-note, var(--ts-accent));
+	background-color: color-mix(in srgb, var(--ts-c-note, var(--ts-accent)) 10%, var(--ts-surface));
+}
+.tessera .errorbox {
+	--ts-c-note: var(--ts-bad);
+}
+.tessera .noticebox {
+	--ts-c-note: var(--ts-warn);
+}
+.tessera .infobox {
+	--ts-c-note: var(--ts-ok);
+}
+.tessera .errorbox::before,
+.tessera .noticebox::before,
+.tessera .infobox::before {
+	margin: 2px 0 0 -30px;
+}
+.tessera .errorbox h3 {
+	color: var(--ts-bad);
+}
+
+/* Quotes and code */
+.tessera blockquote,
+.tessera .bbc_standard_quote,
+.tessera .bbc_alternate_quote {
+	margin: 10px 0 14px;
+	padding: 12px 16px;
+	border: 0;
+	border-radius: var(--ts-r-m);
+	background: var(--ts-surface-2);
+	box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ts-accent) 70%, transparent);
+	color: var(--ts-text);
+	font-size: 0.95em;
+}
+.tessera .bbc_alternate_quote {
+	background: var(--ts-surface-3);
+}
+.tessera blockquote cite {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--ts-text-2);
+	font-size: 0.82rem;
+	font-weight: 650;
+	font-style: normal;
+	border: 0;
+}
+.tessera blockquote cite::before {
+	display: none;
+}
+.tessera .codeheader,
+.tessera .quoteheader {
+	color: var(--ts-text-3);
+	font-size: 0.78rem;
+	font-weight: 650;
+	letter-spacing: 0.04em;
+}
+.tessera .bbc_code {
+	margin: 6px 0 14px;
+	padding: 14px 16px;
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-r-m);
+	background: var(--ts-surface-2);
+	color: var(--ts-text);
+	font-size: 0.86rem;
+	line-height: 1.6;
+	box-shadow: none;
+}
+.tessera .bbc_link {
+	border-bottom: 1px solid color-mix(in srgb, var(--ts-accent) 35%, transparent);
+}
+.tessera .bbc_link:hover {
+	border-bottom-color: var(--ts-accent);
+	text-decoration: none;
+}
+.tessera .bbc_img {
+	border-radius: var(--ts-r-s);
+}
+.tessera .spoiler,
+.tessera details.spoiler {
+	border-radius: var(--ts-r-m);
+	border-color: var(--ts-line);
+}
+
+/* Progress bars and meters used across SMF. */
+.tessera .progress_bar,
+.tessera .generic_bar {
+	border: 0;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface-3);
+	overflow: hidden;
+}
+.tessera .progress_bar .bar,
+.tessera .generic_bar .bar {
+	background: linear-gradient(90deg, var(--ts-accent), var(--ts-accent-strong));
+	box-shadow: none;
+}
+
+/* SMF's online dots */
+.tessera .on,
+.tessera .off {
+	width: 9px;
+	height: 9px;
+	border: 0;
+	margin-right: 4px;
+}
+.tessera .on {
+	background: var(--ts-ok);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--ts-ok) 22%, transparent);
+}
+.tessera .off {
+	background: var(--ts-text-3);
+	opacity: 0.6;
+}
+
+
+/* Headings across SMF's pages take the display face. */
+.tessera .cat_bar h3.catbg,
+.tessera h3.catbg {
+	font: 600 1.15rem/1.3 var(--ts-display);
+	letter-spacing: -0.015em;
+}
+.tessera .title_bar h3.titlebg,
+.tessera .title_bar h4.titlebg {
+	font: 600 1.02rem/1.3 var(--ts-display);
+	letter-spacing: -0.01em;
+}
+
+/* ------------------------------------------------------------------ 7. Generated artwork */
+/* Every board tile and every member without an avatar gets a pattern worked out from their id:
+   the pattern (ts_g0 - ts_g7), a hue offset from the member's own hue (ts_go0 - ts_go5) and
+   an angle (ts_gr0 - ts_gr3). Change your colour and every tile follows, still in harmony. */
+.ts_gen {
+	--g-o: 0;
+	--g-r: 0deg;
+	--g-h: calc(var(--ts-h) + var(--g-o));
+	--g1: hsl(calc(var(--g-h) * 1deg) 55% 70%);
+	--g2: hsl(calc((var(--g-h) + 35) * 1deg) 60% 52%);
+	--g3: hsl(calc((var(--g-h) - 45) * 1deg) 55% 85%);
+	--g-ink: hsl(calc(var(--g-h) * 1deg) 45% 18%);
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	overflow: hidden;
+	background-color: var(--g1);
+	color: var(--g-ink);
+	isolation: isolate;
+}
+@supports (color: oklch(0.5 0.1 200)) and (color: light-dark(#000, #fff)) {
+	.ts_gen {
+		--g1: light-dark(oklch(0.78 calc(var(--ts-gc) * 0.8) var(--g-h)), oklch(0.5 calc(var(--ts-gc) * 0.75) var(--g-h)));
+		--g2: light-dark(oklch(0.62 var(--ts-gc) calc(var(--g-h) + 35)), oklch(0.4 calc(var(--ts-gc) * 0.9) calc(var(--g-h) + 35)));
+		--g3: light-dark(oklch(0.9 calc(var(--ts-gc) * 0.45) calc(var(--g-h) - 45)), oklch(0.66 calc(var(--ts-gc) * 0.6) calc(var(--g-h) - 45)));
+		--g-ink: light-dark(oklch(0.25 calc(var(--ts-gc) * 0.5) var(--g-h)), oklch(0.97 0.02 var(--g-h)));
+	}
+}
+.ts_go1 { --g-o: 50; }
+.ts_go2 { --g-o: 100; }
+.ts_go3 { --g-o: 160; }
+.ts_go4 { --g-o: 220; }
+.ts_go5 { --g-o: 290; }
+.ts_gr1 { --g-r: 45deg; }
+.ts_gr2 { --g-r: 90deg; }
+.ts_gr3 { --g-r: 135deg; }
+
+/* Petals */
+.ts_g0 {
+	background-image: conic-gradient(from var(--g-r) at 30% 70%, var(--g1), var(--g2), var(--g3), var(--g1));
+}
+/* Dots */
+.ts_g1 {
+	background-image:
+		radial-gradient(circle at 50% 50%, var(--g2) 0 22%, transparent 23%),
+		linear-gradient(var(--g-r), var(--g1), var(--g3));
+	background-size: 18px 18px, 100% 100%;
+}
+/* Stripes */
+.ts_g2 {
+	background-image: repeating-linear-gradient(var(--g-r), var(--g1) 0 9px, var(--g2) 9px 14px, var(--g3) 14px 22px);
+}
+/* Rings */
+.ts_g3 {
+	background-image: repeating-radial-gradient(circle at 15% 85%, var(--g1) 0 7px, var(--g3) 7px 12px, var(--g2) 12px 15px);
+}
+/* Blooms */
+.ts_g4 {
+	background-image:
+		radial-gradient(circle at 18% 22%, var(--g2) 0 18%, transparent 46%),
+		radial-gradient(circle at 82% 78%, var(--g3) 0 22%, transparent 55%),
+		radial-gradient(circle at 80% 15%, var(--g1) 0 12%, transparent 35%),
+		linear-gradient(var(--g-r), var(--g1), var(--g2));
+}
+/* Diamonds */
+.ts_g5 {
+	background-image: conic-gradient(from 45deg, var(--g1) 25%, var(--g3) 0 50%, var(--g1) 0 75%, var(--g2) 0);
+	background-size: 22px 22px;
+}
+/* Waves */
+.ts_g6 {
+	background-image:
+		radial-gradient(circle at 50% 100%, transparent 8px, var(--g2) 9px 12px, transparent 13px),
+		radial-gradient(circle at 50% 0, transparent 8px, var(--g3) 9px 12px, transparent 13px),
+		linear-gradient(var(--g-r), var(--g1), var(--g3));
+	background-size: 26px 14px, 26px 14px, 100% 100%;
+	background-position: 0 0, 13px 7px, 0 0;
+}
+/* Sunburst */
+.ts_g7 {
+	background-image:
+		radial-gradient(circle at 25% 110%, var(--g3) 0 18%, transparent 19%),
+		repeating-conic-gradient(from var(--g-r) at 25% 110%, var(--g1) 0 9deg, var(--g2) 9deg 18deg);
+}
+
+.ts_initial {
+	position: relative;
+	z-index: 1;
+	display: inline-grid;
+	place-items: center;
+	min-width: 1.9em;
+	height: 1.9em;
+	padding: 0 0.3em;
+	border-radius: 0.65em;
+	background: color-mix(in srgb, var(--ts-surface) 82%, transparent);
+	color: var(--ts-text);
+	font: 700 1em/1 var(--ts-display);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+}
+
+/* Avatars: a real image, or a generated face with the member's initial. */
+.ts_avatar {
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	overflow: hidden;
+	background-color: var(--ts-surface-3);
+	font-size: 0.9rem;
+	vertical-align: middle;
+}
+.ts_avatar.ts_gen {
+	background-color: var(--g1);
+}
+.ts_avatar img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	border-radius: 0;
+}
+.ts_avatar.ts_gen .ts_initial {
+	min-width: 0;
+	height: auto;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	color: #fff;
+	font-size: 1.05em;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.ts_avatar_l {
+	width: 52px;
+	height: 52px;
+	font-size: 1.1rem;
+}
+.ts_mark.ts_gen .ts_initial {
+	min-width: 0;
+	height: auto;
+	padding: 0;
+	background: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	color: #fff;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* ------------------------------------------------------------------ 8. The home screen */
+.ts_home_bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px 20px;
+	margin: 8px 0 18px;
+}
+.ts_home_hello {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+}
+.ts_kicker {
+	margin: 0 0 2px;
+	color: var(--ts-text-2);
+	font-size: 0.95rem;
+	font-weight: 550;
+}
+.tessera .ts_home_title {
+	margin: 0;
+	font: 700 clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem)/1.1 var(--ts-display);
+	letter-spacing: -0.03em;
+	color: var(--ts-text);
+}
+.ts_home_actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.tessera .ts_home_actions .button[hidden] {
+	display: none;
+}
+.ts_arrange_help {
+	flex-basis: 100%;
+	display: none;
+	margin: 0;
+	padding: 10px 16px;
+	border-radius: var(--ts-r-m);
+	background: var(--ts-wash);
+	color: var(--ts-text-2);
+	font-size: 0.92rem;
+}
+.ts_arranging .ts_arrange_help {
+	display: block;
+	animation: ts-pop var(--ts-mid) var(--ts-ease) both;
+}
+.ts_grid_icon {
+	width: 14px;
+	height: 14px;
+	background:
+		linear-gradient(currentColor, currentColor) 0 0 / 6px 6px no-repeat,
+		linear-gradient(currentColor, currentColor) 100% 0 / 6px 6px no-repeat,
+		linear-gradient(currentColor, currentColor) 0 100% / 6px 6px no-repeat,
+		linear-gradient(currentColor, currentColor) 100% 100% / 6px 6px no-repeat;
+	border-radius: 2px;
+	opacity: 0.8;
+}
+.ts_arrange_off {
+	display: none;
+}
+.ts_arranging .ts_arrange_on {
+	display: none;
+}
+.ts_arranging .ts_arrange_off {
+	display: inline;
+}
+.tessera .ts_arranging .ts_arrange_btn {
+	background: var(--ts-text);
+	color: var(--ts-surface);
+	border-color: transparent;
+}
+
+/* Pinned boards: a row of app-like tiles. */
+.ts_pins {
+	margin: 0 0 22px;
+}
+.ts_pins_empty {
+	display: none;
+}
+.ts_arranging .ts_pins_empty {
+	display: block;
+}
+.tessera .ts_pins_title {
+	margin: 0 0 10px;
+	color: var(--ts-text-3);
+	font: 700 0.74rem/1 var(--ts-font);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.ts_pin_list {
+	display: flex;
+	gap: 12px;
+	margin: 0;
+	padding: 2px 2px 8px;
+	list-style: none;
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+.ts_pins_hint {
+	display: none;
+	margin: 0;
+	padding: 18px;
+	border: 1.5px dashed var(--ts-line-strong);
+	border-radius: var(--ts-r-l);
+	color: var(--ts-text-3);
+	font-size: 0.92rem;
+	text-align: center;
+}
+.ts_pins_empty .ts_pins_hint {
+	display: block;
+}
+.ts_pin_tile {
+	flex: none;
+	width: 96px;
+}
+.ts_pin_tile a {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 4px;
+	border-radius: var(--ts-r-m);
+	color: var(--ts-text);
+	text-align: center;
+	transition: transform var(--ts-mid) var(--ts-spring);
+}
+.ts_pin_tile a:hover {
+	transform: translateY(-3px);
+}
+.ts_pin_tile .ts_art {
+	width: 64px;
+	height: 64px;
+	border-radius: 20px;
+	font-size: 1rem;
+	box-shadow: 0 10px 22px -12px var(--ts-shade-strong), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+.ts_pin_name {
+	display: -webkit-box;
+	max-width: 100%;
+	overflow: hidden;
+	font-size: 0.86rem;
+	font-weight: 600;
+	line-height: 1.25;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+.ts_newdot {
+	position: absolute;
+	top: 2px;
+	right: 14px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--ts-accent);
+	box-shadow: 0 0 0 3px var(--ts-bg);
+}
+
+/* The grid of widgets. Small takes a third, medium half, large the whole row; dense packing fills gaps. */
+.tessera .ts_grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	grid-auto-flow: row dense;
+	gap: 18px;
+	align-items: start;
+}
+.ts_widget {
+	position: relative;
+	grid-column: span 6;
+	min-width: 0;
+	padding: 16px;
+	border-radius: var(--ts-r-xl);
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line), var(--ts-shadow-1);
+	transition: box-shadow var(--ts-mid) var(--ts-ease);
+}
+.tessera .ts_grid > .ts_widget.main_container {
+	margin: 0;
+}
+.ts_size_s {
+	grid-column: span 4;
+}
+.ts_size_l {
+	grid-column: 1 / -1;
+}
+.tessera .ts_widget_head.cat_bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	margin: 0 0 12px;
+	padding: 2px 4px 0;
+}
+.tessera .ts_widget_head h3.catbg {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 0;
+	font-size: 1.08rem;
+	order: 1;
+}
+.tessera .ts_widget_head h3.catbg .toggle_up,
+.tessera .ts_widget_head h3.catbg .toggle_down {
+	margin: 0 0 0 6px;
+}
+.ts_count {
+	order: 2;
+	padding: 3px 10px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface-2);
+	color: var(--ts-text-3);
+	font-size: 0.78rem;
+	font-weight: 650;
+	white-space: nowrap;
+}
+.ts_has_new .ts_count {
+	background: var(--ts-wash);
+	color: var(--ts-accent-strong);
+}
+.tessera .ts_widget_head .desc {
+	order: 4;
+	flex-basis: 100%;
+	margin: 0;
+}
+
+/* The handle and the tools only show while arranging. */
+.ts_handle,
+.ts_widget_tools {
+	display: none;
+}
+.ts_arranging .ts_handle {
+	order: 0;
+	display: inline-grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 9px;
+	background:
+		radial-gradient(circle, currentColor 1.6px, transparent 2.1px) 50% 50% / 7px 7px,
+		var(--ts-surface-2);
+	color: var(--ts-text-3);
+	cursor: grab;
+	touch-action: none;
+}
+.ts_arranging .ts_handle:hover,
+.ts_arranging .ts_handle:focus-visible {
+	color: var(--ts-text);
+	background-color: var(--ts-surface-3);
+}
+.ts_arranging .ts_widget_tools {
+	order: 3;
+	display: inline-flex;
+	gap: 2px;
+	padding: 3px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface-2);
+}
+.ts_widget_tools button {
+	display: inline-grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--ts-text-2);
+	cursor: pointer;
+}
+.tessera .ts_widget_tools button:focus {
+	background: none;
+}
+.tessera .ts_widget_tools button:hover {
+	background: var(--ts-surface);
+	color: var(--ts-text);
+}
+.tessera .ts_widget_tools button[aria-pressed="true"] {
+	background: var(--ts-accent);
+	color: var(--ts-on-accent);
+}
+.ts_size_glyph {
+	display: block;
+	height: 10px;
+	border-radius: 2px;
+	border: 1.5px solid currentColor;
+}
+.ts_sg_s { width: 6px; }
+.ts_sg_m { width: 10px; }
+.ts_sg_l { width: 14px; }
+.ts_arrow {
+	width: 8px;
+	height: 8px;
+	border-top: 2px solid currentColor;
+	border-left: 2px solid currentColor;
+	transform: translateY(2px) rotate(45deg);
+}
+.ts_arrow_down {
+	transform: translateY(-2px) rotate(225deg);
+}
+.ts_arranging .ts_widget {
+	box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ts-accent) 35%, transparent), var(--ts-shadow-1);
+	animation: ts-wiggle 0.5s var(--ts-ease) both;
+}
+@keyframes ts-wiggle {
+	0% { transform: scale(0.985); }
+	60% { transform: scale(1.004); }
+	100% { transform: none; }
+}
+.ts_widget.ts_dragging {
+	z-index: 20;
+	cursor: grabbing;
+	box-shadow: inset 0 0 0 2px var(--ts-accent), var(--ts-shadow-3);
+	animation: none;
+	transition: box-shadow var(--ts-fast) var(--ts-ease);
+	opacity: 0.96;
+}
+.ts_drag_on,
+.ts_drag_on * {
+	cursor: grabbing !important;
+	user-select: none;
+}
+.ts_arranging .ts_board a {
+	pointer-events: none;
+}
+.ts_arranging .ts_board .ts_pin {
+	pointer-events: auto;
+}
+
+/* Boards inside a widget: their layout follows the widget's own width (container queries). */
+.ts_boards {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 10px;
+	container-type: inline-size;
+	container-name: boards;
+}
+.ts_boards[hidden] {
+	display: none;
+}
+.tessera .ts_board.up_contain {
+	position: relative;
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr);
+	grid-template-areas:
+		"art info"
+		"art stats"
+		"last last"
+		"kids kids";
+	align-items: start;
+	gap: 4px 14px;
+	min-width: 0;
+	margin: 0;
+	padding: 12px;
+	border: 0;
+	border-radius: var(--ts-r-l);
+	background: var(--ts-bg);
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+	transition: transform var(--ts-mid) var(--ts-spring), box-shadow var(--ts-mid) var(--ts-ease), background-color var(--ts-fast) var(--ts-ease);
+}
+.tessera .ts_board.up_contain:hover {
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line-strong), var(--ts-shadow-2);
+	transform: translateY(-2px);
+}
+.ts_board .ts_art {
+	grid-area: art;
+	width: 56px;
+	height: 56px;
+	border-radius: 18px;
+	font-size: 0.95rem;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.ts_board.ts_unread .ts_art::after {
+	content: "";
+	position: absolute;
+	top: 5px;
+	right: 5px;
+	z-index: 2;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--ts-accent);
+	box-shadow: 0 0 0 2.5px var(--ts-surface);
+}
+.ts_board .ts_art {
+	overflow: visible;
+}
+.tessera .ts_board .board_icon {
+	display: none;
+}
+.tessera .ts_board .info {
+	grid-area: info;
+	min-width: 0;
+	width: auto;
+	padding: 0;
+	margin: 0;
+}
+.tessera .ts_board .info a.subject {
+	display: inline;
+	color: var(--ts-text);
+	font: 600 1rem/1.3 var(--ts-display);
+	letter-spacing: -0.01em;
+}
+.tessera .ts_board .info a.subject:hover {
+	color: var(--ts-accent-strong);
+}
+.ts_board.ts_unread .info a.subject::after {
+	content: "";
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin: 0 0 2px 7px;
+	border-radius: 50%;
+	background: var(--ts-accent);
+	vertical-align: middle;
+}
+.tessera .ts_board .board_description {
+	margin: 3px 0 0;
+	color: var(--ts-text-2);
+	font-size: 0.92rem;
+	line-height: 1.45;
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+.tessera .ts_board .moderators {
+	margin: 4px 0 0;
+	color: var(--ts-text-3);
+	font-size: 0.84rem;
+}
+.tessera .ts_board .board_stats {
+	grid-area: stats;
+	width: auto;
+	margin: 4px 0 0;
+	padding: 0;
+	text-align: left;
+}
+.ts_pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+}
+.ts_pill {
+	padding: 2px 9px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface-2);
+	color: var(--ts-text-2);
+	font-size: 0.8rem;
+	white-space: nowrap;
+}
+.ts_pill strong {
+	color: var(--ts-text);
+}
+.tessera .ts_board .lastpost {
+	grid-area: last;
+	width: auto;
+	margin: 8px 0 0;
+	padding: 10px 0 0;
+	border-top: 1px solid var(--ts-line);
+	font-size: 0.88rem;
+}
+.ts_last {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+.ts_last .ts_avatar {
+	width: 30px;
+	height: 30px;
+	font-size: 0.78rem;
+}
+.ts_last_text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.35;
+}
+.ts_last_topic {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+.ts_last_topic a {
+	color: var(--ts-text);
+}
+.ts_last_meta {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--ts-text-3);
+	font-size: 0.84rem;
+}
+.ts_last_meta a {
+	color: var(--ts-text-2);
+}
+.ts_dot {
+	display: inline-block;
+	width: 3px;
+	height: 3px;
+	margin: 0 4px;
+	border-radius: 50%;
+	background: currentColor;
+	vertical-align: middle;
+	opacity: 0.7;
+}
+.ts_quiet {
+	margin: 0;
+	color: var(--ts-text-3);
+	font-size: 0.86rem;
+}
+.tessera .ts_board .children {
+	grid-area: kids;
+	margin: 8px 0 0;
+	padding: 0;
+	border: 0;
+}
+.tessera .ts_board .children span::after {
+	content: none;
+}
+.tessera .ts_board .board_stats p.ts_pills {
+	border: 0;
+}
+.tessera .ts_board .children p {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+.tessera .ts_board .children strong[id^="child_list_"] {
+	margin-right: 2px;
+	color: var(--ts-text-3);
+	font-size: 0.76rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.tessera .ts_board .children p > span > a:not(.new_posts):not(.moderation_link) {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface-2);
+	color: var(--ts-text-2);
+	font-size: 0.84rem;
+	font-weight: 600;
+}
+.tessera .ts_board .children p > span.strong > a.board_new_posts {
+	background: var(--ts-wash);
+	color: var(--ts-accent-strong);
+}
+.tessera .ts_board .children .new_posts {
+	display: none;
+}
+.tessera .ts_board .children p > span > a:hover {
+	background: var(--ts-surface-3);
+	color: var(--ts-text);
+}
+
+/* The pin star: on hover and focus, and always while arranging or once pinned. */
+.ts_pin {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 3;
+	display: inline-grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+	color: var(--ts-text-3);
+	cursor: pointer;
+	opacity: 0;
+	transform: scale(0.8);
+	transition: opacity var(--ts-fast) var(--ts-ease), transform var(--ts-mid) var(--ts-spring), color var(--ts-fast) var(--ts-ease);
+}
+.ts_pin[hidden] {
+	display: none;
+}
+.tessera .ts_pin:focus {
+	background: var(--ts-surface);
+}
+.ts_board:hover .ts_pin,
+.ts_pin:focus-visible,
+.ts_arranging .ts_pin,
+.ts_pin[aria-pressed="true"] {
+	opacity: 1;
+	transform: none;
+}
+.ts_pin:hover {
+	color: var(--ts-accent);
+}
+.ts_pin_glyph {
+	width: 15px;
+	height: 15px;
+	background: currentColor;
+	clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+	opacity: 0.55;
+}
+.ts_pin[aria-pressed="true"] {
+	color: var(--ts-accent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ts-accent) 40%, transparent);
+}
+.ts_pin[aria-pressed="true"] .ts_pin_glyph {
+	opacity: 1;
+}
+@media (hover: none) {
+	.ts_pin[hidden] {
+		display: none;
+	}
+	.ts_pin {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Small widgets: a compact list, names only. */
+.ts_size_s .ts_boards {
+	gap: 2px;
+}
+.tessera .ts_size_s .ts_board.up_contain {
+	grid-template-columns: 34px minmax(0, 1fr);
+	grid-template-areas: "art info";
+	align-items: center;
+	padding: 7px 8px;
+	background: none;
+	box-shadow: none;
+	border-radius: var(--ts-r-m);
+}
+.tessera .ts_size_s .ts_board.up_contain:hover {
+	background: var(--ts-surface-2);
+	box-shadow: none;
+	transform: none;
+}
+.ts_size_s .ts_board .ts_art {
+	width: 34px;
+	height: 34px;
+	border-radius: 11px;
+	font-size: 0.72rem;
+}
+.ts_size_s .ts_board.ts_unread .ts_art::after {
+	top: -3px;
+	right: -3px;
+	width: 10px;
+	height: 10px;
+}
+.tessera .ts_size_s .ts_board .info a.subject {
+	font-size: 0.95rem;
+}
+.tessera .ts_size_s .ts_board .board_description,
+.tessera .ts_size_s .ts_board .moderators,
+.tessera .ts_size_s .ts_board .board_stats,
+.tessera .ts_size_s .ts_board .lastpost,
+.tessera .ts_size_s .ts_board .children {
+	display: none;
+}
+.ts_size_s .ts_pin {
+	top: 50%;
+	margin-top: -15px;
+}
+
+/* Medium and large: boards side by side when there is room. */
+@container boards (min-width: 560px) {
+	.ts_boards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@container boards (min-width: 900px) {
+	.ts_size_l .ts_boards,
+	.ts_childboards .ts_boards {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+/* Large: each board gets a cover of its artwork across the top. */
+.tessera .ts_size_l .ts_board.up_contain {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas:
+		"art"
+		"info"
+		"stats"
+		"last"
+		"kids";
+	padding: 0 0 14px;
+	overflow: hidden;
+}
+.tessera .ts_size_l .ts_board.up_contain > :not(.ts_art):not(.ts_pin) {
+	margin-left: 16px;
+	margin-right: 16px;
+}
+.ts_size_l .ts_board .ts_art {
+	width: 100%;
+	height: 92px;
+	margin-bottom: 8px;
+	border-radius: 0;
+	place-items: end start;
+	padding: 0 14px 12px;
+	font-size: 1rem;
+	box-shadow: none;
+}
+.ts_size_l .ts_board.ts_unread .ts_art::after {
+	top: 12px;
+	right: auto;
+	left: 14px;
+}
+
+/* ------------------------------------------------------------------ 9. Info centre */
+.tessera #info_center.roundframe {
+	margin: 30px 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+.tessera #info_center .title_bar {
+	margin: 0 0 14px;
+}
+.tessera #info_center .title_bar h3.titlebg {
+	padding: 0;
+	font: 700 1.3rem/1.2 var(--ts-display);
+	letter-spacing: -0.02em;
+}
+.tessera #info_center .title_bar h3.titlebg a {
+	color: var(--ts-text);
+}
+.ts_ic_grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 18px;
+}
+.ts_ic_grid[hidden] {
+	display: none;
+}
+.ts_ic_tile {
+	min-width: 0;
+	padding: 18px 20px 20px;
+	border-radius: var(--ts-r-xl);
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line), var(--ts-shadow-1);
+	color: var(--ts-text-2);
+	font-size: 0.94rem;
+	line-height: 1.6;
+}
+.ts_ic_recent {
+	grid-column: 1 / -1;
+}
+.tessera .ts_ic_tile .sub_bar {
+	margin: 0 0 12px;
+	padding: 0;
+	background: none;
+}
+.tessera .ts_ic_tile .sub_bar .subbg a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--ts-text-3);
+}
+.tessera .ts_ic_tile .sub_bar .subbg a:hover {
+	color: var(--ts-text);
+}
+.tessera .ts_ic_tile p.inline {
+	margin: 0;
+}
+.tessera .ts_ic_tile .membergroups {
+	display: block;
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px dashed var(--ts-line-strong);
+	font-size: 0.86rem;
+}
+.ts_recent {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 4px 18px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ts_recent li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+	padding: 8px;
+	border-radius: var(--ts-r-m);
+}
+.ts_recent li:hover {
+	background: var(--ts-surface-2);
+}
+.ts_recent .ts_avatar {
+	width: 34px;
+	height: 34px;
+	font-size: 0.8rem;
+}
+.ts_recent_text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.35;
+}
+.ts_recent .recentpost {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+.ts_recent .recentpost a {
+	color: var(--ts-text);
+}
+.ts_recent .recenttime {
+	flex: none;
+	max-width: 11ch;
+	color: var(--ts-text-3);
+	font-size: 0.8rem;
+	line-height: 1.3;
+	text-align: right;
+}
+.ts_figures {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	margin: 0 0 12px;
+}
+.ts_figure {
+	display: flex;
+	flex-direction: column;
+	padding: 10px 12px;
+	border-radius: var(--ts-r-m);
+	background: var(--ts-surface-2);
+	color: var(--ts-text-3);
+	font-size: 0.8rem;
+	line-height: 1.3;
+}
+.ts_figure strong {
+	color: var(--ts-text);
+	font: 700 1.3rem/1.2 var(--ts-display);
+	letter-spacing: -0.02em;
+}
+
+/* ------------------------------------------------------------------ 10. Headings and the topic inbox */
+.tessera .ts_head.information {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	margin: 6px 0 18px;
+	padding: 18px;
+	border: 0;
+	border-radius: var(--ts-r-xl);
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line), var(--ts-shadow-1);
+}
+.ts_head_art {
+	flex: none;
+	width: 72px;
+	height: 72px;
+	border-radius: 22px;
+	font-size: 1.15rem;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+.ts_head_topic .ts_head_art {
+	width: 52px;
+	height: 52px;
+	border-radius: 16px;
+	font-size: 0.9rem;
+}
+.ts_head_text {
+	flex: 1;
+	min-width: 0;
+}
+.tessera .ts_head .display_title {
+	margin: 0;
+	font: 700 clamp(1.3rem, 1rem + 1vw, 1.8rem)/1.2 var(--ts-display);
+	letter-spacing: -0.025em;
+	color: var(--ts-text);
+	overflow-wrap: anywhere;
+}
+.tessera .ts_head p {
+	margin: 4px 0 0;
+	color: var(--ts-text-2);
+	font-size: 0.95rem;
+}
+.tessera .ts_head .nextlinks {
+	float: none;
+	display: block;
+	margin-top: 6px;
+	font-size: 0.88rem;
+}
+.tessera .ts_head .nextlinks a {
+	font-weight: 600;
+}
+.tessera .ts_childboards {
+	margin: 0 0 18px;
+}
+
+/* The inbox: one sheet, each topic a row. */
+.tessera #messageindex.ts_inbox {
+	margin: 0;
+}
+.tessera #messageindex #topic_header.title_bar {
+	display: none;
+}
+.tessera #messageindex #topic_header.title_bar:has(.titlebg) {
+	display: block;
+	padding: 24px;
+	border-radius: var(--ts-r-xl);
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+	text-align: center;
+}
+.tessera #topic_container {
+	padding: 6px;
+	border-radius: var(--ts-r-xl);
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line), var(--ts-shadow-1);
+}
+.tessera #topic_container:empty {
+	display: none;
+}
+.tessera #topic_container .ts_topic.windowbg {
+	position: relative;
+	display: grid;
+	grid-template-columns: 48px minmax(0, 1fr) auto minmax(120px, 170px);
+	align-items: center;
+	gap: 4px 16px;
+	margin: 0;
+	padding: 12px 14px;
+	border: 0;
+	border-radius: var(--ts-r-l);
+	background: none;
+	box-shadow: none;
+	transition: background-color var(--ts-fast) var(--ts-ease);
+}
+.tessera #topic_container:has(.moderation) .ts_topic.windowbg {
+	grid-template-columns: 48px minmax(0, 1fr) auto minmax(120px, 170px) auto;
+}
+.tessera #topic_container .ts_topic.windowbg + .ts_topic.windowbg::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 78px;
+	right: 14px;
+	border-top: 1px solid var(--ts-line);
+}
+.tessera #topic_container .ts_topic.windowbg:hover {
+	background: var(--ts-surface-2);
+}
+.tessera #topic_container .ts_topic:hover::before,
+.tessera #topic_container .ts_topic:hover + .ts_topic::before {
+	opacity: 0;
+}
+.tessera #topic_container .ts_topic.sticky {
+	background: color-mix(in srgb, var(--ts-accent) 5%, transparent);
+}
+.tessera #topic_container .ts_topic.locked .message_index_title {
+	opacity: 0.75;
+}
+.tessera #topic_container .ts_topic .board_icon {
+	position: relative;
+	display: block;
+	width: 48px;
+	height: 48px;
+	margin: 0;
+	padding: 0;
+}
+.ts_topic .board_icon .ts_avatar {
+	width: 48px;
+	height: 48px;
+	font-size: 1rem;
+}
+.ts_posted_in {
+	position: absolute;
+	right: -2px;
+	bottom: -2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 4px var(--ts-text-3), 0 0 0 2px var(--ts-surface);
+}
+.tessera #topic_container .ts_topic .info {
+	min-width: 0;
+	width: auto;
+	padding: 0;
+}
+.tessera #topic_container .ts_topic .message_index_title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	margin: 0;
+}
+.tessera #topic_container .ts_topic .message_index_title .preview {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.tessera #topic_container .ts_topic .message_index_title a {
+	color: var(--ts-text);
+	font: 600 1.02rem/1.35 var(--ts-display);
+	letter-spacing: -0.01em;
+}
+.tessera .ts_topic.ts_unread .message_index_title a:not(.new_posts) {
+	font-weight: 700;
+}
+.tessera #topic_container .ts_topic .message_index_title a:hover {
+	color: var(--ts-accent-strong);
+}
+.ts_snippet {
+	margin: 2px 0 0;
+	overflow: hidden;
+	color: var(--ts-text-2);
+	font-size: 0.93rem;
+	line-height: 1.4;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ts_snippet_who {
+	color: var(--ts-text);
+	font-weight: 600;
+}
+.ts_unread .ts_snippet {
+	color: var(--ts-text);
+}
+.tessera #topic_container .ts_topic .icons {
+	display: flex;
+	gap: 4px;
+	margin: 0 0 0 8px;
+	opacity: 0.6;
+}
+.tessera #topic_container .ts_topic .topic_pages {
+	display: inline-flex;
+	gap: 2px;
+	margin-top: 4px;
+	font-size: 0.78rem;
+}
+.tessera #topic_container .ts_topic .board_stats {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	width: auto;
+	margin: 0;
+	padding: 0;
+}
+.ts_count_bubble {
+	display: inline-grid;
+	place-items: center;
+	min-width: 34px;
+	height: 26px;
+	padding: 0 9px;
+	border-radius: 13px 13px 13px 4px;
+	background: var(--ts-surface-2);
+	color: var(--ts-text-2);
+	font-size: 0.86rem;
+}
+.ts_count_bubble strong {
+	font-weight: 700;
+	color: inherit;
+}
+.ts_unread .ts_count_bubble {
+	background: var(--ts-accent);
+	color: var(--ts-on-accent);
+}
+.ts_views {
+	color: var(--ts-text-3);
+	font-size: 0.74rem;
+	white-space: nowrap;
+}
+.tessera #topic_container .ts_topic .lastpost {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	text-align: right;
+	line-height: 1.35;
+}
+.ts_when {
+	color: var(--ts-text-2);
+	font-size: 0.86rem;
+	font-weight: 600;
+}
+.ts_unread .ts_when {
+	color: var(--ts-accent-strong);
+}
+.tessera #topic_container .ts_topic .lastpost .ts_last_meta {
+	max-width: 100%;
+}
+.tessera #topic_container .ts_topic .moderation {
+	width: auto;
+	padding: 0;
+}
+.ts_divider {
+	margin: 10px 14px 4px;
+	color: var(--ts-text-3);
+	font: 700 0.74rem/1 var(--ts-font);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.tessera #topic_container > .ts_divider:first-child {
+	margin-top: 8px;
+}
+.tessera #topic_container .ts_topic .new_posts {
+	flex: none;
+}
+.tessera #quick_actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin: 10px 0 0;
+}
+
+/* ------------------------------------------------------------------ 11. The conversation */
+.tessera #forumposts.ts_conversation {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	padding: 6px 0 10px;
+}
+.tessera #forumposts .post_separator {
+	display: none;
+}
+.tessera .ts_day {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 22px 0 14px;
+	color: var(--ts-text-3);
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+.tessera .ts_day::before,
+.tessera .ts_day::after {
+	content: "";
+	flex: 1;
+	border-top: 1px solid var(--ts-line);
+}
+.ts_day span {
+	padding: 4px 12px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line);
+}
+
+/* A message: a face and a bubble. Its own posts mirror to the right. */
+.tessera #forumposts .ts_msg.windowbg {
+	margin: 14px 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	overflow: visible;
+}
+.tessera #forumposts .ts_msg.ts_cont {
+	margin-top: 4px;
+}
+.tessera .ts_msg .post_wrapper {
+	display: grid;
+	grid-template-columns: 46px minmax(0, 1fr);
+	align-items: start;
+	gap: 0 12px;
+	float: none;
+}
+.tessera .ts_msg.ts_mine .post_wrapper {
+	grid-template-columns: minmax(0, 1fr) 46px;
+}
+.tessera .ts_msg .poster.ts_who {
+	position: sticky;
+	top: calc(var(--ts-bar-h) + 10px);
+	grid-column: 1;
+	grid-row: 1;
+	float: none;
+	width: 46px;
+	margin: 0;
+	padding: 0;
+	text-align: center;
+	z-index: 2;
+}
+.tessera .ts_msg.ts_mine .poster.ts_who {
+	grid-column: 2;
+}
+.tessera .ts_msg.ts_cont .poster.ts_who .ts_face {
+	visibility: hidden;
+	height: 0;
+}
+.ts_face {
+	position: relative;
+	display: block;
+	width: 46px;
+	height: 46px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	cursor: pointer;
+	transition: transform var(--ts-mid) var(--ts-spring);
+}
+.tessera .ts_face:focus {
+	background: none;
+}
+.ts_face:hover {
+	transform: scale(1.06);
+}
+.ts_avatar_post {
+	width: 46px;
+	height: 46px;
+	font-size: 1rem;
+	box-shadow: 0 0 0 2px var(--ts-bg);
+}
+.ts_presence {
+	position: absolute;
+	right: 0;
+	bottom: 1px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	box-shadow: 0 0 0 2.5px var(--ts-bg);
+}
+.ts_presence_on {
+	background: var(--ts-ok);
+}
+.ts_presence_off {
+	display: none;
+}
+
+/* The poster's card: everything SMF shows about them, opened from their face. */
+.ts_card {
+	width: min(310px, calc(100vw - 24px));
+	max-height: min(70vh, 560px);
+	margin: 0;
+	padding: 16px;
+	overflow: auto;
+	border: 0;
+	border-radius: var(--ts-r-xl);
+	background: var(--ts-surface);
+	color: var(--ts-text);
+	box-shadow: inset 0 0 0 1px var(--ts-line), var(--ts-shadow-3);
+	text-align: left;
+	font-size: 0.92rem;
+}
+.ts_card:popover-open {
+	animation: ts-pop var(--ts-mid) var(--ts-spring) both;
+}
+.ts_card::backdrop {
+	background: transparent;
+}
+/* Next to the face, where the browser can anchor it (the face that opened it is its anchor). */
+@supports (position-area: bottom) {
+	.ts_card {
+		inset: auto;
+		margin: 8px;
+		position-area: bottom span-right;
+		position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+	}
+	.ts_mine .ts_card {
+		position-area: bottom span-left;
+	}
+}
+.ts_card_top {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 12px;
+}
+.tessera .ts_card h4 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font: 700 1.05rem/1.25 var(--ts-display);
+}
+.tessera .ts_card h4 a {
+	color: var(--ts-text);
+}
+.tessera .ts_card .user_info {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--ts-text-2);
+}
+.tessera .ts_card .user_info li {
+	margin: 0;
+	padding: 0;
+}
+.tessera .ts_card .user_info li::before {
+	content: none;
+}
+.tessera .ts_card .user_info .membergroup {
+	align-self: flex-start;
+	padding: 3px 10px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-wash);
+	color: var(--ts-accent-strong);
+	font-weight: 650;
+}
+.tessera .ts_card .user_info .title {
+	color: var(--ts-text);
+	font-weight: 600;
+}
+.tessera .ts_card .profile_icons {
+	display: flex;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+}
+.tessera .ts_card .blurb {
+	font-style: italic;
+}
+.tessera .ts_card .poster_ip {
+	padding-top: 6px;
+	border-top: 1px solid var(--ts-line);
+	font-size: 0.84rem;
+}
+
+/* The bubble */
+.tessera .ts_msg .postarea.ts_bubble {
+	position: relative;
+	grid-column: 2;
+	grid-row: 1;
+	justify-self: start;
+	width: fit-content;
+	min-width: min(100%, 18rem);
+	max-width: min(100%, 54rem);
+	margin: 0;
+	padding: 12px 18px 10px;
+	border-radius: 6px var(--ts-r-l) var(--ts-r-l) var(--ts-r-l);
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line), var(--ts-shadow-1);
+	float: none;
+}
+.tessera .ts_msg.ts_mine .postarea.ts_bubble {
+	grid-column: 1;
+	justify-self: end;
+	border-radius: var(--ts-r-l) 6px var(--ts-r-l) var(--ts-r-l);
+	background: var(--ts-mine);
+	box-shadow: inset 0 0 0 1px var(--ts-mine-edge), var(--ts-shadow-1);
+}
+.tessera .ts_msg.ts_cont .postarea.ts_bubble {
+	border-top-left-radius: 6px;
+	border-top-right-radius: var(--ts-r-l);
+}
+.tessera .ts_msg.ts_mine.ts_cont .postarea.ts_bubble {
+	border-top-left-radius: var(--ts-r-l);
+	border-top-right-radius: 6px;
+}
+/* The opening post, and any post being edited, take the full width. */
+.tessera .ts_msg.ts_opening .postarea.ts_bubble,
+.tessera .ts_msg .postarea.ts_bubble:has(#quick_edit_body_container),
+.tessera .ts_msg .postarea.ts_bubble:has(.inner table),
+.tessera .ts_msg .postarea.ts_bubble:has(.bbc_code) {
+	width: 100%;
+}
+.tessera .ts_msg.ts_opening .postarea.ts_bubble {
+	padding: 16px 22px 12px;
+}
+.tessera .ts_msg:target .postarea.ts_bubble {
+	box-shadow: 0 0 0 2px var(--ts-accent), var(--ts-shadow-2);
+}
+
+.tessera .ts_bubble .keyinfo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 10px;
+	margin: 0 0 6px;
+	padding: 0;
+	width: auto;
+	float: none;
+	border: 0;
+}
+.ts_byline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	min-width: 0;
+	margin-right: auto;
+}
+.tessera .ts_name a {
+	color: var(--ts-text);
+	font: 600 0.96rem/1.2 var(--ts-display);
+	letter-spacing: -0.01em;
+}
+.ts_mine .ts_byline {
+	order: 2;
+	margin-right: 0;
+	margin-left: auto;
+}
+.ts_op {
+	padding: 2px 7px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-accent);
+	color: var(--ts-on-accent);
+	font-size: 0.66rem;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+}
+.ts_group {
+	color: var(--ts-text-3);
+	font-size: 0.84rem;
+}
+.tessera .ts_msg.ts_cont .ts_byline {
+	display: none;
+}
+.tessera .ts_bubble .subject_title {
+	flex-basis: 100%;
+	order: 5;
+	margin: 0;
+	font-weight: 650;
+}
+.tessera .ts_bubble .subject_title a {
+	color: var(--ts-text-2);
+	font-size: 0.92rem;
+}
+.tessera .ts_bubble .subject_hidden {
+	display: none;
+}
+.tessera .ts_bubble .subject_title:has(input) {
+	display: block;
+}
+.tessera .ts_bubble .postinfo {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	order: 1;
+	margin: 0;
+	padding: 0;
+	float: none;
+}
+.ts_mine .ts_bubble .postinfo {
+	order: 1;
+	margin-right: auto;
+}
+.tessera .ts_bubble .messageicon img {
+	width: 16px;
+	height: 16px;
+	opacity: 0.6;
+}
+.tessera .ts_bubble .messageicon.ts_icon_quiet {
+	display: none;
+}
+.tessera .ts_bubble .ts_time {
+	color: var(--ts-text-3);
+	font-size: 0.82rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.tessera .ts_bubble .postinfo .spacer {
+	display: none;
+}
+.tessera .ts_bubble .modified {
+	float: none;
+	color: var(--ts-text-3);
+	font-size: 0.8rem;
+	font-style: italic;
+}
+.tessera .ts_bubble .modified:empty {
+	display: none;
+}
+.tessera .ts_bubble .page_number {
+	order: 3;
+	float: none;
+	color: var(--ts-text-3);
+	font-size: 0.8rem;
+	opacity: 0;
+	transition: opacity var(--ts-fast) var(--ts-ease);
+}
+.ts_msg:hover .ts_bubble .page_number,
+.ts_msg:focus-within .ts_bubble .page_number {
+	opacity: 1;
+}
+/* Grouped posts: no header row; the time and number float in the corner on hover. */
+.tessera .ts_msg.ts_cont .ts_bubble .keyinfo {
+	position: absolute;
+	top: 6px;
+	right: 14px;
+	z-index: 2;
+	margin: 0;
+	padding: 2px 8px;
+	border-radius: var(--ts-r-pill);
+	background: inherit;
+	opacity: 0;
+	transition: opacity var(--ts-fast) var(--ts-ease);
+}
+.tessera .ts_msg.ts_mine.ts_cont .ts_bubble .keyinfo {
+	right: auto;
+	left: 14px;
+}
+.tessera .ts_msg.ts_cont:hover .ts_bubble .keyinfo,
+.tessera .ts_msg.ts_cont:focus-within .ts_bubble .keyinfo,
+.tessera .ts_msg.ts_cont .ts_bubble .keyinfo:has(input, .modified.mvisible) {
+	opacity: 1;
+}
+.tessera .ts_msg.ts_cont .ts_bubble .keyinfo:has(input) {
+	position: static;
+	padding: 0;
+}
+/* One signature per run of posts: the grouped ones leave it out. */
+.tessera .ts_msg.ts_cont .ts_bubble .signature {
+	display: none;
+}
+
+.tessera .ts_bubble .post {
+	margin: 0;
+	padding: 0;
+	width: auto;
+	float: none;
+	overflow: visible;
+}
+.tessera .ts_bubble .inner {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var(--ts-text);
+	font-size: 1.02rem;
+	line-height: 1.62;
+	overflow-wrap: break-word;
+}
+.tessera .ts_bubble .inner img.bbc_img,
+.tessera .ts_bubble .inner video,
+.tessera .ts_bubble .inner iframe {
+	max-width: 100%;
+	border-radius: var(--ts-r-m);
+}
+.ts_mine .ts_bubble blockquote,
+.ts_mine .ts_bubble .bbc_standard_quote,
+.ts_mine .ts_bubble .bbc_alternate_quote,
+.ts_mine .ts_bubble .bbc_code {
+	background: color-mix(in srgb, var(--ts-surface) 70%, transparent);
+}
+.tessera .ts_bubble .attachments {
+	margin: 10px 0 0;
+	padding: 10px 0 0;
+	border-top: 1px solid var(--ts-line);
+	float: none;
+}
+.tessera .ts_bubble .attachments .attached {
+	display: inline-block;
+	margin: 0 10px 10px 0;
+	padding: 8px;
+	border-radius: var(--ts-r-m);
+	background: var(--ts-surface-2);
+	font-size: 0.86rem;
+	vertical-align: top;
+}
+.tessera .ts_bubble .attachments .atc_img {
+	border-radius: var(--ts-r-s);
+}
+
+/* Signature: quiet, under a fine rule. */
+.tessera .ts_bubble .moderatorbar {
+	margin: 0;
+	padding: 0;
+	float: none;
+	clear: both;
+}
+.tessera .ts_bubble .moderatorbar:not(:has(*)) {
+	display: none;
+}
+.tessera .ts_bubble .signature,
+.tessera .ts_bubble .attachments,
+.tessera .ts_bubble .custom_fields_above_signature,
+.tessera .ts_bubble .custom_fields_below_signature {
+	box-shadow: none;
+}
+.tessera .ts_bubble .signature {
+	margin: 10px 0 0;
+	padding: 8px 0 0;
+	border-top: 1px dashed var(--ts-line-strong);
+	color: var(--ts-text-3);
+	font-size: 0.86rem;
+	max-height: 140px;
+	overflow: auto;
+}
+.tessera .ts_bubble .custom_fields_above_signature,
+.tessera .ts_bubble .custom_fields_below_signature {
+	margin: 8px 0 0;
+	padding: 0;
+	border: 0;
+	font-size: 0.86rem;
+}
+
+/* Likes and the quick buttons: a row that appears under the bubble's text on hover. */
+.tessera .ts_bubble .under_message {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 8px;
+	margin: 6px -8px -4px;
+	padding: 0;
+	min-height: 0;
+	border: 0;
+	float: none;
+}
+.tessera .ts_bubble .under_message > ul.floatleft {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	float: none;
+	margin: 0;
+	padding: 0 0 0 8px;
+}
+.tessera .ts_bubble .smflikebutton a,
+.tessera .ts_bubble .like_count {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 10px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-surface-2);
+	color: var(--ts-text-2);
+	font-size: 0.84rem;
+	font-weight: 600;
+}
+.ts_mine .ts_bubble .smflikebutton a,
+.ts_mine .ts_bubble .like_count {
+	background: color-mix(in srgb, var(--ts-surface) 75%, transparent);
+}
+.tessera .ts_bubble .smflikebutton a:hover {
+	color: var(--ts-accent-strong);
+}
+.tessera .ts_bubble .like_count:empty,
+.tessera .ts_bubble .under_message > ul.floatleft:empty {
+	display: none;
+}
+.tessera .ts_bubble .quickbuttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	margin: 0 0 0 auto;
+	padding: 0;
+	float: none;
+	opacity: 0;
+	transition: opacity var(--ts-fast) var(--ts-ease);
+}
+.ts_msg:hover .ts_bubble .quickbuttons,
+.ts_msg:focus-within .ts_bubble .quickbuttons,
+.tessera .ts_bubble .quickbuttons:has(.post_options:hover) {
+	opacity: 1;
+}
+@media (hover: none) {
+	.tessera .ts_bubble .quickbuttons {
+		opacity: 1;
+	}
+}
+.tessera .ts_bubble .quickbuttons > li > a {
+	min-height: 30px;
+	padding: 0 10px;
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+	color: var(--ts-text-2);
+	font-size: 0.82rem;
+}
+.tessera .ts_bubble .quickbuttons > li:hover > a,
+.tessera .ts_bubble .quickbuttons > li > a:focus {
+	background: color-mix(in srgb, var(--ts-text) 7%, transparent);
+	transform: none;
+	box-shadow: none;
+}
+.tessera .ts_bubble .quickbuttons li ul {
+	right: 0;
+	left: auto;
+	z-index: 40;
+}
+.tessera .ts_bubble .inline_mod_check {
+	min-height: 30px;
+	border-color: transparent;
+	box-shadow: none;
+	background: none;
+}
+
+/* Poll, events and the moderation strip */
+.tessera #poll {
+	margin: 0 0 16px;
+	padding: 18px 20px;
+	border-radius: var(--ts-r-xl);
+	background: var(--ts-surface);
+	box-shadow: inset 0 0 0 1px var(--ts-line), var(--ts-shadow-1);
+}
+.tessera #poll .windowbg {
+	padding: 0;
+	box-shadow: none;
+	background: none;
+}
+.tessera #poll .statsbar {
+	border-radius: var(--ts-r-pill);
+	overflow: hidden;
+}
+.tessera #poll .bar {
+	background: var(--ts-accent);
+}
+.tessera #moderationbuttons {
+	margin: 10px 0;
+}
+
+/* ------------------------------------------------------------------ 12. Quick reply and the reply pill */
+.tessera #quickreply {
+	margin: 22px 0 0;
+}
+.tessera #quickreply:not(.skc-docked) > .cat_bar {
+	margin: 0 0 8px;
+}
+.tessera #quickreply:not(.skc-docked) #quickreply_options .roundframe {
+	padding: 18px 20px;
+	border-radius: var(--ts-r-xl);
+	background: var(--ts-mine);
+	box-shadow: inset 0 0 0 1px var(--ts-mine-edge), var(--ts-shadow-1);
+}
+.tessera #quickreply .sceditor-container,
+.tessera #quickreply textarea {
+	border-radius: var(--ts-r-m);
+}
+.tessera .sceditor-container {
+	border: 1px solid var(--ts-line-strong);
+	background: var(--ts-surface);
+	overflow: hidden;
+}
+.tessera .sceditor-toolbar {
+	background: var(--ts-surface-2);
+	border-bottom: 1px solid var(--ts-line);
+}
+.tessera .sceditor-container iframe,
+.tessera .sceditor-container textarea {
+	background: var(--ts-surface);
+	color: var(--ts-text);
+}
+.tessera #post_confirm_buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 10px;
+}
+.ts_reply_pill {
+	position: fixed;
+	right: max(20px, calc((100vw - 1280px) / 2));
+	bottom: 22px;
+	z-index: 55;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 48px;
+	padding: 0 20px 0 16px;
+	border-radius: var(--ts-r-pill);
+	background: var(--ts-accent);
+	color: var(--ts-on-accent) !important;
+	font: 600 0.98rem/1 var(--ts-display);
+	box-shadow: 0 14px 30px -12px var(--ts-accent), 0 2px 6px var(--ts-shade-strong);
+	animation: ts-rise var(--ts-mid) var(--ts-spring) both;
+}
+.ts_reply_pill[hidden] {
+	display: none;
+}
+.ts_reply_pill:hover {
+	background: var(--ts-accent-strong);
+}
+@keyframes ts-rise {
+	from { opacity: 0; transform: translateY(16px) scale(0.94); }
+	to { opacity: 1; transform: none; }
+}
+.ts_reply_glyph {
+	width: 18px;
+	height: 16px;
+	border-radius: 8px 8px 8px 2px;
+	box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* ------------------------------------------------------------------ 13. Footer */
+.tessera #footer {
+	margin: 20px 0 0;
+	padding: 0;
+	background: none;
+	color: var(--ts-text-2);
+	border-top: 1px solid var(--ts-line);
+}
+.tessera #footer .inner_wrap {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	gap: 12px 24px;
+	width: calc(100% - 40px);
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 26px 0 30px;
+}
+.ts_foot_brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.ts_foot_brand .ts_mark {
+	width: 30px;
+	height: 30px;
+	border-radius: 9px;
+	font-size: 0.82rem;
+}
+.ts_foot_name {
+	color: var(--ts-text);
+	font: 700 1rem/1 var(--ts-display);
+}
+.tessera .ts_foot_links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 4px 18px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.tessera .ts_foot_links li {
+	float: none;
+	margin: 0;
+	padding: 0;
+}
+.tessera #footer a {
+	color: var(--ts-text-2);
+	font-weight: 600;
+}
+.tessera #footer a:hover {
+	color: var(--ts-accent-strong);
+}
+.ts_foot_small {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	color: var(--ts-text-3);
+	font-size: 0.84rem;
+}
+.tessera #footer .copyright,
+.tessera #footer .copyright a {
+	color: var(--ts-text-3);
+	font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ 14. Dark touches and fixes */
+/* SMF's icons are dark artwork on transparent; in dark mode they are lifted so they stay legible. */
+html.tessera[data-ts-mode="dark"] .main_icons::before,
+html.tessera[data-ts-mode="dark"] .sceditor-button div,
+html.tessera[data-ts-mode="dark"] .toggle_up::before,
+html.tessera[data-ts-mode="dark"] .toggle_down::before,
+html.tessera[data-ts-mode="dark"] .messageicon img {
+	filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
+}
+@media (prefers-color-scheme: dark) {
+	html.tessera[data-ts-mode="auto"] .main_icons::before,
+	html.tessera[data-ts-mode="auto"] .sceditor-button div,
+	html.tessera[data-ts-mode="auto"] .toggle_up::before,
+	html.tessera[data-ts-mode="auto"] .toggle_down::before,
+	html.tessera[data-ts-mode="auto"] .messageicon img {
+		filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
+	}
+}
+/* Icons on accent fills stay readable in either mode. */
+.tessera .button.active .main_icons::before,
+.tessera .button_strip_new_topic .main_icons::before,
+.tessera .button_strip_reply .main_icons::before,
+.tessera #top_info .button_signup > a .main_icons::before {
+	filter: brightness(0) invert(1);
+}
+html.tessera[data-ts-mode="dark"] .button.active .main_icons::before,
+html.tessera[data-ts-mode="dark"] .button_strip_new_topic .main_icons::before,
+html.tessera[data-ts-mode="dark"] .button_strip_reply .main_icons::before,
+html.tessera[data-ts-mode="dark"] #top_info .button_signup > a .main_icons::before {
+	filter: brightness(0);
+}
+@media (prefers-color-scheme: dark) {
+	html.tessera[data-ts-mode="auto"] .button.active .main_icons::before,
+	html.tessera[data-ts-mode="auto"] .button_strip_new_topic .main_icons::before,
+	html.tessera[data-ts-mode="auto"] .button_strip_reply .main_icons::before,
+	html.tessera[data-ts-mode="auto"] #top_info .button_signup > a .main_icons::before {
+		filter: brightness(0);
+	}
+}
+/* "New" badges keep their colours. */
+.tessera #topic_container .ts_topic .message_index_title a.new_posts,
+.tessera .ts_topic:hover .message_index_title a.new_posts {
+	color: var(--ts-on-accent);
+	font: 700 0.64rem/1 var(--ts-font);
+}
+
+/* SMF colours the post body for a light page; Tessera follows the mode. */
+.tessera .post .inner,
+.tessera .inner {
+	box-shadow: none;
+	min-height: 0;
+}
+.tessera .post .inner strong,
+.tessera .post .inner b {
+	color: inherit;
+}
+.tessera #topic_icons {
+	margin-top: 16px;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+.tessera #topic_icons .information {
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--ts-text-3);
+	font-size: 0.88rem;
+}
+
+/* Room between a frame and the next bar (admin and profile lists). */
+.tessera .windowbg + .cat_bar,
+.tessera .roundframe + .cat_bar,
+.tessera .windowbg + .title_bar {
+	margin-top: 24px;
+}
+
+/* SMF's index.css paints focused buttons white; Tessera keeps its own. */
+.tessera .ts_handle:focus {
+	background-color: var(--ts-surface-2);
+}
+.tessera .ts_chipbtn:focus,
+.tessera .ts_segment button:focus {
+	background-color: var(--ts-surface-2);
+}
+.tessera .ts_segment button[aria-checked="true"]:focus {
+	background: var(--ts-surface);
+}
+.tessera .ts_close:focus {
+	background: var(--ts-accent);
+}
+.tessera .ts_personal_btn:focus-visible,
+.tessera .ts_face:focus-visible,
+.tessera .ts_handle:focus-visible,
+.tessera .ts_pin:focus-visible,
+.tessera .ts_widget_tools button:focus-visible {
+	outline: 2px solid var(--ts-accent);
+	outline-offset: 2px;
+}
+
+/* Skull Composer's docked reply takes Tessera's surfaces. */
+.tessera #quickreply.skc-docked {
+	padding: 0 22px 16px;
+	border: 0;
+	border-radius: var(--ts-r-xl) var(--ts-r-xl) 0 0;
+	background: var(--ts-surface) !important;
+	color: var(--ts-text) !important;
+	box-shadow: inset 0 0 0 1px var(--ts-line), 0 -24px 60px -24px var(--ts-shade-strong);
+}
+.tessera #quickreply.skc-docked .skc-dockbar {
+	margin: 0 -22px 10px;
+	padding: 10px 22px 6px;
+	border-bottom: 1px solid var(--ts-line);
+	background: var(--ts-surface) !important;
+	color: var(--ts-text);
+}
+.tessera #quickreply.skc-docked .skc-dock-title {
+	color: var(--ts-text);
+	font: 600 1rem/1.2 var(--ts-display);
+}
+.tessera #quickreply.skc-docked .skc-dock-snippet {
+	color: var(--ts-text-3);
+	opacity: 1;
+}
+.tessera #quickreply.skc-docked > div.cat_bar {
+	display: none;
+}
+.tessera #quickreply.skc-docked #quickreply_options,
+.tessera #quickreply.skc-docked .roundframe {
+	margin: 0;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+
+/* Motion: fewer moves for those who ask their device for less. */
+@media (prefers-reduced-motion: reduce) {
+	.tessera *,
+	.tessera *::before,
+	.tessera *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

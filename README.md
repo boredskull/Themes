@@ -25,6 +25,7 @@ Free themes for Simple Machines Forum (SMF) 2.1. Each folder contains one comple
 | [Sounding](Sounding/) | 1.0.1 | [Preview](Sounding/images/thumbnail.png) | [Readme](Sounding/README.txt) |
 | [Tangent](Tangent/) | 1.0.0 | [Preview](Tangent/images/thumbnail.png) | [Readme](Tangent/README.txt) |
 | [Terrane](Terrane/) | 1.0.0 | [Preview](Terrane/images/thumbnail.png) | [Readme](Terrane/README.txt) |
+| [Tessera](Tessera/) | 1.0.0 | [Preview](Tessera/images/thumbnail.png) | [Readme](Tessera/README.txt) |
 | [Veyora](Veyora/) | 1.0.0 | [Preview](Veyora/images/thumbnail.png) | [Readme](Veyora/README.txt) |
 | [Wisp](Wisp/) | 1.0.0 | [Preview](Wisp/images/thumbnail.png) | [Readme](Wisp/README.txt) |
 

@@ -1,0 +1,313 @@
+/*
+ * Tessera 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Smaller screens. Loads after SMF's responsive.css, so it can undo the parts Tessera redesigns.
+ */
+
+/* SMF's responsive.css hides parts of boards, search and posts on narrow screens; Tessera keeps its own. */
+@media (max-width: 1024px) {
+	.tessera #search_form.ts_search {
+		display: flex;
+	}
+	.tessera .ts_board .board_stats,
+	.tessera .ts_board .lastpost {
+		display: block;
+	}
+	.tessera .ts_bubble .under_message {
+		display: flex;
+	}
+}
+
+@media (max-width: 1100px) {
+	.ts_size_s {
+		grid-column: span 6;
+	}
+	.tessera #search_form.ts_search input[type="search"] {
+		width: 130px;
+	}
+	.tessera #search_form.ts_search input[type="search"]:focus {
+		width: 190px;
+	}
+}
+
+/* The menu moves to its own row under the bar, still one row: it scrolls sideways. */
+@media (max-width: 900px) {
+	.tessera #top_section.ts_bar .inner_wrap {
+		display: flex;
+		flex-wrap: wrap;
+		height: auto;
+		padding: 10px 0;
+		row-gap: 10px;
+	}
+	.tessera .ts_nav {
+		order: 3;
+		flex-basis: 100%;
+	}
+	.tessera #ts_menu.dropmenu,
+	.tessera #ts_menu.dropmenu:hover,
+	.tessera #ts_menu.dropmenu:focus-within {
+		width: auto;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+	.tessera #ts_menu.dropmenu::-webkit-scrollbar {
+		display: none;
+	}
+	/* On a scrolling row, sub-menus cannot hang below; the sections' own pages carry their links. */
+	.tessera #ts_menu.dropmenu li ul {
+		display: none !important;
+	}
+	.tessera #ts_menu .ts_more {
+		display: none;
+	}
+	html.tessera {
+		scroll-padding-top: 130px;
+	}
+	.tessera .ts_msg .poster.ts_who {
+		top: 124px;
+	}
+	.ts_size_s,
+	.ts_widget {
+		grid-column: 1 / -1;
+	}
+	.tessera #topic_container .ts_topic.windowbg,
+	.tessera #topic_container:has(.moderation) .ts_topic.windowbg {
+		grid-template-columns: 44px minmax(0, 1fr) auto;
+	}
+	.tessera #topic_container .ts_topic .board_stats {
+		display: none;
+	}
+	.tessera #topic_container .ts_topic .board_icon,
+	.ts_topic .board_icon .ts_avatar {
+		width: 44px;
+		height: 44px;
+	}
+	.tessera #topic_container .ts_topic .moderation {
+		grid-column: 3;
+	}
+	.tessera #topic_container:has(.moderation) .ts_topic .lastpost {
+		grid-column: 2;
+		flex-direction: row;
+		gap: 8px;
+		align-items: baseline;
+	}
+}
+
+@media (max-width: 720px) {
+	/* SMF hides the search form here with !important; Tessera keeps its search button. */
+	.tessera #search_form.ts_search {
+		display: flex !important;
+	}
+	.tessera #wrapper,
+	.tessera #top_section.ts_bar .inner_wrap,
+	.ts_newsline,
+	.tessera #footer .inner_wrap {
+		width: calc(100% - 24px);
+	}
+	.tessera .ts_bar h1.forumtitle .ts_brand_name {
+		max-width: 38vw;
+	}
+	.tessera #search_form.ts_search input[type="search"],
+	.tessera #search_form.ts_search input[type="search"]:focus {
+		width: 40px;
+		padding: 0;
+		color: transparent;
+		cursor: pointer;
+	}
+	.tessera #search_form.ts_search input[type="search"]::placeholder {
+		color: transparent;
+	}
+	.tessera #search_form.ts_search:focus-within {
+		position: absolute;
+		left: 12px;
+		right: 12px;
+		z-index: 5;
+	}
+	.tessera #search_form.ts_search:focus-within input[type="search"] {
+		width: 100%;
+		padding: 0 14px 0 38px;
+		color: var(--ts-text);
+		cursor: text;
+	}
+	.tessera #search_form.ts_search:focus-within input[type="search"]::placeholder {
+		color: var(--ts-text-3);
+	}
+	.tessera #top_info.ts_chips > li > a {
+		padding: 0 7px;
+		min-width: 36px;
+	}
+	/* Log in and Sign up become icon chips; the labels stay for screen readers. */
+	.tessera #top_info.ts_chips.ts_guestchips .textmenu {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	.tessera #pm_menu,
+	.tessera #alerts_menu,
+	.tessera #profile_menu {
+		position: fixed;
+		top: 120px;
+		left: 10px;
+		right: 10px;
+		width: auto;
+	}
+	.ts_widget {
+		padding: 12px;
+		border-radius: var(--ts-r-l);
+	}
+	.tessera .ts_grid {
+		gap: 12px;
+	}
+	.ts_home_actions {
+		width: 100%;
+	}
+	.ts_home_actions .button {
+		flex: 1 1 auto;
+	}
+	.tessera .ts_head.information {
+		gap: 14px;
+		padding: 14px;
+		border-radius: var(--ts-r-l);
+	}
+	.ts_head_art {
+		width: 52px;
+		height: 52px;
+		border-radius: 16px;
+		font-size: 0.9rem;
+	}
+
+	/* SMF hides parts of the topic rows here; Tessera keeps its own layout. */
+	.tessera #topic_container {
+		padding: 4px;
+		border-radius: var(--ts-r-l);
+	}
+	.tessera #topic_container .ts_topic.windowbg {
+		gap: 2px 12px;
+		padding: 10px;
+	}
+	.tessera #topic_container .ts_topic .board_icon {
+		display: block;
+		align-self: start;
+	}
+	.tessera #messageindex .ts_topic .info {
+		padding: 0;
+		width: auto;
+	}
+	.tessera #topic_container .ts_topic .lastpost {
+		display: flex;
+	}
+	.tessera #topic_container .ts_topic .lastpost .ts_last_meta {
+		display: none;
+	}
+	.tessera #topic_container .ts_topic.windowbg + .ts_topic.windowbg::before {
+		left: 66px;
+	}
+
+	/* Posts: SMF trims the poster column here; Tessera keeps its faces and cards. */
+	.tessera .ts_msg .post_wrapper {
+		grid-template-columns: 34px minmax(0, 1fr);
+		gap: 0 8px;
+	}
+	.tessera .ts_msg.ts_mine .post_wrapper {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.tessera .ts_msg.ts_mine .poster.ts_who {
+		display: none;
+	}
+	.tessera .ts_msg .poster.ts_who {
+		width: 34px;
+	}
+	.ts_face,
+	.ts_avatar_post {
+		width: 34px;
+		height: 34px;
+		font-size: 0.8rem;
+	}
+	.tessera .ts_msg .postarea.ts_bubble {
+		min-width: 0;
+		padding: 10px 14px 8px;
+	}
+	.tessera .ts_msg.ts_mine .postarea.ts_bubble {
+		grid-column: 1;
+		margin-left: 26px;
+	}
+	.tessera .ts_msg.ts_opening .postarea.ts_bubble {
+		padding: 12px 16px 10px;
+	}
+	.tessera .ts_bubble .inner {
+		font-size: 1rem;
+	}
+	.tessera .user_info {
+		display: flex;
+	}
+	.tessera .ts_card .user_info li {
+		display: block;
+	}
+	.ts_reply_pill {
+		right: 14px;
+		bottom: 14px;
+	}
+
+	/* Mobile action buttons (SMF's popups for topic and board actions) */
+	.tessera .mobile_buttons {
+		display: flex;
+		gap: 6px;
+		margin: 0 0 0 auto;
+	}
+	.tessera #mobile_action .button,
+	.tessera #mobile_moderation .button {
+		width: 100%;
+		margin: 2px 0;
+		border-radius: var(--ts-r-m);
+		justify-content: flex-start;
+		min-height: 44px;
+	}
+	.tessera #footer .inner_wrap {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.tessera .ts_foot_links {
+		justify-content: flex-start;
+	}
+}
+
+/* SMF turns every menu item full-width (with !important padding) for its own popup menu below 560px. */
+@media (max-width: 560px) {
+	.tessera #ts_menu.dropmenu > li {
+		width: auto;
+	}
+	.tessera #ts_menu.dropmenu > li > a,
+	.tessera #ts_menu.dropmenu > li > a:hover {
+		width: auto;
+		padding: 0 14px !important;
+		text-indent: 0;
+		border-radius: var(--ts-r-pill);
+	}
+	.tessera #ts_menu.dropmenu li.subsections > a::after {
+		display: none;
+	}
+}
+
+@media (max-width: 480px) {
+	.tessera .ts_bar h1.forumtitle .ts_brand_name {
+		max-width: 28vw;
+	}
+	.ts_pin_tile {
+		width: 80px;
+	}
+	.ts_pin_tile .ts_art {
+		width: 56px;
+		height: 56px;
+		border-radius: 17px;
+	}
+	.ts_figures {
+		grid-template-columns: 1fr;
+	}
+	.ts_recent {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
