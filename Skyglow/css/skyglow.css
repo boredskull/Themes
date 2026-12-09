@@ -1,5 +1,5 @@
 /*
- * Aurora for SMF 2.1
+ * Skyglow for SMF 2.1
  * A floating frosted-glass bar over a slowly drifting aurora, a bento-grid
  * welcome area and boards as bento cards. Loaded straight after the default
  * index.css; it only restyles.
@@ -38,7 +38,8 @@
 
 	/* Surfaces */
 	--au-bg: light-dark(#f4f5f9, #0a0c12);
-	--au-sky-opacity: light-dark(0.3, 0.17);
+	/* Aurora strength: set per mode below (light-dark() only takes colours) */
+	--au-sky-opacity: 0.3;
 	--au-glass: light-dark(rgba(255, 255, 255, 0.62), rgba(20, 23, 33, 0.55));
 	--au-glass-line: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.08));
 	--au-card: light-dark(rgba(255, 255, 255, 0.9), rgba(19, 22, 31, 0.9));
@@ -70,10 +71,12 @@
 }
 :root[data-mode="dark"] {
 	color-scheme: dark;
+	--au-sky-opacity: 0.17;
 	--au-icon-filter: grayscale(0.3) invert(1) hue-rotate(180deg) brightness(1.15);
 }
 @media (prefers-color-scheme: dark) {
 	:root:not([data-mode="light"]) {
+		--au-sky-opacity: 0.17;
 		--au-icon-filter: grayscale(0.3) invert(1) hue-rotate(180deg) brightness(1.15);
 	}
 }

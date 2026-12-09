@@ -1,21 +1,30 @@
 <?php
 /**
- * Aurora for SMF 2.1
+ * Simple Machines Forum (SMF)
+ *
+ * @package SMF
+ * @author Simple Machines https://www.simplemachines.org
+ * @copyright 2022 Simple Machines and individual contributors
+ * @license https://www.simplemachines.org/about/smf/license.php BSD
+ *
+ * @version 2.1.3
+ */
+ /**
+ * Skyglow for SMF 2.1
  *
  * A BoredSkull theme: a floating frosted-glass bar over a slowly drifting
  * aurora, a bento-grid welcome area and boards laid out as bento cards
  * instead of rows. Six aurora palettes (theme variants), each with a light
  * and a dark mode. Built in CSS.
  *
- * @package Aurora
+ * @package Skyglow
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
  * @version 1.0.0
  */
-
-/**
+ /**
  * Initialize the template... mainly little settings.
  */
 function template_init()
@@ -59,14 +68,14 @@ function template_init()
 
 	// Layout and both colour modes sit straight after the default index.css (order 1);
 	// SMF loads the palette (index_{variant}.css) at 300, mods come later (3000).
-	loadCSSFile('aurora.css', array('minimize' => true, 'order_pos' => 2), 'smf_aurora');
+	loadCSSFile('skyglow.css', array('minimize' => true, 'order_pos' => 2), 'smf_skyglow');
 
 	// Small-screen tweaks go after the default responsive.css (9000).
-	loadCSSFile('aurora_responsive.css', array('minimize' => true, 'order_pos' => 9100), 'smf_aurora_responsive');
+	loadCSSFile('skyglow_responsive.css', array('minimize' => true, 'order_pos' => 9100), 'smf_skyglow_responsive');
 
 	// The light/dark switch. Loaded in the head (not deferred) so the saved mode
 	// is applied before the page paints.
-	loadJavaScriptFile('aurora.js', array('minimize' => true, 'defer' => false), 'smf_aurora');
+	loadJavaScriptFile('skyglow.js', array('minimize' => true, 'defer' => false), 'smf_skyglow');
 
 	// Allow css/js files to be disabled for this specific theme.
 	if (!isset($settings['disable_files']))
@@ -156,7 +165,7 @@ function template_html_above()
 	echo '
 </head>
 <body id="', $context['browser_body_id'], '" class="action_', !empty($context['current_action']) ? $context['current_action'] : (!empty($context['current_board']) ?
-		'messageindex' : (!empty($context['current_topic']) ? 'display' : 'home')), !empty($context['current_board']) ? ' board_' . $context['current_board'] : '', (empty($settings['au_board_list']) ? ' au_bento' : ' au_list') . (!empty($settings['au_still']) ? ' au_still' : '') . (aurora_show_hero() ? ' au_has_hero' : ''), '">
+		'messageindex' : (!empty($context['current_topic']) ? 'display' : 'home')), !empty($context['current_board']) ? ' board_' . $context['current_board'] : '', (empty($settings['au_board_list']) ? ' au_bento' : ' au_list') . (!empty($settings['au_still']) ? ' au_still' : '') . (skyglow_show_hero() ? ' au_has_hero' : ''), '">
 <div id="footerfix">';
 }
 
@@ -165,7 +174,7 @@ function template_html_above()
  *
  * @return bool
  */
-function aurora_show_hero()
+function skyglow_show_hero()
 {
 	global $context, $settings;
 
@@ -192,7 +201,7 @@ function template_body_above()
 
 	if (empty($context['header_logo_url_html_safe']))
 		echo '
-					<span class="au_mark" aria-hidden="true">', aurora_initial($context['forum_name_html_safe']), '</span>
+					<span class="au_mark" aria-hidden="true">', skyglow_initial($context['forum_name_html_safe']), '</span>
 					<span class="au_name">', $context['forum_name_html_safe'], '</span>';
 	else
 		echo '
@@ -217,19 +226,19 @@ function template_body_above()
 			</nav>
 			<div class="au_tools">';
 
-	template_aurora_search();
-	template_aurora_useractions();
+	template_skyglow_search();
+	template_skyglow_useractions();
 
 	echo '
-				<button type="button" class="au_mode" role="switch" aria-label="', $txt['au_mode_toggle'], '" title="', $txt['au_mode_toggle'], '">
+				<button type="button" class="au_mode" role="switch" aria-checked="', !empty($settings['au_default_mode']) && $settings['au_default_mode'] == 'dark' ? 'true' : 'false', '" aria-label="', $txt['au_mode_toggle'], '" title="', $txt['au_mode_toggle'], '">
 					<span class="au_mode_icon" aria-hidden="true"></span>
 				</button>
 			</div>
 		</header><!-- #header -->';
 
 	// The hero: a bento of tiles on the board index.
-	if (aurora_show_hero())
-		template_aurora_hero();
+	if (skyglow_show_hero())
+		template_skyglow_hero();
 	elseif (!empty($settings['enable_news']) && !empty($context['random_news_line']))
 		echo '
 		<div class="au_newsline">
@@ -252,7 +261,7 @@ function template_body_above()
 /**
  * The hero bento: a big welcome tile, the news tile and three stat tiles.
  */
-function template_aurora_hero()
+function template_skyglow_hero()
 {
 	global $context, $settings, $scripturl, $txt;
 
@@ -309,7 +318,7 @@ function template_aurora_hero()
 /**
  * Profile / PM / alerts chips (or login / sign up) in the glass bar.
  */
-function template_aurora_useractions()
+function template_skyglow_useractions()
 {
 	global $context, $settings, $scripturl, $txt, $maintenance;
 
@@ -344,7 +353,7 @@ function template_aurora_useractions()
 		if (!empty($context['user']['avatar']['href']))
 			echo '<img class="au_avatar" src="', $context['user']['avatar']['href'], '" alt="">';
 		else
-			echo '<span class="au_avatar au_initial" aria-hidden="true">', aurora_initial($context['user']['name']), '</span>';
+			echo '<span class="au_avatar au_initial" aria-hidden="true">', skyglow_initial($context['user']['name']), '</span>';
 
 		echo '
 							<span class="textmenu">', $context['user']['name'], '</span>
@@ -394,7 +403,7 @@ function template_aurora_useractions()
  * @param string $name The name
  * @return string An escaped single character
  */
-function aurora_initial($name)
+function skyglow_initial($name)
 {
 	$name = trim(html_entity_decode($name, ENT_QUOTES, 'UTF-8'));
 
@@ -409,7 +418,7 @@ function aurora_initial($name)
 /**
  * The search field in the glass bar (and the language picker).
  */
-function template_aurora_search()
+function template_skyglow_search()
 {
 	global $context, $scripturl, $txt, $modSettings;
 

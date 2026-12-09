@@ -167,7 +167,7 @@ function template_settings()
 	global $context, $txt;
 
 	$context['theme_settings'] = array(
-		// Aurora options.
+		// Skyglow options.
 		array(
 			'id' => 'au_default_mode',
 			'label' => $txt['au_default_mode'],

@@ -1,5 +1,5 @@
-AURORA for SMF 2.1  -  version 1.0.0
-====================================
+SKYGLOW for SMF 2.1  -  version 1.0.0
+=====================================
 
 A modern SMF 2.1 theme built almost entirely in CSS that leaves the classic
 SMF look behind:
@@ -21,8 +21,8 @@ SMF look behind:
     other icon comes from the default theme
 
 INSTALL
-  Admin > Themes and Layout > Install a new theme > upload Aurora.zip
-  (theme_info.xml sits at the zip root, so SMF installs it as "Aurora").
+  Admin > Themes and Layout > Install a new theme > upload Skyglow.zip
+  (theme_info.xml sits at the zip root, so SMF installs it as "Skyglow").
 
 PALETTES
   - pick the forum default in Admin > Themes and Layout > Theme Settings
@@ -47,11 +47,11 @@ THEME SETTINGS
 
 FILES
   index.template.php           layout (glass bar, welcome area, footer)
-  Settings.template.php        default settings + Aurora options
-  css/aurora.css               the theme, loaded right after the default index.css
+  Settings.template.php        default settings + Skyglow options
+  css/skyglow.css               the theme, loaded right after the default index.css
   css/index_*.css              the six palettes
-  css/aurora_responsive.css    tablet and phone layouts
-  scripts/aurora.js            the light/dark switch
+  css/skyglow_responsive.css    tablet and phone layouts
+  scripts/skyglow.js            the light/dark switch
   scripts/                     also the output folder for SMF's minified JavaScript
   languages/ThemeStrings.english.php  theme strings (copy to translate)
   languages/Settings.english.php      description + palette names

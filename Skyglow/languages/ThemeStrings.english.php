@@ -1,10 +1,10 @@
 <?php
-// Version: 2.1; ThemeStrings (Aurora)
+// Version: 2.1; ThemeStrings (Skyglow)
 
 /**
- * Aurora for SMF 2.1 - theme strings (English)
+ * Skyglow for SMF 2.1 - theme strings (English)
  *
- * @package Aurora
+ * @package Skyglow
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
@@ -22,7 +22,7 @@ $txt['au_hero_label'] = 'Welcome';
 // argument(s): the member's name
 $txt['au_hello'] = 'Welcome back, %1$s';
 $txt['au_hello_guest'] = 'Welcome, guest';
-$txt['au_credit'] = 'Theme <strong>Aurora</strong> for SMF 2.1 by <a href="https://boredskull.net">BoredSkull</a>.';
+$txt['au_credit'] = 'Theme <strong>Skyglow</strong> for SMF 2.1 by <a href="https://boredskull.net">BoredSkull</a>.';
 
 // Theme settings (Admin > Themes and Layout > Theme Settings)
 $txt['au_default_mode'] = 'Default colour mode';

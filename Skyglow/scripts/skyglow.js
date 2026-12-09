@@ -1,9 +1,9 @@
 /**
- * Aurora for SMF 2.1 - light/dark switch.
+ * Skyglow for SMF 2.1 - light/dark switch.
  * The choice is kept in localStorage; without one, the forum default
  * (data-mode on <html>) or the device setting applies.
  *
- * @package Aurora
+ * @package Skyglow
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
