@@ -1,0 +1,10 @@
+/**
+ * Lamina 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Variant: Glacier. A white base with the Glacier accent.
+ */
+:root {
+	--lm-accent: #63c5da;
+	--lm-accent-ink: #1b6f82;
+	--lm-btn: #1b6f82;
+	--lm-on-accent: #fff;
+}

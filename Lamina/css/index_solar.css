@@ -1,0 +1,10 @@
+/**
+ * Lamina 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Variant: Solar. A white base with the Solar accent.
+ */
+:root {
+	--lm-accent: #e9b66a;
+	--lm-accent-ink: #80520f;
+	--lm-btn: #80520f;
+	--lm-on-accent: #fff;
+}

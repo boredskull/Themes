@@ -1,0 +1,3740 @@
+/**
+ * Lamina for SMF 2.1
+ *
+ * Loaded straight after SMF's index.css. The variant (css/index_{variant}.css)
+ * sets the accent and, for Graphite and Obsidian, the dark colour scheme.
+ * Phone and tablet rules are in lamina_responsive.css.
+ *
+ * @package Lamina
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ *
+ * Contents
+ *  1. Font
+ *  2. Tokens
+ *  3. Base
+ *  4. Layer one: the capsule
+ *  5. Layer two: the context bar
+ *  6. Shared building blocks
+ *  7. Masthead, guest welcome, perspectives, Pulse
+ *  8. Board index layouts
+ *  9. Info centre
+ * 10. Message index (the discussion hub)
+ * 11. Topics (timeline and traditional)
+ * 12. Empty states and notices
+ * 13. Layer three: the dock
+ * 14. The command centre
+ * 15. Footer
+ * 16. Icons
+ * 17. Motion
+ */
+
+/* ==========================================================================
+   1. Font (DM Sans, SIL Open Font License 1.1 - see fonts/OFL.txt)
+   ========================================================================== */
+
+@font-face {
+	font-family: "Lamina Sans";
+	src: url("../fonts/DMSans-Variable.woff2") format("woff2");
+	font-weight: 100 1000;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Lamina Sans";
+	src: url("../fonts/DMSans-Italic-Variable.woff2") format("woff2");
+	font-weight: 100 1000;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* ==========================================================================
+   2. Tokens
+   The palette: Obsidian #141820, Porcelain #F3F2ED, Electric Iris #7865EF,
+   Glacier #63C5DA, Graphite #2B303B, Solar #E9B66A.
+   ========================================================================== */
+
+:root {
+	color-scheme: light;
+
+	--lm-obsidian: #141820;
+	--lm-porcelain: #f3f2ed;
+	--lm-iris: #7865ef;
+	--lm-glacier: #63c5da;
+	--lm-graphite: #2b303b;
+	--lm-solar: #e9b66a;
+
+	/* The variant files set these three. */
+	--lm-accent: var(--lm-iris);
+	--lm-accent-ink: #5543cf;
+	--lm-btn: #5543cf;
+	--lm-on-accent: #fff;
+
+	--lm-font: "Lamina Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--lm-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+	--lm-bg: light-dark(#ffffff, #12151c);
+	--lm-surface: light-dark(#ffffff, #1c212b);
+	--lm-surface-2: light-dark(#f7f7f9, #232833);
+	--lm-surface-3: light-dark(#efeff3, #2b303b);
+	--lm-text: light-dark(#161b26, #f3f2ed);
+	--lm-muted: light-dark(#5b6270, #a6abb6);
+	--lm-faint: light-dark(#7d8492, #858c9a);
+	--lm-line: light-dark(rgb(20 24 32 / 0.08), rgb(255 255 255 / 0.08));
+	--lm-line-strong: light-dark(rgb(20 24 32 / 0.15), rgb(255 255 255 / 0.15));
+
+	--lm-accent-soft: light-dark(color-mix(in oklab, var(--lm-accent) 10%, #fff), color-mix(in oklab, var(--lm-accent) 18%, #1c212b));
+	--lm-accent-line: color-mix(in oklab, var(--lm-accent) 35%, transparent);
+	--lm-accent-glow: color-mix(in oklab, var(--lm-accent) 18%, transparent);
+	--lm-tint-glacier: light-dark(#eaf7fa, #1e3a42);
+	--lm-tint-glacier-line: light-dark(#c8ebf2, #2b5560);
+	--lm-tint-solar: light-dark(#fcf4e7, #3b3122);
+	--lm-tint-solar-line: light-dark(#f4ddb8, #5a4a30);
+
+	--lm-good: light-dark(#18794e, #4cc38a);
+	--lm-warn: light-dark(#8a5a00, #e5b454);
+	--lm-bad: light-dark(#c4291c, #ff7b6e);
+	--lm-bad-soft: light-dark(#fdecea, #3a1b18);
+	--lm-warn-soft: light-dark(#fff6e3, #352a12);
+
+	--lm-radius: 22px;
+	--lm-radius-sm: 14px;
+	--lm-pill: 999px;
+	--lm-shadow: 0 1px 2px light-dark(rgb(16 24 40 / 0.04), rgb(0 0 0 / 0.3)), 0 12px 32px -14px light-dark(rgb(16 24 40 / 0.12), rgb(0 0 0 / 0.6));
+	--lm-shadow-lift: 0 2px 4px light-dark(rgb(16 24 40 / 0.05), rgb(0 0 0 / 0.35)), 0 24px 48px -18px light-dark(rgb(16 24 40 / 0.2), rgb(0 0 0 / 0.75));
+	--lm-shadow-pop: 0 24px 60px -18px light-dark(rgb(16 24 40 / 0.3), rgb(0 0 0 / 0.85)), 0 0 0 1px var(--lm-line);
+
+	--lm-gap: 16px;
+	--lm-pad: 22px;
+	--lm-width: 1240px;
+	--lm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   3. Base
+   ========================================================================== */
+
+html.lamina {
+	background:
+		radial-gradient(1100px 700px at 0% 0%, color-mix(in oklab, var(--lm-accent) 14%, transparent), transparent 70%),
+		radial-gradient(900px 620px at 100% 0%, color-mix(in oklab, var(--lm-glacier) 13%, transparent), transparent 70%),
+		radial-gradient(1000px 640px at 100% 100%, color-mix(in oklab, var(--lm-solar) 10%, transparent), transparent 70%),
+		radial-gradient(900px 600px at 0% 100%, color-mix(in oklab, var(--lm-accent) 8%, transparent), transparent 70%),
+		var(--lm-bg);
+	background-attachment: fixed;
+	scroll-padding-top: 110px;
+	accent-color: var(--lm-accent);
+}
+.lamina body {
+	background: transparent;
+	color: var(--lm-text);
+	font: 400 15px/1.6 var(--lm-font);
+	font-optical-sizing: auto;
+	font-variant-numeric: tabular-nums;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+html.lamina:has(body.lm_v_obsidian) {
+	background: #000;
+}
+.lamina a:link, .lamina a:visited {
+	color: var(--lm-accent-ink);
+	text-decoration: none;
+}
+.lamina a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+.lamina :focus-visible {
+	outline: 2px solid var(--lm-accent);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+.lamina ::selection {
+	background: color-mix(in oklab, var(--lm-accent) 28%, transparent);
+}
+.lamina strong, .lamina b {
+	font-weight: 650;
+}
+.lamina hr {
+	border: 0;
+	border-top: 1px solid var(--lm-line);
+}
+.lamina .lm_skip {
+	position: absolute;
+	left: 12px;
+	top: -100px;
+	z-index: 1000;
+	padding: 10px 16px;
+	border-radius: var(--lm-pill);
+	background: var(--lm-btn);
+	font-weight: 600;
+}
+.lamina a.lm_skip:link, .lamina a.lm_skip:visited {
+	color: var(--lm-on-accent);
+}
+.lamina .lm_skip:focus {
+	top: 10px;
+}
+.lm_sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* ==========================================================================
+   4. Layer one: the capsule
+   ========================================================================== */
+
+.lamina #top_section.lm_capsule {
+	position: sticky;
+	top: 0;
+	z-index: 60;
+	padding: 14px 16px 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.lamina #top_section.lm_capsule::after {
+	display: none;
+}
+.lamina #top_section .inner_wrap {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: auto;
+	max-width: var(--lm-width);
+	min-height: 64px;
+	margin: 0 auto;
+	padding: 8px 10px 8px 22px;
+	background: color-mix(in oklab, var(--lm-surface) 88%, transparent);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-pill);
+	box-shadow: var(--lm-shadow);
+	-webkit-backdrop-filter: blur(18px) saturate(1.5);
+	backdrop-filter: blur(18px) saturate(1.5);
+}
+.lamina #header {
+	display: block;
+	flex: none;
+	width: auto;
+	max-width: none;
+	margin: 0 8px 0 0;
+	padding: 0;
+}
+.lamina #header::after {
+	display: none;
+}
+.lamina h1.forumtitle {
+	margin: 0;
+	padding: 0;
+	font: 650 1.06rem/1 var(--lm-font);
+	letter-spacing: -0.005em;
+}
+.lamina h1.forumtitle a:link, .lamina h1.forumtitle a:visited {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--lm-text);
+	text-shadow: none;
+	text-decoration: none;
+}
+.lamina h1.forumtitle img {
+	display: block;
+	max-height: 40px;
+	width: auto;
+}
+.lm_mark {
+	display: grid;
+	gap: 3px;
+	width: 22px;
+	flex: none;
+}
+.lm_mark i {
+	display: block;
+	height: 3px;
+	border-radius: 2px;
+	background: var(--lm-accent);
+}
+.lm_mark i:nth-child(2) {
+	width: 70%;
+	background: var(--lm-glacier);
+}
+.lm_mark i:nth-child(3) {
+	width: 44%;
+	background: var(--lm-solar);
+}
+.lm_forumname {
+	max-width: 24ch;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* The main menu: one row. Lamina's script moves what does not fit into More. */
+.lamina a.mobile_user_menu {
+	display: none;
+}
+.lamina #main_menu {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+}
+.lamina #main_menu .popup_container,
+.lamina #main_menu .popup_window {
+	display: block;
+	position: static;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.lamina .dropmenu.menu_nav {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	white-space: nowrap;
+}
+.lm_js .dropmenu.menu_nav {
+	overflow: visible;
+}
+.lamina .dropmenu > li {
+	flex: none;
+	margin: 0;
+	font-size: 0.92rem;
+	line-height: 1;
+}
+.lamina .dropmenu > li > a {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 40px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: var(--lm-pill);
+	background: none;
+	color: var(--lm-text);
+	font-weight: 550;
+	text-shadow: none;
+	box-shadow: none;
+}
+.lamina .dropmenu > li > a .main_icons {
+	display: none;
+}
+.lamina .dropmenu > li:hover > a,
+.lamina .dropmenu > li > a:focus,
+.lamina .dropmenu > li > a:hover {
+	background: var(--lm-surface-2);
+	color: var(--lm-text);
+	border: 0;
+	text-decoration: none;
+	text-shadow: none;
+	box-shadow: none;
+}
+.lamina .dropmenu > li > a.active,
+.lamina .dropmenu > li > a.active:hover,
+.lamina .dropmenu li:hover > a.active {
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+	font-weight: 600;
+	border: 0;
+	text-shadow: none;
+	box-shadow: none;
+}
+.lamina .dropmenu li ul {
+	top: calc(100% + 6px);
+	min-width: 230px;
+	padding: 6px;
+	background: var(--lm-surface);
+	border: 0;
+	border-radius: 18px;
+	box-shadow: var(--lm-shadow-pop);
+}
+.lamina .dropmenu li li {
+	width: auto;
+	margin: 0;
+	padding: 0;
+	font-size: 0.9rem;
+	line-height: 1.3;
+}
+.lamina .dropmenu li li a,
+.lamina .dropmenu li:hover li a {
+	display: block;
+	padding: 8px 30px 8px 12px;
+	line-height: 1.35;
+	border: 0;
+	border-radius: 11px;
+	background: none;
+	color: var(--lm-text);
+	text-shadow: none;
+}
+.lamina .dropmenu li li:hover,
+.lamina .dropmenu li li:hover > a,
+.lamina .dropmenu li li a:focus,
+.lamina .dropmenu li li a:hover {
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+	text-decoration: none;
+	box-shadow: none;
+}
+.lamina .dropmenu li li {
+	position: relative;
+	width: auto;
+	min-width: 15em;
+	border: 0;
+}
+.lamina .dropmenu li ul ul,
+.lamina .dropmenu li li:hover ul,
+.lamina .dropmenu li li ul {
+	top: -6px;
+	left: calc(100% + 4px);
+	margin: 0;
+}
+.lamina .dropmenu li:hover ul ul,
+.lamina .dropmenu li ul ul {
+	display: none;
+}
+.lamina .dropmenu li li:hover > ul,
+.lamina .dropmenu li li:focus-within > ul {
+	display: block;
+}
+.lamina .dropmenu li li.subsections > a::after {
+	top: 50%;
+	right: 12px;
+	padding: 0;
+	transform: translateY(-50%);
+	color: var(--lm-faint);
+}
+.lamina .dropmenu li.lm_more > a::after {
+	content: "";
+	width: 8px;
+	height: 8px;
+	margin-left: 2px;
+	background: currentColor;
+	-webkit-mask: var(--lm-i-chevron) center / contain no-repeat;
+	mask: var(--lm-i-chevron) center / contain no-repeat;
+}
+.lamina .amt {
+	display: inline-block;
+	min-width: 18px;
+	margin-left: 4px;
+	padding: 0 6px;
+	border-radius: var(--lm-pill);
+	background: var(--lm-btn);
+	color: var(--lm-on-accent);
+	font: 650 0.7rem/1.6 var(--lm-font);
+	text-align: center;
+}
+.lamina .dropmenu li .active .amt, .lamina #top_info li .active .amt {
+	background: var(--lm-btn);
+	color: var(--lm-on-accent);
+}
+
+/* Search, which also opens the command centre. */
+.lamina #search_form.lm_search {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 0 1 250px;
+	min-width: 170px;
+	height: 42px;
+	margin: 0;
+	padding: 0 8px 0 14px;
+	background: var(--lm-surface-2);
+	border-radius: var(--lm-pill);
+	transition: box-shadow 0.2s var(--lm-ease), background-color 0.2s;
+}
+.lamina #search_form.lm_search:focus-within {
+	background: var(--lm-surface);
+	box-shadow: 0 0 0 1px var(--lm-accent-line), 0 0 0 5px var(--lm-accent-glow);
+}
+.lamina #search_form input[type="search"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--lm-text);
+	font: inherit;
+	font-size: 0.92rem;
+}
+.lamina #search_form input[type="search"]:focus {
+	outline: none;
+	box-shadow: none;
+}
+.lamina #search_form input[type="search"]::placeholder {
+	color: var(--lm-faint);
+}
+.lamina #search_form .lm_icon {
+	color: var(--lm-faint);
+	width: 18px;
+	height: 18px;
+}
+.lamina .lm_kbd {
+	flex: none;
+	padding: 2px 7px;
+	border: 1px solid var(--lm-line-strong);
+	border-radius: 7px;
+	color: var(--lm-faint);
+	font: 600 0.7rem/1.4 var(--lm-font);
+	white-space: nowrap;
+}
+.lamina #search_form select {
+	display: none;
+}
+.lamina #search_form:focus-within select {
+	display: block;
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	z-index: 2;
+	max-width: 220px;
+	box-shadow: var(--lm-shadow-lift);
+}
+.lamina #search_form .lm_search_go {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	min-height: 0;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	border: 0;
+}
+.lamina #languages_form {
+	flex: none;
+	margin: 0;
+	padding: 0;
+}
+.lamina #languages_form select {
+	height: 38px;
+	border-radius: var(--lm-pill);
+}
+
+/* The member's tray. */
+.lamina #top_info {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex: none;
+	margin: 0;
+	padding: 0;
+	line-height: 1;
+}
+.lamina #top_info > li {
+	position: static;
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1;
+}
+.lamina #top_info > li > a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--lm-pill);
+	background: none;
+	color: var(--lm-text);
+	font-weight: 550;
+	text-shadow: none;
+	box-shadow: none;
+}
+.lamina #top_info > li > a:hover,
+.lamina #top_info > li > a:focus,
+.lamina #top_info > li > a.open,
+.lamina #top_info > li:hover > a {
+	background: var(--lm-surface-2);
+	color: var(--lm-text);
+	border: 0;
+	text-decoration: none;
+	text-shadow: none;
+	box-shadow: none;
+}
+.lamina #top_info > li > a.active {
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+	border: 0;
+	text-shadow: none;
+}
+.lamina #pm_menu_top .main_icons,
+.lamina #alerts_menu_top .main_icons {
+	display: inline-block;
+}
+.lamina #pm_menu_top .textmenu,
+.lamina #alerts_menu_top .textmenu {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.lamina #pm_menu_top .amt,
+.lamina #alerts_menu_top .amt {
+	position: absolute;
+	top: 3px;
+	right: 0;
+	margin: 0;
+}
+.lamina #profile_menu_top::after {
+	content: none;
+}
+.lamina #profile_menu_top > img.avatar,
+.lamina #profile_menu_top .lm_initial {
+	width: 34px;
+	height: 34px;
+	margin: 0 0 0 -6px;
+	border-radius: 50%;
+	object-fit: cover;
+	float: none;
+}
+.lamina #profile_menu_top .textmenu {
+	max-width: 14ch;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.lamina #top_info .top_menu {
+	top: calc(100% + 10px);
+	left: auto;
+	right: 0;
+	width: min(380px, 92vw);
+	padding: 8px;
+	background: var(--lm-surface);
+	color: var(--lm-text);
+	border: 0;
+	border-radius: 20px;
+	box-shadow: var(--lm-shadow-pop);
+	box-sizing: border-box;
+}
+.lamina #top_info .top_menu.scrollable {
+	box-sizing: border-box;
+}
+.lamina #top_info.lm_guest .button_login a,
+.lamina #top_info .button_login a,
+.lamina #top_info .button_signup a {
+	padding: 0 16px;
+}
+.lamina #top_info .button_login .main_icons,
+.lamina #top_info .button_signup .main_icons {
+	display: none;
+}
+.lamina #top_info .button_signup a:link,
+.lamina #top_info .button_signup a:visited {
+	background: var(--lm-btn);
+	color: var(--lm-on-accent);
+}
+.lamina .lm_guest.welcome,
+.lamina .lm_guest .welcome {
+	padding: 0 12px;
+	line-height: 1.4;
+	font-size: 0.88rem;
+	color: var(--lm-muted);
+}
+
+/* Avatars and initials */
+.lamina .lm_initial {
+	display: inline-grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	flex: none;
+	border-radius: 50%;
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+	font: 650 0.85rem/1 var(--lm-font);
+	text-transform: uppercase;
+}
+
+/* ==========================================================================
+   5. Layer two: the context bar
+   ========================================================================== */
+
+.lamina #wrapper {
+	width: auto;
+	max-width: var(--lm-width);
+	margin: 0 auto;
+	padding: 0 16px;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+.lamina #upper_section {
+	padding: 20px 0 0;
+}
+.lamina #inner_section.lm_context {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 18px;
+	padding: 0 8px;
+	border-radius: 0;
+	background: none;
+}
+.lamina #inner_section.lm_context::after {
+	display: none;
+}
+.lamina .navigate_section {
+	order: 1;
+	float: none;
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+.lamina .navigate_section ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	font-size: 0.9rem;
+	overflow: visible;
+}
+.lamina .navigate_section ul li {
+	display: flex;
+	align-items: center;
+	float: none;
+	padding: 0;
+	color: var(--lm-muted);
+	line-height: 1.5;
+	text-shadow: none;
+}
+.lamina .navigate_section ul li a,
+.lamina .navigate_section ul li em {
+	margin: 0;
+	padding: 0;
+}
+.lamina .navigate_section ul li a:link,
+.lamina .navigate_section ul li a:visited {
+	color: var(--lm-muted);
+}
+.lamina .navigate_section ul li a:hover {
+	color: var(--lm-text);
+}
+.lamina .navigate_section ul li span {
+	margin: 0;
+}
+.lamina .navigate_section ul li .dividers {
+	padding: 0 9px;
+	color: transparent;
+	font-size: 0;
+}
+.lamina .navigate_section ul li .dividers::before {
+	content: "/";
+	color: var(--lm-faint);
+	font: 400 0.9rem/1 var(--lm-font);
+}
+.lamina .navigate_section ul li.last,
+.lamina .navigate_section ul li.last a:link,
+.lamina .navigate_section ul li.last a:visited {
+	color: var(--lm-text);
+	font-weight: 600;
+}
+.lamina #inner_wrap {
+	order: 2;
+	display: flex;
+	align-items: center;
+	gap: 6px 18px;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 0.84rem;
+	color: var(--lm-faint);
+}
+.lamina #inner_wrap .user {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	width: auto;
+	padding: 0;
+	font-size: inherit;
+}
+.lamina #inner_wrap .user a:link,
+.lamina #inner_wrap .user a:visited {
+	color: var(--lm-muted);
+}
+.lamina #inner_wrap .news {
+	max-width: 60ch;
+	padding: 0;
+	font-size: inherit;
+}
+.lamina #inner_wrap .news h2 {
+	padding: 0 6px 0 0;
+	color: var(--lm-accent-ink);
+	font: 650 0.72rem/1.4 var(--lm-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.lamina #inner_wrap .news p {
+	padding: 0;
+	color: var(--lm-muted);
+}
+.lamina .lm_context_actions {
+	order: 3;
+	display: flex;
+	gap: 6px;
+}
+.lamina #content_section {
+	background: none;
+}
+.lamina #main_content_section {
+	padding: 18px 6px 48px;
+}
+.lamina #main_content_section > .navigate_section {
+	display: none;
+}
+
+/* ==========================================================================
+   6. Shared building blocks
+   ========================================================================== */
+
+.lamina .generic_list_wrapper,
+.lamina .windowbg,
+.lamina .roundframe,
+.lamina .approvebg,
+.lamina .approvebg2,
+.lamina .information,
+.lamina .description:not(.popup_window),
+.lamina .noticebox,
+.lamina .infobox,
+.lamina .errorbox,
+.lamina .plainbox {
+	background: var(--lm-surface);
+	color: var(--lm-text);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-radius);
+	box-shadow: var(--lm-shadow);
+}
+.lamina .windowbg,
+.lamina .generic_list_wrapper {
+	padding: var(--lm-pad) calc(var(--lm-pad) + 4px);
+	margin: var(--lm-gap) 0 0;
+}
+.lamina .windowbg:nth-of-type(even), .lamina .bg.even,
+.lamina .windowbg:nth-of-type(odd), .lamina .bg.odd {
+	background: var(--lm-surface);
+}
+.lamina .windowbg:target {
+	background: color-mix(in oklab, var(--lm-accent) 7%, var(--lm-surface));
+	border-color: var(--lm-accent-line);
+}
+.lamina tr.windowbg:hover {
+	background: var(--lm-surface-2);
+}
+.lamina .windowbg.sticky {
+	background: color-mix(in oklab, var(--lm-accent) 6%, var(--lm-surface));
+	border-color: var(--lm-accent-line);
+}
+.lamina .windowbg.locked {
+	background: var(--lm-surface-2);
+}
+.lamina .windowbg.sticky.locked {
+	background: color-mix(in oklab, var(--lm-accent) 4%, var(--lm-surface-2));
+}
+.lamina .windowbg.approvetopic,
+.lamina .windowbg.approvepost,
+.lamina .approvebg,
+.lamina .approvebg2 {
+	background: var(--lm-warn-soft);
+	color: var(--lm-text);
+}
+.lamina .roundframe {
+	padding: var(--lm-pad) calc(var(--lm-pad) + 4px);
+	margin: var(--lm-gap) 0 0;
+}
+.lamina .information, .lamina .description:not(.popup_window) {
+	padding: 12px 16px;
+	margin: 0 0 var(--lm-gap);
+	color: var(--lm-muted);
+	box-shadow: none;
+}
+.lamina .noticebox, .lamina .infobox, .lamina .errorbox {
+	padding: 12px 16px 12px 42px;
+	background-position: 14px 50%;
+	box-shadow: none;
+}
+.lamina .errorbox {
+	background-color: var(--lm-bad-soft);
+	border-color: color-mix(in oklab, var(--lm-bad) 35%, transparent);
+}
+.lamina .noticebox {
+	background-color: var(--lm-warn-soft);
+	border-color: color-mix(in oklab, var(--lm-warn) 35%, transparent);
+}
+.lamina .infobox {
+	background-color: color-mix(in oklab, var(--lm-good) 10%, var(--lm-surface));
+	border-color: color-mix(in oklab, var(--lm-good) 35%, transparent);
+}
+
+/* Section headers */
+.lamina .cat_bar,
+.lamina .title_bar {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	margin-top: calc(var(--lm-gap) + 6px);
+}
+.lamina .cat_bar {
+	background: none;
+	border-bottom: 1px solid var(--lm-line);
+	border-radius: 0;
+	margin-bottom: 10px;
+}
+.lamina h3.catbg, .lamina h4.catbg,
+.lamina .catbg {
+	color: var(--lm-text);
+	font: 650 1.12rem/1.3 var(--lm-font);
+	letter-spacing: -0.01em;
+	padding: 10px 2px;
+	min-height: 0;
+	text-shadow: none;
+	background: none;
+}
+.lamina h3.catbg a:link, .lamina h3.catbg a:visited,
+.lamina h4.catbg a:link, .lamina h4.catbg a:visited,
+.lamina .catbg a:link, .lamina .catbg a:visited {
+	color: var(--lm-text);
+}
+.lamina .cat_bar + .windowbg,
+.lamina .cat_bar + .roundframe,
+.lamina .cat_bar + form > .windowbg:first-child,
+.lamina .cat_bar + .information {
+	margin-top: 0;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+.lamina .title_bar {
+	margin-top: var(--lm-gap);
+}
+.lamina h3.titlebg, .lamina h4.titlebg, .lamina .titlebg,
+.lamina h3.subbg, .lamina h4.subbg {
+	color: var(--lm-text);
+	font: 650 0.98rem/1.3 var(--lm-font);
+	padding: 8px 4px;
+	text-shadow: none;
+	background: none;
+	border: 0;
+}
+.lamina .titlebg a:link, .lamina .titlebg a:visited,
+.lamina .subbg a:link, .lamina .subbg a:visited {
+	color: var(--lm-text);
+}
+.lamina .sub_bar {
+	background: none;
+	border: 0;
+	border-bottom: 1px solid var(--lm-line);
+	box-shadow: none;
+	margin: 10px 0 8px;
+}
+
+/* Buttons */
+.lamina .button,
+.lamina .quickbuttons > li > a,
+.lamina .inline_mod_check,
+.lamina input[type="submit"],
+.lamina input[type="button"],
+.lamina input[type="reset"],
+.lamina button.button {
+	text-transform: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: auto;
+	min-height: 34px;
+	padding: 6px 14px;
+	border: 1px solid var(--lm-line-strong);
+	border-radius: var(--lm-pill);
+	background: var(--lm-surface);
+	color: var(--lm-text);
+	font: 600 0.88rem/1.2 var(--lm-font);
+	box-shadow: 0 1px 1px rgb(0 0 0 / 0.04);
+	text-shadow: none;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.lamina .button:hover, .lamina .button:focus,
+.lamina .quickbuttons > li > a:hover,
+.lamina input[type="submit"]:hover,
+.lamina input[type="button"]:hover,
+.lamina input[type="reset"]:hover {
+	background: var(--lm-surface-3);
+	color: var(--lm-text);
+	border-color: var(--lm-line-strong);
+	text-decoration: none;
+}
+.lamina .button:active, .lamina input[type="submit"]:active {
+	transform: translateY(1px);
+}
+.lamina .button.active,
+.lamina input[type="submit"].button,
+.lamina input[type="submit"]:not([class]),
+.lamina .buttonlist .button.active {
+	background: var(--lm-btn);
+	border-color: transparent;
+	color: var(--lm-on-accent);
+}
+.lamina .button.active:hover, .lamina .button.active:focus,
+.lamina input[type="submit"].button:hover,
+.lamina input[type="submit"]:not([class]):hover {
+	background: color-mix(in oklab, var(--lm-btn) 88%, #000);
+	color: var(--lm-on-accent);
+	border-color: transparent;
+}
+.lamina a.button:link, .lamina a.button:visited {
+	color: var(--lm-text);
+}
+.lamina a.button.active:link, .lamina a.button.active:visited {
+	color: var(--lm-on-accent);
+}
+.lamina .buttonlist, .lamina .buttonrow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.lamina .buttonrow .button {
+	margin: 0;
+	border-radius: var(--lm-pill);
+}
+.lamina .cat_bar .button {
+	border-color: transparent;
+}
+
+/* Quick buttons on posts */
+.lamina .quickbuttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 0;
+	margin: 0;
+}
+.lamina .quickbuttons > li {
+	float: none;
+	border: 0;
+	background: none;
+}
+.lamina .quickbuttons > li > a {
+	min-height: 30px;
+	padding: 4px 11px;
+	border-color: transparent;
+	background: none;
+	color: var(--lm-muted);
+	box-shadow: none;
+}
+.lamina .quickbuttons > li > a:hover {
+	background: var(--lm-surface-3);
+	color: var(--lm-text);
+	border-color: transparent;
+}
+.lamina .quickbuttons li ul,
+.lamina .quickbuttons li:hover ul {
+	background: var(--lm-surface);
+	border: 0;
+	border-radius: 14px;
+	box-shadow: var(--lm-shadow-pop);
+	padding: 6px;
+}
+.lamina .quickbuttons li ul li a {
+	border-radius: 9px;
+	color: var(--lm-text);
+}
+.lamina .quickbuttons li ul li a:hover {
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+}
+
+/* Page index */
+.lamina .pagesection {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 10px 0;
+}
+.lamina .pagelinks {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 3px;
+	float: none;
+}
+.lamina .pagelinks .pages {
+	color: var(--lm-muted);
+	font-size: 0.86rem;
+	margin-right: 4px;
+}
+.lamina .pagelinks .nav_page,
+.lamina .pagelinks .current_page,
+.lamina .pagelinks .expand_pages {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 9px;
+	border-radius: var(--lm-pill);
+	font-weight: 600;
+	font-size: 0.86rem;
+	font-variant-numeric: tabular-nums;
+}
+.lamina .pagelinks .nav_page:hover {
+	background: var(--lm-surface-3);
+	text-decoration: none;
+}
+.lamina .pagelinks .current_page {
+	background: var(--lm-btn);
+	color: var(--lm-on-accent);
+}
+
+/* Forms */
+.lamina input[type="text"],
+.lamina input[type="search"]:not(#search_form input),
+.lamina input[type="email"],
+.lamina input[type="url"],
+.lamina input[type="number"],
+.lamina input[type="password"],
+.lamina input[type="tel"],
+.lamina input[type="date"],
+.lamina input[type="time"],
+.lamina select,
+.lamina textarea {
+	background-color: var(--lm-surface);
+	color: var(--lm-text);
+	border: 1px solid var(--lm-line-strong);
+	border-radius: var(--lm-radius-sm);
+	box-shadow: none;
+	padding: 7px 10px;
+	font: inherit;
+	font-size: 0.95em;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+.lamina select {
+	padding-right: 26px;
+}
+.lamina input[type="text"]:focus,
+.lamina input[type="email"]:focus,
+.lamina input[type="url"]:focus,
+.lamina input[type="number"]:focus,
+.lamina input[type="password"]:focus,
+.lamina select:focus,
+.lamina textarea:focus {
+	outline: none;
+	border-color: var(--lm-accent);
+	box-shadow: 0 0 0 4px var(--lm-accent-glow);
+}
+.lamina fieldset {
+	border-color: var(--lm-line);
+	border-radius: var(--lm-radius-sm);
+}
+.lamina dl.settings dt, .lamina dl.settings dd {
+	color: var(--lm-text);
+}
+.lamina .smalltext, .lamina .smalltext a {
+	color: var(--lm-muted);
+}
+
+/* Tables */
+.lamina .table_grid {
+	border-collapse: separate;
+	border-spacing: 0;
+	width: 100%;
+}
+.lamina .table_grid th,
+.lamina .title_bar th,
+.lamina .windowbg th {
+	background: var(--lm-surface-2);
+	color: var(--lm-muted);
+	font-weight: 650;
+	font-size: 0.84rem;
+	border: 0;
+	border-bottom: 1px solid var(--lm-line);
+	text-shadow: none;
+	padding: 10px;
+}
+.lamina .table_grid th:first-child { border-top-left-radius: 12px; }
+.lamina .table_grid th:last-child { border-top-right-radius: 12px; }
+.lamina .table_grid td {
+	border-bottom: 1px solid var(--lm-line);
+	padding: 9px 10px;
+}
+.lamina .table_grid tr.windowbg {
+	box-shadow: none;
+	border-radius: 0;
+}
+
+/* Popups and overlays */
+.lamina .popup_container {
+	background: rgb(10 12 16 / 0.42);
+}
+.lamina #main_menu .popup_container {
+	background: none;
+}
+.lamina .popup_window {
+	background: var(--lm-surface);
+	color: var(--lm-text);
+	border: 0;
+	border-radius: 22px;
+	box-shadow: var(--lm-shadow-pop);
+	padding: 6px 10px 12px;
+}
+.lamina .popup_heading {
+	color: var(--lm-text);
+	font: 650 1.02rem/1.3 var(--lm-font);
+	padding: 12px 8px;
+}
+.lamina .popup_content {
+	color: var(--lm-text);
+	border: 1px solid var(--lm-line);
+	border-radius: 14px;
+	box-shadow: none;
+	background: var(--lm-surface-2);
+}
+.lamina #profile_menu .profile_user_avatar img {
+	border-radius: 50%;
+}
+.lamina #profile_menu .profile_user_info,
+.lamina #profile_menu .profile_user_links {
+	color: var(--lm-text);
+}
+.lamina .profile_user_links li a {
+	border-radius: 9px;
+}
+.lamina #tooltip,
+.lamina .tooltip {
+	background: var(--lm-text);
+	color: var(--lm-surface);
+	border: 0;
+	border-radius: 10px;
+	box-shadow: var(--lm-shadow-lift);
+	font-size: 0.85rem;
+}
+
+/* Code, quotes, spoilers */
+.lamina blockquote.bbc_standard_quote,
+.lamina blockquote.bbc_alternate_quote {
+	background: var(--lm-surface-2);
+	border: 0;
+	border-left: 3px solid var(--lm-accent);
+	border-radius: 0 12px 12px 0;
+	box-shadow: none;
+	color: var(--lm-text);
+	padding: 10px 14px;
+}
+.lamina blockquote cite {
+	color: var(--lm-muted);
+	border-bottom: 0;
+	font-style: normal;
+	font-weight: 600;
+}
+.lamina .codeheader, .lamina .quoteheader {
+	color: var(--lm-muted);
+}
+.lamina code.bbc_code {
+	background: light-dark(#f7f8fa, #0b0d10);
+	color: var(--lm-text);
+	border: 1px solid var(--lm-line);
+	border-radius: 12px;
+	font-family: var(--lm-mono);
+	font-size: 0.88em;
+}
+.lamina .bbc_link:link, .lamina .bbc_link:visited {
+	color: var(--lm-accent-ink);
+	border-bottom: 0;
+	text-decoration: underline;
+	text-decoration-color: var(--lm-accent-line);
+	text-underline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   7. Masthead, guest welcome, perspectives, Pulse
+   ========================================================================== */
+
+.lamina .lm_primary,
+.lamina a.button.lm_primary:link,
+.lamina a.button.lm_primary:visited {
+	background: var(--lm-btn);
+	border-color: transparent;
+	color: var(--lm-on-accent);
+	box-shadow: 0 8px 20px -10px var(--lm-accent);
+}
+.lamina a.button.lm_primary:hover,
+.lamina .button.lm_primary:hover {
+	background: color-mix(in oklab, var(--lm-btn) 88%, #000);
+	color: var(--lm-on-accent);
+	border-color: transparent;
+}
+.lm_kicker {
+	margin: 0 0 10px;
+	color: var(--lm-faint);
+	font: 650 0.76rem/1.2 var(--lm-font);
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+.lm_masthead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px 32px;
+	padding: 26px 0 22px;
+}
+.lm_headline {
+	margin: 0;
+	color: var(--lm-text);
+	font: 550 clamp(2rem, 3.6vw, 3rem)/1.05 var(--lm-font);
+	letter-spacing: -0.025em;
+}
+.lamina .lm_masthead #siteslogan {
+	margin: 10px 0 0;
+	padding: 0;
+	color: var(--lm-muted);
+	font-size: 1.02rem;
+}
+.lm_perspectives {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 4px;
+	background: var(--lm-surface-2);
+	border-radius: var(--lm-pill);
+}
+.lamina a.lm_perspective:link,
+.lamina a.lm_perspective:visited {
+	display: inline-flex;
+	align-items: center;
+	height: 36px;
+	padding: 0 16px;
+	border-radius: var(--lm-pill);
+	color: var(--lm-muted);
+	font-size: 0.9rem;
+	font-weight: 550;
+	text-decoration: none;
+}
+.lamina a.lm_perspective:hover {
+	color: var(--lm-text);
+}
+.lamina a.lm_perspective.active {
+	background: var(--lm-surface);
+	color: var(--lm-text);
+	box-shadow: 0 1px 3px rgb(20 24 32 / 0.12);
+}
+.lm_stratum, .lm_empty_strata, .lm_footer_strata {
+	display: grid;
+	gap: 5px;
+	margin: 0 0 34px;
+}
+.lm_stratum i, .lm_empty_strata i, .lm_footer_strata i {
+	display: block;
+	height: 3px;
+	border-radius: var(--lm-pill);
+	background: var(--lm-accent);
+	opacity: 0.85;
+}
+.lm_stratum i:nth-child(2), .lm_empty_strata i:nth-child(2), .lm_footer_strata i:nth-child(2) {
+	width: 64%;
+	background: var(--lm-glacier);
+}
+.lm_stratum i:nth-child(3), .lm_empty_strata i:nth-child(3), .lm_footer_strata i:nth-child(3) {
+	width: 38%;
+	background: var(--lm-solar);
+}
+.lm_stratum i:nth-child(4), .lm_empty_strata i:nth-child(4), .lm_footer_strata i:nth-child(4) {
+	width: 18%;
+	background: var(--lm-line-strong);
+}
+
+/* The guest welcome */
+.lm_hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+	gap: 48px;
+	align-items: center;
+	padding: 44px 0 52px;
+}
+.lm_hero_title {
+	margin: 0 0 16px;
+	color: var(--lm-text);
+	font: 550 clamp(2.4rem, 5vw, 3.6rem)/1.04 var(--lm-font);
+	letter-spacing: -0.03em;
+}
+.lm_hero_pitch {
+	max-width: 52ch;
+	margin: 0 0 26px;
+	color: var(--lm-muted);
+	font-size: 1.15rem;
+	line-height: 1.6;
+}
+.lm_hero_actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.lamina .lm_hero_actions .button {
+	min-height: 46px;
+	padding: 0 22px;
+	font-size: 0.95rem;
+}
+.lm_hero_art {
+	position: relative;
+	height: 250px;
+}
+.lm_sheet {
+	position: absolute;
+	border: 1px solid var(--lm-line);
+	border-radius: 26px;
+	background: var(--lm-surface);
+	box-shadow: var(--lm-shadow);
+}
+.lm_sheet:nth-child(1) {
+	inset: 0 70px 60px 0;
+	background: var(--lm-accent-soft);
+	border-color: var(--lm-accent-line);
+}
+.lm_sheet:nth-child(2) {
+	inset: 36px 34px 30px 36px;
+	background: var(--lm-tint-glacier);
+	border-color: var(--lm-tint-glacier-line);
+}
+.lm_sheet:nth-child(3) {
+	inset: 72px 0 0 72px;
+	background:
+		linear-gradient(var(--lm-accent), var(--lm-accent)) 28px 32px / 52% 3px no-repeat,
+		linear-gradient(var(--lm-glacier), var(--lm-glacier)) 28px 42px / 34% 3px no-repeat,
+		linear-gradient(var(--lm-solar), var(--lm-solar)) 28px 52px / 20% 3px no-repeat,
+		var(--lm-surface);
+}
+
+/* Pulse */
+.lm_section_head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 0 0 14px;
+}
+.lm_section_head h2 {
+	margin: 0;
+	color: var(--lm-text);
+	font: 650 1.3rem/1.2 var(--lm-font);
+	letter-spacing: -0.015em;
+}
+.lm_pulse {
+	margin: 0 0 44px;
+}
+.lm_pulse_list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background: var(--lm-surface);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-radius);
+	box-shadow: var(--lm-shadow);
+	overflow: hidden;
+}
+.lm_pulse_list li {
+	display: grid;
+	grid-template-columns: 36px minmax(0, 1fr);
+	gap: 14px;
+	align-items: center;
+	padding: 14px 22px;
+	border-top: 1px solid var(--lm-line);
+}
+.lm_pulse_list li:first-child {
+	border-top: 0;
+}
+.lamina a.lm_pulse_subject:link,
+.lamina a.lm_pulse_subject:visited {
+	display: block;
+	color: var(--lm-text);
+	font: 600 1rem/1.35 var(--lm-font);
+}
+.lm_pulse_meta {
+	color: var(--lm-muted);
+	font-size: 0.85rem;
+}
+.lm_dot {
+	display: inline-block;
+	width: 3px;
+	height: 3px;
+	margin: 0 6px;
+	border-radius: 50%;
+	background: var(--lm-faint);
+	vertical-align: middle;
+}
+
+/* ==========================================================================
+   8. Board index layouts
+   ========================================================================== */
+
+.lamina #boardindex_table .main_container.lm_cat {
+	margin: 0 0 48px;
+}
+.lamina .lm_cat .cat_bar {
+	display: block;
+	margin: 0 0 18px;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.lamina .lm_cat .cat_bar.collapsed {
+	margin-bottom: 0;
+}
+.lamina .lm_cat h3.catbg {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0;
+	color: var(--lm-text);
+	font: 650 1.3rem/1.2 var(--lm-font);
+	letter-spacing: -0.015em;
+}
+.lamina .lm_cat h3.catbg a:link,
+.lamina .lm_cat h3.catbg a:visited {
+	color: var(--lm-text);
+}
+.lamina .lm_cat h3.catbg .toggle_up,
+.lamina .lm_cat h3.catbg .toggle_down {
+	order: 2;
+	margin-left: auto;
+	opacity: 0.55;
+}
+.lamina .lm_cat .cat_bar .desc {
+	margin: 0;
+	padding: 4px 0 0;
+	background: none;
+	border: 0;
+	color: var(--lm-muted);
+	font-size: 0.92rem;
+	box-shadow: none;
+}
+
+/* The parts of a board every layout shares */
+.lamina .lm_cat .up_contain {
+	position: relative;
+	overflow: visible;
+	margin: 0;
+	color: var(--lm-text);
+}
+.lamina .lm_cat .board_icon,
+.lamina .lm_cat .info,
+.lamina .lm_cat .board_stats,
+.lamina .lm_cat .lastpost {
+	display: block;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+	align-self: auto;
+}
+.lamina .lm_cat .board_icon a {
+	display: block;
+	width: 10px;
+	height: 10px;
+	margin: 0;
+	border-radius: 50%;
+	background: var(--lm-line-strong);
+}
+.lamina .lm_cat .lm_new .board_icon a,
+.lamina .lm_cat .board_icon a.board_on,
+.lamina .lm_cat .board_icon a.board_on2 {
+	background: var(--lm-accent);
+	box-shadow: 0 0 0 4px var(--lm-accent-glow);
+}
+.lamina .lm_cat .board_icon a.board_redirect {
+	background: var(--lm-glacier);
+	border-radius: 3px;
+}
+.lamina .lm_cat .info .subject,
+.lamina .lm_cat .info a.subject:link,
+.lamina .lm_cat .info a.subject:visited {
+	color: var(--lm-text);
+	font: 650 1.16rem/1.25 var(--lm-font);
+	letter-spacing: -0.01em;
+}
+.lamina .lm_cat .board_description {
+	margin-top: 4px;
+	color: var(--lm-muted);
+	font-size: 0.92rem;
+	line-height: 1.5;
+}
+.lamina .lm_cat p.moderators {
+	margin-top: 6px;
+	color: var(--lm-faint);
+	font-size: 0.8rem;
+	font-weight: 500;
+}
+.lamina .lm_cat .board_stats p {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var(--lm-faint);
+	font-size: 0.8rem;
+	line-height: 1.5;
+}
+.lamina .lm_cat .lastpost {
+	color: var(--lm-muted);
+	font-size: 0.84rem;
+	line-height: 1.5;
+}
+.lamina .lm_cat .lastpost p {
+	margin: 0;
+}
+.lamina .lastpost strong,
+.lamina .board_stats strong,
+.lamina .lastpost b {
+	color: inherit;
+}
+.lamina .lm_cat .lastpost img.avatar {
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	object-fit: cover;
+	vertical-align: middle;
+}
+.lamina .lm_cat .children {
+	width: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.lamina .lm_cat .children p {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-size: 0.8rem;
+}
+.lamina .lm_cat .children p > strong {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.lamina .lm_cat .children span::after {
+	content: none;
+}
+.lamina .lm_cat .children a.new_posts,
+.lamina .lm_cat .children a.new_posts:link,
+.lamina .lm_cat .children a.new_posts:visited {
+	display: none;
+}
+.lamina .lm_cat .children span a:link,
+.lamina .lm_cat .children span a:visited {
+	display: inline-block;
+	padding: 3px 11px;
+	border-radius: var(--lm-pill);
+	background: var(--lm-surface-2);
+	color: var(--lm-text);
+	font-weight: 500;
+}
+.lamina .lm_cat .children span a.board_new_posts:link,
+.lamina .lm_cat .children span a.board_new_posts:visited {
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+}
+.lamina .lm_cat .moderation_link.amt {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+}
+
+/* Cards: Mosaic and Editorial */
+.lamina .lm_layout_mosaic .up_contain,
+.lamina .lm_layout_editorial .up_contain {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-height: 180px;
+	padding: 24px;
+	background: var(--lm-surface);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-radius);
+	box-shadow: var(--lm-shadow);
+	transition: transform 0.25s var(--lm-ease), box-shadow 0.25s var(--lm-ease);
+}
+.lamina .lm_layout_mosaic .up_contain:hover,
+.lamina .lm_layout_editorial .up_contain:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--lm-shadow-lift);
+}
+.lamina .lm_layout_mosaic .board_icon,
+.lamina .lm_layout_editorial .board_icon {
+	position: absolute;
+	top: 26px;
+	right: 26px;
+}
+.lamina .lm_layout_mosaic .info,
+.lamina .lm_layout_editorial .info {
+	padding-right: 24px;
+}
+.lamina .lm_layout_mosaic .lastpost,
+.lamina .lm_layout_editorial .lastpost {
+	margin-top: auto;
+	padding-top: 12px;
+	border-top: 1px dashed var(--lm-line-strong);
+}
+.lamina .lm_layout_mosaic .lastpost:empty,
+.lamina .lm_layout_editorial .lastpost:empty {
+	display: none;
+}
+
+/* Mosaic: a six-column grid, tiles of different sizes, tinted from the palette */
+.lamina .lm_layout_mosaic > div[id$="_boards"] {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 18px;
+}
+.lamina .lm_layout_mosaic .up_contain {
+	grid-column: span 2;
+}
+.lamina .lm_layout_mosaic .up_contain:nth-child(5n + 1) {
+	grid-column: span 4;
+	background: var(--lm-accent-soft);
+	border-color: var(--lm-accent-line);
+}
+.lamina .lm_layout_mosaic .up_contain:nth-child(5n + 1) .info .subject {
+	font-size: 1.5rem;
+	letter-spacing: -0.02em;
+}
+.lamina .lm_layout_mosaic .up_contain:nth-child(5n + 2) {
+	background: var(--lm-tint-glacier);
+	border-color: var(--lm-tint-glacier-line);
+}
+.lamina .lm_layout_mosaic .up_contain:nth-child(5n) {
+	background: var(--lm-tint-solar);
+	border-color: var(--lm-tint-solar-line);
+}
+.lamina .lm_layout_mosaic .up_contain:nth-child(5n + 1) .children span a,
+.lamina .lm_layout_mosaic .up_contain:nth-child(5n + 2) .children span a,
+.lamina .lm_layout_mosaic .up_contain:nth-child(5n) .children span a {
+	background: var(--lm-surface);
+}
+
+/* Editorial: one large featured board on stacked sheets, the rest beside it */
+.lamina .lm_layout_editorial > div[id$="_boards"] {
+	display: grid;
+	grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+	gap: 18px 28px;
+	align-items: start;
+}
+.lamina .lm_layout_editorial .up_contain:first-child {
+	grid-row: span 3;
+	min-height: 340px;
+	margin-bottom: 24px;
+	padding: 36px;
+	gap: 14px;
+	box-shadow: var(--lm-shadow), 0 12px 0 -5px var(--lm-surface), 0 12px 0 -4px var(--lm-line), 0 24px 0 -10px var(--lm-surface), 0 24px 0 -9px var(--lm-line);
+}
+.lamina .lm_layout_editorial .up_contain:first-child:hover {
+	box-shadow: var(--lm-shadow-lift), 0 12px 0 -5px var(--lm-surface), 0 12px 0 -4px var(--lm-line), 0 24px 0 -10px var(--lm-surface), 0 24px 0 -9px var(--lm-line);
+}
+.lamina .lm_layout_editorial .up_contain:first-child .info .subject {
+	font-size: clamp(1.8rem, 3vw, 2.4rem);
+	font-weight: 550;
+	line-height: 1.08;
+	letter-spacing: -0.025em;
+}
+.lamina .lm_layout_editorial .up_contain:first-child .board_description {
+	max-width: 46ch;
+	margin-top: 12px;
+	font-size: 1.05rem;
+}
+.lamina .lm_layout_editorial .up_contain:not(:first-child) {
+	min-height: 0;
+	padding: 20px 22px;
+}
+
+/* Directory: a clean list in one card */
+.lamina .lm_layout_directory > div[id$="_boards"] {
+	background: var(--lm-surface);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-radius);
+	box-shadow: var(--lm-shadow);
+	overflow: hidden;
+}
+.lamina .lm_layout_directory .up_contain {
+	display: grid;
+	grid-template-columns: 22px minmax(0, 1fr) 120px minmax(0, 280px);
+	grid-template-areas: "icon info stats last" ". kids kids kids";
+	gap: 6px 22px;
+	align-items: center;
+	padding: 18px 24px;
+	border: 0;
+	border-top: 1px solid var(--lm-line);
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+.lamina .lm_layout_directory .up_contain:first-child {
+	border-top: 0;
+}
+.lamina .lm_layout_directory .up_contain:hover {
+	background: var(--lm-surface-2);
+}
+.lamina .lm_layout_directory .board_icon { grid-area: icon; }
+.lamina .lm_layout_directory .info { grid-area: info; }
+.lamina .lm_layout_directory .board_stats { grid-area: stats; }
+.lamina .lm_layout_directory .lastpost { grid-area: last; }
+.lamina .lm_layout_directory .children { grid-area: kids; }
+.lamina .lm_layout_directory .info .subject {
+	font-size: 1.04rem;
+}
+.lamina .lm_layout_directory .board_description {
+	font-size: 0.88rem;
+}
+
+/* Minimal: names and last activity only */
+.lamina .lm_layout_minimal > div[id$="_boards"] {
+	border-top: 1px solid var(--lm-line);
+}
+.lamina .lm_layout_minimal .up_contain {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 15px 6px;
+	border: 0;
+	border-bottom: 1px solid var(--lm-line);
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+.lamina .lm_layout_minimal .info {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.lamina .lm_layout_minimal .info .subject {
+	font-size: 1.08rem;
+	font-weight: 600;
+}
+.lamina .lm_layout_minimal .board_description,
+.lamina .lm_layout_minimal p.moderators,
+.lamina .lm_layout_minimal .board_stats,
+.lamina .lm_layout_minimal .children {
+	display: none;
+}
+.lamina .lm_layout_minimal .lastpost {
+	flex: 0 1 45%;
+	max-width: 45%;
+	text-align: right;
+}
+
+.lamina .mark_read {
+	display: flex;
+	justify-content: flex-end;
+	margin: -24px 0 24px;
+}
+
+/* ==========================================================================
+   9. Info centre
+   ========================================================================== */
+
+.lamina #info_center.roundframe {
+	margin: 24px 0 0;
+	padding: 28px 30px 26px;
+	background: var(--lm-surface);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-radius);
+	box-shadow: var(--lm-shadow);
+	position: relative;
+}
+.lamina #info_center.roundframe::before {
+	content: "";
+	position: absolute;
+	left: 30px;
+	right: 30px;
+	top: 0;
+	height: 3px;
+	border-radius: 0 0 3px 3px;
+	background: linear-gradient(90deg, var(--lm-accent) 0 52%, var(--lm-glacier) 52% 78%, var(--lm-solar) 78% 92%, var(--lm-line-strong) 92%);
+	opacity: 0.85;
+}
+.lamina #info_center > .title_bar {
+	margin: 0 0 6px;
+}
+.lamina #info_center h3.titlebg,
+.lamina #info_center h3.titlebg a:link,
+.lamina #info_center h3.titlebg a:visited {
+	color: var(--lm-text);
+	font: 650 1.2rem/1.3 var(--lm-font);
+}
+.lamina #upshrink_stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 8px 32px;
+}
+.lamina #upshrink_stats > .sub_bar {
+	grid-column: 1 / -1;
+	margin: 14px 0 2px;
+	border-bottom: 0;
+}
+.lamina #info_center .sub_bar h4.subbg {
+	color: var(--lm-faint);
+	font: 650 0.74rem/1.3 var(--lm-font);
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	padding: 0;
+}
+.lamina #info_center .sub_bar .main_icons {
+	display: none;
+}
+.lamina #upshrink_stats > p,
+.lamina #upshrink_stats > div:not(.sub_bar),
+.lamina #upshrink_stats > dl,
+.lamina #upshrink_stats > ul {
+	grid-column: 1 / -1;
+	margin: 0;
+	padding: 0;
+	color: var(--lm-muted);
+	font-size: 0.92rem;
+	line-height: 1.6;
+}
+.lamina #info_center .inline {
+	padding: 0;
+}
+.lamina #info_center #recent_posts_content .table_grid td {
+	padding: 8px 6px;
+}
+.lamina #ic_recentposts {
+	border-radius: 14px;
+	overflow: hidden;
+}
+.lamina #info_center .onlinemembers a:link,
+.lamina #info_center .onlinemembers a:visited {
+	font-weight: 600;
+}
+
+/* ==========================================================================
+   10. Message index (the discussion hub)
+   ========================================================================== */
+
+.lamina #display_head.information {
+	overflow: visible;
+	margin: 10px 0 22px;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	color: var(--lm-muted);
+}
+.lamina .display_title {
+	margin: 0 0 8px;
+	color: var(--lm-text);
+	font: 550 clamp(1.9rem, 3.4vw, 2.7rem)/1.1 var(--lm-font);
+	letter-spacing: -0.025em;
+}
+.lamina #display_head p {
+	max-width: 70ch;
+	margin: 4px 0 0;
+	font-size: 0.98rem;
+}
+.lamina #display_head span {
+	margin: 0;
+}
+
+/* Sub-boards as a strip of pills */
+.lamina .boardindex_table[id$="_childboards"] {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 0 0 26px;
+}
+.lamina .boardindex_table[id$="_childboards"] .cat_bar {
+	display: none;
+}
+.lamina .boardindex_table[id$="_childboards"] .up_contain {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	padding: 10px 18px 10px 14px;
+	background: var(--lm-surface);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-pill);
+	box-shadow: var(--lm-shadow);
+}
+.lamina .boardindex_table[id$="_childboards"] .board_icon {
+	width: auto;
+	padding: 0;
+}
+.lamina .boardindex_table[id$="_childboards"] .board_icon a {
+	display: block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--lm-line-strong);
+}
+.lamina .boardindex_table[id$="_childboards"] .board_icon a.board_on,
+.lamina .boardindex_table[id$="_childboards"] .board_icon a.board_on2 {
+	background: var(--lm-accent);
+}
+.lamina .boardindex_table[id$="_childboards"] .info {
+	width: auto;
+	padding: 0;
+}
+.lamina .boardindex_table[id$="_childboards"] .info .subject {
+	color: var(--lm-text);
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+.lamina .boardindex_table[id$="_childboards"] .board_description,
+.lamina .boardindex_table[id$="_childboards"] .moderators,
+.lamina .boardindex_table[id$="_childboards"] .board_stats,
+.lamina .boardindex_table[id$="_childboards"] .lastpost,
+.lamina .boardindex_table[id$="_childboards"] .children {
+	display: none;
+}
+
+/* The topic list */
+.lamina #messageindex {
+	margin: 4px 0 0;
+	background: var(--lm-surface);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-radius);
+	box-shadow: var(--lm-shadow);
+	overflow: hidden;
+}
+.lamina #topic_header.title_bar {
+	display: grid;
+	grid-template-columns: 0 44px minmax(0, 1fr) 140px 230px auto;
+	align-items: center;
+	gap: 16px;
+	margin: 0;
+	padding: 12px 22px;
+	background: var(--lm-surface-2);
+	border: 0;
+	border-bottom: 1px solid var(--lm-line);
+	border-radius: 0;
+}
+.lamina #topic_header .board_icon {
+	display: none;
+}
+.lamina #topic_header > div {
+	width: auto;
+	color: var(--lm-faint);
+	font: 650 0.76rem/1.3 var(--lm-font);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-align: left;
+}
+.lamina #messageindex #topic_header > div.info {
+	grid-column: 2 / 4;
+}
+/* Unread and Unread replies use the same rows, without the starter's avatar */
+.lamina #unread {
+	background: var(--lm-surface);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-radius);
+	box-shadow: var(--lm-shadow);
+	overflow: hidden;
+}
+.lamina #unread #topic_header.title_bar,
+.lamina #unread #topic_container .windowbg {
+	grid-template-columns: 0 minmax(0, 1fr) 140px 230px auto;
+}
+.lamina #topic_header a:link,
+.lamina #topic_header a:visited {
+	color: var(--lm-muted);
+}
+.lamina #topic_header h3.titlebg {
+	grid-column: 1 / -1;
+	padding: 0;
+	color: var(--lm-muted);
+	font-weight: 500;
+	text-transform: none;
+	letter-spacing: 0;
+}
+.lamina #topic_container .windowbg {
+	display: grid;
+	grid-template-columns: 0 44px minmax(0, 1fr) 140px 230px auto;
+	align-items: center;
+	gap: 16px;
+	margin: 0;
+	padding: 16px 22px;
+	background: none;
+	border: 0;
+	border-top: 1px solid var(--lm-line);
+	border-radius: 0;
+	box-shadow: none;
+	overflow: visible;
+}
+.lamina #topic_container .windowbg:first-child {
+	border-top: 0;
+}
+.lamina #topic_container .windowbg:hover {
+	background: var(--lm-surface-2);
+}
+.lamina #topic_container .windowbg.sticky {
+	background: color-mix(in oklab, var(--lm-solar) 7%, var(--lm-surface));
+}
+.lamina #topic_container .windowbg.locked .message_index_title {
+	opacity: 0.8;
+}
+.lamina #topic_container .board_icon {
+	width: 0;
+	padding: 0;
+	overflow: hidden;
+}
+.lamina #topic_container .board_icon img {
+	display: none;
+}
+.lamina #topic_container .lm_starter img.avatar,
+.lamina #topic_container .lm_starter .lm_initial {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+.lamina #topic_container .info {
+	width: auto;
+	padding: 0;
+	overflow: visible;
+}
+.lamina #topic_container .info > div {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: 10px;
+}
+.lamina #topic_container .message_index_title {
+	order: 1;
+	flex: 1 1 100%;
+	min-width: 0;
+}
+.lamina #topic_container .message_index_title .preview a:link,
+.lamina #topic_container .message_index_title .preview a:visited {
+	color: var(--lm-text);
+	font: 600 1.04rem/1.35 var(--lm-font);
+}
+.lamina #topic_container .message_index_title a.new_posts:link,
+.lamina #topic_container .message_index_title a.new_posts:visited {
+	color: var(--lm-on-accent);
+	font: 650 0.66rem/1.6 var(--lm-font);
+}
+.lamina #topic_container .message_index_title .preview.bold_text a {
+	font-weight: 650;
+}
+.lamina #topic_container .info p.floatleft {
+	order: 3;
+	float: none;
+	margin: 4px 0 0;
+	color: var(--lm-muted);
+	font-size: 0.84rem;
+}
+.lamina #topic_container .info .icons {
+	order: 2;
+	float: none;
+	display: inline-flex;
+	gap: 4px;
+	margin: 6px 0 0;
+}
+.lamina #topic_container .info .icons:empty {
+	display: none;
+}
+.lamina #topic_container .info .icons .main_icons {
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	border-radius: var(--lm-pill);
+	background-color: var(--lm-surface-2);
+	background-position: center;
+	box-shadow: inset 0 0 0 1px var(--lm-line);
+}
+.lamina #topic_container .info .icons .main_icons::before {
+	margin: 3px;
+}
+.lamina #topic_container .info .icons .main_icons.sticky {
+	background-color: var(--lm-tint-solar);
+	box-shadow: inset 0 0 0 1px var(--lm-tint-solar-line);
+}
+.lamina #topic_container .info .icons .main_icons.poll {
+	background-color: var(--lm-tint-glacier);
+	box-shadow: inset 0 0 0 1px var(--lm-tint-glacier-line);
+}
+.lamina #topic_container .topic_pages {
+	order: 4;
+	margin: 4px 0 0;
+	font-size: 0.8rem;
+	color: var(--lm-faint);
+}
+.lamina a.new_posts:link,
+.lamina a.new_posts:visited,
+.lamina .new_posts {
+	display: inline-block;
+	margin-right: 6px;
+	padding: 1px 8px;
+	border-radius: var(--lm-pill);
+	background: var(--lm-btn);
+	color: var(--lm-on-accent);
+	font: 650 0.66rem/1.6 var(--lm-font);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	vertical-align: 2px;
+}
+.lamina #topic_container .board_stats {
+	width: auto;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+}
+.lamina #topic_container .board_stats p {
+	margin: 0;
+	border: 0;
+	color: var(--lm-muted);
+	font-size: 0.82rem;
+	line-height: 1.55;
+}
+.lamina #topic_container .lastpost {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: auto;
+	padding: 0;
+	color: var(--lm-muted);
+	font-size: 0.82rem;
+	line-height: 1.45;
+}
+.lamina #topic_container .lastpost p {
+	margin: 0;
+	min-width: 0;
+}
+.lamina .lm_last_avatar img.avatar,
+.lamina .lm_last_avatar .lm_initial {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	object-fit: cover;
+	font-size: 0.72rem;
+}
+.lamina #topic_container .moderation {
+	width: auto;
+	text-align: right;
+}
+.lamina #topic_container .moderation input,
+.lamina #topic_header .moderation input {
+	margin: 0;
+}
+.lamina #topic_container .moderation a {
+	display: inline-block;
+	margin: 0 1px;
+}
+
+/* Densities, from Profile > Look and Layout */
+.lamina .lm_d_compact #topic_container .windowbg {
+	padding: 9px 22px;
+	gap: 12px;
+}
+.lamina .lm_d_compact #topic_container .lm_starter img.avatar,
+.lamina .lm_d_compact #topic_container .lm_starter .lm_initial {
+	width: 28px;
+	height: 28px;
+	font-size: 0.7rem;
+}
+.lamina .lm_d_compact #topic_container .info p.floatleft,
+.lamina .lm_d_compact #topic_container .topic_pages,
+.lamina .lm_d_compact .lm_last_avatar {
+	display: none;
+}
+.lamina .lm_d_compact #topic_container .message_index_title .preview a:link,
+.lamina .lm_d_compact #topic_container .message_index_title .preview a:visited {
+	font-size: 0.95rem;
+}
+.lamina .lm_d_compact #topic_container .windowbg,
+.lamina .lm_d_compact #topic_header.title_bar {
+	grid-template-columns: 0 28px minmax(0, 1fr) 140px 230px auto;
+}
+.lamina .lm_d_expanded #topic_container .windowbg {
+	padding: 24px 26px;
+	gap: 20px;
+}
+.lamina .lm_d_expanded #topic_container .lm_starter img.avatar,
+.lamina .lm_d_expanded #topic_container .lm_starter .lm_initial {
+	width: 52px;
+	height: 52px;
+}
+.lamina .lm_d_expanded #topic_container .message_index_title .preview a:link,
+.lamina .lm_d_expanded #topic_container .message_index_title .preview a:visited {
+	font-size: 1.2rem;
+	font-weight: 600;
+}
+.lamina .lm_d_expanded #topic_container .windowbg,
+.lamina .lm_d_expanded #topic_header.title_bar {
+	grid-template-columns: 0 52px minmax(0, 1fr) 140px 230px auto;
+}
+
+/* Page sections and quick moderation */
+.lamina #messageindex + .pagesection,
+.lamina .pagesection {
+	margin: 14px 0;
+}
+.lamina #quick_actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+	padding: 14px 22px;
+	border-top: 1px solid var(--lm-line);
+}
+.lamina #topic_icons .information {
+	color: var(--lm-muted);
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+
+/* ==========================================================================
+   11. Topics (timeline and traditional)
+   ========================================================================== */
+
+.lamina .lm_progress {
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 70;
+	height: 3px;
+	width: 100%;
+	background: linear-gradient(90deg, var(--lm-accent), var(--lm-glacier));
+	transform-origin: 0 50%;
+	transform: scaleX(0);
+	pointer-events: none;
+}
+.lamina #forumposts {
+	margin: 8px 0 0;
+}
+.lamina #forumposts > .cat_bar {
+	margin: 0 0 18px;
+	border-bottom: 0;
+}
+.lamina #forumposts > .cat_bar h3.catbg {
+	color: var(--lm-muted);
+	font-size: 0.9rem;
+	font-weight: 500;
+}
+.lamina #forumposts .catbg span {
+	font-size: inherit;
+}
+.lamina #forumposts .windowbg {
+	position: relative;
+	margin: 0 0 22px;
+	padding: 26px 30px;
+	background: var(--lm-surface);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-radius);
+	box-shadow: var(--lm-shadow);
+}
+.lamina .post_wrapper {
+	position: relative;
+}
+.lamina .poster h4,
+.lamina .poster h4 a:link,
+.lamina .poster h4 a:visited {
+	margin: 0;
+	padding: 0;
+	color: var(--lm-text);
+	font: 650 1rem/1.3 var(--lm-font);
+}
+.lamina .poster li.membergroup {
+	color: var(--lm-accent-ink);
+	font-weight: 600;
+}
+.lamina .poster img.avatar {
+	border-radius: 50%;
+	object-fit: cover;
+}
+.lamina .keyinfo .postinfo {
+	font-weight: 500;
+	color: var(--lm-muted);
+}
+.lamina .keyinfo .postinfo a:link,
+.lamina .keyinfo .postinfo a:visited,
+.lamina .keyinfo .postinfo a strong {
+	color: var(--lm-muted);
+}
+.lamina .keyinfo .postinfo .modified {
+	color: var(--lm-faint);
+}
+.lamina .page_number {
+	color: var(--lm-faint);
+	font-weight: 600;
+}
+.lamina .inner {
+	padding: 8px 0 4px;
+	border-top: 0;
+	box-shadow: none;
+	min-height: 0;
+	color: var(--lm-text);
+	font-size: 1.02rem;
+	line-height: 1.75;
+}
+.lamina .signature {
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px dashed var(--lm-line-strong);
+	color: var(--lm-muted);
+	font-size: 0.88rem;
+}
+.lamina .under_message {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 10px;
+}
+.lamina .moderatorbar {
+	margin-top: 4px;
+}
+.lamina .under_message,
+.lamina .attachments,
+.lamina .custom_fields_above_signature,
+.lamina .custom_fields_below_signature {
+	border-top: 0;
+	box-shadow: none;
+}
+.lamina .signature {
+	box-shadow: none;
+}
+.lamina .under_message .quickbuttons {
+	margin-left: auto;
+}
+.lamina .attachments {
+	padding-top: 14px;
+}
+.lamina .attached {
+	padding: 0 10px 10px 0;
+}
+.lamina .attached .atc_img,
+.lamina .postarea .bbc_img {
+	border-radius: 12px;
+	max-width: 100%;
+	height: auto;
+}
+
+/* Long quotes fold away; Lamina's script adds the button */
+.lamina blockquote.lm_quote_clip {
+	position: relative;
+	max-height: 180px;
+	overflow: hidden;
+}
+.lamina blockquote.lm_quote_clip::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 64px;
+	background: linear-gradient(transparent, var(--lm-surface-2));
+	pointer-events: none;
+}
+.lamina .lm_quote_toggle {
+	display: inline-flex;
+	margin: -6px 0 12px;
+	padding: 4px 12px;
+	border: 0;
+	border-radius: var(--lm-pill);
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+	font: 600 0.8rem/1.4 var(--lm-font);
+	cursor: pointer;
+}
+
+/* Timeline: the author above each post, posts joined by a line */
+.lamina .lm_posts_timeline #forumposts {
+	position: relative;
+	padding-left: 58px;
+}
+.lamina .lm_posts_timeline #forumposts::before {
+	content: "";
+	position: absolute;
+	left: 21px;
+	top: 70px;
+	bottom: 24px;
+	width: 2px;
+	border-radius: 2px;
+	background: linear-gradient(var(--lm-accent-line), var(--lm-line) 30%, var(--lm-line));
+}
+.lamina .lm_posts_timeline #forumposts > .cat_bar {
+	margin-left: -58px;
+}
+.lamina .lm_posts_timeline .poster {
+	float: none;
+	width: auto;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin: 0 0 12px;
+}
+.lamina .lm_posts_timeline .poster .custom_fields_above_member {
+	order: 0;
+	flex-basis: 100%;
+}
+.lamina .lm_posts_timeline .poster h4 {
+	order: 2;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.lamina .lm_posts_timeline .poster ul.user_info {
+	display: contents;
+}
+.lamina .lm_posts_timeline .poster ul.user_info > li {
+	order: 10;
+	margin: 0;
+	display: none;
+	font-size: 0.84rem;
+	color: var(--lm-muted);
+}
+.lamina .lm_posts_timeline .poster ul.user_info > li.avatar {
+	display: block;
+	order: 1;
+	position: absolute;
+	left: -92px;
+	top: -4px;
+	z-index: 1;
+}
+.lamina .lm_posts_timeline .poster ul.user_info > li.avatar img.avatar {
+	width: 44px;
+	height: 44px;
+	max-width: none;
+	border: 3px solid var(--lm-bg);
+	box-sizing: content-box;
+}
+.lamina .lm_posts_timeline .poster ul.user_info > li.membergroup,
+.lamina .lm_posts_timeline .poster ul.user_info > li.title {
+	display: inline-block;
+	order: 3;
+	padding: 1px 9px;
+	border-radius: var(--lm-pill);
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+	font-size: 0.72rem;
+	font-weight: 650;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.lamina .lm_posts_timeline .poster ul.user_info > li.title {
+	background: var(--lm-surface-2);
+	color: var(--lm-muted);
+}
+.lamina .lm_posts_timeline .poster .lm_details_toggle {
+	order: 4;
+	margin-left: auto;
+	padding: 3px 10px;
+	border: 0;
+	border-radius: var(--lm-pill);
+	background: none;
+	color: var(--lm-faint);
+	font: 600 0.78rem/1.4 var(--lm-font);
+	cursor: pointer;
+}
+.lamina .lm_posts_timeline .poster .lm_details_toggle:hover,
+.lamina .lm_posts_timeline .poster.lm_details_open .lm_details_toggle {
+	background: var(--lm-surface-2);
+	color: var(--lm-text);
+}
+.lamina .lm_posts_timeline .poster.lm_details_open {
+	padding: 0 0 12px;
+	border-bottom: 1px dashed var(--lm-line-strong);
+}
+.lamina .lm_posts_timeline .poster.lm_details_open ul.user_info > li:not(.avatar):not(.membergroup):not(.title) {
+	display: block;
+	flex: 0 1 auto;
+	padding: 4px 12px;
+	border-radius: 12px;
+	background: var(--lm-surface-2);
+}
+.lamina .lm_posts_timeline .poster.lm_details_open ul.user_info > li.icons:empty {
+	display: none;
+}
+.lamina .lm_posts_timeline .postarea,
+.lamina .lm_posts_timeline .moderatorbar {
+	margin: 0;
+}
+/* Guests and members without an avatar get a dot on the line */
+.lamina .lm_posts_timeline .post_wrapper::before {
+	content: "";
+	position: absolute;
+	left: -77px;
+	top: 8px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--lm-surface);
+	border: 3px solid var(--lm-accent-line);
+}
+.lamina .lm_posts_timeline .windowbg:target .post_wrapper::before,
+.lamina .lm_posts_timeline .windowbg:first-of-type .post_wrapper::before {
+	border-color: var(--lm-accent);
+}
+.lamina .lm_posts_timeline #forumposts .windowbg {
+	overflow: visible;
+}
+
+/* Traditional: author in a column on the left */
+.lamina .lm_posts_traditional .poster {
+	width: 170px;
+	text-align: left;
+}
+.lamina .lm_posts_traditional .postarea,
+.lamina .lm_posts_traditional .moderatorbar {
+	margin-left: 196px;
+	padding-left: 24px;
+	border-left: 1px solid var(--lm-line);
+}
+.lamina .lm_posts_traditional .poster ul.user_info > li {
+	color: var(--lm-muted);
+	font-size: 0.84rem;
+}
+.lamina .lm_posts_traditional .poster li.avatar img.avatar {
+	width: 96px;
+	height: 96px;
+	margin: 6px 0;
+}
+
+/* Topic head, poll and quick reply */
+.lamina #display_head .display_title {
+	font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+}
+.lamina #poll .windowbg,
+.lamina #quickreply .roundframe {
+	border-radius: var(--lm-radius);
+}
+.lamina #quickreply {
+	margin-top: 28px;
+}
+.lamina #quickreply .roundframe {
+	padding: 22px 26px;
+}
+.lamina .nextlinks {
+	color: var(--lm-faint);
+	font-size: 0.86rem;
+}
+
+/* ==========================================================================
+   12. Empty states and notices
+   ========================================================================== */
+
+.lm_empty {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 36px 30px 34px;
+}
+.lm_empty .lm_empty_strata {
+	width: 150px;
+	margin: 0 0 12px;
+}
+.lm_empty .lm_empty_strata i:nth-child(2),
+.lm_empty .lm_empty_strata i:nth-child(3),
+.lm_empty .lm_empty_strata i:nth-child(4) {
+	height: 0;
+	border: 1.5px dashed var(--lm-line-strong);
+	background: none;
+}
+.lm_empty_title {
+	margin: 0;
+	color: var(--lm-text);
+	font: 600 1.4rem/1.2 var(--lm-font);
+	letter-spacing: -0.015em;
+}
+.lm_empty_text {
+	margin: 0 0 8px;
+	color: var(--lm-muted);
+}
+.lamina #messageindex .lm_empty {
+	border-top: 1px solid var(--lm-line);
+}
+.lamina #topic_header h3.titlebg:only-child {
+	display: none;
+}
+.lamina #fatal_error {
+	max-width: 760px;
+	margin: 30px auto;
+}
+.lamina #fatal_error .cat_bar h3.catbg {
+	font: 550 clamp(2rem, 4vw, 3rem)/1.05 var(--lm-font);
+	letter-spacing: -0.03em;
+}
+.lamina #fatal_error .windowbg {
+	padding: 26px 30px;
+	color: var(--lm-muted);
+	font-size: 1.08rem;
+}
+
+/* ==========================================================================
+   13. Layer three: the dock
+   ========================================================================== */
+
+.lm_dock {
+	position: sticky;
+	bottom: 20px;
+	z-index: 55;
+	display: flex;
+	gap: 2px;
+	width: max-content;
+	max-width: calc(100% - 24px);
+	margin: 28px auto 0;
+	padding: 6px;
+	background: color-mix(in oklab, var(--lm-surface) 90%, transparent);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-pill);
+	box-shadow: var(--lm-shadow-lift);
+	-webkit-backdrop-filter: blur(18px) saturate(1.5);
+	backdrop-filter: blur(18px) saturate(1.5);
+}
+.lamina .lm_dock a:link,
+.lamina .lm_dock a:visited,
+.lamina .lm_dock button {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: var(--lm-pill);
+	background: none;
+	color: var(--lm-text);
+	font: 550 0.88rem/1 var(--lm-font);
+	text-decoration: none;
+	cursor: pointer;
+}
+.lamina .lm_dock a:hover,
+.lamina .lm_dock button:hover {
+	background: var(--lm-surface-2);
+}
+.lamina .lm_dock a.active {
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+}
+.lamina .lm_dock a.lm_dock_primary:link,
+.lamina .lm_dock a.lm_dock_primary:visited {
+	background: var(--lm-btn);
+	color: var(--lm-on-accent);
+}
+.lm_count {
+	min-width: 18px;
+	padding: 0 6px;
+	border-radius: var(--lm-pill);
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+	font: 650 0.7rem/1.6 var(--lm-font);
+	text-align: center;
+}
+
+/* ==========================================================================
+   14. The command centre
+   ========================================================================== */
+
+.lm_cmd {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 12vh 16px 16px;
+	background: rgb(16 20 28 / 0.32);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+}
+.lm_cmd[hidden] {
+	display: none;
+}
+.lm_cmd_panel {
+	width: min(640px, 100%);
+	max-height: 70vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--lm-surface);
+	border-radius: 24px;
+	box-shadow: var(--lm-shadow-pop);
+	overflow: hidden;
+}
+.lm_cmd_field {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 16px 20px;
+	border-bottom: 1px solid var(--lm-line);
+}
+.lm_cmd_field .lm_icon {
+	color: var(--lm-faint);
+}
+.lamina .lm_cmd_field input {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--lm-text);
+	font: 500 1.1rem/1.3 var(--lm-font);
+}
+.lamina .lm_cmd_field input:focus {
+	outline: none;
+	box-shadow: none;
+}
+.lm_cmd_list {
+	flex: 1 1 auto;
+	margin: 0;
+	padding: 8px;
+	list-style: none;
+	overflow-y: auto;
+}
+.lm_cmd_item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 11px 14px;
+	border-radius: 14px;
+	color: var(--lm-text);
+	cursor: pointer;
+}
+.lm_cmd_item[aria-selected="true"] {
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+}
+.lm_cmd_group {
+	flex: none;
+	color: var(--lm-faint);
+	font-size: 0.78rem;
+}
+.lm_cmd_empty {
+	padding: 16px 14px;
+	color: var(--lm-muted);
+}
+.lm_cmd_hint {
+	padding: 10px 20px;
+	border-top: 1px solid var(--lm-line);
+	color: var(--lm-faint);
+	font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   15. Footer
+   ========================================================================== */
+
+.lamina #footer {
+	margin: 64px 0 0;
+	padding: 34px 0 40px;
+	background: none;
+	border: 0;
+}
+.lamina #footer .inner_wrap {
+	width: auto;
+	max-width: var(--lm-width);
+	margin: 0 auto;
+	padding: 0 24px;
+}
+.lamina #footer .lm_footer_strata {
+	width: 220px;
+}
+.lamina #footer ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 24px;
+	margin: 0;
+	padding: 0;
+}
+.lamina #footer li,
+.lamina #footer p,
+.lamina #footer a:link,
+.lamina #footer a:visited {
+	color: var(--lm-muted);
+	font-size: 0.84rem;
+}
+.lamina #footer li.floatright {
+	order: 3;
+	margin-left: auto;
+	float: none;
+}
+.lamina #footer li.copyright {
+	font-family: Verdana, sans-serif;
+}
+.lamina #footer p {
+	margin: 12px 0 0;
+	color: var(--lm-faint);
+}
+
+/* ==========================================================================
+   16. Icons (masks, so they take the text colour in every variant)
+   ========================================================================== */
+
+:root {
+	--lm-i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+	--lm-i-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11 12 4l9 7v9h-6v-6H9v6H3z'/%3E%3C/svg%3E");
+	--lm-i-unread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13h4l2 3h4l2-3h4'/%3E%3Cpath d='M4 13 6 5h12l2 8v6H4z'/%3E%3C/svg%3E");
+	--lm-i-replies: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14 4 9l5-5'/%3E%3Cpath d='M4 9h11a5 5 0 0 1 5 5v6'/%3E%3C/svg%3E");
+	--lm-i-reply: var(--lm-i-replies);
+	--lm-i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+	--lm-i-mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+	--lm-i-bell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10 21h4'/%3E%3C/svg%3E");
+	--lm-i-command: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z'/%3E%3C/svg%3E");
+	--lm-i-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h10'/%3E%3C/svg%3E");
+	--lm-i-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.lm_icon {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	flex: none;
+	background: currentColor;
+	-webkit-mask: var(--lm-i) center / contain no-repeat;
+	mask: var(--lm-i) center / contain no-repeat;
+}
+.lm_i_search { --lm-i: var(--lm-i-search); }
+.lm_i_home { --lm-i: var(--lm-i-home); }
+.lm_i_unread { --lm-i: var(--lm-i-unread); }
+.lm_i_replies { --lm-i: var(--lm-i-replies); }
+.lm_i_reply { --lm-i: var(--lm-i-reply); }
+.lm_i_plus { --lm-i: var(--lm-i-plus); }
+.lm_i_mail { --lm-i: var(--lm-i-mail); }
+.lm_i_bell { --lm-i: var(--lm-i-bell); }
+.lm_i_command { --lm-i: var(--lm-i-command); }
+
+/* SMF's sprite icons are dark on transparent; lift them in the dark variants. */
+.lamina .lm_v_graphite .main_icons::before,
+.lamina .lm_v_obsidian .main_icons::before,
+.lamina .lm_v_graphite .toggle_up,
+.lamina .lm_v_graphite .toggle_down,
+.lamina .lm_v_obsidian .toggle_up,
+.lamina .lm_v_obsidian .toggle_down {
+	filter: invert(0.85) hue-rotate(180deg);
+}
+
+/* ==========================================================================
+   Lamina everywhere: the bands, mastheads and sheets on every page
+   ========================================================================== */
+
+/* The colour bands that open pages without a masthead */
+.lm_page_strata {
+	display: grid;
+	gap: 5px;
+	margin: 4px 0 28px;
+}
+.lm_page_strata i {
+	display: block;
+	height: 3px;
+	border-radius: var(--lm-pill);
+	background: var(--lm-accent);
+	opacity: 0.85;
+}
+.lm_page_strata i:nth-child(2) { width: 64%; background: var(--lm-glacier); }
+.lm_page_strata i:nth-child(3) { width: 38%; background: var(--lm-solar); }
+.lm_page_strata i:nth-child(4) { width: 18%; background: var(--lm-line-strong); }
+
+/* Every section title carries the mark */
+.lamina .cat_bar h3.catbg::before {
+	content: "";
+	display: inline-block;
+	flex: none;
+	width: 16px;
+	height: 11px;
+	margin-right: 10px;
+	vertical-align: 1px;
+	background:
+		linear-gradient(var(--lm-accent), var(--lm-accent)) 0 0 / 100% 3px no-repeat,
+		linear-gradient(var(--lm-glacier), var(--lm-glacier)) 0 4px / 68% 3px no-repeat,
+		linear-gradient(var(--lm-solar), var(--lm-solar)) 0 8px / 40% 3px no-repeat;
+}
+.lamina #forumposts > .cat_bar h3.catbg::before,
+.lamina #fatal_error .cat_bar h3.catbg::before {
+	display: none;
+}
+
+/* Main forms sit on stacked sheets: log in, register, posting, profile forms, search */
+.lamina .roundframe:not(#info_center):not(#profileview),
+.lamina #postmodify .roundframe,
+.lamina #searchform .roundframe {
+	margin-bottom: 30px;
+	box-shadow: var(--lm-shadow), 0 10px 0 -5px var(--lm-surface), 0 10px 0 -4px var(--lm-line), 0 20px 0 -10px var(--lm-surface), 0 20px 0 -9px var(--lm-line);
+}
+.lamina #quickreply .roundframe {
+	box-shadow: var(--lm-shadow);
+}
+
+/* Boards: an editorial masthead */
+.lamina #display_head.lm_board_head {
+	margin: 18px 0 0;
+}
+.lamina .lm_board_head .lm_kicker a:link,
+.lamina .lm_board_head .lm_kicker a:visited {
+	color: var(--lm-faint);
+}
+.lamina .lm_board_head .display_title {
+	font-size: clamp(2.2rem, 4.2vw, 3.3rem);
+	line-height: 1.04;
+	letter-spacing: -0.03em;
+}
+.lamina .lm_board_head > p {
+	font-size: 1.06rem;
+}
+.lm_board_facts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px 24px;
+	margin-top: 22px;
+}
+.lm_facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.lm_facts span {
+	padding: 6px 14px;
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-pill);
+	background: var(--lm-surface);
+	color: var(--lm-muted);
+	font-size: 0.86rem;
+}
+.lm_facts strong {
+	color: var(--lm-text);
+}
+.lamina .lm_board_facts .button {
+	min-height: 44px;
+	padding: 0 22px;
+}
+.lamina .lm_board_stratum {
+	margin: 26px 0 28px;
+}
+.lamina .lm_page_board .lm_context_actions {
+	display: none;
+}
+
+/* Topics: an article masthead, the opening post as the lead */
+.lamina .lm_page_topic #display_head {
+	margin: 18px 0 30px;
+}
+.lamina .lm_page_topic #display_head .display_title {
+	max-width: 28ch;
+	font-size: clamp(2rem, 3.8vw, 3rem);
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+}
+.lamina .lm_page_topic #display_head::after {
+	content: "";
+	display: block;
+	height: 13px;
+	margin-top: 24px;
+	background:
+		linear-gradient(var(--lm-accent), var(--lm-accent)) 0 0 / 100% 3px no-repeat,
+		linear-gradient(var(--lm-glacier), var(--lm-glacier)) 0 5px / 64% 3px no-repeat,
+		linear-gradient(var(--lm-solar), var(--lm-solar)) 0 10px / 38% 3px no-repeat;
+	opacity: 0.85;
+}
+.lamina #forumposts .windowbg.lm_op {
+	padding: 34px 40px 30px;
+	box-shadow: var(--lm-shadow), 0 12px 0 -5px var(--lm-surface), 0 12px 0 -4px var(--lm-line), 0 24px 0 -10px var(--lm-surface), 0 24px 0 -9px var(--lm-line);
+	margin-bottom: 44px;
+}
+.lamina #forumposts .windowbg.lm_op .inner {
+	font-size: 1.14rem;
+	line-height: 1.8;
+}
+.lamina #forumposts .windowbg.lm_op::before {
+	content: "";
+	position: absolute;
+	left: 40px;
+	right: 40px;
+	top: 0;
+	height: 3px;
+	border-radius: 0 0 3px 3px;
+	background: linear-gradient(90deg, var(--lm-accent) 0 52%, var(--lm-glacier) 52% 78%, var(--lm-solar) 78% 92%, transparent 92%);
+}
+
+/* The topic bar: the title and Reply stay in reach once the masthead scrolls away */
+.lm_topicbar {
+	position: fixed;
+	top: 88px;
+	left: 50%;
+	z-index: 58;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	width: min(calc(var(--lm-width) - 120px), calc(100% - 32px));
+	padding: 6px 6px 6px 22px;
+	background: color-mix(in oklab, var(--lm-surface) 92%, transparent);
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-pill);
+	box-shadow: var(--lm-shadow-lift);
+	-webkit-backdrop-filter: blur(18px) saturate(1.5);
+	backdrop-filter: blur(18px) saturate(1.5);
+	opacity: 0;
+	visibility: hidden;
+	transform: translate(-50%, -8px);
+	transition: opacity 0.25s var(--lm-ease), transform 0.25s var(--lm-ease), visibility 0.25s;
+}
+.lm_topicbar.lm_show {
+	opacity: 1;
+	visibility: visible;
+	transform: translate(-50%, 0);
+}
+.lm_topicbar_title {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--lm-text);
+	font-weight: 600;
+}
+.lm_topicbar_meter {
+	flex: none;
+	width: 90px;
+	height: 4px;
+	border-radius: var(--lm-pill);
+	background: var(--lm-surface-3);
+	overflow: hidden;
+}
+.lm_topicbar_meter i {
+	display: block;
+	height: 100%;
+	width: 100%;
+	background: var(--lm-accent);
+	transform-origin: 0 50%;
+	transform: scaleX(0);
+}
+.lamina .lm_topicbar .button {
+	min-height: 40px;
+}
+
+/* The navigator: every post on the page, where you are, and the way out */
+.lm_navigator {
+	display: none;
+}
+@media (min-width: 1180px) {
+	.lamina .lm_has_nav #forumposts {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 230px;
+		column-gap: 36px;
+		align-items: start;
+	}
+	.lamina .lm_has_nav #forumposts > * {
+		grid-column: 1;
+	}
+	.lamina .lm_has_nav #forumposts > .lm_navigator {
+		display: block;
+		grid-column: 2;
+		grid-row: 1 / span 30;
+		position: sticky;
+		top: 160px;
+	}
+}
+.lm_nav_title {
+	margin: 0 0 10px;
+	color: var(--lm-faint);
+	font: 650 0.74rem/1.3 var(--lm-font);
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+.lm_nav_list {
+	position: relative;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+	max-height: 52vh;
+	overflow-y: auto;
+}
+.lm_nav_list::before {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 8px;
+	bottom: 8px;
+	width: 2px;
+	background: var(--lm-line);
+}
+.lamina .lm_nav_list a:link,
+.lamina .lm_nav_list a:visited {
+	position: relative;
+	display: grid;
+	grid-template-columns: 10px minmax(0, 1fr) auto;
+	gap: 10px;
+	align-items: center;
+	padding: 6px 8px 6px 0;
+	border-radius: 10px;
+	color: var(--lm-muted);
+	font-size: 0.86rem;
+	text-decoration: none;
+}
+.lm_nav_list a::before {
+	content: "";
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--lm-surface);
+	box-shadow: inset 0 0 0 2px var(--lm-line-strong);
+}
+.lamina .lm_nav_list a:hover {
+	color: var(--lm-text);
+}
+.lamina .lm_nav_list a.active {
+	color: var(--lm-text);
+	font-weight: 600;
+}
+.lm_nav_list a.active::before {
+	background: var(--lm-accent);
+	box-shadow: 0 0 0 4px var(--lm-accent-glow);
+}
+.lm_nav_name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.lm_nav_num {
+	color: var(--lm-faint);
+	font-size: 0.76rem;
+}
+.lm_nav_links {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding-top: 14px;
+	border-top: 1px solid var(--lm-line);
+	font-size: 0.86rem;
+}
+.lm_nav_links .pagelinks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 4px 0 0;
+	float: none;
+}
+.lm_nav_links .pagelinks .button {
+	display: none;
+}
+
+/* Profiles: a personal space with a banded cover */
+.lamina #profileview.roundframe {
+	display: grid;
+	grid-template-columns: 300px minmax(0, 1fr);
+	gap: 0 36px;
+	padding: 0;
+	overflow: hidden;
+	box-shadow: var(--lm-shadow), 0 12px 0 -5px var(--lm-surface), 0 12px 0 -4px var(--lm-line), 0 24px 0 -10px var(--lm-surface), 0 24px 0 -9px var(--lm-line);
+	margin-bottom: 34px;
+}
+.lamina #profileview::before {
+	content: "";
+	grid-column: 1 / -1;
+	height: 160px;
+	background:
+		linear-gradient(var(--lm-accent), var(--lm-accent)) right 32px bottom 30px / 34% 3px no-repeat,
+		linear-gradient(var(--lm-glacier), var(--lm-glacier)) right 32px bottom 22px / 22% 3px no-repeat,
+		linear-gradient(var(--lm-solar), var(--lm-solar)) right 32px bottom 14px / 12% 3px no-repeat,
+		radial-gradient(520px 220px at 8% 0%, color-mix(in oklab, var(--lm-accent) 26%, transparent), transparent 70%),
+		radial-gradient(520px 220px at 70% 0%, color-mix(in oklab, var(--lm-glacier) 24%, transparent), transparent 70%),
+		radial-gradient(420px 200px at 100% 100%, color-mix(in oklab, var(--lm-solar) 18%, transparent), transparent 70%),
+		var(--lm-accent-soft);
+	border-bottom: 1px solid var(--lm-line);
+}
+.lamina #profileview > *:not(#basicinfo):not(#detailedinfo) {
+	grid-column: 1 / -1;
+}
+.lamina #basicinfo {
+	grid-column: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	float: none;
+	width: auto;
+	margin: -64px 0 0;
+	padding: 0 0 30px 32px;
+	text-align: left;
+}
+.lamina #basicinfo img.avatar {
+	order: -1;
+	display: block;
+	width: 128px;
+	height: 128px;
+	max-width: none;
+	margin: 0 0 16px;
+	border: 5px solid var(--lm-surface);
+	border-radius: 50%;
+	object-fit: cover;
+	background: var(--lm-surface);
+	box-shadow: var(--lm-shadow);
+}
+.lamina #basicinfo .custom_fields_above_name {
+	order: -2;
+}
+.lamina #basicinfo .username h4 {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0 0 12px;
+	color: var(--lm-text);
+	font: 600 1.7rem/1.1 var(--lm-font);
+	letter-spacing: -0.02em;
+}
+.lamina #basicinfo .username h4 .position {
+	display: inline-block;
+	padding: 3px 12px;
+	border-radius: var(--lm-pill);
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+	font-size: 0.74rem;
+	font-weight: 650;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.lamina #basicinfo .icon_fields {
+	display: flex;
+	gap: 8px;
+	margin: 6px 0 14px;
+}
+.lamina #basicinfo .icon_fields li a {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--lm-surface-2);
+}
+.lamina #basicinfo #userstatus {
+	margin: 0 0 14px;
+	color: var(--lm-muted);
+	font-size: 0.9rem;
+}
+.lamina #basicinfo .infolinks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+}
+.lamina #basicinfo .infolinks li {
+	margin: 0;
+}
+.lamina #basicinfo .infolinks a:link,
+.lamina #basicinfo .infolinks a:visited {
+	display: inline-block;
+	padding: 6px 12px;
+	border-radius: var(--lm-pill);
+	background: var(--lm-surface-2);
+	color: var(--lm-text);
+	font-size: 0.84rem;
+	font-weight: 550;
+}
+.lamina #basicinfo .infolinks a:hover {
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+	text-decoration: none;
+}
+.lamina #detailedinfo {
+	grid-column: 2;
+	float: none;
+	width: auto;
+	padding: 30px 32px 30px 0;
+}
+.lamina #detailedinfo dl.settings {
+	display: grid;
+	grid-template-columns: minmax(140px, 32%) minmax(0, 1fr);
+	gap: 0;
+	margin: 0 0 18px;
+	padding: 6px 20px;
+	border: 1px solid var(--lm-line);
+	border-radius: 16px;
+	background: var(--lm-surface);
+}
+.lamina #detailedinfo dl.settings.noborder {
+	border-color: var(--lm-line);
+}
+.lamina #detailedinfo dl.settings dt,
+.lamina #detailedinfo dl.settings dd {
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 11px 0;
+	border-top: 1px solid var(--lm-line);
+}
+.lamina #detailedinfo dl.settings dt:first-of-type,
+.lamina #detailedinfo dl.settings dt:first-of-type + dd {
+	border-top: 0;
+}
+.lamina #detailedinfo dl.settings dt {
+	color: var(--lm-muted);
+	font-weight: 500;
+}
+.lamina #detailedinfo dl.settings dd {
+	color: var(--lm-text);
+	font-weight: 550;
+}
+.lamina #detailedinfo .signature {
+	margin-top: 18px;
+	padding: 18px 20px;
+	border: 1px dashed var(--lm-line-strong);
+	border-radius: 16px;
+}
+.lamina #detailedinfo .signature h5 {
+	margin: 0 0 8px;
+	color: var(--lm-faint);
+	font: 650 0.74rem/1.3 var(--lm-font);
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+/* Profile and admin menus: a row of pills under the title */
+.lamina .generic_menu .dropmenu,
+.lamina #admin_menu .dropmenu {
+	flex-wrap: wrap;
+}
+
+/* Private messages: a mailbox */
+.lamina #personal_messages .table_grid {
+	overflow: hidden;
+	border: 1px solid var(--lm-line);
+	border-radius: var(--lm-radius);
+	background: var(--lm-surface);
+	box-shadow: var(--lm-shadow);
+	border-collapse: separate;
+	border-spacing: 0;
+}
+.lamina #personal_messages .table_grid thead th {
+	padding: 12px 16px;
+	background: var(--lm-surface-2);
+	border: 0;
+	color: var(--lm-faint);
+	font: 650 0.76rem/1.3 var(--lm-font);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.lamina #personal_messages .table_grid tbody td {
+	padding: 15px 16px;
+	border-top: 1px solid var(--lm-line);
+	background: none;
+}
+.lamina #personal_messages .table_grid tbody tr:hover td {
+	background: var(--lm-surface-2);
+}
+.lamina #personal_messages .table_grid tr.unread_pm td,
+.lamina #personal_messages .table_grid .windowbg.unread_pm td {
+	background: color-mix(in oklab, var(--lm-accent) 6%, var(--lm-surface));
+}
+.lamina #personal_messages .table_grid tr.unread_pm td.pm_subject a,
+.lamina #personal_messages .table_grid .unread_pm .pm_subject a {
+	font-weight: 650;
+}
+.lamina #personal_messages .pm_subject a:link,
+.lamina #personal_messages .pm_subject a:visited {
+	color: var(--lm-text);
+	font-weight: 550;
+}
+.lamina #personal_messages .pm_time,
+.lamina #personal_messages .pm_from_to {
+	color: var(--lm-muted);
+	font-size: 0.88rem;
+}
+.lamina #personal_messages .capacity_bar {
+	height: 8px;
+	border: 0;
+	border-radius: var(--lm-pill);
+	background: var(--lm-surface-3);
+	overflow: hidden;
+}
+.lamina #personal_messages .capacity_bar span {
+	border-radius: var(--lm-pill);
+	background: var(--lm-accent);
+}
+.lamina #personal_messages .capacity_bar span.full {
+	background: var(--lm-bad);
+}
+.lamina #personal_messages .windowbg .post_wrapper {
+	gap: 0;
+}
+.lamina #personal_messages .windowbg .poster h4,
+.lamina #personal_messages .windowbg .poster h4 a:link {
+	font-size: 1rem;
+}
+.lamina #personal_messages .windowbg .poster img.avatar {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+/* SMF's default gradients, replaced by Lamina's flat surfaces */
+.lamina .navigate_section ul,
+.lamina #inner_section {
+	background: none;
+}
+.lamina .popup_content,
+.lamina .post_options ul,
+.lamina .notify_dropdown,
+.lamina .inline_mod_check {
+	background: var(--lm-surface);
+}
+.lamina .post_options ul a:hover,
+.lamina .post_options ul a:focus,
+.lamina .notify_dropdown a:hover,
+.lamina .notify_dropdown a:focus {
+	background: var(--lm-accent-soft);
+	color: var(--lm-accent-ink);
+}
+.lamina .post_options ul,
+.lamina .notify_dropdown {
+	border: 0;
+	border-radius: 16px;
+	box-shadow: var(--lm-shadow-pop);
+}
+
+/* Form controls: SMF sizes them for its own small type; Lamina's need room */
+.lamina input[type="text"],
+.lamina input[type="search"],
+.lamina input[type="email"],
+.lamina input[type="url"],
+.lamina input[type="number"],
+.lamina input[type="password"],
+.lamina input[type="tel"],
+.lamina input[type="date"],
+.lamina input[type="time"],
+.lamina select {
+	height: auto;
+	min-height: 38px;
+	line-height: 1.4;
+	font-size: 0.9rem;
+	vertical-align: middle;
+}
+.lamina select {
+	padding: 7px 34px 7px 12px;
+	border-radius: 12px;
+	background-color: var(--lm-surface);
+	cursor: pointer;
+}
+.lamina select[size],
+.lamina select[multiple] {
+	padding: 6px;
+	height: auto;
+}
+.lamina input[type="number"] {
+	padding-right: 4px;
+}
+.lamina input[type="checkbox"],
+.lamina input[type="radio"] {
+	width: 17px;
+	height: 17px;
+	box-shadow: none;
+	accent-color: var(--lm-btn);
+}
+.lamina #search_form input[type="search"] {
+	min-height: 0;
+}
+.lamina dl.settings dt,
+.lamina dl.settings dd {
+	padding: 6px 0;
+}
+
+/* The member's popups: profile, messages and alerts */
+.lamina #profile_menu .profile_username a:link,
+.lamina #profile_menu .profile_username a:visited {
+	color: var(--lm-text);
+	font-weight: 650;
+}
+.lamina .profile_user_links ol {
+	margin: 8px 0 0;
+	padding: 8px 4px 2px;
+	border-top: 1px solid var(--lm-line);
+	column-gap: 6px;
+}
+.lamina .profile_user_links li {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 7px 10px;
+	border-radius: 10px;
+	text-indent: 0;
+	line-height: 1.3;
+	font-size: 0.86rem;
+	break-inside: avoid;
+}
+.lamina .profile_user_links li:hover {
+	background: var(--lm-accent-soft);
+}
+.lamina .profile_user_links li .main_icons {
+	flex: none;
+	margin: 0;
+}
+.lamina .profile_user_links li a:link,
+.lamina .profile_user_links li a:visited {
+	flex: 1 1 auto;
+	color: var(--lm-text);
+}
+.lamina .profile_user_links li:hover a {
+	color: var(--lm-accent-ink);
+	text-decoration: none;
+}
+.lamina #profile_menu .profile_user_avatar {
+	float: left;
+	margin: 6px 12px 6px 8px;
+}
+.lamina #profile_menu .profile_user_avatar img.avatar {
+	display: block;
+	width: 56px;
+	height: 56px;
+	max-width: none;
+	border-radius: 50%;
+	object-fit: cover;
+}
+.lamina #profile_menu .profile_user_info {
+	margin: 10px 8px 6px 0;
+}
+.lamina #profile_menu .profile_username {
+	font-size: 1.15rem;
+	line-height: 1.25;
+}
+.lamina #profile_menu .profile_group {
+	color: var(--lm-muted);
+	font-size: 0.85rem;
+}
+.lamina .profile_user_links {
+	clear: both;
+}
+.lamina #pm_menu .pm_bar,
+.lamina #alerts_menu .alert_bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 10px 10px;
+	margin: 0 0 6px;
+	border-bottom: 1px solid var(--lm-line);
+}
+.lamina #pm_menu .unread,
+.lamina #alerts_menu .unread,
+.lamina #alerts_menu .unread_notify,
+.lamina #pm_menu .unread_notify {
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--lm-accent-soft);
+	margin: 0 0 4px;
+}
+.lamina #pm_menu .no_unread,
+.lamina #alerts_menu .no_unread,
+.lamina #pm_menu > div,
+.lamina #alerts_menu > div {
+	padding: 8px 10px;
+}
+.lamina .top_menu .alerts_unread {
+	max-height: 360px;
+	overflow-y: auto;
+}
+
+/* The variant picker */
+.lm_variants {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 10px;
+	background: var(--lm-surface-2);
+	border-radius: var(--lm-pill);
+}
+.lamina a.lm_swatch:link,
+.lamina a.lm_swatch:visited {
+	position: relative;
+	display: block;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+	transition: transform 0.2s var(--lm-ease);
+}
+.lamina a.lm_swatch:hover {
+	transform: scale(1.12);
+}
+.lamina a.lm_swatch.active {
+	box-shadow: 0 0 0 2px var(--lm-surface), 0 0 0 4px var(--lm-text);
+}
+.lm_swatch_iris { background: linear-gradient(135deg, #fff 0 45%, #7865ef 45%); }
+.lm_swatch_glacier { background: linear-gradient(135deg, #fff 0 45%, #63c5da 45%); }
+.lm_swatch_solar { background: linear-gradient(135deg, #fff 0 45%, #e9b66a 45%); }
+.lm_swatch_graphite { background: linear-gradient(135deg, #2b303b 0 45%, #a79bf6 45%); }
+.lm_swatch_obsidian { background: linear-gradient(135deg, #000 0 45%, #a79bf6 45%); }
+.lm_masthead_tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 16px;
+	flex-basis: 100%;
+	justify-content: flex-end;
+}
+.lamina a.lm_tool_link:link,
+.lamina a.lm_tool_link:visited {
+	color: var(--lm-muted);
+	font-size: 0.86rem;
+	font-weight: 550;
+}
+.lamina a.lm_tool_link:hover {
+	color: var(--lm-text);
+}
+.lm_footer_top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 0 0 22px;
+}
+.lamina #footer .lm_footer_top .lm_footer_strata {
+	margin: 0;
+}
+
+/* Keyboard users can open menus too */
+.lamina .dropmenu li:focus-within > ul {
+	display: block;
+}
+
+/* ==========================================================================
+   17. Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+	.lamina *,
+	.lamina *::before,
+	.lamina *::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

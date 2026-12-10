@@ -1,0 +1,452 @@
+/**
+ * Lamina for SMF 2.1 - tablet and phone layouts.
+ * Loaded after SMF's responsive.css. On tablets the layouts change shape;
+ * on phones the dock becomes the bottom bar and topics read edge to edge.
+ *
+ * @package Lamina
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+/* Narrow desktops */
+@media (max-width: 1100px) {
+	.lamina .lm_kbd {
+		display: none;
+	}
+	.lamina #search_form.lm_search {
+		flex-basis: 190px;
+		min-width: 150px;
+	}
+	.lamina #profile_menu_top .textmenu {
+		display: none;
+	}
+	.lm_forumname {
+		max-width: 16ch;
+	}
+}
+
+/* Tablets: the layouts change shape, not just width */
+@media (max-width: 900px) {
+	.lm_hero {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		padding: 28px 0 36px;
+	}
+	.lm_hero_art {
+		display: none;
+	}
+	.lamina .lm_layout_mosaic > div[id$="_boards"] {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+	}
+	.lamina .lm_layout_mosaic .up_contain {
+		grid-column: span 1;
+	}
+	.lamina .lm_layout_mosaic .up_contain:nth-child(5n + 1) {
+		grid-column: span 2;
+	}
+	.lamina .lm_layout_editorial > div[id$="_boards"] {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.lamina .lm_layout_editorial .up_contain:first-child {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		min-height: 0;
+	}
+	.lamina .lm_layout_directory .up_contain {
+		grid-template-columns: 22px minmax(0, 1fr) minmax(0, 220px);
+		grid-template-areas: "icon info last" ". stats stats" ". kids kids";
+	}
+	.lamina #topic_header.title_bar,
+	.lamina #topic_container .windowbg,
+	.lamina .lm_d_compact #topic_container .windowbg,
+	.lamina .lm_d_compact #topic_header.title_bar,
+	.lamina .lm_d_expanded #topic_container .windowbg,
+	.lamina .lm_d_expanded #topic_header.title_bar {
+		grid-template-columns: 0 40px minmax(0, 1fr) 190px auto;
+	}
+	.lamina #topic_header .board_stats,
+	.lamina #topic_container .board_stats {
+		display: none;
+	}
+	.lamina .lm_posts_traditional .poster {
+		width: 130px;
+	}
+	.lamina .lm_posts_traditional .postarea,
+	.lamina .lm_posts_traditional .moderatorbar {
+		margin-left: 150px;
+	}
+}
+
+/* Phones and small tablets */
+@media (max-width: 720px) {
+	.lamina #top_section.lm_capsule {
+		padding: 8px 8px 0;
+	}
+	.lamina #top_section .inner_wrap {
+		min-height: 56px;
+		padding: 6px 6px 6px 16px;
+		border-radius: 22px;
+	}
+	.lamina #wrapper {
+		padding: 0 12px;
+	}
+	.lamina #upper_section {
+		padding-top: 14px;
+	}
+	.lamina #inner_wrap .user,
+	.lamina .lm_context_actions {
+		display: none;
+	}
+	.lamina #main_content_section {
+		padding: 12px 0 32px;
+	}
+	.lm_masthead {
+		padding: 14px 0 18px;
+	}
+	.lm_perspectives {
+		max-width: 100%;
+		flex-wrap: nowrap;
+		overflow-x: auto;
+	}
+	.lamina a.lm_perspective:link,
+	.lamina a.lm_perspective:visited {
+		padding: 0 13px;
+		white-space: nowrap;
+	}
+	.lamina .lm_layout_mosaic > div[id$="_boards"],
+	.lamina .lm_layout_editorial > div[id$="_boards"] {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.lamina .lm_layout_mosaic .up_contain,
+	.lamina .lm_layout_mosaic .up_contain:nth-child(5n + 1) {
+		grid-column: auto;
+		min-height: 0;
+	}
+	.lamina .lm_layout_editorial .up_contain:first-child {
+		padding: 26px 24px;
+	}
+	.lamina .lm_layout_directory .up_contain {
+		grid-template-columns: 22px minmax(0, 1fr);
+		grid-template-areas: "icon info" ". last" ". kids";
+		padding: 16px 18px;
+	}
+	.lamina .lm_layout_directory .board_stats {
+		display: none;
+	}
+	.lamina .lm_layout_minimal .lastpost {
+		display: none;
+	}
+	.lamina #info_center.roundframe {
+		padding: 22px 20px;
+	}
+
+	/* The topic list */
+	.lamina #topic_header.title_bar {
+		display: none;
+	}
+	.lamina #topic_container .windowbg,
+	.lamina .lm_d_compact #topic_container .windowbg,
+	.lamina .lm_d_expanded #topic_container .windowbg {
+		grid-template-columns: 36px minmax(0, 1fr) auto;
+		gap: 12px;
+		padding: 14px 16px;
+	}
+	.lamina #topic_container .board_icon {
+		display: none;
+	}
+	.lamina #topic_container .lm_starter img.avatar,
+	.lamina #topic_container .lm_starter .lm_initial {
+		width: 36px;
+		height: 36px;
+	}
+	.lamina #topic_container .lastpost {
+		display: none;
+	}
+
+	/* Topics: no gutter, the author inline */
+	.lamina .lm_posts_timeline #forumposts {
+		padding-left: 0;
+	}
+	.lamina .lm_posts_timeline #forumposts::before,
+	.lamina .lm_posts_timeline .post_wrapper::before {
+		display: none;
+	}
+	.lamina .lm_posts_timeline #forumposts > .cat_bar {
+		margin-left: 0;
+	}
+	.lamina .lm_posts_timeline .poster ul.user_info > li.avatar {
+		position: static;
+	}
+	.lamina .lm_posts_timeline .poster ul.user_info > li.avatar img.avatar {
+		width: 36px;
+		height: 36px;
+		border: 0;
+	}
+	.lamina #forumposts .windowbg {
+		padding: 20px 18px;
+	}
+	.lamina .lm_posts_traditional .poster {
+		float: none;
+		width: auto;
+	}
+	.lamina .lm_posts_traditional .postarea,
+	.lamina .lm_posts_traditional .moderatorbar {
+		margin-left: 0;
+		padding-left: 0;
+		border-left: 0;
+	}
+
+	/* The dock becomes the bottom bar */
+	.lamina body.lm_member {
+		padding-bottom: 86px;
+	}
+	.lm_dock {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		justify-content: space-around;
+		width: auto;
+		max-width: none;
+		margin: 0;
+		padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+		border-width: 1px 0 0;
+		border-radius: 22px 22px 0 0;
+	}
+	.lamina .lm_dock a:link,
+	.lamina .lm_dock a:visited,
+	.lamina .lm_dock button {
+		flex: 1 1 0;
+		flex-direction: column;
+		justify-content: center;
+		gap: 3px;
+		min-width: 0;
+		height: 58px;
+		padding: 0 4px;
+		border-radius: 16px;
+		font-size: 0.68rem;
+	}
+	.lamina .lm_dock a.lm_dock_replies:link,
+	.lamina .lm_dock a.lm_dock_replies:visited {
+		display: none;
+	}
+	.lamina .lm_dock .lm_count {
+		position: absolute;
+		top: 4px;
+		left: calc(50% + 6px);
+	}
+	.lamina .lm_dock .lm_dock_label {
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.lamina #footer {
+		margin-top: 40px;
+	}
+}
+
+/* Phones: the main menu opens as a sheet */
+@media (max-width: 560px) {
+	.lamina #header {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	.lamina h1.forumtitle,
+	.lamina h1.forumtitle a {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+	.lamina a.mobile_user_menu {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		order: 3;
+		width: 44px;
+		height: 44px;
+		margin: 0;
+		border-radius: var(--lm-pill);
+		cursor: pointer;
+	}
+	.lamina a.mobile_user_menu:hover {
+		background: var(--lm-surface-2);
+	}
+	.lamina a.mobile_user_menu .text_menu {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.lamina .menu_icon {
+		width: 22px;
+		height: 22px;
+		background: currentColor;
+		color: var(--lm-text);
+		-webkit-mask: var(--lm-i-menu) center / contain no-repeat;
+		mask: var(--lm-i-menu) center / contain no-repeat;
+	}
+	.lamina #main_menu {
+		flex: none;
+		order: 4;
+	}
+	.lamina #main_menu .popup_container {
+		display: none;
+		position: fixed;
+		inset: 0;
+		z-index: 120;
+		background: rgb(16 20 28 / 0.35);
+	}
+	.lamina #main_menu .popup_window {
+		position: relative;
+		top: 10vh;
+		width: calc(100vw - 24px);
+		max-height: 80vh;
+		margin: 0 auto;
+		padding: 6px 10px 14px;
+		overflow-y: auto;
+		background: var(--lm-surface);
+		border: 0;
+		border-radius: 24px;
+		box-shadow: var(--lm-shadow-pop);
+	}
+	.lamina #main_menu .popup_heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 12px 8px;
+		color: var(--lm-text);
+		font: 650 1.05rem/1.3 var(--lm-font);
+	}
+	.lamina #mobile_user_menu .dropmenu.menu_nav {
+		display: block;
+		white-space: normal;
+	}
+	.lamina #mobile_user_menu .dropmenu > li {
+		display: block;
+		width: 100%;
+		font-size: 1rem;
+	}
+	.lamina #mobile_user_menu .dropmenu li a,
+	.lamina #mobile_user_menu .dropmenu li a:hover {
+		height: auto;
+		padding: 12px 14px !important;
+		text-indent: 0;
+		border-radius: 14px;
+	}
+	.lamina #mobile_user_menu .dropmenu li ul {
+		position: relative;
+		top: 0;
+		padding: 0 0 4px 12px;
+		box-shadow: none;
+		background: none;
+	}
+	.lamina #mobile_user_menu .dropmenu li.lm_more {
+		display: none;
+	}
+	.lamina #top_info {
+		order: 2;
+	}
+	.lamina #top_info > li > a {
+		padding: 0 8px;
+	}
+	.lamina #top_info .top_menu {
+		position: fixed;
+		top: 74px;
+		left: 8px;
+		right: 8px;
+		width: auto;
+	}
+	.lamina #top_info .button_login a,
+	.lamina #top_info .button_signup a {
+		padding: 0 12px;
+		font-size: 0.84rem;
+	}
+	.lm_forumname {
+		max-width: 12ch;
+	}
+	.lm_headline {
+		font-size: 1.9rem;
+	}
+	.lm_pulse_list li {
+		padding: 12px 16px;
+	}
+}
+
+/* SMF's phone rules put the author on one line with dots between; Lamina's timeline already does. */
+@media (max-width: 720px) {
+	.lamina .lm_posts_timeline .user_info li::before {
+		content: none;
+	}
+	.lamina .lm_posts_timeline .poster .lm_details_toggle {
+		margin-left: 0;
+	}
+}
+
+/* Unread and Unread replies */
+@media (max-width: 900px) {
+	.lamina #unread #topic_header.title_bar,
+	.lamina #unread #topic_container .windowbg {
+		grid-template-columns: 0 minmax(0, 1fr) 190px auto;
+	}
+}
+@media (max-width: 720px) {
+	.lamina #unread #topic_container .windowbg {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+}
+
+/* Lamina everywhere: tablets and phones */
+@media (max-width: 900px) {
+	.lamina #profileview.roundframe {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.lamina #basicinfo,
+	.lamina #detailedinfo {
+		grid-column: 1;
+	}
+	.lamina #basicinfo {
+		padding: 0 24px 10px;
+	}
+	.lamina #detailedinfo {
+		padding: 10px 24px 26px;
+	}
+	.lm_topicbar {
+		top: 82px;
+	}
+}
+@media (max-width: 720px) {
+	.lm_topicbar {
+		top: 74px;
+		padding-left: 16px;
+	}
+	.lm_topicbar_meter {
+		display: none;
+	}
+	.lamina #forumposts .windowbg.lm_op {
+		padding: 24px 20px;
+	}
+	.lamina #forumposts .windowbg.lm_op::before {
+		left: 20px;
+		right: 20px;
+	}
+	.lamina #detailedinfo dl.settings {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.lamina #detailedinfo dl.settings dd {
+		padding-top: 0;
+		border-top: 0;
+	}
+	.lamina #personal_messages .table_grid thead {
+		display: none;
+	}
+	.lm_board_facts .button {
+		width: 100%;
+		justify-content: center;
+	}
+}

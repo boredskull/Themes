@@ -1,0 +1,10 @@
+/**
+ * Lamina 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Variant: Iris. The default: a white base with the Electric Iris accent.
+ */
+:root {
+	--lm-accent: #7865ef;
+	--lm-accent-ink: #5543cf;
+	--lm-btn: #5543cf;
+	--lm-on-accent: #fff;
+}

@@ -1,0 +1,15 @@
+/**
+ * Lamina 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Variant: Graphite. Dark: Obsidian and Graphite surfaces with an Iris accent.
+ */
+:root {
+	color-scheme: dark;
+	--lm-accent: #a79bf6;
+	--lm-accent-ink: #b9aff8;
+	--lm-btn: #a79bf6;
+	--lm-on-accent: #141820;
+	--lm-bg: #141820;
+	--lm-surface: #1c212b;
+	--lm-surface-2: #232833;
+	--lm-surface-3: #2b303b;
+}

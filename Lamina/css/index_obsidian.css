@@ -1,0 +1,17 @@
+/**
+ * Lamina 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Variant: Obsidian. True black for OLED screens, with an Iris accent.
+ */
+:root {
+	color-scheme: dark;
+	--lm-accent: #a79bf6;
+	--lm-accent-ink: #b9aff8;
+	--lm-btn: #a79bf6;
+	--lm-on-accent: #141820;
+	--lm-bg: #000;
+	--lm-surface: #0d0f13;
+	--lm-surface-2: #16191f;
+	--lm-surface-3: #1f232b;
+	--lm-line: rgb(255 255 255 / 0.09);
+	--lm-shadow: none;
+}
