@@ -1,0 +1,508 @@
+/**
+ * YuleLog for SMF 2.1 - tablet and phone layouts.
+ * Loaded after SMF's responsive.css. On tablets the layouts change shape;
+ * on phones the dock becomes the bottom bar and topics read edge to edge.
+ *
+ * @package YuleLog
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+/* Narrow desktops */
+@media (max-width: 1100px) {
+	
+	.yulelog #search_form.yl_search {
+		flex-basis: 190px;
+		min-width: 150px;
+	}
+	.yulelog #profile_menu_top .textmenu {
+		display: none;
+	}
+	.yl_forumname {
+		max-width: 16ch;
+	}
+}
+
+/* Tablets: the layouts change shape, not just width */
+@media (max-width: 900px) {
+	
+	
+	
+	
+	
+	
+	
+	
+	.yulelog #topic_header.title_bar,
+	.yulelog #topic_container .windowbg {
+		grid-template-columns: 0 40px minmax(0, 1fr) 190px auto;
+	}
+	.yulelog #topic_header .board_stats,
+	.yulelog #topic_container .board_stats {
+		display: none;
+	}
+	
+	
+}
+
+/* Phones and small tablets */
+@media (max-width: 720px) {
+	
+	.yulelog #top_section .inner_wrap {
+		min-height: 56px;
+		padding: 6px 6px 6px 16px;
+		border-radius: 22px;
+	}
+	.yulelog #wrapper {
+		padding: 0 12px;
+	}
+	.yulelog #upper_section {
+		padding-top: 14px;
+	}
+	.yulelog #inner_wrap .user {
+		display: none;
+	}
+	.yulelog #main_content_section {
+		padding: 12px 0 32px;
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	.yulelog #info_center.roundframe {
+		padding: 22px 20px;
+	}
+
+	/* The topic list */
+	.yulelog #topic_header.title_bar {
+		display: none;
+	}
+	.yulelog #topic_container .windowbg {
+		grid-template-columns: 36px minmax(0, 1fr) auto;
+		gap: 12px;
+		padding: 14px 16px;
+	}
+	.yulelog #topic_container .board_icon {
+		display: none;
+	}
+	.yulelog #topic_container .yl_starter img.avatar,
+	.yulelog #topic_container .yl_starter .yl_initial {
+		width: 36px;
+		height: 36px;
+	}
+	.yulelog #topic_container .lastpost {
+		display: none;
+	}
+
+	/* Topics: no gutter, the author inline */
+	
+	
+	
+	
+	
+	.yulelog #forumposts .windowbg {
+		padding: 20px 18px;
+	}
+	
+	
+
+	/* The dock becomes the bottom bar */
+	.yulelog body.yl_member {
+		padding-bottom: 86px;
+	}
+	
+	
+	
+	
+	
+	.yulelog #footer {
+		margin-top: 40px;
+	}
+}
+
+/* Phones: the main menu opens as a sheet */
+@media (max-width: 560px) {
+	.yulelog #header {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	.yulelog h1.forumtitle,
+	.yulelog h1.forumtitle a {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+	.yulelog a.mobile_user_menu {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		order: 3;
+		width: 44px;
+		height: 44px;
+		margin: 0;
+		border-radius: var(--yl-pill);
+		cursor: pointer;
+	}
+	.yulelog a.mobile_user_menu:hover {
+		background: var(--yl-surface-2);
+	}
+	.yulelog a.mobile_user_menu .text_menu {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.yulelog .menu_icon {
+		width: 22px;
+		height: 22px;
+		background: currentColor;
+		color: var(--yl-text);
+		-webkit-mask: var(--yl-i-menu) center / contain no-repeat;
+		mask: var(--yl-i-menu) center / contain no-repeat;
+	}
+	.yulelog #main_menu {
+		flex: none;
+		order: 4;
+	}
+	.yulelog #main_menu .popup_container {
+		display: none;
+		position: fixed;
+		inset: 0;
+		z-index: 120;
+		background: rgb(16 20 28 / 0.35);
+	}
+	.yulelog #main_menu .popup_window {
+		position: relative;
+		top: 10vh;
+		width: calc(100vw - 24px);
+		max-height: 80vh;
+		margin: 0 auto;
+		padding: 6px 10px 14px;
+		overflow-y: auto;
+		background: var(--yl-surface);
+		border: 0;
+		border-radius: 24px;
+		box-shadow: var(--yl-shadow-pop);
+	}
+	.yulelog #main_menu .popup_heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 12px 8px;
+		color: var(--yl-text);
+		font: 650 1.05rem/1.3 var(--yl-font);
+	}
+	.yulelog #mobile_user_menu .dropmenu.menu_nav {
+		display: block;
+		white-space: normal;
+	}
+	.yulelog #mobile_user_menu .dropmenu > li {
+		display: block;
+		width: 100%;
+		font-size: 1rem;
+	}
+	.yulelog #mobile_user_menu .dropmenu li a,
+	.yulelog #mobile_user_menu .dropmenu li a:hover {
+		height: auto;
+		padding: 12px 14px !important;
+		text-indent: 0;
+		border-radius: 14px;
+	}
+	.yulelog #mobile_user_menu .dropmenu li ul {
+		position: relative;
+		top: 0;
+		padding: 0 0 4px 12px;
+		box-shadow: none;
+		background: none;
+	}
+	.yulelog #mobile_user_menu .dropmenu li.yl_more {
+		display: none;
+	}
+	.yulelog #top_info {
+		order: 2;
+	}
+	.yulelog #top_info > li > a {
+		padding: 0 8px;
+	}
+	.yulelog #top_info .top_menu {
+		position: fixed;
+		top: 74px;
+		left: 8px;
+		right: 8px;
+		width: auto;
+	}
+	.yulelog #top_info .button_login a,
+	.yulelog #top_info .button_signup a {
+		padding: 0 12px;
+		font-size: 0.84rem;
+	}
+	.yl_forumname {
+		max-width: 12ch;
+	}
+	
+	
+}
+
+/* SMF's phone rules put the author on one line with dots between; YuleLog's timeline already does. */
+
+/* Unread and Unread replies */
+@media (max-width: 900px) {
+	.yulelog #unread #topic_header.title_bar,
+	.yulelog #unread #topic_container .windowbg {
+		grid-template-columns: 0 minmax(0, 1fr) 190px auto;
+	}
+}
+@media (max-width: 720px) {
+	.yulelog #unread #topic_container .windowbg {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+}
+
+/* YuleLog everywhere: tablets and phones */
+@media (max-width: 900px) {
+	.yulelog #profileview.roundframe {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.yulelog #basicinfo,
+	.yulelog #detailedinfo {
+		grid-column: 1;
+	}
+	.yulelog #basicinfo {
+		padding: 0 24px 10px;
+	}
+	.yulelog #detailedinfo {
+		padding: 10px 24px 26px;
+	}
+	.yl_topicbar {
+		top: 82px;
+	}
+}
+@media (max-width: 720px) {
+	.yl_topicbar {
+		top: 74px;
+		padding-left: 16px;
+	}
+	.yl_topicbar_meter {
+		display: none;
+	}
+	
+	
+	.yulelog #detailedinfo dl.settings {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.yulelog #detailedinfo dl.settings dd {
+		padding-top: 0;
+		border-top: 0;
+	}
+	.yulelog #personal_messages .table_grid thead {
+		display: none;
+	}
+	.yl_board_facts .button {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+/* YuleLog: lighter snow caps on small screens */
+@media (max-width: 720px) {
+	.yulelog #top_section .inner_wrap::before {
+		display: none;
+	}
+	.yl_ridge {
+		height: 90px;
+		margin-top: -90px;
+	}
+	
+	.yl_scene {
+		height: 220px;
+	}
+}
+
+/* ==========================================================================
+   The Lodge on tablets and phones
+   ========================================================================== */
+
+@media (max-width: 1000px) {
+	.yl_lodge_layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.yulelog .yl_lodge {
+		position: static;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		align-items: start;
+	}
+}
+
+@media (max-width: 720px) {
+	/* The landscape: shorter, with the name allowed to wrap */
+	.yl_lodge_head {
+		min-height: 0;
+	}
+	.yulelog .yl_lodge_head #header {
+		padding: 28px 18px 78px;
+	}
+	.yulelog .yl_lodge_head h1.forumtitle,
+	.yulelog .yl_lodge_head h1.forumtitle a:link,
+	.yulelog .yl_lodge_head h1.forumtitle a:visited {
+		max-width: none;
+		white-space: normal;
+		overflow: visible;
+		text-overflow: clip;
+	}
+	.yulelog .yl_lodge_head h1.forumtitle a:link,
+	.yulelog .yl_lodge_head h1.forumtitle a:visited {
+		gap: 10px;
+	}
+	.yulelog .yl_lodge_head .yl_forumname {
+		font-size: 2rem;
+	}
+	.yulelog .yl_lodge_head .yl_mark {
+		width: 22px;
+		height: 22px;
+	}
+	.yulelog .yl_lodge_head .yl_greeting {
+		font-size: 0.92rem;
+	}
+	.yl_lodge_head .yl_moon {
+		top: 12px;
+		right: 5%;
+		width: 30px;
+		height: 30px;
+	}
+	.yl_lodge_head .yl_cabin {
+		left: 8%;
+		transform: scale(0.8);
+		transform-origin: bottom left;
+	}
+	.yulelog #top_section.yl_bar .inner_wrap {
+		padding: 6px 14px;
+	}
+
+	/* Lodge rows and sub-boards: the details go under the name */
+	.yulelog .yl_layout_rows .up_contain,
+	.yulelog .boardindex_table[id$="_childboards"] .up_contain {
+		grid-template-columns: 40px minmax(0, 1fr);
+		grid-template-areas: "icon info" ". stats" ". last" ". kids";
+		gap: 6px 14px;
+		padding: 16px;
+	}
+	.yulelog .yl_layout_rows .board_icon,
+	.yulelog .boardindex_table[id$="_childboards"] .board_icon {
+		width: 40px;
+		height: 40px;
+		align-self: start;
+	}
+	.yulelog .yl_layout_rows .board_stats,
+	.yulelog .boardindex_table[id$="_childboards"] .board_stats {
+		display: block;
+		text-align: left;
+	}
+	.yulelog .yl_layout_rows .lastpost,
+	.yulelog .boardindex_table[id$="_childboards"] .lastpost {
+		display: block;
+		padding: 8px 0 0;
+		border-left: 0;
+		border-top: 1px dashed var(--yl-line);
+	}
+	.yulelog .yl_cat .info,
+	.yulelog .boardindex_table[id$="_childboards"] .info {
+		display: block;
+		width: auto;
+	}
+	.yulelog .yl_layout_cabins > div[id$="_boards"] {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.yulelog .yl_layout_ledger .up_contain {
+		grid-template-columns: 14px minmax(0, 1fr);
+		padding: 12px 16px;
+	}
+	.yulelog .yl_layout_ledger .lastpost {
+		grid-column: 2;
+		text-align: left;
+	}
+
+	/* The topic list: replies and last post go under the subject */
+	.yulelog #messageindex #topic_header {
+		display: none;
+	}
+	.yulelog #messageindex #topic_container > div {
+		grid-template-columns: 36px minmax(0, 1fr) auto;
+		grid-template-areas: "icon info mod" ". stats stats" ". last last";
+		gap: 4px 12px;
+		padding: 14px 16px;
+	}
+	.yulelog #messageindex .board_icon { grid-area: icon; width: 36px; height: 36px; align-self: start; }
+	.yulelog #messageindex .info { grid-area: info; display: block; width: auto; }
+	.yulelog #messageindex .moderation { grid-area: mod; align-self: start; }
+	.yulelog #messageindex .board_stats { grid-area: stats; display: block; text-align: left; }
+	.yulelog #messageindex .lastpost { grid-area: last; display: block; padding: 0; border-left: 0; }
+
+	/* Posts: the author sits in a band above the letter */
+	.yulelog #forumposts .post_wrapper {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: "poster" "area" "mod";
+		grid-template-rows: auto;
+	}
+	.yulelog #forumposts .poster {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 12px;
+		padding: 14px 16px;
+		border-right: 0;
+		border-bottom: 1px solid var(--yl-line);
+		border-radius: var(--yl-radius) var(--yl-radius) 0 0;
+		text-align: left;
+	}
+	.yulelog #forumposts .poster h4 {
+		margin: 0;
+		font-size: 1.2rem;
+	}
+	.yulelog #forumposts .poster .user_info {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 4px 10px;
+	}
+	.yulelog #forumposts .poster .user_info li:not(.membergroup):not(.avatar) {
+		display: none;
+	}
+	.yulelog #forumposts .poster .avatar {
+		order: -1;
+		margin: 0;
+	}
+	.yulelog #forumposts .poster .avatar img,
+	.yulelog #forumposts .poster img.avatar {
+		width: 46px;
+		height: 46px;
+		border-width: 2px;
+		box-shadow: none;
+	}
+	.yulelog #forumposts .postarea {
+		padding: 16px 16px 6px;
+	}
+	.yulelog #forumposts .moderatorbar {
+		padding: 0 16px 16px;
+	}
+	.yulelog #forumposts .keyinfo {
+		flex-wrap: wrap;
+	}
+}
+
+@media (max-width: 720px) {
+	.yulelog .yl_lodge_head .yl_forumname {
+		display: inline;
+		max-width: none;
+		white-space: normal;
+		overflow: visible;
+		text-overflow: clip;
+	}
+}

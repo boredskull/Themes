@@ -1,0 +1,38 @@
+/**
+ * YuleLog 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Sky: Frost. A bright snowy morning: white and ice blue, with a deep blue accent.
+ */
+:root {
+	color-scheme: light;
+	--yl-accent: #2f6fd6;
+	--yl-accent-ink: #2257b8;
+	--yl-btn: #2257b8;
+	--yl-on-accent: #ffffff;
+	--yl-sky-top: #e6f1ff;
+	--yl-sky-bottom: #ffffff;
+	--yl-bg: #f7fbff;
+	--yl-surface: #ffffff;
+	--yl-surface-2: #f1f6fd;
+	--yl-surface-3: #e4eefa;
+	--yl-glass: rgb(255 255 255 / 0.8);
+	--yl-text: #0f1f3d;
+	--yl-muted: #4c5c7b;
+	--yl-faint: #6a7a98;
+	--yl-line: rgb(15 31 61 / 0.09);
+	--yl-line-strong: rgb(15 31 61 / 0.16);
+	--yl-pine: #c3d5ee;
+	--yl-snowcap: #dce8f7;
+	--yl-glacier: #3fbf97;
+	--yl-violet: #8f7bff;
+	--yl-iris: #5aa9f0;
+	--yl-flake-colour: rgb(120 165 225 / 0.7);
+	--yl-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 14px 34px -16px rgb(16 24 40 / 0.16);
+	--yl-shadow-lift: 0 2px 4px rgb(16 24 40 / 0.06), 0 24px 48px -18px rgb(16 24 40 / 0.22);
+	--yl-shadow-pop: 0 24px 60px -18px rgb(16 24 40 / 0.3), 0 0 0 1px var(--yl-line);
+	--yl-lantern: #f0a93b;
+	--yl-bad: #c4291c;
+	--yl-good: #18794e;
+	--yl-warn: #8a5a00;
+	--yl-bad-soft: #fdecea;
+	--yl-warn-soft: #fff6e3;
+}

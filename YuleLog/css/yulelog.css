@@ -1,0 +1,3419 @@
+/**
+ * YuleLog for SMF 2.1
+ *
+ * A snowy Nordic night: deep blue skies, an aurora glow, pine ridges, snowfall
+ * and warm lanterns for new posts. Loaded straight after SMF's index.css; the
+ * variant (css/index_{variant}.css) sets the sky and the accent. Phone and
+ * tablet rules are in yulelog_responsive.css.
+ *
+ * @package YuleLog
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ *
+ * Contents
+ *  1. Fonts
+ *  2. Tokens
+ *  3. Base and the night sky
+ *  4. The menu bar: menu, search and the member's tray
+ *  5. Where you are: the link tree and unread links
+ *  6. Shared building blocks
+ * 12. Empty states and notices
+ * 15. Footer
+ * 16. Icons
+ * 17. YuleLog everywhere: forms, profiles, messages, popups
+ * 18. Festive layer: snowfall, aurora, pines, lanterns, snow caps
+ * 19. Motion
+ * 20. The Lodge: the landscape header and the menu bar
+ * 21. The Lodge: the boards beside a column of cards
+ * 22. Board index: Lodge rows, Cabins and the Ledger
+ * 23. Boards and topics: a signboard heading, then one panel of rows
+ * 24. Posts: the author on a pine panel beside the letter
+ */
+
+/* ==========================================================================
+   1. Fonts (SIL Open Font License 1.1 - see fonts/)
+   ========================================================================== */
+
+@font-face {
+	font-family: "YuleLog Display";
+	src: url("../fonts/Cormorant-Latin.woff2") format("woff2");
+	font-weight: 300 700;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "YuleLog Display";
+	src: url("../fonts/Cormorant-LatinExt.woff2") format("woff2");
+	font-weight: 300 700;
+	font-display: swap;
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "YuleLog Sans";
+	src: url("../fonts/NunitoSans-Latin.woff2") format("woff2");
+	font-weight: 200 1000;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "YuleLog Sans";
+	src: url("../fonts/NunitoSans-LatinExt.woff2") format("woff2");
+	font-weight: 200 1000;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "YuleLog Sans";
+	src: url("../fonts/NunitoSans-Latin-Italic.woff2") format("woff2");
+	font-weight: 200 1000;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* ==========================================================================
+   2. Tokens - Midnight is the default; the variant files change the sky
+   ========================================================================== */
+
+:root {
+	color-scheme: dark;
+
+	/* Named colours (the old names are kept so every rule below reads the same) */
+	--yl-iris: #8fd3ff;     /* ice */
+	--yl-glacier: #6ee7b7;  /* aurora green */
+	--yl-solar: #f5c46b;    /* lantern gold */
+	--yl-violet: #b69cff;   /* aurora violet */
+	--yl-snow: #f4f8ff;
+
+	--yl-accent: var(--yl-iris);
+	--yl-accent-ink: #a9e0ff;
+	--yl-btn: #8fd3ff;
+	--yl-on-accent: #07142d;
+
+	--yl-font: "YuleLog Sans", "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--yl-display: "YuleLog Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+	--yl-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+	--yl-sky-top: #050c1f;
+	--yl-sky-bottom: #10224a;
+	--yl-bg: #0a1530;
+	--yl-surface: #12224a;
+	--yl-surface-2: #182b58;
+	--yl-surface-3: #213668;
+	--yl-glass: rgb(18 34 74 / 0.72);
+	--yl-text: #eef3ff;
+	--yl-muted: #b2c0dd;
+	--yl-faint: #8c9cc0;
+	--yl-line: rgb(214 228 255 / 0.10);
+	--yl-line-strong: rgb(214 228 255 / 0.20);
+	--yl-pine: #040b1e;
+	--yl-snowcap: rgb(244 248 255 / 0.92);
+
+	--yl-accent-soft: color-mix(in oklab, var(--yl-accent) 16%, var(--yl-surface));
+	--yl-accent-line: color-mix(in oklab, var(--yl-accent) 40%, transparent);
+	--yl-accent-glow: color-mix(in oklab, var(--yl-accent) 26%, transparent);
+	--yl-tint-glacier: color-mix(in oklab, var(--yl-glacier) 14%, var(--yl-surface));
+	--yl-tint-glacier-line: color-mix(in oklab, var(--yl-glacier) 34%, transparent);
+	--yl-tint-solar: color-mix(in oklab, var(--yl-solar) 13%, var(--yl-surface));
+	--yl-tint-solar-line: color-mix(in oklab, var(--yl-solar) 34%, transparent);
+	--yl-lantern: #ffc96b;
+	--yl-lantern-glow: rgb(255 190 90 / 0.55);
+
+	--yl-good: #6ee7b7;
+	--yl-warn: #f5c46b;
+	--yl-bad: #ff8a80;
+	--yl-bad-soft: #3a1b22;
+	--yl-warn-soft: #3a2f16;
+
+	--yl-radius: 20px;
+	--yl-radius-sm: 13px;
+	--yl-pill: 999px;
+	--yl-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 18px 40px -18px rgb(0 0 0 / 0.65);
+	--yl-shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 56px -20px rgb(0 0 0 / 0.75);
+	--yl-shadow-pop: 0 30px 70px -20px rgb(0 0 0 / 0.8), 0 0 0 1px var(--yl-line);
+
+	--yl-gap: 16px;
+	--yl-pad: 22px;
+	--yl-width: 1240px;
+	--yl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   3. Base and the night sky
+   ========================================================================== */
+
+html.yulelog {
+	background:
+		radial-gradient(1200px 520px at 18% -6%, color-mix(in oklab, var(--yl-glacier) 22%, transparent), transparent 70%),
+		radial-gradient(900px 460px at 62% -10%, color-mix(in oklab, var(--yl-violet) 22%, transparent), transparent 70%),
+		radial-gradient(800px 420px at 100% 4%, color-mix(in oklab, var(--yl-iris) 14%, transparent), transparent 70%),
+		linear-gradient(180deg, var(--yl-sky-top), var(--yl-sky-bottom));
+	background-attachment: fixed;
+	background-color: var(--yl-bg);
+	scroll-padding-top: 110px;
+	accent-color: var(--yl-accent);
+}
+.yulelog body {
+	position: relative;
+	background: transparent;
+	color: var(--yl-text);
+	font: 400 15.5px/1.62 var(--yl-font);
+	font-variant-numeric: tabular-nums;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+.yulelog a:link, .yulelog a:visited {
+	color: var(--yl-accent-ink);
+	text-decoration: none;
+}
+.yulelog a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+.yulelog :focus-visible {
+	outline: 2px solid var(--yl-accent);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+.yulelog ::selection {
+	background: color-mix(in oklab, var(--yl-accent) 35%, transparent);
+}
+.yulelog strong, .yulelog b {
+	font-weight: 700;
+}
+.yulelog hr {
+	border: 0;
+	border-top: 1px solid var(--yl-line);
+}
+.yulelog .yl_skip {
+	position: absolute;
+	left: 12px;
+	top: -100px;
+	z-index: 1000;
+	padding: 10px 16px;
+	border-radius: var(--yl-pill);
+	background: var(--yl-btn);
+	font-weight: 700;
+}
+.yulelog a.yl_skip:link, .yulelog a.yl_skip:visited {
+	color: var(--yl-on-accent);
+}
+.yulelog .yl_skip:focus {
+	top: 10px;
+}
+.yl_sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* ==========================================================================
+   4. Layer one: the capsule
+   ========================================================================== */
+
+.yulelog #top_section .inner_wrap {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: auto;
+	max-width: var(--yl-width);
+	min-height: 64px;
+	margin: 0 auto;
+	padding: 8px 10px 8px 22px;
+	background: color-mix(in oklab, var(--yl-surface) 88%, transparent);
+	border: 1px solid var(--yl-line);
+	border-radius: var(--yl-pill);
+	box-shadow: var(--yl-shadow);
+	-webkit-backdrop-filter: blur(18px) saturate(1.5);
+	backdrop-filter: blur(18px) saturate(1.5);
+}
+.yulelog #header {
+	display: block;
+	flex: none;
+	width: auto;
+	max-width: none;
+	margin: 0 8px 0 0;
+	padding: 0;
+}
+.yulelog #header::after {
+	display: none;
+}
+.yulelog h1.forumtitle {
+	margin: 0;
+	padding: 0;
+	font: 650 1.06rem/1 var(--yl-font);
+	letter-spacing: -0.005em;
+}
+.yulelog h1.forumtitle a:link, .yulelog h1.forumtitle a:visited {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--yl-text);
+	text-shadow: none;
+	text-decoration: none;
+}
+.yulelog h1.forumtitle img {
+	display: block;
+	max-height: 40px;
+	width: auto;
+}
+.yl_mark {
+	display: grid;
+	gap: 3px;
+	width: 22px;
+	flex: none;
+}
+.yl_mark i {
+	display: block;
+	height: 3px;
+	border-radius: 2px;
+	background: var(--yl-accent);
+}
+.yl_mark i:nth-child(2) {
+	width: 70%;
+	background: var(--yl-glacier);
+}
+.yl_mark i:nth-child(3) {
+	width: 44%;
+	background: var(--yl-solar);
+}
+.yl_forumname {
+	max-width: 24ch;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* The main menu: one row. YuleLog's script moves what does not fit into More. */
+.yulelog a.mobile_user_menu {
+	display: none;
+}
+.yulelog #main_menu {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+}
+.yulelog #main_menu .popup_container,
+.yulelog #main_menu .popup_window {
+	display: block;
+	position: static;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.yulelog .dropmenu.menu_nav {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	white-space: nowrap;
+}
+.yl_js .dropmenu.menu_nav {
+	overflow: visible;
+}
+.yulelog .dropmenu > li {
+	flex: none;
+	margin: 0;
+	font-size: 0.92rem;
+	line-height: 1;
+}
+.yulelog .dropmenu > li > a {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 40px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: var(--yl-pill);
+	background: none;
+	color: var(--yl-text);
+	font-weight: 550;
+	text-shadow: none;
+	box-shadow: none;
+}
+.yulelog .dropmenu > li > a .main_icons {
+	display: none;
+}
+.yulelog .dropmenu > li:hover > a,
+.yulelog .dropmenu > li > a:focus,
+.yulelog .dropmenu > li > a:hover {
+	background: var(--yl-surface-2);
+	color: var(--yl-text);
+	border: 0;
+	text-decoration: none;
+	text-shadow: none;
+	box-shadow: none;
+}
+.yulelog .dropmenu > li > a.active,
+.yulelog .dropmenu > li > a.active:hover,
+.yulelog .dropmenu li:hover > a.active {
+	background: var(--yl-accent-soft);
+	color: var(--yl-accent-ink);
+	font-weight: 600;
+	border: 0;
+	text-shadow: none;
+	box-shadow: none;
+}
+.yulelog .dropmenu li ul {
+	top: calc(100% + 6px);
+	min-width: 230px;
+	padding: 6px;
+	background: var(--yl-surface);
+	border: 0;
+	border-radius: 18px;
+	box-shadow: var(--yl-shadow-pop);
+}
+.yulelog .dropmenu li li {
+	width: auto;
+	margin: 0;
+	padding: 0;
+	font-size: 0.9rem;
+	line-height: 1.3;
+}
+.yulelog .dropmenu li li a,
+.yulelog .dropmenu li:hover li a {
+	display: block;
+	padding: 8px 30px 8px 12px;
+	line-height: 1.35;
+	border: 0;
+	border-radius: 11px;
+	background: none;
+	color: var(--yl-text);
+	text-shadow: none;
+}
+.yulelog .dropmenu li li:hover,
+.yulelog .dropmenu li li:hover > a,
+.yulelog .dropmenu li li a:focus,
+.yulelog .dropmenu li li a:hover {
+	background: var(--yl-accent-soft);
+	color: var(--yl-accent-ink);
+	text-decoration: none;
+	box-shadow: none;
+}
+.yulelog .dropmenu li li {
+	position: relative;
+	width: auto;
+	min-width: 15em;
+	border: 0;
+}
+.yulelog .dropmenu li ul ul,
+.yulelog .dropmenu li li:hover ul,
+.yulelog .dropmenu li li ul {
+	top: -6px;
+	left: calc(100% + 4px);
+	margin: 0;
+}
+.yulelog .dropmenu li:hover ul ul,
+.yulelog .dropmenu li ul ul {
+	display: none;
+}
+.yulelog .dropmenu li li:hover > ul,
+.yulelog .dropmenu li li:focus-within > ul {
+	display: block;
+}
+.yulelog .dropmenu li li.subsections > a::after {
+	top: 50%;
+	right: 12px;
+	padding: 0;
+	transform: translateY(-50%);
+	color: var(--yl-faint);
+}
+.yulelog .dropmenu li.yl_more > a::after {
+	content: "";
+	width: 8px;
+	height: 8px;
+	margin-left: 2px;
+	background: currentColor;
+	-webkit-mask: var(--yl-i-chevron) center / contain no-repeat;
+	mask: var(--yl-i-chevron) center / contain no-repeat;
+}
+.yulelog .amt {
+	display: inline-block;
+	min-width: 18px;
+	margin-left: 4px;
+	padding: 0 6px;
+	border-radius: var(--yl-pill);
+	background: var(--yl-btn);
+	color: var(--yl-on-accent);
+	font: 650 0.7rem/1.6 var(--yl-font);
+	text-align: center;
+}
+.yulelog .dropmenu li .active .amt, .yulelog #top_info li .active .amt {
+	background: var(--yl-btn);
+	color: var(--yl-on-accent);
+}
+
+/* Search, which also opens the command centre. */
+.yulelog #search_form.yl_search {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 0 1 250px;
+	min-width: 170px;
+	height: 42px;
+	margin: 0;
+	padding: 0 8px 0 14px;
+	background: var(--yl-surface-2);
+	border-radius: var(--yl-pill);
+	transition: box-shadow 0.2s var(--yl-ease), background-color 0.2s;
+}
+.yulelog #search_form.yl_search:focus-within {
+	background: var(--yl-surface);
+	box-shadow: 0 0 0 1px var(--yl-accent-line), 0 0 0 5px var(--yl-accent-glow);
+}
+.yulelog #search_form input[type="search"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--yl-text);
+	font: inherit;
+	font-size: 0.92rem;
+}
+.yulelog #search_form input[type="search"]:focus {
+	outline: none;
+	box-shadow: none;
+}
+.yulelog #search_form input[type="search"]::placeholder {
+	color: var(--yl-faint);
+}
+.yulelog #search_form .yl_icon {
+	color: var(--yl-faint);
+	width: 18px;
+	height: 18px;
+}
+
+.yulelog #search_form select {
+	display: none;
+}
+.yulelog #search_form:focus-within select {
+	display: block;
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	z-index: 2;
+	max-width: 220px;
+	box-shadow: var(--yl-shadow-lift);
+}
+.yulelog #search_form .yl_search_go {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	min-height: 0;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	border: 0;
+}
+.yulelog #languages_form {
+	flex: none;
+	margin: 0;
+	padding: 0;
+}
+.yulelog #languages_form select {
+	height: 38px;
+	border-radius: var(--yl-pill);
+}
+
+/* The member's tray. */
+.yulelog #top_info {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex: none;
+	margin: 0;
+	padding: 0;
+	line-height: 1;
+}
+.yulelog #top_info > li {
+	position: static;
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1;
+}
+.yulelog #top_info > li > a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--yl-pill);
+	background: none;
+	color: var(--yl-text);
+	font-weight: 550;
+	text-shadow: none;
+	box-shadow: none;
+}
+.yulelog #top_info > li > a:hover,
+.yulelog #top_info > li > a:focus,
+.yulelog #top_info > li > a.open,
+.yulelog #top_info > li:hover > a {
+	background: var(--yl-surface-2);
+	color: var(--yl-text);
+	border: 0;
+	text-decoration: none;
+	text-shadow: none;
+	box-shadow: none;
+}
+.yulelog #top_info > li > a.active {
+	background: var(--yl-accent-soft);
+	color: var(--yl-accent-ink);
+	border: 0;
+	text-shadow: none;
+}
+.yulelog #pm_menu_top .main_icons,
+.yulelog #alerts_menu_top .main_icons {
+	display: inline-block;
+}
+.yulelog #pm_menu_top .textmenu,
+.yulelog #alerts_menu_top .textmenu {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.yulelog #pm_menu_top .amt,
+.yulelog #alerts_menu_top .amt {
+	position: absolute;
+	top: 3px;
+	right: 0;
+	margin: 0;
+}
+.yulelog #profile_menu_top::after {
+	content: none;
+}
+.yulelog #profile_menu_top > img.avatar,
+.yulelog #profile_menu_top .yl_initial {
+	width: 34px;
+	height: 34px;
+	margin: 0 0 0 -6px;
+	border-radius: 50%;
+	object-fit: cover;
+	float: none;
+}
+.yulelog #profile_menu_top .textmenu {
+	max-width: 14ch;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.yulelog #top_info .top_menu {
+	top: calc(100% + 10px);
+	left: auto;
+	right: 0;
+	width: min(380px, 92vw);
+	padding: 8px;
+	background: var(--yl-surface);
+	color: var(--yl-text);
+	border: 0;
+	border-radius: 20px;
+	box-shadow: var(--yl-shadow-pop);
+	box-sizing: border-box;
+}
+.yulelog #top_info .top_menu.scrollable {
+	box-sizing: border-box;
+}
+.yulelog #top_info.yl_guest .button_login a,
+.yulelog #top_info .button_login a,
+.yulelog #top_info .button_signup a {
+	padding: 0 16px;
+}
+.yulelog #top_info .button_login .main_icons,
+.yulelog #top_info .button_signup .main_icons {
+	display: none;
+}
+.yulelog #top_info .button_signup a:link,
+.yulelog #top_info .button_signup a:visited {
+	background: var(--yl-btn);
+	color: var(--yl-on-accent);
+}
+.yulelog .yl_guest.welcome,
+.yulelog .yl_guest .welcome {
+	padding: 0 12px;
+	line-height: 1.4;
+	font-size: 0.88rem;
+	color: var(--yl-muted);
+}
+
+/* Avatars and initials */
+.yulelog .yl_initial {
+	display: inline-grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	flex: none;
+	border-radius: 50%;
+	background: var(--yl-accent-soft);
+	color: var(--yl-accent-ink);
+	font: 650 0.85rem/1 var(--yl-font);
+	text-transform: uppercase;
+}
+
+/* ==========================================================================
+   5. Layer two: the context bar
+   ========================================================================== */
+
+.yulelog #wrapper {
+	width: auto;
+	max-width: var(--yl-width);
+	margin: 0 auto;
+	padding: 0 16px;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+.yulelog #upper_section {
+	padding: 20px 0 0;
+}
+.yulelog #inner_section.yl_context {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 18px;
+	padding: 0 8px;
+	border-radius: 0;
+	background: none;
+}
+.yulelog #inner_section.yl_context::after {
+	display: none;
+}
+.yulelog .navigate_section {
+	order: 1;
+	float: none;
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+.yulelog .navigate_section ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	font-size: 0.9rem;
+	overflow: visible;
+}
+.yulelog .navigate_section ul li {
+	display: flex;
+	align-items: center;
+	float: none;
+	padding: 0;
+	color: var(--yl-muted);
+	line-height: 1.5;
+	text-shadow: none;
+}
+.yulelog .navigate_section ul li a,
+.yulelog .navigate_section ul li em {
+	margin: 0;
+	padding: 0;
+}
+.yulelog .navigate_section ul li a:link,
+.yulelog .navigate_section ul li a:visited {
+	color: var(--yl-muted);
+}
+.yulelog .navigate_section ul li a:hover {
+	color: var(--yl-text);
+}
+.yulelog .navigate_section ul li span {
+	margin: 0;
+}
+.yulelog .navigate_section ul li .dividers {
+	padding: 0 9px;
+	color: transparent;
+	font-size: 0;
+}
+.yulelog .navigate_section ul li .dividers::before {
+	content: "/";
+	color: var(--yl-faint);
+	font: 400 0.9rem/1 var(--yl-font);
+}
+.yulelog .navigate_section ul li.last,
+.yulelog .navigate_section ul li.last a:link,
+.yulelog .navigate_section ul li.last a:visited {
+	color: var(--yl-text);
+	font-weight: 600;
+}
+.yulelog #inner_wrap {
+	order: 2;
+	display: flex;
+	align-items: center;
+	gap: 6px 18px;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 0.84rem;
+	color: var(--yl-faint);
+}
+.yulelog #inner_wrap .user {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	width: auto;
+	padding: 0;
+	font-size: inherit;
+}
+.yulelog #inner_wrap .user a:link,
+.yulelog #inner_wrap .user a:visited {
+	color: var(--yl-muted);
+}
+.yulelog #inner_wrap .news {
+	max-width: 60ch;
+	padding: 0;
+	font-size: inherit;
+}
+.yulelog #inner_wrap .news h2 {
+	padding: 0 6px 0 0;
+	color: var(--yl-accent-ink);
+	font: 650 0.72rem/1.4 var(--yl-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.yulelog #inner_wrap .news p {
+	padding: 0;
+	color: var(--yl-muted);
+}
+
+.yulelog #content_section {
+	background: none;
+}
+.yulelog #main_content_section {
+	padding: 18px 6px 48px;
+}
+.yulelog #main_content_section > .navigate_section {
+	display: none;
+}
+
+/* ==========================================================================
+   6. Shared building blocks
+   ========================================================================== */
+
+.yulelog .generic_list_wrapper,
+.yulelog .windowbg,
+.yulelog .roundframe,
+.yulelog .approvebg,
+.yulelog .approvebg2,
+.yulelog .information,
+.yulelog .description:not(.popup_window),
+.yulelog .noticebox,
+.yulelog .infobox,
+.yulelog .errorbox,
+.yulelog .plainbox {
+	background: var(--yl-surface);
+	color: var(--yl-text);
+	border: 1px solid var(--yl-line);
+	border-radius: var(--yl-radius);
+	box-shadow: var(--yl-shadow);
+}
+.yulelog .windowbg,
+.yulelog .generic_list_wrapper {
+	padding: var(--yl-pad) calc(var(--yl-pad) + 4px);
+	margin: var(--yl-gap) 0 0;
+}
+.yulelog .windowbg:nth-of-type(even), .yulelog .bg.even,
+.yulelog .windowbg:nth-of-type(odd), .yulelog .bg.odd {
+	background: var(--yl-surface);
+}
+.yulelog .windowbg:target {
+	background: color-mix(in oklab, var(--yl-accent) 7%, var(--yl-surface));
+	border-color: var(--yl-accent-line);
+}
+.yulelog tr.windowbg:hover {
+	background: var(--yl-surface-2);
+}
+.yulelog .windowbg.sticky {
+	background: color-mix(in oklab, var(--yl-accent) 6%, var(--yl-surface));
+	border-color: var(--yl-accent-line);
+}
+.yulelog .windowbg.locked {
+	background: var(--yl-surface-2);
+}
+.yulelog .windowbg.sticky.locked {
+	background: color-mix(in oklab, var(--yl-accent) 4%, var(--yl-surface-2));
+}
+.yulelog .windowbg.approvetopic,
+.yulelog .windowbg.approvepost,
+.yulelog .approvebg,
+.yulelog .approvebg2 {
+	background: var(--yl-warn-soft);
+	color: var(--yl-text);
+}
+.yulelog .roundframe {
+	padding: var(--yl-pad) calc(var(--yl-pad) + 4px);
+	margin: var(--yl-gap) 0 0;
+}
+.yulelog .information, .yulelog .description:not(.popup_window) {
+	padding: 12px 16px;
+	margin: 0 0 var(--yl-gap);
+	color: var(--yl-muted);
+	box-shadow: none;
+}
+.yulelog .noticebox, .yulelog .infobox, .yulelog .errorbox {
+	padding: 12px 16px 12px 42px;
+	background-position: 14px 50%;
+	box-shadow: none;
+}
+.yulelog .errorbox {
+	background-color: var(--yl-bad-soft);
+	border-color: color-mix(in oklab, var(--yl-bad) 35%, transparent);
+}
+.yulelog .noticebox {
+	background-color: var(--yl-warn-soft);
+	border-color: color-mix(in oklab, var(--yl-warn) 35%, transparent);
+}
+.yulelog .infobox {
+	background-color: color-mix(in oklab, var(--yl-good) 10%, var(--yl-surface));
+	border-color: color-mix(in oklab, var(--yl-good) 35%, transparent);
+}
+
+/* Section headers */
+.yulelog .cat_bar,
+.yulelog .title_bar {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	margin-top: calc(var(--yl-gap) + 6px);
+}
+.yulelog .cat_bar {
+	background: none;
+	border-bottom: 1px solid var(--yl-line);
+	border-radius: 0;
+	margin-bottom: 10px;
+}
+.yulelog h3.catbg, .yulelog h4.catbg,
+.yulelog .catbg {
+	color: var(--yl-text);
+	font: 650 1.12rem/1.3 var(--yl-font);
+	letter-spacing: -0.01em;
+	padding: 10px 2px;
+	min-height: 0;
+	text-shadow: none;
+	background: none;
+}
+.yulelog h3.catbg a:link, .yulelog h3.catbg a:visited,
+.yulelog h4.catbg a:link, .yulelog h4.catbg a:visited,
+.yulelog .catbg a:link, .yulelog .catbg a:visited {
+	color: var(--yl-text);
+}
+.yulelog .cat_bar + .windowbg,
+.yulelog .cat_bar + .roundframe,
+.yulelog .cat_bar + form > .windowbg:first-child,
+.yulelog .cat_bar + .information {
+	margin-top: 0;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+.yulelog .title_bar {
+	margin-top: var(--yl-gap);
+}
+.yulelog h3.titlebg, .yulelog h4.titlebg, .yulelog .titlebg,
+.yulelog h3.subbg, .yulelog h4.subbg {
+	color: var(--yl-text);
+	font: 650 0.98rem/1.3 var(--yl-font);
+	padding: 8px 4px;
+	text-shadow: none;
+	background: none;
+	border: 0;
+}
+.yulelog .titlebg a:link, .yulelog .titlebg a:visited,
+.yulelog .subbg a:link, .yulelog .subbg a:visited {
+	color: var(--yl-text);
+}
+.yulelog .sub_bar {
+	background: none;
+	border: 0;
+	border-bottom: 1px solid var(--yl-line);
+	box-shadow: none;
+	margin: 10px 0 8px;
+}
+
+/* Buttons */
+.yulelog .button,
+.yulelog .quickbuttons > li > a,
+.yulelog .inline_mod_check,
+.yulelog input[type="submit"],
+.yulelog input[type="button"],
+.yulelog input[type="reset"],
+.yulelog button.button {
+	text-transform: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: auto;
+	min-height: 34px;
+	padding: 6px 14px;
+	border: 1px solid var(--yl-line-strong);
+	border-radius: var(--yl-pill);
+	background: var(--yl-surface);
+	color: var(--yl-text);
+	font: 600 0.88rem/1.2 var(--yl-font);
+	box-shadow: 0 1px 1px rgb(0 0 0 / 0.04);
+	text-shadow: none;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.yulelog .button:hover, .yulelog .button:focus,
+.yulelog .quickbuttons > li > a:hover,
+.yulelog input[type="submit"]:hover,
+.yulelog input[type="button"]:hover,
+.yulelog input[type="reset"]:hover {
+	background: var(--yl-surface-3);
+	color: var(--yl-text);
+	border-color: var(--yl-line-strong);
+	text-decoration: none;
+}
+.yulelog .button:active, .yulelog input[type="submit"]:active {
+	transform: translateY(1px);
+}
+.yulelog .button.active,
+.yulelog input[type="submit"].button,
+.yulelog input[type="submit"]:not([class]),
+.yulelog .buttonlist .button.active {
+	background: var(--yl-btn);
+	border-color: transparent;
+	color: var(--yl-on-accent);
+}
+.yulelog .button.active:hover, .yulelog .button.active:focus,
+.yulelog input[type="submit"].button:hover,
+.yulelog input[type="submit"]:not([class]):hover {
+	background: color-mix(in oklab, var(--yl-btn) 88%, #000);
+	color: var(--yl-on-accent);
+	border-color: transparent;
+}
+.yulelog a.button:link, .yulelog a.button:visited {
+	color: var(--yl-text);
+}
+.yulelog a.button.active:link, .yulelog a.button.active:visited {
+	color: var(--yl-on-accent);
+}
+.yulelog .buttonlist, .yulelog .buttonrow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.yulelog .buttonrow .button {
+	margin: 0;
+	border-radius: var(--yl-pill);
+}
+.yulelog .cat_bar .button {
+	border-color: transparent;
+}
+
+/* Quick buttons on posts */
+.yulelog .quickbuttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 0;
+	margin: 0;
+}
+.yulelog .quickbuttons > li {
+	float: none;
+	border: 0;
+	background: none;
+}
+.yulelog .quickbuttons > li > a {
+	min-height: 30px;
+	padding: 4px 11px;
+	border-color: transparent;
+	background: none;
+	color: var(--yl-muted);
+	box-shadow: none;
+}
+.yulelog .quickbuttons > li > a:hover {
+	background: var(--yl-surface-3);
+	color: var(--yl-text);
+	border-color: transparent;
+}
+.yulelog .quickbuttons li ul,
+.yulelog .quickbuttons li:hover ul {
+	background: var(--yl-surface);
+	border: 0;
+	border-radius: 14px;
+	box-shadow: var(--yl-shadow-pop);
+	padding: 6px;
+}
+.yulelog .quickbuttons li ul li a {
+	border-radius: 9px;
+	color: var(--yl-text);
+}
+.yulelog .quickbuttons li ul li a:hover {
+	background: var(--yl-accent-soft);
+	color: var(--yl-accent-ink);
+}
+
+/* Page index */
+.yulelog .pagesection {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 10px 0;
+}
+.yulelog .pagelinks {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 3px;
+	float: none;
+}
+.yulelog .pagelinks .pages {
+	color: var(--yl-muted);
+	font-size: 0.86rem;
+	margin-right: 4px;
+}
+.yulelog .pagelinks .nav_page,
+.yulelog .pagelinks .current_page,
+.yulelog .pagelinks .expand_pages {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 9px;
+	border-radius: var(--yl-pill);
+	font-weight: 600;
+	font-size: 0.86rem;
+	font-variant-numeric: tabular-nums;
+}
+.yulelog .pagelinks .nav_page:hover {
+	background: var(--yl-surface-3);
+	text-decoration: none;
+}
+.yulelog .pagelinks .current_page {
+	background: var(--yl-btn);
+	color: var(--yl-on-accent);
+}
+
+/* Forms */
+.yulelog input[type="text"],
+.yulelog input[type="search"]:not(#search_form input),
+.yulelog input[type="email"],
+.yulelog input[type="url"],
+.yulelog input[type="number"],
+.yulelog input[type="password"],
+.yulelog input[type="tel"],
+.yulelog input[type="date"],
+.yulelog input[type="time"],
+.yulelog select,
+.yulelog textarea {
+	background-color: var(--yl-surface);
+	color: var(--yl-text);
+	border: 1px solid var(--yl-line-strong);
+	border-radius: var(--yl-radius-sm);
+	box-shadow: none;
+	padding: 7px 10px;
+	font: inherit;
+	font-size: 0.95em;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+.yulelog select {
+	padding-right: 26px;
+}
+.yulelog input[type="text"]:focus,
+.yulelog input[type="email"]:focus,
+.yulelog input[type="url"]:focus,
+.yulelog input[type="number"]:focus,
+.yulelog input[type="password"]:focus,
+.yulelog select:focus,
+.yulelog textarea:focus {
+	outline: none;
+	border-color: var(--yl-accent);
+	box-shadow: 0 0 0 4px var(--yl-accent-glow);
+}
+.yulelog fieldset {
+	border-color: var(--yl-line);
+	border-radius: var(--yl-radius-sm);
+}
+.yulelog dl.settings dt, .yulelog dl.settings dd {
+	color: var(--yl-text);
+}
+.yulelog .smalltext, .yulelog .smalltext a {
+	color: var(--yl-muted);
+}
+
+/* Tables */
+.yulelog .table_grid {
+	border-collapse: separate;
+	border-spacing: 0;
+	width: 100%;
+}
+.yulelog .table_grid th,
+.yulelog .title_bar th,
+.yulelog .windowbg th {
+	background: var(--yl-surface-2);
+	color: var(--yl-muted);
+	font-weight: 650;
+	font-size: 0.84rem;
+	border: 0;
+	border-bottom: 1px solid var(--yl-line);
+	text-shadow: none;
+	padding: 10px;
+}
+.yulelog .table_grid th:first-child { border-top-left-radius: 12px; }
+.yulelog .table_grid th:last-child { border-top-right-radius: 12px; }
+.yulelog .table_grid td {
+	border-bottom: 1px solid var(--yl-line);
+	padding: 9px 10px;
+}
+.yulelog .table_grid tr.windowbg {
+	box-shadow: none;
+	border-radius: 0;
+}
+
+/* Popups and overlays */
+.yulelog .popup_container {
+	background: rgb(10 12 16 / 0.42);
+}
+.yulelog #main_menu .popup_container {
+	background: none;
+}
+.yulelog .popup_window {
+	background: var(--yl-surface);
+	color: var(--yl-text);
+	border: 0;
+	border-radius: 22px;
+	box-shadow: var(--yl-shadow-pop);
+	padding: 6px 10px 12px;
+}
+.yulelog .popup_heading {
+	color: var(--yl-text);
+	font: 650 1.02rem/1.3 var(--yl-font);
+	padding: 12px 8px;
+}
+.yulelog .popup_content {
+	color: var(--yl-text);
+	border: 1px solid var(--yl-line);
+	border-radius: 14px;
+	box-shadow: none;
+	background: var(--yl-surface-2);
+}
+.yulelog #profile_menu .profile_user_avatar img {
+	border-radius: 50%;
+}
+.yulelog #profile_menu .profile_user_info,
+.yulelog #profile_menu .profile_user_links {
+	color: var(--yl-text);
+}
+.yulelog .profile_user_links li a {
+	border-radius: 9px;
+}
+.yulelog #tooltip,
+.yulelog .tooltip {
+	background: var(--yl-text);
+	color: var(--yl-surface);
+	border: 0;
+	border-radius: 10px;
+	box-shadow: var(--yl-shadow-lift);
+	font-size: 0.85rem;
+}
+
+/* Code, quotes, spoilers */
+.yulelog blockquote.bbc_standard_quote,
+.yulelog blockquote.bbc_alternate_quote {
+	background: var(--yl-surface-2);
+	border: 0;
+	border-left: 3px solid var(--yl-accent);
+	border-radius: 0 12px 12px 0;
+	box-shadow: none;
+	color: var(--yl-text);
+	padding: 10px 14px;
+}
+.yulelog blockquote cite {
+	color: var(--yl-muted);
+	border-bottom: 0;
+	font-style: normal;
+	font-weight: 600;
+}
+.yulelog .codeheader, .yulelog .quoteheader {
+	color: var(--yl-muted);
+}
+.yulelog code.bbc_code {
+	background: light-dark(#f7f8fa, #0b0d10);
+	color: var(--yl-text);
+	border: 1px solid var(--yl-line);
+	border-radius: 12px;
+	font-family: var(--yl-mono);
+	font-size: 0.88em;
+}
+.yulelog .bbc_link:link, .yulelog .bbc_link:visited {
+	color: var(--yl-accent-ink);
+	border-bottom: 0;
+	text-decoration: underline;
+	text-decoration-color: var(--yl-accent-line);
+	text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   12. Empty states and notices
+   ========================================================================== */
+
+.yl_empty {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 36px 30px 34px;
+}
+
+.yl_empty_title {
+	margin: 0;
+	color: var(--yl-text);
+	font: 600 1.4rem/1.2 var(--yl-font);
+	letter-spacing: -0.015em;
+}
+.yl_empty_text {
+	margin: 0 0 8px;
+	color: var(--yl-muted);
+}
+.yulelog #messageindex .yl_empty {
+	border-top: 1px solid var(--yl-line);
+}
+.yulelog #topic_header h3.titlebg:only-child {
+	display: none;
+}
+.yulelog #fatal_error {
+	max-width: 760px;
+	margin: 30px auto;
+}
+.yulelog #fatal_error .cat_bar h3.catbg {
+	font: 550 clamp(2rem, 4vw, 3rem)/1.05 var(--yl-font);
+	letter-spacing: -0.03em;
+}
+.yulelog #fatal_error .windowbg {
+	padding: 26px 30px;
+	color: var(--yl-muted);
+	font-size: 1.08rem;
+}
+
+/* ==========================================================================
+   15. Footer
+   ========================================================================== */
+
+.yulelog #footer {
+	margin: 64px 0 0;
+	padding: 34px 0 40px;
+	background: none;
+	border: 0;
+}
+.yulelog #footer .inner_wrap {
+	width: auto;
+	max-width: var(--yl-width);
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.yulelog #footer ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 24px;
+	margin: 0;
+	padding: 0;
+}
+.yulelog #footer li,
+.yulelog #footer p,
+.yulelog #footer a:link,
+.yulelog #footer a:visited {
+	color: var(--yl-muted);
+	font-size: 0.84rem;
+}
+.yulelog #footer li.floatright {
+	order: 3;
+	margin-left: auto;
+	float: none;
+}
+.yulelog #footer li.copyright {
+	font-family: Verdana, sans-serif;
+}
+.yulelog #footer p {
+	margin: 12px 0 0;
+	color: var(--yl-faint);
+}
+
+/* ==========================================================================
+   16. Icons (masks, so they take the text colour in every variant)
+   ========================================================================== */
+
+:root {
+	--yl-i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+	--yl-i-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11 12 4l9 7v9h-6v-6H9v6H3z'/%3E%3C/svg%3E");
+	--yl-i-unread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13h4l2 3h4l2-3h4'/%3E%3Cpath d='M4 13 6 5h12l2 8v6H4z'/%3E%3C/svg%3E");
+	--yl-i-replies: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14 4 9l5-5'/%3E%3Cpath d='M4 9h11a5 5 0 0 1 5 5v6'/%3E%3C/svg%3E");
+	--yl-i-reply: var(--yl-i-replies);
+	--yl-i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+	--yl-i-mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+	--yl-i-bell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10 21h4'/%3E%3C/svg%3E");
+	--yl-i-command: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z'/%3E%3C/svg%3E");
+	--yl-i-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h10'/%3E%3C/svg%3E");
+	--yl-i-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.yl_icon {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	flex: none;
+	background: currentColor;
+	-webkit-mask: var(--yl-i) center / contain no-repeat;
+	mask: var(--yl-i) center / contain no-repeat;
+}
+.yl_i_search { --yl-i: var(--yl-i-search); }
+.yl_i_home { --yl-i: var(--yl-i-home); }
+.yl_i_unread { --yl-i: var(--yl-i-unread); }
+.yl_i_replies { --yl-i: var(--yl-i-replies); }
+.yl_i_reply { --yl-i: var(--yl-i-reply); }
+.yl_i_plus { --yl-i: var(--yl-i-plus); }
+.yl_i_mail { --yl-i: var(--yl-i-mail); }
+.yl_i_bell { --yl-i: var(--yl-i-bell); }
+.yl_i_command { --yl-i: var(--yl-i-command); }
+
+/* ==========================================================================
+   YuleLog everywhere: the bands, mastheads and sheets on every page
+   ========================================================================== */
+
+/* Every section title carries the mark */
+.yulelog .cat_bar h3.catbg::before {
+	content: "";
+	display: inline-block;
+	flex: none;
+	width: 16px;
+	height: 11px;
+	margin-right: 10px;
+	vertical-align: 1px;
+	background:
+		linear-gradient(var(--yl-accent), var(--yl-accent)) 0 0 / 100% 3px no-repeat,
+		linear-gradient(var(--yl-glacier), var(--yl-glacier)) 0 4px / 68% 3px no-repeat,
+		linear-gradient(var(--yl-solar), var(--yl-solar)) 0 8px / 40% 3px no-repeat;
+}
+.yulelog #forumposts > .cat_bar h3.catbg::before,
+.yulelog #fatal_error .cat_bar h3.catbg::before {
+	display: none;
+}
+
+/* Main forms sit on stacked sheets: log in, register, posting, profile forms, search */
+.yulelog .roundframe:not(#info_center):not(#profileview),
+.yulelog #postmodify .roundframe,
+.yulelog #searchform .roundframe {
+	margin-bottom: 30px;
+	box-shadow: var(--yl-shadow), 0 10px 0 -5px var(--yl-surface), 0 10px 0 -4px var(--yl-line), 0 20px 0 -10px var(--yl-surface), 0 20px 0 -9px var(--yl-line);
+}
+.yulelog #quickreply .roundframe {
+	box-shadow: var(--yl-shadow);
+}
+
+/* Profiles: a personal space with a banded cover */
+.yulelog #profileview.roundframe {
+	display: grid;
+	grid-template-columns: 300px minmax(0, 1fr);
+	gap: 0 36px;
+	padding: 0;
+	overflow: hidden;
+	box-shadow: var(--yl-shadow), 0 12px 0 -5px var(--yl-surface), 0 12px 0 -4px var(--yl-line), 0 24px 0 -10px var(--yl-surface), 0 24px 0 -9px var(--yl-line);
+	margin-bottom: 34px;
+}
+.yulelog #profileview::before {
+	content: "";
+	grid-column: 1 / -1;
+	height: 170px;
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L9.5 40 L19 120 Z M3 92 L9.5 56 L16 92 Z M13 120 L27.5 34 L42 120 Z M16 90 L27.5 51 L39 90 Z M30 120 L41.3 40 L53 120 Z M33 92 L41.3 56 L50 92 Z M47 120 L61.9 57 L77 120 Z M50 98 L61.9 70 L74 98 Z M72 120 L86.5 30 L101 120 Z M75 88 L86.5 48 L98 88 Z M91 120 L101.8 43 L113 120 Z M94 93 L101.8 58 L110 93 Z M108 120 L119.1 51 L130 120 Z M111 96 L119.1 65 L127 96 Z M121 120 L130.4 56 L139 120 Z M124 98 L130.4 69 L136 98 Z M133 120 L142.2 65 L152 120 Z M136 101 L142.2 76 L149 101 Z M146 120 L158.9 54 L171 120 Z M149 97 L158.9 67 L168 97 Z M162 120 L170.5 56 L178 120 Z M165 98 L170.5 69 L175 98 Z M174 120 L184.1 26 L195 120 Z M177 87 L184.1 45 L192 87 Z M189 120 L198.3 21 L207 120 Z M192 85 L198.3 41 L204 85 Z M205 120 L217.1 24 L230 120 Z M208 86 L217.1 43 L227 86 Z M224 120 L232.3 36 L240 120 Z M227 91 L232.3 53 L237 91 Z M238 120 L252.1 5 L266 120 Z M241 80 L252.1 28 L263 80 Z M262 120 L276.1 30 L290 120 Z M265 88 L276.1 48 L287 88 Z M281 120 L292.4 40 L303 120 Z M284 92 L292.4 56 L300 92 Z M294 120 L307.3 40 L320 120 Z M297 92 L307.3 56 L317 92 Z M309 120 L317.6 52 L326 120 Z M312 96 L317.6 66 L323 96 Z M321 120 L329.6 44 L338 120 Z M324 93 L329.6 59 L335 93 Z M334 120 L342.5 65 L351 120 Z M337 101 L342.5 76 L348 101 Z M347 120 L358.7 59 L371 120 Z M350 99 L358.7 71 L368 99 Z M368 120 L380.4 64 L393 120 Z M371 100 L380.4 75 L390 100 Z M382 120 L391.8 26 L401 120 Z M385 87 L391.8 45 L398 87 Z M395 120 L408.2 49 L421 120 Z M398 95 L408.2 63 L418 95 Z M418 120 L430.7 42 L443 120 Z M421 93 L430.7 58 L440 93 Z M436 120 L444.6 11 L453 120 Z M439 82 L444.6 33 L450 82 Z M448 120 L459.9 35 L471 120 Z M451 90 L459.9 52 L468 90 Z M465 120 L473.4 56 L482 120 Z M468 98 L473.4 69 L479 98 Z M475 120 L485.4 18 L496 120 Z M478 84 L485.4 38 L493 84 Z M488 120 L502.9 21 L517 120 Z M491 85 L502.9 41 L514 85 Z M506 120 L514.0 52 L522 120 Z M509 96 L514.0 66 L519 96 Z M520 120 L532.1 42 L544 120 Z M523 93 L532.1 58 L541 93 Z M535 120 L546.5 7 L559 120 Z M538 80 L546.5 30 L556 80 Z M548 120 L560.0 46 L572 120 Z M551 94 L560.0 61 L569 94 Z M569 120 L583.9 60 L598 120 Z M572 99 L583.9 72 L595 99 Z M592 120 L602.4 32 L612 120 Z M595 89 L602.4 50 L609 89 Z' fill='%23081634'/%3E%3Crect y='114' width='600' height='6' fill='%23081634'/%3E%3C/svg%3E") bottom left / 420px 70% repeat-x,
+		radial-gradient(60px 60px at 88% 28%, rgb(255 253 242 / 0.95), rgb(230 238 255 / 0.6) 40%, transparent 72%),
+		radial-gradient(45% 80% at 22% 30%, rgb(110 231 183 / 0.45), transparent 70%),
+		radial-gradient(40% 70% at 58% 20%, rgb(182 156 255 / 0.40), transparent 70%),
+		linear-gradient(180deg, #061230, #12306a);
+	border-bottom: 1px solid var(--yl-line);
+}
+.yulelog #profileview > *:not(#basicinfo):not(#detailedinfo) {
+	grid-column: 1 / -1;
+}
+.yulelog #basicinfo {
+	grid-column: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	float: none;
+	width: auto;
+	margin: -64px 0 0;
+	padding: 0 0 30px 32px;
+	text-align: left;
+}
+.yulelog #basicinfo img.avatar {
+	order: -1;
+	display: block;
+	width: 128px;
+	height: 128px;
+	max-width: none;
+	margin: 0 0 16px;
+	border: 5px solid var(--yl-surface);
+	border-radius: 50%;
+	object-fit: cover;
+	background: var(--yl-surface);
+	box-shadow: var(--yl-shadow);
+}
+.yulelog #basicinfo .custom_fields_above_name {
+	order: -2;
+}
+.yulelog #basicinfo .username h4 {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0 0 12px;
+	color: var(--yl-text);
+	font: 600 1.7rem/1.1 var(--yl-font);
+	letter-spacing: -0.02em;
+}
+.yulelog #basicinfo .username h4 .position {
+	display: inline-block;
+	padding: 3px 12px;
+	border-radius: var(--yl-pill);
+	background: var(--yl-accent-soft);
+	color: var(--yl-accent-ink);
+	font-size: 0.74rem;
+	font-weight: 650;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.yulelog #basicinfo .icon_fields {
+	display: flex;
+	gap: 8px;
+	margin: 6px 0 14px;
+}
+.yulelog #basicinfo .icon_fields li a {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--yl-surface-2);
+}
+.yulelog #basicinfo #userstatus {
+	margin: 0 0 14px;
+	color: var(--yl-muted);
+	font-size: 0.9rem;
+}
+.yulelog #basicinfo .infolinks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+}
+.yulelog #basicinfo .infolinks li {
+	margin: 0;
+}
+.yulelog #basicinfo .infolinks a:link,
+.yulelog #basicinfo .infolinks a:visited {
+	display: inline-block;
+	padding: 6px 12px;
+	border-radius: var(--yl-pill);
+	background: var(--yl-surface-2);
+	color: var(--yl-text);
+	font-size: 0.84rem;
+	font-weight: 550;
+}
+.yulelog #basicinfo .infolinks a:hover {
+	background: var(--yl-accent-soft);
+	color: var(--yl-accent-ink);
+	text-decoration: none;
+}
+.yulelog #detailedinfo {
+	grid-column: 2;
+	float: none;
+	width: auto;
+	padding: 30px 32px 30px 0;
+}
+.yulelog #detailedinfo dl.settings {
+	display: grid;
+	grid-template-columns: minmax(140px, 32%) minmax(0, 1fr);
+	gap: 0;
+	margin: 0 0 18px;
+	padding: 6px 20px;
+	border: 1px solid var(--yl-line);
+	border-radius: 16px;
+	background: var(--yl-surface);
+}
+.yulelog #detailedinfo dl.settings.noborder {
+	border-color: var(--yl-line);
+}
+.yulelog #detailedinfo dl.settings dt,
+.yulelog #detailedinfo dl.settings dd {
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 11px 0;
+	border-top: 1px solid var(--yl-line);
+}
+.yulelog #detailedinfo dl.settings dt:first-of-type,
+.yulelog #detailedinfo dl.settings dt:first-of-type + dd {
+	border-top: 0;
+}
+.yulelog #detailedinfo dl.settings dt {
+	color: var(--yl-muted);
+	font-weight: 500;
+}
+.yulelog #detailedinfo dl.settings dd {
+	color: var(--yl-text);
+	font-weight: 550;
+}
+.yulelog #detailedinfo .signature {
+	margin-top: 18px;
+	padding: 18px 20px;
+	border: 1px dashed var(--yl-line-strong);
+	border-radius: 16px;
+}
+.yulelog #detailedinfo .signature h5 {
+	margin: 0 0 8px;
+	color: var(--yl-faint);
+	font: 650 0.74rem/1.3 var(--yl-font);
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+/* Profile and admin menus: a row of pills under the title */
+.yulelog .generic_menu .dropmenu,
+.yulelog #admin_menu .dropmenu {
+	flex-wrap: wrap;
+}
+
+/* Private messages: a mailbox */
+.yulelog #personal_messages .table_grid {
+	overflow: hidden;
+	border: 1px solid var(--yl-line);
+	border-radius: var(--yl-radius);
+	background: var(--yl-surface);
+	box-shadow: var(--yl-shadow);
+	border-collapse: separate;
+	border-spacing: 0;
+}
+.yulelog #personal_messages .table_grid thead th {
+	padding: 12px 16px;
+	background: var(--yl-surface-2);
+	border: 0;
+	color: var(--yl-faint);
+	font: 650 0.76rem/1.3 var(--yl-font);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.yulelog #personal_messages .table_grid tbody td {
+	padding: 15px 16px;
+	border-top: 1px solid var(--yl-line);
+	background: none;
+}
+.yulelog #personal_messages .table_grid tbody tr:hover td {
+	background: var(--yl-surface-2);
+}
+.yulelog #personal_messages .table_grid tr.unread_pm td,
+.yulelog #personal_messages .table_grid .windowbg.unread_pm td {
+	background: color-mix(in oklab, var(--yl-accent) 6%, var(--yl-surface));
+}
+.yulelog #personal_messages .table_grid tr.unread_pm td.pm_subject a,
+.yulelog #personal_messages .table_grid .unread_pm .pm_subject a {
+	font-weight: 650;
+}
+.yulelog #personal_messages .pm_subject a:link,
+.yulelog #personal_messages .pm_subject a:visited {
+	color: var(--yl-text);
+	font-weight: 550;
+}
+.yulelog #personal_messages .pm_time,
+.yulelog #personal_messages .pm_from_to {
+	color: var(--yl-muted);
+	font-size: 0.88rem;
+}
+.yulelog #personal_messages .capacity_bar {
+	height: 8px;
+	border: 0;
+	border-radius: var(--yl-pill);
+	background: var(--yl-surface-3);
+	overflow: hidden;
+}
+.yulelog #personal_messages .capacity_bar span {
+	border-radius: var(--yl-pill);
+	background: var(--yl-accent);
+}
+.yulelog #personal_messages .capacity_bar span.full {
+	background: var(--yl-bad);
+}
+.yulelog #personal_messages .windowbg .post_wrapper {
+	gap: 0;
+}
+.yulelog #personal_messages .windowbg .poster h4,
+.yulelog #personal_messages .windowbg .poster h4 a:link {
+	font-size: 1rem;
+}
+.yulelog #personal_messages .windowbg .poster img.avatar {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+/* SMF's default gradients, replaced by YuleLog's flat surfaces */
+.yulelog .navigate_section ul,
+.yulelog #inner_section {
+	background: none;
+}
+.yulelog .popup_content,
+.yulelog .post_options ul,
+.yulelog .notify_dropdown,
+.yulelog .inline_mod_check {
+	background: var(--yl-surface);
+}
+.yulelog .post_options ul a:hover,
+.yulelog .post_options ul a:focus,
+.yulelog .notify_dropdown a:hover,
+.yulelog .notify_dropdown a:focus {
+	background: var(--yl-accent-soft);
+	color: var(--yl-accent-ink);
+}
+.yulelog .post_options ul,
+.yulelog .notify_dropdown {
+	border: 0;
+	border-radius: 16px;
+	box-shadow: var(--yl-shadow-pop);
+}
+
+/* Form controls: SMF sizes them for its own small type; YuleLog's need room */
+.yulelog input[type="text"],
+.yulelog input[type="search"],
+.yulelog input[type="email"],
+.yulelog input[type="url"],
+.yulelog input[type="number"],
+.yulelog input[type="password"],
+.yulelog input[type="tel"],
+.yulelog input[type="date"],
+.yulelog input[type="time"],
+.yulelog select {
+	height: auto;
+	min-height: 38px;
+	line-height: 1.4;
+	font-size: 0.9rem;
+	vertical-align: middle;
+}
+.yulelog select {
+	padding: 7px 34px 7px 12px;
+	border-radius: 12px;
+	background-color: var(--yl-surface);
+	cursor: pointer;
+}
+.yulelog select[size],
+.yulelog select[multiple] {
+	padding: 6px;
+	height: auto;
+}
+.yulelog input[type="number"] {
+	padding-right: 4px;
+}
+.yulelog input[type="checkbox"],
+.yulelog input[type="radio"] {
+	width: 17px;
+	height: 17px;
+	box-shadow: none;
+	accent-color: var(--yl-btn);
+}
+.yulelog #search_form input[type="search"] {
+	min-height: 0;
+}
+.yulelog dl.settings dt,
+.yulelog dl.settings dd {
+	padding: 6px 0;
+}
+
+/* The member's popups: profile, messages and alerts */
+.yulelog #profile_menu .profile_username a:link,
+.yulelog #profile_menu .profile_username a:visited {
+	color: var(--yl-text);
+	font-weight: 650;
+}
+.yulelog .profile_user_links ol {
+	margin: 8px 0 0;
+	padding: 8px 4px 2px;
+	border-top: 1px solid var(--yl-line);
+	column-gap: 6px;
+}
+.yulelog .profile_user_links li {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 7px 10px;
+	border-radius: 10px;
+	text-indent: 0;
+	line-height: 1.3;
+	font-size: 0.86rem;
+	break-inside: avoid;
+}
+.yulelog .profile_user_links li:hover {
+	background: var(--yl-accent-soft);
+}
+.yulelog .profile_user_links li .main_icons {
+	flex: none;
+	margin: 0;
+}
+.yulelog .profile_user_links li a:link,
+.yulelog .profile_user_links li a:visited {
+	flex: 1 1 auto;
+	color: var(--yl-text);
+}
+.yulelog .profile_user_links li:hover a {
+	color: var(--yl-accent-ink);
+	text-decoration: none;
+}
+.yulelog #profile_menu .profile_user_avatar {
+	float: left;
+	margin: 6px 12px 6px 8px;
+}
+.yulelog #profile_menu .profile_user_avatar img.avatar {
+	display: block;
+	width: 56px;
+	height: 56px;
+	max-width: none;
+	border-radius: 50%;
+	object-fit: cover;
+}
+.yulelog #profile_menu .profile_user_info {
+	margin: 10px 8px 6px 0;
+}
+.yulelog #profile_menu .profile_username {
+	font-size: 1.15rem;
+	line-height: 1.25;
+}
+.yulelog #profile_menu .profile_group {
+	color: var(--yl-muted);
+	font-size: 0.85rem;
+}
+.yulelog .profile_user_links {
+	clear: both;
+}
+.yulelog #pm_menu .pm_bar,
+.yulelog #alerts_menu .alert_bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 10px 10px;
+	margin: 0 0 6px;
+	border-bottom: 1px solid var(--yl-line);
+}
+.yulelog #pm_menu .unread,
+.yulelog #alerts_menu .unread,
+.yulelog #alerts_menu .unread_notify,
+.yulelog #pm_menu .unread_notify {
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--yl-accent-soft);
+	margin: 0 0 4px;
+}
+.yulelog #pm_menu .no_unread,
+.yulelog #alerts_menu .no_unread,
+.yulelog #pm_menu > div,
+.yulelog #alerts_menu > div {
+	padding: 8px 10px;
+}
+.yulelog .top_menu .alerts_unread {
+	max-height: 360px;
+	overflow-y: auto;
+}
+
+/* The variant picker */
+.yl_variants {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 10px;
+	background: var(--yl-surface-2);
+	border-radius: var(--yl-pill);
+}
+.yulelog a.yl_swatch:link,
+.yulelog a.yl_swatch:visited {
+	position: relative;
+	display: block;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+	transition: transform 0.2s var(--yl-ease);
+}
+.yulelog a.yl_swatch:hover {
+	transform: scale(1.12);
+}
+.yulelog a.yl_swatch.active {
+	box-shadow: 0 0 0 2px var(--yl-surface), 0 0 0 4px var(--yl-text);
+}
+
+.yl_footer_top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 0 0 22px;
+}
+
+/* Keyboard users can open menus too */
+.yulelog .dropmenu li:focus-within > ul {
+	display: block;
+}
+
+/* ==========================================================================
+   18. Festive layer: snowfall, aurora, pines, lanterns, snow caps
+   ========================================================================== */
+
+:root {
+	--yl-i-flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 2l-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2M3.3 7l3 .9M3.3 7l.8-3M20.7 17l-3-.9M20.7 17l-.8 3M3.3 17l.8 3M3.3 17l3-.9M20.7 7l-.8-3M20.7 7l-3 .9'/%3E%3C/svg%3E");
+	--yl-pines-far: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L10.5 81 L21 120 Z M3 106 L10.5 89 L18 106 Z M14 120 L22.5 86 L30 120 Z M17 108 L22.5 93 L27 108 Z M28 120 L36.4 67 L45 120 Z M31 101 L36.4 78 L42 101 Z M41 120 L55.7 58 L71 120 Z M44 98 L55.7 70 L68 98 Z M59 120 L67.9 63 L76 120 Z M62 100 L67.9 74 L73 100 Z M71 120 L80.8 85 L90 120 Z M74 108 L80.8 92 L87 108 Z M85 120 L93.4 54 L101 120 Z M88 97 L93.4 67 L98 97 Z M95 120 L104.4 50 L114 120 Z M98 96 L104.4 64 L111 96 Z M109 120 L117.5 54 L125 120 Z M112 97 L117.5 67 L122 97 Z M122 120 L129.6 76 L138 120 Z M125 105 L129.6 85 L135 105 Z M131 120 L145.1 82 L160 120 Z M134 107 L145.1 90 L157 107 Z M150 120 L158.5 56 L168 120 Z M153 98 L158.5 69 L165 98 Z M160 120 L170.2 55 L180 120 Z M163 97 L170.2 68 L177 97 Z M177 120 L185.9 84 L195 120 Z M180 107 L185.9 91 L192 107 Z M190 120 L203.4 78 L216 120 Z M193 105 L203.4 86 L213 105 Z M208 120 L220.1 45 L232 120 Z M211 94 L220.1 60 L229 94 Z M222 120 L229.9 51 L238 120 Z M225 96 L229.9 65 L235 96 Z M232 120 L244.8 56 L258 120 Z M235 98 L244.8 69 L255 98 Z M250 120 L260.5 61 L271 120 Z M253 99 L260.5 73 L268 99 Z M266 120 L277.4 67 L289 120 Z M269 101 L277.4 78 L286 101 Z M281 120 L294.9 79 L309 120 Z M284 106 L294.9 87 L306 106 Z M303 120 L312.7 85 L322 120 Z M306 108 L312.7 92 L319 108 Z M317 120 L329.4 59 L341 120 Z M320 99 L329.4 71 L338 99 Z M338 120 L351.5 62 L365 120 Z M341 100 L351.5 74 L362 100 Z M356 120 L364.1 83 L373 120 Z M359 107 L364.1 90 L370 107 Z M368 120 L377.0 42 L386 120 Z M371 93 L377.0 58 L383 93 Z M380 120 L395.0 59 L410 120 Z M383 99 L395.0 71 L407 99 Z M401 120 L413.9 86 L427 120 Z M404 108 L413.9 93 L424 108 Z M422 120 L434.7 40 L447 120 Z M425 92 L434.7 56 L444 92 Z M444 120 L454.1 69 L465 120 Z M447 102 L454.1 79 L462 102 Z M460 120 L472.8 59 L485 120 Z M463 99 L472.8 71 L482 99 Z M479 120 L490.6 86 L502 120 Z M482 108 L490.6 93 L499 108 Z M499 120 L508.5 60 L519 120 Z M502 99 L508.5 72 L516 99 Z M514 120 L522.9 87 L531 120 Z M517 108 L522.9 94 L528 108 Z M528 120 L538.1 49 L548 120 Z M531 95 L538.1 63 L545 95 Z M543 120 L556.1 62 L569 120 Z M546 100 L556.1 74 L566 100 Z M560 120 L571.0 48 L582 120 Z M563 95 L571.0 62 L579 95 Z M575 120 L586.3 68 L598 120 Z M578 102 L586.3 78 L595 102 Z M589 120 L597.3 59 L606 120 Z M592 99 L597.3 71 L603 99 Z M598 120 L612.5 72 L626 120 Z M601 103 L612.5 82 L623 103 Z' fill='black'/%3E%3Crect y='114' width='600' height='6' fill='black'/%3E%3C/svg%3E");
+	--yl-pines-near: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L9.5 40 L19 120 Z M3 92 L9.5 56 L16 92 Z M13 120 L27.5 34 L42 120 Z M16 90 L27.5 51 L39 90 Z M30 120 L41.3 40 L53 120 Z M33 92 L41.3 56 L50 92 Z M47 120 L61.9 57 L77 120 Z M50 98 L61.9 70 L74 98 Z M72 120 L86.5 30 L101 120 Z M75 88 L86.5 48 L98 88 Z M91 120 L101.8 43 L113 120 Z M94 93 L101.8 58 L110 93 Z M108 120 L119.1 51 L130 120 Z M111 96 L119.1 65 L127 96 Z M121 120 L130.4 56 L139 120 Z M124 98 L130.4 69 L136 98 Z M133 120 L142.2 65 L152 120 Z M136 101 L142.2 76 L149 101 Z M146 120 L158.9 54 L171 120 Z M149 97 L158.9 67 L168 97 Z M162 120 L170.5 56 L178 120 Z M165 98 L170.5 69 L175 98 Z M174 120 L184.1 26 L195 120 Z M177 87 L184.1 45 L192 87 Z M189 120 L198.3 21 L207 120 Z M192 85 L198.3 41 L204 85 Z M205 120 L217.1 24 L230 120 Z M208 86 L217.1 43 L227 86 Z M224 120 L232.3 36 L240 120 Z M227 91 L232.3 53 L237 91 Z M238 120 L252.1 5 L266 120 Z M241 80 L252.1 28 L263 80 Z M262 120 L276.1 30 L290 120 Z M265 88 L276.1 48 L287 88 Z M281 120 L292.4 40 L303 120 Z M284 92 L292.4 56 L300 92 Z M294 120 L307.3 40 L320 120 Z M297 92 L307.3 56 L317 92 Z M309 120 L317.6 52 L326 120 Z M312 96 L317.6 66 L323 96 Z M321 120 L329.6 44 L338 120 Z M324 93 L329.6 59 L335 93 Z M334 120 L342.5 65 L351 120 Z M337 101 L342.5 76 L348 101 Z M347 120 L358.7 59 L371 120 Z M350 99 L358.7 71 L368 99 Z M368 120 L380.4 64 L393 120 Z M371 100 L380.4 75 L390 100 Z M382 120 L391.8 26 L401 120 Z M385 87 L391.8 45 L398 87 Z M395 120 L408.2 49 L421 120 Z M398 95 L408.2 63 L418 95 Z M418 120 L430.7 42 L443 120 Z M421 93 L430.7 58 L440 93 Z M436 120 L444.6 11 L453 120 Z M439 82 L444.6 33 L450 82 Z M448 120 L459.9 35 L471 120 Z M451 90 L459.9 52 L468 90 Z M465 120 L473.4 56 L482 120 Z M468 98 L473.4 69 L479 98 Z M475 120 L485.4 18 L496 120 Z M478 84 L485.4 38 L493 84 Z M488 120 L502.9 21 L517 120 Z M491 85 L502.9 41 L514 85 Z M506 120 L514.0 52 L522 120 Z M509 96 L514.0 66 L519 96 Z M520 120 L532.1 42 L544 120 Z M523 93 L532.1 58 L541 93 Z M535 120 L546.5 7 L559 120 Z M538 80 L546.5 30 L556 80 Z M548 120 L560.0 46 L572 120 Z M551 94 L560.0 61 L569 94 Z M569 120 L583.9 60 L598 120 Z M572 99 L583.9 72 L595 99 Z M592 120 L602.4 32 L612 120 Z M595 89 L602.4 50 L609 89 Z' fill='black'/%3E%3Crect y='114' width='600' height='6' fill='black'/%3E%3C/svg%3E");
+	--yl-flake-colour: rgb(244 248 255 / 0.85);
+}
+
+/* Display type: Cormorant for names and titles, Nunito Sans for reading */
+.yulelog .display_title,
+.yulelog .yl_cat h3.catbg,
+.yulelog #basicinfo .username h4,
+.yulelog .bignum,
+.yulelog .yl_empty_title,
+.yulelog #fatal_error .cat_bar h3.catbg,
+.yulelog #info_center h3.titlebg {
+	font-family: var(--yl-display);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.yulelog .display_title { font-size: clamp(2.5rem, 4.6vw, 3.8rem); line-height: 1.02; letter-spacing: -0.01em; }
+.yulelog .yl_cat h3.catbg { font-size: 1.75rem; }
+
+.yulelog #basicinfo .username h4 { font-size: 2.1rem; }
+.yulelog #basicinfo .username h4 .position { font-family: var(--yl-font); }
+.yulelog .yl_empty_title { font-size: 1.8rem; }
+.yulelog .yl_kicker { color: var(--yl-faint); letter-spacing: 0.16em; }
+
+/* The mark: a snowflake, in the logo and on every section title */
+.yl_mark {
+	width: 22px;
+	height: 22px;
+	display: block;
+	background: var(--yl-accent);
+	-webkit-mask: var(--yl-i-flake) center / contain no-repeat;
+	mask: var(--yl-i-flake) center / contain no-repeat;
+}
+.yl_mark i {
+	display: none;
+}
+.yulelog .cat_bar h3.catbg::before {
+	width: 15px;
+	height: 15px;
+	vertical-align: -1px;
+	background: var(--yl-accent);
+	-webkit-mask: var(--yl-i-flake) center / contain no-repeat;
+	mask: var(--yl-i-flake) center / contain no-repeat;
+}
+
+/* The aurora ribbon replaces the bands */
+
+.yulelog #info_center.roundframe::before {
+	background: linear-gradient(90deg, transparent, var(--yl-glacier) 18%, var(--yl-iris) 50%, var(--yl-violet) 82%, transparent);
+	height: 2px;
+}
+
+/* Snowfall: three layers of flakes behind the page */
+.yl_snow {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	overflow: hidden;
+	/* Full snow at the sides, a light dusting behind the reading column */
+	-webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(50% - 680px), rgb(0 0 0 / 0.22) calc(50% - 560px), rgb(0 0 0 / 0.22) calc(50% + 560px), #000 calc(50% + 680px), #000 100%);
+	mask-image: linear-gradient(90deg, #000 0, #000 calc(50% - 680px), rgb(0 0 0 / 0.22) calc(50% - 560px), rgb(0 0 0 / 0.22) calc(50% + 560px), #000 calc(50% + 680px), #000 100%);
+}
+.yl_snow i {
+	position: absolute;
+	inset: -100% 0 0;
+	display: block;
+	background-repeat: repeat;
+	animation: yl_fall linear infinite;
+}
+.yl_snow i:nth-child(1) {
+	background-image:
+		radial-gradient(1.6px 1.6px at 20px 30px, var(--yl-flake-colour) 99%, transparent),
+		radial-gradient(1.2px 1.2px at 140px 90px, var(--yl-flake-colour) 99%, transparent),
+		radial-gradient(1.4px 1.4px at 260px 160px, var(--yl-flake-colour) 99%, transparent),
+		radial-gradient(1px 1px at 80px 220px, var(--yl-flake-colour) 99%, transparent);
+	background-size: 300px 260px;
+	opacity: 0.55;
+	animation-duration: 38s;
+}
+.yl_snow i:nth-child(2) {
+	background-image:
+		radial-gradient(2.2px 2.2px at 60px 50px, var(--yl-flake-colour) 99%, transparent),
+		radial-gradient(1.8px 1.8px at 210px 170px, var(--yl-flake-colour) 99%, transparent),
+		radial-gradient(2px 2px at 330px 280px, var(--yl-flake-colour) 99%, transparent);
+	background-size: 400px 340px;
+	opacity: 0.7;
+	animation-duration: 26s;
+}
+.yl_snow i:nth-child(3) {
+	background-image:
+		radial-gradient(3px 3px at 100px 80px, var(--yl-flake-colour) 99%, transparent),
+		radial-gradient(2.6px 2.6px at 380px 300px, var(--yl-flake-colour) 99%, transparent);
+	background-size: 520px 460px;
+	opacity: 0.85;
+	filter: blur(0.4px);
+	animation-duration: 17s;
+}
+@keyframes yl_fall {
+	from { transform: translate3d(0, 0, 0); }
+	to { transform: translate3d(-40px, 50%, 0); }
+}
+.yulelog #top_section,
+.yulelog #wrapper,
+.yulelog #footer {
+	position: relative;
+	z-index: 1;
+}
+
+/* Snow caps on the capsule and on cards */
+.yulelog #top_section .inner_wrap {
+	position: relative;
+	box-shadow: var(--yl-shadow), inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+.yulelog #top_section .inner_wrap::before,
+.yulelog .yl_countdown::after,
+.yulelog #profileview::after,
+.yulelog .roundframe:not(#info_center):not(#profileview)::after {
+	content: "";
+	position: absolute;
+	top: -6px;
+	left: 26px;
+	right: 26px;
+	height: 12px;
+	pointer-events: none;
+	background:
+		radial-gradient(11px 7px at 11px 7px, var(--yl-snowcap) 98%, transparent) 0 0 / 23px 12px repeat-x,
+		radial-gradient(16px 8px at 16px 8px, var(--yl-snowcap) 98%, transparent) 9px 1px / 37px 12px repeat-x,
+		linear-gradient(var(--yl-snowcap), var(--yl-snowcap)) 0 6px / 100% 4px no-repeat;
+	border-radius: 0 0 8px 8px;
+	filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18));
+}
+.yulelog #top_section .inner_wrap::before {
+	left: 40px;
+	right: 40px;
+	top: -5px;
+}
+.yulelog #profileview,
+.yulelog .roundframe {
+	position: relative;
+	overflow: visible;
+}
+.yulelog #profileview::before {
+	border-radius: var(--yl-radius) var(--yl-radius) 0 0;
+}
+
+/* Lanterns: new posts glow warm */
+.yulelog .yl_cat .yl_new .board_icon a,
+.yulelog .yl_cat .board_icon a.board_on,
+.yulelog .yl_cat .board_icon a.board_on2,
+.yulelog .boardindex_table[id$="_childboards"] .board_icon a.board_on,
+.yulelog .boardindex_table[id$="_childboards"] .board_icon a.board_on2 {
+	width: 12px;
+	height: 12px;
+	background: radial-gradient(circle at 50% 40%, #fff7d6, var(--yl-lantern) 55%, #e08a2a);
+	box-shadow: 0 0 0 4px rgb(255 190 90 / 0.14), 0 0 16px 4px var(--yl-lantern-glow);
+	animation: yl_flicker 3.2s ease-in-out infinite;
+}
+@keyframes yl_flicker {
+	0%, 100% { box-shadow: 0 0 0 4px rgb(255 190 90 / 0.14), 0 0 16px 4px var(--yl-lantern-glow); }
+	45% { box-shadow: 0 0 0 4px rgb(255 190 90 / 0.10), 0 0 10px 2px var(--yl-lantern-glow); }
+	60% { box-shadow: 0 0 0 5px rgb(255 190 90 / 0.18), 0 0 20px 6px var(--yl-lantern-glow); }
+}
+.yulelog a.new_posts:link,
+.yulelog a.new_posts:visited,
+.yulelog .new_posts,
+.yulelog #topic_container .message_index_title a.new_posts:link,
+.yulelog #topic_container .message_index_title a.new_posts:visited {
+	background: var(--yl-lantern);
+	color: #2a1600;
+	box-shadow: 0 0 12px -2px var(--yl-lantern-glow);
+}
+
+/* The aurora breathing above the page */
+.yulelog body::before {
+	content: "";
+	position: fixed;
+	top: -18vh;
+	left: -10vw;
+	right: -10vw;
+	height: 52vh;
+	z-index: 0;
+	pointer-events: none;
+	background:
+		radial-gradient(40% 60% at 25% 60%, color-mix(in oklab, var(--yl-glacier) 40%, transparent), transparent 70%),
+		radial-gradient(35% 55% at 55% 45%, color-mix(in oklab, var(--yl-iris) 30%, transparent), transparent 70%),
+		radial-gradient(35% 60% at 80% 55%, color-mix(in oklab, var(--yl-violet) 34%, transparent), transparent 70%);
+	filter: blur(40px);
+	opacity: 0.55;
+	animation: yl_aurora 26s ease-in-out infinite alternate;
+}
+@keyframes yl_aurora {
+	from { transform: translateX(-4%) skewX(-6deg) scaleY(0.9); }
+	to { transform: translateX(4%) skewX(6deg) scaleY(1.1); }
+}
+
+/* The pine ridge along the bottom of every page */
+.yulelog #footer {
+	margin-top: 140px;
+	padding-top: 0;
+	background: linear-gradient(180deg, transparent 0 1px, var(--yl-pine) 1px);
+}
+.yl_ridge {
+	position: relative;
+	height: 130px;
+	margin: -130px 0 26px;
+	pointer-events: none;
+}
+.yl_ridge::before,
+.yl_ridge::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--yl-surface-3);
+	-webkit-mask: var(--yl-pines-far) bottom left / 600px 100% repeat-x;
+	mask: var(--yl-pines-far) bottom left / 600px 100% repeat-x;
+	opacity: 1;
+}
+.yl_ridge::after {
+	background: var(--yl-pine);
+	-webkit-mask: var(--yl-pines-near) bottom left / 520px 85% repeat-x;
+	mask: var(--yl-pines-near) bottom left / 520px 85% repeat-x;
+	-webkit-mask-position: 140px 100%;
+	mask-position: 140px 100%;
+	opacity: 1;
+}
+
+/* The countdown */
+.yl_countdown {
+	position: relative;
+	display: grid;
+	justify-content: start;
+	grid-template-columns: auto auto;
+	grid-template-rows: auto auto;
+	align-items: center;
+	column-gap: 16px;
+	padding: 16px 24px 16px 18px;
+	background: var(--yl-glass);
+	border: 1px solid var(--yl-line);
+	border-radius: var(--yl-radius);
+	box-shadow: var(--yl-shadow);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+}
+.yl_countdown_lantern {
+	grid-row: 1 / span 2;
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 50% 42%, #fff7d6, var(--yl-lantern) 40%, #e08a2a 70%, transparent 72%);
+	box-shadow: 0 0 30px 6px var(--yl-lantern-glow);
+	animation: yl_flicker 3.2s ease-in-out infinite;
+}
+.yl_countdown_number {
+	color: var(--yl-text);
+	font: 600 3rem/0.9 var(--yl-display);
+}
+.yl_countdown_label {
+	color: var(--yl-muted);
+	font-size: 0.88rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+.yl_countdown_greeting {
+	grid-row: 1 / span 2;
+	color: var(--yl-text);
+	font: 600 1.8rem/1.1 var(--yl-display);
+}
+.yl_greeting {
+	margin: 12px 0 0;
+	color: var(--yl-muted);
+	font-size: 1.08rem;
+}
+
+/* The guest welcome: a snowy night scene */
+
+.yl_scene {
+	position: relative;
+	height: 290px;
+	overflow: hidden;
+	border-radius: 26px;
+	border: 1px solid var(--yl-line);
+	background: linear-gradient(180deg, #061230 0%, #10285a 70%, #1b3b78 100%);
+	box-shadow: var(--yl-shadow-lift);
+}
+.yl_moon {
+	position: absolute;
+	top: 34px;
+	right: 52px;
+	width: 54px;
+	height: 54px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 40% 40%, #fffdf2, #e9ecf7 60%, #c9d2ea);
+	box-shadow: 0 0 40px 12px rgb(230 238 255 / 0.25);
+}
+.yl_aurora {
+	position: absolute;
+	top: -40px;
+	left: -10%;
+	width: 120%;
+	height: 160px;
+	background:
+		radial-gradient(40% 60% at 25% 60%, rgb(110 231 183 / 0.55), transparent 70%),
+		radial-gradient(35% 55% at 60% 50%, rgb(182 156 255 / 0.45), transparent 70%);
+	filter: blur(22px);
+	animation: yl_aurora 18s ease-in-out infinite alternate;
+}
+.yl_pines {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 26px;
+	background: #081634;
+}
+.yl_pines_far {
+	height: 120px;
+	opacity: 0.7;
+	background: #0d2250;
+	-webkit-mask: var(--yl-pines-far) bottom left / 420px 100% repeat-x;
+	mask: var(--yl-pines-far) bottom left / 420px 100% repeat-x;
+}
+.yl_pines_near {
+	height: 140px;
+	bottom: 18px;
+	-webkit-mask: var(--yl-pines-near) bottom left / 380px 100% repeat-x;
+	mask: var(--yl-pines-near) bottom left / 380px 100% repeat-x;
+	-webkit-mask-position: 90px 100%;
+	mask-position: 90px 100%;
+}
+.yl_cabin {
+	position: absolute;
+	bottom: 34px;
+	left: 46%;
+	width: 54px;
+	height: 34px;
+	background: #2a1c18;
+	box-shadow: 0 0 34px 4px rgb(255 190 90 / 0.28);
+}
+.yl_cabin::after {
+	content: "";
+	position: absolute;
+	left: 10px;
+	bottom: 10px;
+	width: 12px;
+	height: 11px;
+	border-radius: 2px;
+	background: #ffc96b;
+	box-shadow: 22px 0 0 #ffc96b, 0 0 14px 3px rgb(255 190 90 / 0.6);
+}
+.yl_cabin::before {
+	content: "";
+	position: absolute;
+	left: -8px;
+	right: -8px;
+	bottom: 100%;
+	height: 22px;
+	background: #f4f8ff;
+	clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* Variant swatches */
+.yl_swatch_midnight { background: linear-gradient(135deg, #050c1f 0 48%, #8fd3ff 48%); }
+.yl_swatch_aurora { background: linear-gradient(135deg, #03141a 0 48%, #6ee7b7 48%); }
+.yl_swatch_fjord { background: linear-gradient(135deg, #071a24 0 48%, #f5c46b 48%); }
+.yl_swatch_frost { background: linear-gradient(135deg, #eaf4ff 0 48%, #2f6fd6 48%); }
+.yulelog a.yl_swatch.active {
+	box-shadow: 0 0 0 2px var(--yl-surface), 0 0 0 4px var(--yl-text);
+}
+
+/* SMF's sprite icons are drawn dark: lift them on the night skies */
+.yulelog body:not(.yl_v_frost) .main_icons::before,
+.yulelog body:not(.yl_v_frost) .toggle_up,
+.yulelog body:not(.yl_v_frost) .toggle_down {
+	filter: invert(0.88) hue-rotate(180deg) brightness(1.1);
+}
+
+/* Frosted glass for the capsule, dock, cards and popups on night skies */
+.yulelog body:not(.yl_v_frost) .yl_cat .up_contain,
+.yulelog body:not(.yl_v_frost) #forumposts .windowbg,
+.yulelog body:not(.yl_v_frost) #messageindex,
+.yulelog body:not(.yl_v_frost) .roundframe {
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+
+/* ==========================================================================
+   19. Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+	.yl_snow i,
+	.yulelog body::before,
+	.yl_aurora,
+	.yl_countdown_lantern {
+		animation: none !important;
+	}
+	.yulelog *,
+	.yulelog *::before,
+	.yulelog *::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ==========================================================================
+   20. The Lodge: the landscape header and the menu bar
+   ========================================================================== */
+
+/* The landscape takes its colours from the sky, so every variant has its own. */
+.yulelog body {
+	--yl-scene-sky: linear-gradient(180deg, color-mix(in oklab, var(--yl-sky-top) 92%, #000) 0%, var(--yl-sky-top) 45%, color-mix(in oklab, var(--yl-sky-bottom) 70%, var(--yl-glacier) 30%) 100%);
+	--yl-scene-far: color-mix(in oklab, var(--yl-surface-3) 62%, var(--yl-sky-top));
+	--yl-scene-near: var(--yl-pine);
+	--yl-scene-ground: var(--yl-snowcap);
+}
+.yulelog body.yl_v_frost {
+	--yl-scene-sky: linear-gradient(180deg, #cfe3fb 0%, #e6f1ff 55%, #f6faff 100%);
+	--yl-scene-far: #b5cbe8;
+	--yl-scene-near: #7f9fc9;
+	--yl-scene-ground: #ffffff;
+}
+.yl_lodge_head {
+	position: relative;
+	z-index: 1;
+	min-height: 236px;
+	overflow: hidden;
+}
+.yl_lodge_head .yl_scene {
+	position: absolute;
+	inset: 0;
+	height: auto;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: var(--yl-scene-sky);
+}
+.yl_lodge_head .yl_scene::after {
+	content: "";
+	position: absolute;
+	left: -2%;
+	right: -2%;
+	bottom: -14px;
+	height: 34px;
+	border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+	background: var(--yl-scene-ground);
+	box-shadow: 0 -2px 18px rgb(255 255 255 / 0.12);
+}
+.yl_lodge_head .yl_aurora {
+	top: -70px;
+	height: 210px;
+	opacity: 0.85;
+}
+.yl_v_frost .yl_lodge_head .yl_aurora {
+	opacity: 0.35;
+}
+.yl_stars {
+	position: absolute;
+	inset: 0 0 45%;
+	background:
+		radial-gradient(1.2px 1.2px at 8% 22%, #fff 99%, transparent),
+		radial-gradient(1px 1px at 17% 58%, #fff 99%, transparent),
+		radial-gradient(1.4px 1.4px at 29% 14%, #fff 99%, transparent),
+		radial-gradient(1px 1px at 41% 40%, #fff 99%, transparent),
+		radial-gradient(1.2px 1.2px at 63% 18%, #fff 99%, transparent),
+		radial-gradient(1px 1px at 72% 52%, #fff 99%, transparent),
+		radial-gradient(1.4px 1.4px at 91% 30%, #fff 99%, transparent),
+		radial-gradient(1px 1px at 54% 8%, #fff 99%, transparent);
+	opacity: 0.7;
+}
+.yl_v_frost .yl_stars {
+	display: none;
+}
+.yl_lodge_head .yl_moon {
+	top: 30px;
+	right: 11%;
+}
+.yl_v_frost .yl_lodge_head .yl_moon {
+	background: radial-gradient(circle at 45% 45%, #fffdf4, #ffe7ad 70%);
+	box-shadow: 0 0 60px 22px rgb(255 226 160 / 0.45);
+}
+.yl_lodge_head .yl_pines_far,
+.yl_lodge_head .yl_pines_near {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+.yl_lodge_head .yl_pines_far {
+	bottom: 8px;
+	height: 104px;
+	opacity: 1;
+	background: var(--yl-scene-far);
+}
+.yl_lodge_head .yl_pines_near {
+	bottom: 6px;
+	height: 92px;
+	background: var(--yl-scene-near);
+	-webkit-mask-size: 300px 100%;
+	mask-size: 300px 100%;
+}
+.yl_lodge_head .yl_cabin {
+	bottom: 16px;
+	left: 13%;
+	z-index: 1;
+}
+.yl_lodge_head .yl_cabin::before {
+	background: var(--yl-scene-ground);
+}
+.yl_lodge_head .yl_cabin i {
+	position: absolute;
+	right: 8px;
+	bottom: 100%;
+	width: 7px;
+	height: 16px;
+	margin-bottom: 8px;
+	background: #2a1c18;
+}
+.yulelog .yl_lodge_head #header {
+	position: relative;
+	z-index: 2;
+	display: block;
+	max-width: var(--yl-width);
+	margin: 0 auto;
+	padding: 44px 24px 92px;
+	text-align: center;
+}
+.yulelog .yl_lodge_head #header::after {
+	display: none;
+}
+.yulelog .yl_lodge_head h1.forumtitle {
+	margin: 0;
+	text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+}
+.yl_v_frost .yl_lodge_head h1.forumtitle {
+	text-shadow: 0 1px 18px rgb(255 255 255 / 0.9);
+}
+.yulelog .yl_lodge_head h1.forumtitle a:link,
+.yulelog .yl_lodge_head h1.forumtitle a:visited {
+	display: inline-flex;
+	align-items: center;
+	gap: 14px;
+	color: var(--yl-text);
+	text-decoration: none;
+}
+.yulelog .yl_lodge_head .yl_forumname {
+	font: 600 clamp(2.3rem, 4.6vw, 3.4rem)/1 var(--yl-display);
+	letter-spacing: -0.01em;
+}
+.yulelog .yl_lodge_head .yl_mark {
+	width: 30px;
+	height: 30px;
+}
+.yulelog .yl_lodge_head h1.forumtitle img {
+	max-height: 90px;
+}
+.yulelog .yl_lodge_head .yl_greeting {
+	margin: 10px 0 0;
+	color: var(--yl-muted);
+	font-size: 1.02rem;
+}
+
+/* The menu bar, snow along its top edge, sticky as you scroll */
+.yulelog #top_section.yl_bar {
+	position: sticky;
+	top: 0;
+	z-index: 60;
+	margin: 0 0 26px;
+	background: color-mix(in oklab, var(--yl-surface) 86%, transparent);
+	border-bottom: 1px solid var(--yl-line);
+	box-shadow: 0 10px 30px -22px rgb(0 0 0 / 0.6);
+	-webkit-backdrop-filter: blur(18px) saturate(1.4);
+	backdrop-filter: blur(18px) saturate(1.4);
+}
+.yulelog #top_section.yl_bar::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -6px;
+	height: 10px;
+	pointer-events: none;
+	background:
+		radial-gradient(12px 6px at 12px 6px, var(--yl-scene-ground) 98%, transparent) 0 0 / 25px 10px repeat-x,
+		radial-gradient(18px 7px at 18px 7px, var(--yl-scene-ground) 98%, transparent) 11px 1px / 41px 10px repeat-x;
+}
+.yulelog #top_section.yl_bar .inner_wrap {
+	position: static;
+	min-height: 58px;
+	padding: 6px 24px;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+.yulelog #top_section.yl_bar .inner_wrap::before {
+	display: none;
+}
+.yulelog #top_section.yl_bar #main_menu {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+}
+.yulelog #top_section.yl_bar .dropmenu > li > a {
+	border-radius: 10px;
+}
+.yulelog #top_section.yl_bar .dropmenu > li > a.active {
+	position: relative;
+	background: none;
+	color: var(--yl-text);
+	box-shadow: inset 0 -2px 0 var(--yl-lantern);
+	border-radius: 0;
+}
+
+/* ==========================================================================
+   21. The Lodge: the boards beside a column of cards
+   ========================================================================== */
+
+.yl_lodge_layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 30px;
+	align-items: start;
+}
+.yl_lodge_main {
+	min-width: 0;
+}
+.yulelog .yl_lodge {
+	position: sticky;
+	top: 84px;
+	display: grid;
+	gap: 22px;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.yl_lodge_card {
+	position: relative;
+	padding: 18px 20px 20px;
+	background: var(--yl-glass);
+	border: 1px solid var(--yl-line);
+	border-radius: var(--yl-radius);
+	box-shadow: var(--yl-shadow);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+}
+.yl_lodge_card::after,
+.yulelog .yl_layout_rows > div[id$="_boards"]::after,
+.yulelog .yl_layout_ledger > div[id$="_boards"]::after,
+.yulelog #messageindex::after,
+.yulelog #forumposts .windowbg::after {
+	content: "";
+	position: absolute;
+	top: -6px;
+	left: 22px;
+	right: 22px;
+	height: 12px;
+	pointer-events: none;
+	background:
+		radial-gradient(11px 7px at 11px 7px, var(--yl-snowcap) 98%, transparent) 0 0 / 23px 12px repeat-x,
+		radial-gradient(16px 8px at 16px 8px, var(--yl-snowcap) 98%, transparent) 9px 1px / 37px 12px repeat-x,
+		linear-gradient(var(--yl-snowcap), var(--yl-snowcap)) 0 6px / 100% 4px no-repeat;
+	border-radius: 0 0 8px 8px;
+	filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18));
+}
+.yl_eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	color: var(--yl-text);
+	font: 600 1.38rem/1.1 var(--yl-display);
+}
+.yl_eyebrow::before {
+	content: "";
+	flex: none;
+	width: 13px;
+	height: 13px;
+	background: var(--yl-accent);
+	-webkit-mask: var(--yl-i-flake) center / contain no-repeat;
+	mask: var(--yl-i-flake) center / contain no-repeat;
+}
+.yl_lodge_card .sub_bar {
+	margin: 0 0 6px;
+	padding: 0;
+	background: none;
+	border: 0;
+}
+.yl_lodge_card .sub_bar h4.subbg {
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.yl_lodge_card .sub_bar h4.subbg a:link,
+.yl_lodge_card .sub_bar h4.subbg a:visited {
+	color: var(--yl-faint);
+}
+.yl_lodge_card .sub_bar .main_icons {
+	display: none;
+}
+.yl_lodge_card p.inline,
+.yl_lodge_card p {
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--yl-muted);
+	font-size: 0.9rem;
+	line-height: 1.55;
+}
+.yl_lodge_card p:last-child {
+	margin-bottom: 0;
+}
+.yl_lodge_card .sub_bar + p.inline,
+.yl_lodge_card .sub_bar ~ p.inline {
+	border: 0;
+}
+.yulelog .yl_lodge_card table#ic_recentposts,
+.yulelog .yl_lodge_card #ic_recentposts tbody,
+.yulelog .yl_lodge_card #ic_recentposts tr,
+.yulelog .yl_lodge_card #ic_recentposts td {
+	display: block;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	text-align: left;
+}
+.yulelog .yl_lodge_card #ic_recentposts tr:first-child {
+	display: none;
+}
+.yulelog .yl_lodge_card #ic_recentposts tr {
+	padding: 9px 0;
+	border-top: 1px solid var(--yl-line);
+	font-size: 0.85rem;
+	color: var(--yl-faint);
+}
+.yulelog .yl_lodge_card #ic_recentposts tr:nth-child(2) {
+	border-top: 0;
+	padding-top: 2px;
+}
+.yulelog .yl_lodge_card #ic_recentposts td.recentpost {
+	margin-bottom: 2px;
+	font-size: 0.92rem;
+	line-height: 1.35;
+}
+.yulelog .yl_lodge_card #ic_recentposts td.recentposter,
+.yulelog .yl_lodge_card #ic_recentposts td.recenttime {
+	display: inline;
+}
+.yulelog .yl_lodge_card #ic_recentposts td.recentposter::after {
+	content: " \00B7 ";
+}
+.yulelog .yl_lodge_card #ic_recentposts td.recentboard {
+	display: none;
+}
+.yl_lodge_countdown {
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+.yl_lodge_countdown::after {
+	display: none;
+}
+.yl_lodge_countdown .yl_countdown {
+	padding: 20px 22px;
+	background:
+		radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--yl-lantern) 22%, transparent), transparent 60%),
+		var(--yl-glass);
+}
+.yl_lodge_welcome .yl_welcome_text {
+	color: var(--yl-text);
+	font-size: 0.98rem;
+}
+.yl_welcome_actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 14px;
+}
+.yl_lodge_variants {
+	display: flex;
+	gap: 12px;
+}
+.yulelog .yl_lodge_variants a.yl_swatch:link,
+.yulelog .yl_lodge_variants a.yl_swatch:visited {
+	width: 34px;
+	height: 34px;
+}
+
+/* ==========================================================================
+   22. Board index: Lodge rows, Cabins and the Ledger
+   ========================================================================== */
+
+.yulelog .yl_cat {
+	margin: 0 0 34px;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.yulelog .yl_cat .cat_bar {
+	margin: 0 0 12px;
+	padding: 0 4px;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.yulelog .yl_cat h3.catbg {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	background: none;
+	color: var(--yl-text);
+}
+.yulelog .yl_cat h3.catbg::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	margin-left: 8px;
+	background: linear-gradient(90deg, var(--yl-line-strong), transparent);
+}
+.yulelog .yl_cat h3.catbg .toggle_up,
+.yulelog .yl_cat h3.catbg .toggle_down {
+	order: 3;
+}
+.yulelog .yl_cat .up_contain .board_icon a {
+	animation: none;
+}
+
+/* Lodge rows: one panel, a row for each board */
+.yulelog .yl_layout_rows > div[id$="_boards"],
+.yulelog .yl_layout_ledger > div[id$="_boards"],
+.yulelog .boardindex_table[id$="_childboards"] > div[id$="_children"] {
+	position: relative;
+	display: block;
+	background: var(--yl-glass);
+	border: 1px solid var(--yl-line);
+	border-radius: var(--yl-radius);
+	box-shadow: var(--yl-shadow);
+}
+.yulelog .yl_layout_rows .up_contain,
+.yulelog .boardindex_table[id$="_childboards"] .up_contain {
+	display: grid;
+	grid-template-columns: 44px minmax(0, 1fr) 104px minmax(0, 230px);
+	grid-template-areas: "icon info stats last" ". kids kids kids";
+	align-items: center;
+	gap: 4px 18px;
+	min-height: 0;
+	margin: 0;
+	padding: 18px 22px;
+	background: none;
+	border: 0;
+	border-top: 1px solid var(--yl-line);
+	border-radius: 0;
+	box-shadow: none;
+	transition: background 0.2s var(--yl-ease);
+}
+.yulelog .yl_layout_rows .up_contain:first-child,
+.yulelog .boardindex_table[id$="_childboards"] .up_contain:first-child {
+	border-top: 0;
+}
+.yulelog .yl_layout_rows .up_contain:hover,
+.yulelog .boardindex_table[id$="_childboards"] .up_contain:hover {
+	background: color-mix(in oklab, var(--yl-accent) 5%, transparent);
+	transform: none;
+}
+.yulelog .yl_cat .up_contain > *,
+.yulelog .boardindex_table[id$="_childboards"] .up_contain > * {
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.yulelog .yl_layout_rows .board_icon,
+.yulelog .boardindex_table[id$="_childboards"] .board_icon {
+	grid-area: icon;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 14px;
+	background: color-mix(in oklab, var(--yl-pine) 55%, transparent);
+	border: 1px solid var(--yl-line);
+}
+.yulelog .yl_layout_rows .info,
+.yulelog .boardindex_table[id$="_childboards"] .info {
+	grid-area: info;
+}
+.yulelog .yl_layout_rows .board_stats,
+.yulelog .boardindex_table[id$="_childboards"] .board_stats {
+	grid-area: stats;
+	color: var(--yl-faint);
+	font-size: 0.82rem;
+	line-height: 1.5;
+	text-align: right;
+}
+.yulelog .yl_layout_rows .lastpost,
+.yulelog .boardindex_table[id$="_childboards"] .lastpost {
+	grid-area: last;
+	padding-left: 18px;
+	border-left: 1px solid var(--yl-line);
+	color: var(--yl-faint);
+	font-size: 0.84rem;
+	line-height: 1.45;
+}
+.yulelog .yl_layout_rows .children,
+.yulelog .boardindex_table[id$="_childboards"] .children {
+	grid-area: kids;
+}
+.yulelog .yl_cat .info .subject,
+.yulelog .boardindex_table[id$="_childboards"] .info .subject {
+	color: var(--yl-text);
+	font: 600 1.32rem/1.15 var(--yl-display);
+}
+.yulelog .yl_cat .info .board_description,
+.yulelog .boardindex_table[id$="_childboards"] .info .board_description {
+	margin-top: 3px;
+	color: var(--yl-muted);
+	font-size: 0.9rem;
+}
+
+/* Cabins: tiles with snowy roofs; boards with new posts have lit windows */
+.yulelog .yl_layout_cabins > div[id$="_boards"] {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	gap: 46px 20px;
+	padding-top: 30px;
+}
+.yulelog .yl_layout_cabins .up_contain {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 0;
+	margin: 0;
+	padding: 20px 20px 18px;
+	background: var(--yl-glass);
+	border: 1px solid var(--yl-line);
+	border-top: 0;
+	border-radius: 0 0 16px 16px;
+	box-shadow: var(--yl-shadow);
+	text-align: center;
+}
+.yulelog .yl_layout_cabins .up_contain::before {
+	content: "";
+	position: absolute;
+	left: -10px;
+	right: -10px;
+	bottom: 100%;
+	height: 34px;
+	background:
+		linear-gradient(180deg, var(--yl-snowcap) 0 55%, color-mix(in oklab, var(--yl-pine) 80%, #3a2418) 55%);
+	clip-path: polygon(50% 0, 100% 100%, 0 100%);
+	filter: drop-shadow(0 -1px 0 var(--yl-line));
+}
+.yulelog .yl_layout_cabins .up_contain.yl_new {
+	box-shadow: var(--yl-shadow), 0 18px 40px -18px var(--yl-lantern-glow);
+}
+.yulelog .yl_layout_cabins .board_icon {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+}
+.yulelog .yl_layout_cabins .board_icon::before,
+.yulelog .yl_layout_cabins .board_icon::after {
+	content: "";
+	width: 16px;
+	height: 14px;
+	border-radius: 3px;
+	background: color-mix(in oklab, var(--yl-pine) 70%, #000);
+	border: 1px solid var(--yl-line-strong);
+}
+.yulelog .yl_layout_cabins .yl_new .board_icon::before,
+.yulelog .yl_layout_cabins .yl_new .board_icon::after {
+	background: #ffc96b;
+	border-color: #ffc96b;
+	box-shadow: 0 0 14px 3px var(--yl-lantern-glow);
+}
+.yulelog .yl_layout_cabins .board_icon a {
+	order: 1;
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: auto;
+	height: auto;
+	background: none;
+	box-shadow: none;
+	opacity: 0;
+}
+.yulelog .yl_layout_cabins .info .board_description {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.yulelog .yl_layout_cabins .info .moderators,
+.yulelog .yl_layout_cabins .children {
+	position: relative;
+	z-index: 2;
+	font-size: 0.8rem;
+}
+.yulelog .yl_layout_cabins .info .subject {
+	position: relative;
+	z-index: 2;
+}
+.yulelog .yl_layout_cabins .board_stats {
+	color: var(--yl-faint);
+	font-size: 0.8rem;
+}
+.yulelog .yl_layout_cabins .board_stats p {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+}
+.yulelog .yl_layout_cabins .board_stats br {
+	display: none;
+}
+.yulelog .yl_layout_cabins .lastpost {
+	position: relative;
+	z-index: 2;
+	margin-top: auto;
+	padding-top: 10px;
+	border-top: 1px dashed var(--yl-line-strong);
+	color: var(--yl-faint);
+	font-size: 0.8rem;
+	text-align: left;
+}
+.yulelog .yl_layout_cabins .lastpost .avatar,
+.yulelog .yl_layout_ledger .lastpost .avatar {
+	display: none;
+}
+
+/* The Ledger: names and last activity only */
+.yulelog .yl_layout_ledger .up_contain {
+	display: grid;
+	grid-template-columns: 14px minmax(0, 1fr) minmax(0, 260px);
+	align-items: center;
+	gap: 14px;
+	min-height: 0;
+	margin: 0;
+	padding: 12px 22px;
+	background: none;
+	border: 0;
+	border-top: 1px solid var(--yl-line);
+	border-radius: 0;
+	box-shadow: none;
+}
+.yulelog .yl_layout_ledger .up_contain:first-child {
+	border-top: 0;
+}
+.yulelog .yl_layout_ledger .board_icon a {
+	display: block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--yl-line-strong);
+}
+.yulelog .yl_layout_ledger .info .subject {
+	font-size: 1.12rem;
+}
+.yulelog .yl_layout_ledger .info .board_description,
+.yulelog .yl_layout_ledger .info .moderators,
+.yulelog .yl_layout_ledger .board_stats,
+.yulelog .yl_layout_ledger .children {
+	display: none;
+}
+.yulelog .yl_layout_ledger .lastpost {
+	color: var(--yl-faint);
+	font-size: 0.82rem;
+	text-align: right;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.yulelog .yl_layout_ledger .lastpost p {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.yulelog .yl_layout_ledger .lastpost br {
+	display: none;
+}
+
+/* Fixes for SMF's own board and info centre styles inside the Lodge layouts */
+.yulelog .yl_cat .up_contain,
+.yulelog .boardindex_table[id$="_childboards"] .up_contain {
+	overflow: visible;
+}
+.yulelog .yl_cat .board_stats p,
+.yulelog .boardindex_table[id$="_childboards"] .board_stats p {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.yulelog .yl_layout_cabins .board_stats p {
+	gap: 4px 12px;
+	flex-wrap: wrap;
+}
+.yulelog .yl_cat .cat_bar .desc {
+	margin: 6px 0 0 26px;
+	color: var(--yl-muted);
+	font-size: 0.9rem;
+}
+.yulelog .yl_lodge_card p.yl_eyebrow {
+	margin: 0 0 12px;
+	color: var(--yl-text);
+	font: 600 1.38rem/1.1 var(--yl-display);
+}
+.yulelog .yl_lodge_card .yl_variants {
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.yulelog .yl_lodge_card #ic_recentposts tr.windowbg {
+	background: none;
+	box-shadow: none;
+	border-radius: 0;
+}
+.yulelog .yl_lodge_card .sub_bar h4.subbg {
+	border-top: 0;
+}
+.yulelog .yl_lodge_card .sub_bar {
+	border-bottom: 0;
+}
+.yulelog .yl_layout_cabins .board_stats br {
+	display: block;
+	width: 0;
+}
+.yulelog .yl_layout_cabins .up_contain::before {
+	left: -8px;
+	right: -8px;
+	height: 30px;
+	background: linear-gradient(180deg, var(--yl-snowcap) 0 64%, color-mix(in oklab, var(--yl-surface-3) 70%, #2a1c18) 64%);
+}
+
+/* ==========================================================================
+   23. Boards and topics: a signboard heading, then one panel of rows
+   ========================================================================== */
+
+/* The heading on boards and topics: centred, with a flake between two lines */
+.yulelog #display_head {
+	position: relative;
+	margin: 6px 0 30px;
+	padding: 0 0 26px;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	text-align: center;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+.yulelog #display_head::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: 0;
+	width: 16px;
+	height: 16px;
+	margin-left: -8px;
+	background: var(--yl-lantern);
+	-webkit-mask: var(--yl-i-flake) center / contain no-repeat;
+	mask: var(--yl-i-flake) center / contain no-repeat;
+}
+.yulelog #display_head::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: 7px;
+	width: 240px;
+	height: 1px;
+	margin-left: -120px;
+	background: linear-gradient(90deg, transparent, var(--yl-line-strong) 30%, transparent 44%, transparent 56%, var(--yl-line-strong) 70%, transparent);
+	opacity: 1;
+	box-shadow: none;
+}
+.yulelog #display_head .display_title,
+.yulelog #display_head h2 {
+	margin: 0;
+	color: var(--yl-text);
+	font: 600 clamp(2.2rem, 4.2vw, 3.3rem)/1.05 var(--yl-display);
+	letter-spacing: -0.01em;
+}
+.yulelog #display_head p {
+	margin: 10px auto 0;
+	max-width: 62ch;
+	color: var(--yl-muted);
+}
+.yulelog #display_head .nextlinks {
+	float: none;
+	display: block;
+	margin-top: 8px;
+	font-size: 0.86rem;
+}
+
+/* Sub-boards on a board page */
+.yulelog .boardindex_table[id$="_childboards"] {
+	position: relative;
+	margin: 0 0 28px;
+	background: var(--yl-glass);
+	border: 1px solid var(--yl-line);
+	border-radius: var(--yl-radius);
+	box-shadow: var(--yl-shadow);
+}
+.yulelog .boardindex_table[id$="_childboards"] .cat_bar {
+	margin: 0;
+	padding: 14px 22px 4px;
+	background: none;
+	border: 0;
+}
+.yulelog .boardindex_table[id$="_childboards"] h3.catbg {
+	padding: 0;
+	background: none;
+	color: var(--yl-faint);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.yulelog .boardindex_table[id$="_childboards"] h3.catbg::before {
+	display: none;
+}
+.yulelog .boardindex_table[id$="_childboards"] .up_contain:first-of-type {
+	border-top: 0;
+}
+
+/* The topic list: one panel, a row for each topic */
+.yulelog #messageindex {
+	position: relative;
+	margin: 0 0 18px;
+	background: var(--yl-glass);
+	border: 1px solid var(--yl-line);
+	border-radius: var(--yl-radius);
+	box-shadow: var(--yl-shadow);
+}
+.yulelog #messageindex #topic_header,
+.yulelog #messageindex #topic_container > div {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr) 116px minmax(0, 190px) auto;
+	align-items: center;
+	gap: 14px;
+	margin: 0;
+	padding: 14px 22px;
+	background: none;
+	border: 0;
+	border-top: 1px solid var(--yl-line);
+	border-radius: 0;
+	box-shadow: none;
+}
+.yulelog #messageindex #topic_header {
+	padding-top: 16px;
+	padding-bottom: 10px;
+	border-top: 0;
+	color: var(--yl-faint);
+	font-size: 0.76rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.yulelog #messageindex #topic_header a:link,
+.yulelog #messageindex #topic_header a:visited {
+	color: var(--yl-faint);
+}
+.yulelog #messageindex #topic_header > div,
+.yulelog #messageindex #topic_container > div > div {
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.yulelog #messageindex #topic_container > div:hover {
+	background: color-mix(in oklab, var(--yl-accent) 5%, transparent);
+}
+.yulelog #messageindex #topic_container > div.sticky {
+	background: color-mix(in oklab, var(--yl-lantern) 7%, transparent);
+}
+.yulelog #messageindex #topic_container > div:last-child {
+	border-radius: 0 0 var(--yl-radius) var(--yl-radius);
+}
+.yulelog #messageindex .board_icon {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: color-mix(in oklab, var(--yl-pine) 55%, transparent);
+	border: 1px solid var(--yl-line);
+}
+.yulelog #messageindex #topic_header .board_icon {
+	background: none;
+	border: 0;
+	height: auto;
+}
+.yulelog #messageindex .board_icon img {
+	max-width: 18px;
+}
+.yulelog #messageindex .message_index_title {
+	font-size: 1.02rem;
+	font-weight: 700;
+	line-height: 1.35;
+}
+.yulelog #messageindex .message_index_title a:link,
+.yulelog #messageindex .message_index_title a:visited {
+	color: var(--yl-text);
+}
+.yulelog #messageindex .info p.floatleft,
+.yulelog #messageindex .info .floatleft {
+	float: none;
+	display: inline;
+	color: var(--yl-faint);
+	font-size: 0.86rem;
+}
+.yulelog #messageindex .board_stats,
+.yulelog #messageindex .lastpost {
+	color: var(--yl-faint);
+	font-size: 0.84rem;
+	line-height: 1.5;
+}
+.yulelog #messageindex .board_stats p,
+.yulelog #messageindex .lastpost p {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.yulelog #messageindex .board_stats {
+	text-align: right;
+}
+.yulelog #messageindex .lastpost {
+	padding-left: 16px;
+	border-left: 1px solid var(--yl-line);
+}
+.yulelog #messageindex .moderation {
+	text-align: center;
+}
+
+/* ==========================================================================
+   24. Posts: the author on a pine panel beside the letter
+   ========================================================================== */
+
+.yulelog #forumposts > .cat_bar {
+	margin: 0 0 16px;
+	padding: 0 4px;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+.yulelog #forumposts > .cat_bar h3.catbg {
+	padding: 0;
+	background: none;
+	color: var(--yl-faint);
+	font: 600 0.9rem/1.4 var(--yl-font);
+}
+.yulelog #forumposts > .cat_bar h3.catbg::before {
+	display: none;
+}
+.yulelog #forumposts > .cat_bar #author {
+	display: none;
+}
+.yulelog #forumposts .windowbg {
+	position: relative;
+	margin: 0 0 28px;
+	padding: 0;
+	background: var(--yl-glass);
+	border: 1px solid var(--yl-line);
+	border-radius: var(--yl-radius);
+	box-shadow: var(--yl-shadow);
+	overflow: visible;
+}
+.yulelog #forumposts .post_wrapper {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	grid-template-areas: "poster area" "poster mod";
+	grid-template-rows: auto 1fr;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+}
+.yulelog #forumposts .poster {
+	grid-area: poster;
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 26px 18px 22px;
+	background:
+		linear-gradient(180deg, color-mix(in oklab, var(--yl-pine) 70%, transparent), color-mix(in oklab, var(--yl-pine) 30%, transparent));
+	border-right: 1px solid var(--yl-line);
+	border-radius: var(--yl-radius) 0 0 var(--yl-radius);
+	text-align: center;
+}
+.yulelog #forumposts .poster h4 {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 12px;
+	padding: 0;
+	font: 600 1.35rem/1.15 var(--yl-display);
+}
+.yulelog #forumposts .poster h4 a:link,
+.yulelog #forumposts .poster h4 a:visited {
+	color: var(--yl-text);
+}
+.yulelog #forumposts .poster .user_info {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3px;
+	margin: 0;
+	padding: 0;
+	color: var(--yl-muted);
+	font-size: 0.84rem;
+}
+.yulelog #forumposts .poster .user_info li {
+	margin: 0;
+	padding: 0;
+	float: none;
+	text-align: center;
+}
+.yulelog #forumposts .poster .avatar {
+	order: -1;
+	margin: 0 0 10px;
+}
+.yulelog #forumposts .poster .avatar img,
+.yulelog #forumposts .poster img.avatar {
+	width: 104px;
+	height: 104px;
+	max-width: none;
+	max-height: none;
+	object-fit: cover;
+	border-radius: 50%;
+	border: 3px solid var(--yl-snowcap);
+	box-shadow: 0 0 0 6px color-mix(in oklab, var(--yl-snowcap) 14%, transparent), 0 10px 26px -10px rgb(0 0 0 / 0.6);
+}
+.yulelog #forumposts .poster .membergroup {
+	display: inline-block;
+	margin: 2px 0;
+	padding: 1px 10px;
+	border-radius: var(--yl-pill);
+	background: color-mix(in oklab, var(--yl-accent) 16%, transparent);
+	color: var(--yl-accent-ink);
+	font-size: 0.76rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+.yulelog #forumposts .poster .poster_ip {
+	color: var(--yl-faint);
+	font-size: 0.78rem;
+}
+.yulelog #forumposts .postarea {
+	grid-area: area;
+	min-width: 0;
+	margin: 0;
+	padding: 22px 28px 8px;
+}
+.yulelog #forumposts .moderatorbar {
+	grid-area: mod;
+	margin: 0;
+	padding: 0 28px 20px;
+}
+.yulelog #forumposts .keyinfo {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 14px;
+	padding: 0 0 12px;
+	border-bottom: 1px dashed var(--yl-line-strong);
+}
+.yulelog #forumposts .keyinfo .postinfo,
+.yulelog #forumposts .keyinfo .smalltext {
+	color: var(--yl-faint);
+	font-size: 0.85rem;
+}
+.yulelog #forumposts .keyinfo .page_number {
+	margin-left: auto;
+	color: var(--yl-faint);
+	font-size: 0.82rem;
+}
+.yulelog #forumposts .post .inner {
+	font-size: 1rem;
+	line-height: 1.7;
+}
+.yulelog #forumposts .under_message {
+	margin-top: 18px;
+	padding-top: 10px;
+	border-top: 1px solid var(--yl-line);
+}
+.yulelog #forumposts .signature {
+	margin: 0;
+	padding: 12px 0 0;
+	border-top: 1px dashed var(--yl-line);
+	color: var(--yl-faint);
+	font-size: 0.86rem;
+}
+.yulelog #forumposts .post,
+.yulelog #forumposts .post .inner,
+.yulelog #forumposts .moderatorbar {
+	border-top: 0;
+}
+.yulelog #forumposts .post .inner {
+	padding-top: 0;
+}
+.yulelog .yl_lodge_head h1.forumtitle,
+.yulelog .yl_lodge_head h1.forumtitle a:link,
+.yulelog .yl_lodge_head h1.forumtitle a:visited,
+.yulelog .yl_lodge_head .yl_forumname {
+	max-width: none;
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+}

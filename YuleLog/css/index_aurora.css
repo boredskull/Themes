@@ -1,0 +1,21 @@
+/**
+ * YuleLog 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Sky: Aurora. A dark teal night lit by the northern lights, with an aurora-green accent.
+ */
+:root {
+	--yl-accent: #6ee7b7;
+	--yl-accent-ink: #9af0cc;
+	--yl-btn: #6ee7b7;
+	--yl-on-accent: #04211a;
+	--yl-sky-top: #02100f;
+	--yl-sky-bottom: #0a2d33;
+	--yl-bg: #061c1f;
+	--yl-surface: #0d2a30;
+	--yl-surface-2: #12363d;
+	--yl-surface-3: #19444c;
+	--yl-glass: rgb(13 42 48 / 0.72);
+	--yl-muted: #a9c9c6;
+	--yl-faint: #84a8a5;
+	--yl-pine: #031413;
+	--yl-violet: #c39cff;
+}

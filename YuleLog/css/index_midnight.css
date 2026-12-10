@@ -1,0 +1,10 @@
+/**
+ * YuleLog 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Sky: Midnight. The default: a deep blue night with an ice-blue accent.
+ */
+:root {
+	--yl-accent: #8fd3ff;
+	--yl-accent-ink: #a9e0ff;
+	--yl-btn: #8fd3ff;
+	--yl-on-accent: #07142d;
+}
