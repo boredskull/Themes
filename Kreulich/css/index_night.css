@@ -1,0 +1,14 @@
+/* Night Shift: even in the deepest dark, a lamp is enough. */
+:root {
+	color-scheme: dark;
+	--bg: #14171b; --surface: #1b1f24; --surface-2: #1d2227; --surface-3: #2a3138; --paper: #1c2025; --field: #16191d;
+	--sky: #0c0f12; --veil: rgba(255, 255, 255, 0.09); --house: #1f252b;
+	--line: #2e363e; --line-2: #505c67;
+	--ink: #e6e4de; --muted: #a3adb6;
+	--link: #a3c8e4; --accent: #3f6a8e; --accent-2: #4d7ca4; --accent-bg: #22303c; --on-accent: #ffffff;
+	--enamel: #3f6a8e; --steel: #7d8a95; --metal: #9ca7b1;
+	--brass: #c39443; --brass-ink: #e3b868; --flame: #ffb950; --glow: rgba(255, 178, 66, 0.5);
+	--good: #8fcfa6; --good-bg: #1d3226; --bad: #f29c92; --bad-bg: #3b2220; --warn-bg: #382d18; --plum: #c6a9e0;
+	--shade: rgba(0, 0, 0, 0.3); --shadow: rgba(0, 0, 0, 0.6);
+	--bar: #6b4e1c; --icons: invert(0.85);
+}
