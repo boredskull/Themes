@@ -1,4 +1,4 @@
-PRISM for SMF 2.1  -  version 1.0.1
+PRISM for SMF 2.1  -  version 1.1.0
 ===================================
 
 A modern SMF 2.1 theme built almost entirely in CSS:
@@ -17,6 +17,12 @@ A modern SMF 2.1 theme built almost entirely in CSS:
 INSTALL
   Admin > Themes and Layout > Install a new theme > upload Prism.zip
   (theme_info.xml sits at the zip root, so SMF installs it as "Prism").
+
+UPGRADING FROM AN EARLIER VERSION
+  Unzip Prism.zip and upload its files over your existing Themes/Prism folder
+  (by FTP or your host's file manager). Your theme settings are kept.
+  Please don't upgrade by uploading the zip in Themes and Layout: SMF 2.1
+  shows the new version number but leaves the old files in place.
 
 ACCENT COLOURS
   - pick the forum default in Admin > Themes and Layout > Theme Settings
@@ -51,8 +57,22 @@ BROWSER SUPPORT
   Uses light-dark(), color-mix() and :focus-visible - supported by every
   current browser (Chrome/Edge 123+, Firefox 120+, Safari 17.5+).
 
+EFFICIENCY
+  SMF joins the CSS and JavaScript of each page into one file. Pages that use
+  slightly different files each get their own copy, so visitors keep downloading
+  the same styles. Prism sends the files shared by every page as their own
+  bundles, which browsers download once, followed by what the page needs.
+  This needs "Minimize CSS and JavaScript files" to be on in SMF's settings.
+
 NOTES
   The post editor's writing area keeps SMF's own (light) look in dark mode.
 
 LICENSE
   ISC (see LICENSE.txt).
+
+CHANGES IN 1.1.0 (efficiency release)
+  - shared CSS and JavaScript are only downloaded once, not once per page type
+  - the glow on boards with new posts plays three times instead of for ever
+  - the top bar and pop-ups no longer blur what is behind them, which was
+    redone for every frame of scrolling
+  - smaller theme picker thumbnails

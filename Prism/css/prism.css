@@ -68,8 +68,6 @@
 }
 :root[data-mode="dark"] {
 	color-scheme: dark;
-}
-:root[data-mode="dark"] {
 	--p-icon-filter: grayscale(1) invert(1) brightness(1.4);
 }
 @media (prefers-color-scheme: dark) {
@@ -430,9 +428,8 @@ select[size], select[multiple] {
 	gap: 12px;
 	min-height: 68px;
 	padding: 12px var(--p-gutter);
-	background: color-mix(in oklab, var(--p-bg) 82%, transparent);
-	backdrop-filter: saturate(1.4) blur(14px);
-	-webkit-backdrop-filter: saturate(1.4) blur(14px);
+	/* nearly solid: blurring what's behind would be redone for every frame of scrolling */
+	background: color-mix(in oklab, var(--p-bg) 95%, transparent);
 	border-bottom: 1px solid var(--p-border);
 }
 
@@ -1233,10 +1230,11 @@ dl.settings dt, dl.settings dd, .settings_title {
 	transform: scale(1.05);
 }
 
-/* the "pulse" ring on boards with new posts */
+/* the "pulse" ring on boards with new posts: three times to catch the eye, then rest.
+   Running for ever would keep every visitor's device redrawing for as long as the page is open. */
 @media (prefers-reduced-motion: no-preference) {
 	.board_icon a.board_on {
-		animation: prism-pulse 2.4s ease-out infinite;
+		animation: prism-pulse 2.4s ease-out 3;
 	}
 	@keyframes prism-pulse {
 		0% { box-shadow: 0 6px 16px color-mix(in oklab, var(--p-accent) 35%, transparent), 0 0 0 0 color-mix(in oklab, var(--p-accent) 40%, transparent); }
@@ -1498,8 +1496,7 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 	border-color: var(--p-border);
 }
 .popup_container {
-	background: light-dark(rgba(20, 24, 40, 0.35), rgba(0, 0, 0, 0.6));
-	backdrop-filter: blur(4px);
+	background: light-dark(rgba(20, 24, 40, 0.45), rgba(0, 0, 0, 0.7));
 }
 .popup_window {
 	padding: 6px 14px 14px 14px;

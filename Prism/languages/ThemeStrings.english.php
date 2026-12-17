@@ -9,7 +9,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.1
+ * @version 1.1.0
  */
 
 $txt['prism_forum'] = 'Forum';
