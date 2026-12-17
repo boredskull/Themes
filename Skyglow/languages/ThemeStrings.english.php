@@ -9,7 +9,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.1.0
  */
 
 $txt['au_forum'] = 'Forum';
@@ -33,8 +33,8 @@ $txt['au_mode_dark'] = 'Dark';
 $txt['au_board_list'] = 'Show boards as a list instead of cards';
 $txt['au_board_list_desc'] = 'By default the board index lays boards out as a grid of cards.';
 $txt['au_no_hero'] = 'Hide the welcome area on the board index';
-$txt['au_still'] = 'Keep the aurora still';
-$txt['au_still_desc'] = 'The background drifts slowly by default. It is always still for visitors who ask their device for reduced motion.';
+$txt['au_drift'] = 'Let the aurora drift';
+$txt['au_drift_desc'] = 'The background is still by default. Drifting looks lovely, but keeps every visitor\'s device working for as long as a page is open. It is always still for visitors who ask their device for reduced motion.';
 $txt['au_home_url'] = 'Extra "Home" button URL';
 $txt['au_home_url_desc'] = 'Adds a Home tab linking back to your main website and renames the forum\'s own Home tab to "Forum". Leave blank to disable.';
 

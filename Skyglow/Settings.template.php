@@ -189,9 +189,9 @@ function template_settings()
 			'label' => $txt['au_no_hero'],
 		),
 		array(
-			'id' => 'au_still',
-			'label' => $txt['au_still'],
-			'description' => $txt['au_still_desc'],
+			'id' => 'au_drift',
+			'label' => $txt['au_drift'],
+			'description' => $txt['au_drift_desc'],
 		),
 		array(
 			'id' => 'au_home_url',

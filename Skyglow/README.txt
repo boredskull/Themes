@@ -1,4 +1,4 @@
-SKYGLOW for SMF 2.1  -  version 1.0.0
+SKYGLOW for SMF 2.1  -  version 1.1.0
 =====================================
 
 A modern SMF 2.1 theme built almost entirely in CSS that leaves the classic
@@ -6,7 +6,7 @@ SMF look behind:
 
   - a floating frosted-glass bar holding the forum name, the menu, a pill
     search, icon chips for messages / alerts / profile and the mode button
-  - a slowly drifting aurora of soft colour behind the whole page
+  - an aurora of soft colour behind the whole page (it can drift, if you like)
   - a bento-grid welcome area on the board index: a big welcome tile with
     gradient type and quick buttons, the news tile and three stat tiles
   - boards laid out as bento cards; the first board of each category is a
@@ -24,6 +24,12 @@ INSTALL
   Admin > Themes and Layout > Install a new theme > upload Skyglow.zip
   (theme_info.xml sits at the zip root, so SMF installs it as "Skyglow").
 
+UPGRADING FROM AN EARLIER VERSION
+  Unzip Skyglow.zip and upload its files over your existing Themes/Skyglow
+  folder (by FTP or your host's file manager). Your theme settings are kept.
+  Please don't upgrade by uploading the zip in Themes and Layout: SMF 2.1
+  shows the new version number but leaves the old files in place.
+
 PALETTES
   - pick the forum default in Admin > Themes and Layout > Theme Settings
   - leave "Disable user variant selection" unticked there to let members
@@ -37,8 +43,9 @@ THEME SETTINGS
   Default colour mode       Follow the visitor's device / Light / Dark
   Boards as a list          rows in one card instead of the bento grid
   Hide the welcome area     no hero on the board index
-  Keep the aurora still     stop the background drifting (it is always
-                            still for visitors who prefer reduced motion)
+  Let the aurora drift      off by default, as it keeps every visitor's device
+                            working while a page is open (always still for
+                            visitors who prefer reduced motion)
   Extra "Home" button URL   adds a Home tab to your main site and renames the
                             forum's own Home tab to "Forum"
   The usual SMF options (logo image URL, slogan, random news line) still work.
@@ -66,7 +73,22 @@ BROWSER SUPPORT
 NOTES
   The post editor's writing area keeps SMF's own (light) look in dark mode.
 
+EFFICIENCY
+  SMF joins the CSS and JavaScript of each page into one file. Pages that use
+  slightly different files each get their own copy, so visitors keep downloading
+  the same styles. Skyglow sends the files shared by every page as their own
+  bundles, which browsers download once, followed by what the page needs.
+  This needs "Minimize CSS and JavaScript files" to be on in SMF's settings.
+
 CHANGELOG
+  1.1.0  Efficiency release.
+         - the aurora is drawn with gradients instead of a huge blur
+         - the aurora is still by default; "Let the aurora drift" brings the
+           movement back and replaces "Keep the aurora still"
+         - the welcome tiles and pop-ups no longer blur what is behind them
+         - shared CSS and JavaScript are only downloaded once, not once per
+           page type
+         - much smaller theme picker thumbnails
   1.0.0  First release.
 
 LICENSE

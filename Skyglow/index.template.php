@@ -12,8 +12,8 @@
  /**
  * Skyglow for SMF 2.1
  *
- * A BoredSkull theme: a floating frosted-glass bar over a slowly drifting
- * aurora, a bento-grid welcome area and boards laid out as bento cards
+ * A BoredSkull theme: a floating frosted-glass bar over a soft aurora of
+ * colour, a bento-grid welcome area and boards laid out as bento cards
  * instead of rows. Six aurora palettes (theme variants), each with a light
  * and a dark mode. Built in CSS.
  *
@@ -22,7 +22,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.1.0
  */
  /**
  * Initialize the template... mainly little settings.
@@ -96,10 +96,10 @@ function template_html_above()
 	<meta charset="', $context['character_set'], '">';
 
 	// load in any css from mods or themes so they can overwrite if wanted
-	template_css();
+	skyglow_css();
 
 	// load in any javascript files from mods and themes
-	template_javascript();
+	skyglow_javascript();
 
 	echo '
 	<title>', $context['page_title_html_safe'], '</title>
@@ -165,8 +165,124 @@ function template_html_above()
 	echo '
 </head>
 <body id="', $context['browser_body_id'], '" class="action_', !empty($context['current_action']) ? $context['current_action'] : (!empty($context['current_board']) ?
-		'messageindex' : (!empty($context['current_topic']) ? 'display' : 'home')), !empty($context['current_board']) ? ' board_' . $context['current_board'] : '', (empty($settings['au_board_list']) ? ' au_bento' : ' au_list') . (!empty($settings['au_still']) ? ' au_still' : '') . (skyglow_show_hero() ? ' au_has_hero' : ''), '">
+		'messageindex' : (!empty($context['current_topic']) ? 'display' : 'home')), !empty($context['current_board']) ? ' board_' . $context['current_board'] : '', (empty($settings['au_board_list']) ? ' au_bento' : ' au_list') . (!empty($settings['au_drift']) ? ' au_drift' : '') . (skyglow_show_hero() ? ' au_has_hero' : ''), '">
 <div id="footerfix">';
+}
+
+/**
+ * Print the stylesheets in groups, so browsers can keep hold of them.
+ *
+ * SMF joins everything a page uses into one file. A topic uses a few more files than
+ * the board index, so visitors end up downloading the whole forum stylesheet again for
+ * each kind of page. Here the files every page shares go out as bundles that never
+ * change, with whatever else the page needs between them. The order is the same as
+ * SMF's, so nothing looks different.
+ */
+function skyglow_css()
+{
+	global $context, $modSettings;
+
+	// Nothing is being joined together, so there is nothing to split up.
+	if (empty($modSettings['minimize_files']) || isset($_REQUEST['normalcss']))
+	{
+		template_css();
+		return;
+	}
+
+	// Let mods have their say about the full list, once.
+	$hook = isset($modSettings['integrate_pre_css_output']) ? $modSettings['integrate_pre_css_output'] : '';
+	call_integration_hook('integrate_pre_css_output');
+	$modSettings['integrate_pre_css_output'] = '';
+
+	$first = array('smf_index_css', 'smf_skyglow_css', 'smf_scrollbar_css');
+	if (!empty($context['theme_variant']))
+		$first[] = 'smf_index' . $context['theme_variant'] . '_css';
+	$last = array('smf_responsive_css', 'smf_skyglow_responsive_css');
+
+	$all = $context['css_files'];
+	$groups = array('first' => array(), 'page' => array(), 'last' => array(), 'after' => array());
+	foreach ($all as $id => $file)
+	{
+		if (isset($file['options']['minimize']) && empty($file['options']['minimize']))
+			$groups['last'][$id] = $file;
+		elseif (in_array($id, $first))
+			$groups['first'][$id] = $file;
+		elseif (in_array($id, $last))
+			$groups['last'][$id] = $file;
+		// Something that asked to come after the responsive styles.
+		elseif ($file['options']['order_pos'] > 9100)
+			$groups['after'][$id] = $file;
+		else
+			$groups['page'][$id] = $file;
+	}
+
+	// Files that aren't joined always come at the very end.
+	if (!empty($groups['after']))
+		foreach ($groups['last'] as $id => $file)
+			if (!in_array($id, $last))
+			{
+				$groups['after'][$id] = $file;
+				unset($groups['last'][$id]);
+			}
+
+	// Inline styles come after all of the files.
+	$inline = isset($context['css_header']) ? $context['css_header'] : array();
+	$context['css_header'] = array();
+	$groups = array_filter($groups);
+	end($groups);
+	$final = key($groups);
+
+	foreach ($groups as $name => $files)
+	{
+		$context['css_files'] = $files;
+		if ($name === $final)
+			$context['css_header'] = $inline;
+		template_css();
+	}
+
+	$context['css_files'] = $all;
+	$modSettings['integrate_pre_css_output'] = $hook;
+}
+
+/**
+ * The same for JavaScript: what every page shares, then what only this page needs.
+ */
+function skyglow_javascript()
+{
+	global $context, $modSettings;
+
+	if (empty($modSettings['minimize_files']))
+	{
+		template_javascript();
+		return;
+	}
+
+	$deferred = false;
+	$hook = isset($modSettings['integrate_pre_javascript_output']) ? $modSettings['integrate_pre_javascript_output'] : '';
+	call_integration_hook('integrate_pre_javascript_output', array(&$deferred));
+	$hook_after = isset($modSettings['integrate_pre_javascript_output']) ? $modSettings['integrate_pre_javascript_output'] : $hook;
+	$modSettings['integrate_pre_javascript_output'] = '';
+
+	$all = $context['javascript_files'];
+	$shared = array_intersect_key($all, array_flip(array('smf_jquery_js', 'smf_jquery_plugins_js', 'smf_jquery_scrollbar_js', 'smf_script_js', 'smf_theme_js', 'smf_skyglow_js')));
+	$page = array_diff_key($all, $shared);
+
+	// Variables come first, and inline code last, in case it relies on the page's own files.
+	$vars = $context['javascript_vars'];
+	$inline = $context['javascript_inline'];
+
+	$context['javascript_files'] = $shared;
+	$context['javascript_inline']['standard'] = array();
+	template_javascript();
+
+	$context['javascript_files'] = $page;
+	$context['javascript_vars'] = array();
+	$context['javascript_inline'] = $inline;
+	template_javascript();
+
+	$context['javascript_files'] = $all;
+	$context['javascript_vars'] = $vars;
+	$modSettings['integrate_pre_javascript_output'] = $hook_after;
 }
 
 /**
