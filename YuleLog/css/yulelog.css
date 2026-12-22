@@ -20,23 +20,24 @@
  *  4. The menu bar: menu, search and the member's tray
  *  5. Where you are: the link tree and unread links
  *  6. Shared building blocks
- * 12. Empty states and notices
- * 15. Footer
- * 16. Icons
- * 17. YuleLog everywhere: forms, profiles, messages, popups
- * 18. Festive layer: snowfall, aurora, pines, lanterns, snow caps
- * 19. Motion
- * 20. The Lodge: the landscape header and the menu bar
- * 21. The Lodge: the boards beside a column of cards
- * 22. Board index: Lodge rows, Cabins and the Ledger
- * 23. Boards and topics: a signboard heading, then one panel of rows
- * 24. Posts: the author on a pine panel beside the letter
+ *  7. Notices and error pages
+ *  8. Footer
+ *  9. Icons
+ * 10. YuleLog everywhere: forms, profiles, messages, popups
+ * 11. Festive layer: snowfall, aurora, pines, lanterns, snow caps
+ * 12. Motion
+ * 13. The Lodge: the landscape header and the menu bar
+ * 14. The Lodge: the boards beside a column of cards
+ * 15. Board index: Lodge rows, Cabins and the Ledger
+ * 16. Boards and topics: a signboard heading, then one panel of rows
+ * 17. Posts: the author on a pine panel beside the letter
  */
 
 /* ==========================================================================
-   1. Fonts (SIL Open Font License 1.1 - see fonts/)
+   1. Fonts
    ========================================================================== */
 
+/* SIL Open Font License 1.1, see fonts/ */
 @font-face {
 	font-family: "YuleLog Display";
 	src: url("../fonts/Cormorant-Latin.woff2") format("woff2");
@@ -76,7 +77,7 @@
 }
 
 /* ==========================================================================
-   2. Tokens - Midnight is the default; the variant files change the sky
+   2. Tokens
    ========================================================================== */
 
 :root {
@@ -87,7 +88,6 @@
 	--yl-glacier: #6ee7b7;  /* aurora green */
 	--yl-solar: #f5c46b;    /* lantern gold */
 	--yl-violet: #b69cff;   /* aurora violet */
-	--yl-snow: #f4f8ff;
 
 	--yl-accent: var(--yl-iris);
 	--yl-accent-ink: #a9e0ff;
@@ -116,10 +116,6 @@
 	--yl-accent-soft: color-mix(in oklab, var(--yl-accent) 16%, var(--yl-surface));
 	--yl-accent-line: color-mix(in oklab, var(--yl-accent) 40%, transparent);
 	--yl-accent-glow: color-mix(in oklab, var(--yl-accent) 26%, transparent);
-	--yl-tint-glacier: color-mix(in oklab, var(--yl-glacier) 14%, var(--yl-surface));
-	--yl-tint-glacier-line: color-mix(in oklab, var(--yl-glacier) 34%, transparent);
-	--yl-tint-solar: color-mix(in oklab, var(--yl-solar) 13%, var(--yl-surface));
-	--yl-tint-solar-line: color-mix(in oklab, var(--yl-solar) 34%, transparent);
 	--yl-lantern: #ffc96b;
 	--yl-lantern-glow: rgb(255 190 90 / 0.55);
 
@@ -217,7 +213,7 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   4. Layer one: the capsule
+   4. The menu bar: menu, search and the member's tray
    ========================================================================== */
 
 .yulelog #top_section .inner_wrap {
@@ -456,7 +452,7 @@ html.yulelog {
 	color: var(--yl-on-accent);
 }
 
-/* Search, which also opens the command centre. */
+/* Search */
 .yulelog #search_form.yl_search {
 	position: relative;
 	display: flex;
@@ -671,7 +667,7 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   5. Layer two: the context bar
+   5. Where you are: the link tree and unread links
    ========================================================================== */
 
 .yulelog #wrapper {
@@ -1275,30 +1271,9 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   12. Empty states and notices
+   7. Notices and error pages
    ========================================================================== */
 
-.yl_empty {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 10px;
-	padding: 36px 30px 34px;
-}
-
-.yl_empty_title {
-	margin: 0;
-	color: var(--yl-text);
-	font: 600 1.4rem/1.2 var(--yl-font);
-	letter-spacing: -0.015em;
-}
-.yl_empty_text {
-	margin: 0 0 8px;
-	color: var(--yl-muted);
-}
-.yulelog #messageindex .yl_empty {
-	border-top: 1px solid var(--yl-line);
-}
 .yulelog #topic_header h3.titlebg:only-child {
 	display: none;
 }
@@ -1317,7 +1292,7 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   15. Footer
+   8. Footer
    ========================================================================== */
 
 .yulelog #footer {
@@ -1362,19 +1337,11 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   16. Icons (masks, so they take the text colour in every variant)
+   9. Icons
    ========================================================================== */
 
 :root {
 	--yl-i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
-	--yl-i-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11 12 4l9 7v9h-6v-6H9v6H3z'/%3E%3C/svg%3E");
-	--yl-i-unread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13h4l2 3h4l2-3h4'/%3E%3Cpath d='M4 13 6 5h12l2 8v6H4z'/%3E%3C/svg%3E");
-	--yl-i-replies: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14 4 9l5-5'/%3E%3Cpath d='M4 9h11a5 5 0 0 1 5 5v6'/%3E%3C/svg%3E");
-	--yl-i-reply: var(--yl-i-replies);
-	--yl-i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
-	--yl-i-mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
-	--yl-i-bell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10 21h4'/%3E%3C/svg%3E");
-	--yl-i-command: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z'/%3E%3C/svg%3E");
 	--yl-i-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h10'/%3E%3C/svg%3E");
 	--yl-i-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
@@ -1388,17 +1355,9 @@ html.yulelog {
 	mask: var(--yl-i) center / contain no-repeat;
 }
 .yl_i_search { --yl-i: var(--yl-i-search); }
-.yl_i_home { --yl-i: var(--yl-i-home); }
-.yl_i_unread { --yl-i: var(--yl-i-unread); }
-.yl_i_replies { --yl-i: var(--yl-i-replies); }
-.yl_i_reply { --yl-i: var(--yl-i-reply); }
-.yl_i_plus { --yl-i: var(--yl-i-plus); }
-.yl_i_mail { --yl-i: var(--yl-i-mail); }
-.yl_i_bell { --yl-i: var(--yl-i-bell); }
-.yl_i_command { --yl-i: var(--yl-i-command); }
 
 /* ==========================================================================
-   YuleLog everywhere: the bands, mastheads and sheets on every page
+   10. YuleLog everywhere: forms, profiles, messages, popups
    ========================================================================== */
 
 /* Every section title carries the mark */
@@ -1886,7 +1845,7 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   18. Festive layer: snowfall, aurora, pines, lanterns, snow caps
+   11. Festive layer: snowfall, aurora, pines, lanterns, snow caps
    ========================================================================== */
 
 :root {
@@ -1901,7 +1860,6 @@ html.yulelog {
 .yulelog .yl_cat h3.catbg,
 .yulelog #basicinfo .username h4,
 .yulelog .bignum,
-.yulelog .yl_empty_title,
 .yulelog #fatal_error .cat_bar h3.catbg,
 .yulelog #info_center h3.titlebg {
 	font-family: var(--yl-display);
@@ -1914,8 +1872,6 @@ html.yulelog {
 
 .yulelog #basicinfo .username h4 { font-size: 2.1rem; }
 .yulelog #basicinfo .username h4 .position { font-family: var(--yl-font); }
-.yulelog .yl_empty_title { font-size: 1.8rem; }
-.yulelog .yl_kicker { color: var(--yl-faint); letter-spacing: 0.16em; }
 
 /* The mark: a snowflake, in the logo and on every section title */
 .yl_mark {
@@ -2002,7 +1958,7 @@ html.yulelog {
 	z-index: 1;
 }
 
-/* Snow caps on the capsule and on cards */
+/* Snow caps on the menu bar and on cards */
 .yulelog #top_section .inner_wrap {
 	position: relative;
 	box-shadow: var(--yl-shadow), inset 0 1px 0 rgb(255 255 255 / 0.08);
@@ -2200,13 +2156,6 @@ html.yulelog {
 	filter: blur(22px);
 	animation: yl_aurora 18s ease-in-out infinite alternate;
 }
-.yl_pines {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 26px;
-	background: #081634;
-}
 .yl_pines_far {
 	height: 120px;
 	opacity: 0.7;
@@ -2269,7 +2218,7 @@ html.yulelog {
 	filter: invert(0.88) hue-rotate(180deg) brightness(1.1);
 }
 
-/* Frosted glass for the capsule, dock, cards and popups on night skies */
+/* Frosted glass for boards, posts and panels on night skies */
 .yulelog body:not(.yl_v_frost) .yl_cat .up_contain,
 .yulelog body:not(.yl_v_frost) #forumposts .windowbg,
 .yulelog body:not(.yl_v_frost) #messageindex,
@@ -2279,7 +2228,7 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   19. Motion
+   12. Motion
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2299,7 +2248,7 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   20. The Lodge: the landscape header and the menu bar
+   13. The Lodge: the landscape header and the menu bar
    ========================================================================== */
 
 /* The landscape takes its colours from the sky, so every variant has its own. */
@@ -2509,7 +2458,7 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   21. The Lodge: the boards beside a column of cards
+   14. The Lodge: the boards beside a column of cards
    ========================================================================== */
 
 .yl_lodge_layout {
@@ -2694,7 +2643,7 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   22. Board index: Lodge rows, Cabins and the Ledger
+   15. Board index: Lodge rows, Cabins and the Ledger
    ========================================================================== */
 
 .yulelog .yl_cat {
@@ -3042,7 +2991,7 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   23. Boards and topics: a signboard heading, then one panel of rows
+   16. Boards and topics: a signboard heading, then one panel of rows
    ========================================================================== */
 
 /* The heading on boards and topics: centred, with a flake between two lines */
@@ -3242,7 +3191,7 @@ html.yulelog {
 }
 
 /* ==========================================================================
-   24. Posts: the author on a pine panel beside the letter
+   17. Posts: the author on a pine panel beside the letter
    ========================================================================== */
 
 .yulelog #forumposts > .cat_bar {

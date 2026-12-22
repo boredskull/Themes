@@ -1,0 +1,19 @@
+/**
+ * Gossamer for SMF 2.1 - Skylark: clear sky blue, with dawn pink in the thread.
+ *
+ * @package Gossamer
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+:root {
+	--gs-day: #2767bb;
+	--gs-day-ink: #1f559d;
+	--gs-night: #93c0ff;
+	--gs-silk-1: #2767bb;
+	--gs-silk-2: #5fc6d8;
+	--gs-silk-3: #e79ab0;
+}

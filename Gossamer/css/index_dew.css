@@ -1,0 +1,19 @@
+/**
+ * Gossamer for SMF 2.1 - Dew: early green, with ice blue in the thread.
+ *
+ * @package Gossamer
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+:root {
+	--gs-day: #0b7a75;
+	--gs-day-ink: #086661;
+	--gs-night: #74d8cf;
+	--gs-silk-1: #0b7a75;
+	--gs-silk-2: #7fb2ff;
+	--gs-silk-3: #d9a5d6;
+}

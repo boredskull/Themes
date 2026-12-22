@@ -1,11 +1,22 @@
 <?php
 // Version: 2.1; ThemeStrings (YuleLog)
 
-// Every piece of YuleLog's own text. Copy this file to ThemeStrings.yourlanguage.php to translate it.
+/**
+ * YuleLog for SMF 2.1 - every piece of YuleLog's own text.
+ *
+ * @package YuleLog
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+// Copy this file to ThemeStrings.yourlanguage.php to translate it.
 
 // The header, the menu bar and the search.
 $txt['yl_skip'] = 'Skip to content';
-$txt['yl_search_placeholder'] = 'Search or jump to…';
+$txt['yl_search_placeholder'] = 'Search the forum…';
 $txt['yl_search_scope'] = 'Search in';
 $txt['yl_language'] = 'Language';
 $txt['yl_more'] = 'More';

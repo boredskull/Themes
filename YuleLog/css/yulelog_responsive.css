@@ -1,7 +1,7 @@
 /**
  * YuleLog for SMF 2.1 - tablet and phone layouts.
  * Loaded after SMF's responsive.css. On tablets the layouts change shape;
- * on phones the dock becomes the bottom bar and topics read edge to edge.
+ * on phones the main menu opens as a sheet and posts read edge to edge.
  *
  * @package YuleLog
  * @author BoredSkull https://boredskull.net
@@ -13,7 +13,6 @@
 
 /* Narrow desktops */
 @media (max-width: 1100px) {
-	
 	.yulelog #search_form.yl_search {
 		flex-basis: 190px;
 		min-width: 150px;
@@ -28,14 +27,6 @@
 
 /* Tablets: the layouts change shape, not just width */
 @media (max-width: 900px) {
-	
-	
-	
-	
-	
-	
-	
-	
 	.yulelog #topic_header.title_bar,
 	.yulelog #topic_container .windowbg {
 		grid-template-columns: 0 40px minmax(0, 1fr) 190px auto;
@@ -44,13 +35,10 @@
 	.yulelog #topic_container .board_stats {
 		display: none;
 	}
-	
-	
 }
 
 /* Phones and small tablets */
 @media (max-width: 720px) {
-	
 	.yulelog #top_section .inner_wrap {
 		min-height: 56px;
 		padding: 6px 6px 6px 16px;
@@ -68,15 +56,7 @@
 	.yulelog #main_content_section {
 		padding: 12px 0 32px;
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
 	.yulelog #info_center.roundframe {
 		padding: 22px 20px;
 	}
@@ -93,36 +73,16 @@
 	.yulelog #topic_container .board_icon {
 		display: none;
 	}
-	.yulelog #topic_container .yl_starter img.avatar,
-	.yulelog #topic_container .yl_starter .yl_initial {
-		width: 36px;
-		height: 36px;
-	}
 	.yulelog #topic_container .lastpost {
 		display: none;
 	}
 
 	/* Topics: no gutter, the author inline */
-	
-	
-	
-	
-	
+
 	.yulelog #forumposts .windowbg {
 		padding: 20px 18px;
 	}
-	
-	
 
-	/* The dock becomes the bottom bar */
-	.yulelog body.yl_member {
-		padding-bottom: 86px;
-	}
-	
-	
-	
-	
-	
 	.yulelog #footer {
 		margin-top: 40px;
 	}
@@ -248,11 +208,7 @@
 	.yl_forumname {
 		max-width: 12ch;
 	}
-	
-	
 }
-
-/* SMF's phone rules put the author on one line with dots between; YuleLog's timeline already does. */
 
 /* Unread and Unread replies */
 @media (max-width: 900px) {
@@ -282,20 +238,8 @@
 	.yulelog #detailedinfo {
 		padding: 10px 24px 26px;
 	}
-	.yl_topicbar {
-		top: 82px;
-	}
 }
 @media (max-width: 720px) {
-	.yl_topicbar {
-		top: 74px;
-		padding-left: 16px;
-	}
-	.yl_topicbar_meter {
-		display: none;
-	}
-	
-	
 	.yulelog #detailedinfo dl.settings {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -305,10 +249,6 @@
 	}
 	.yulelog #personal_messages .table_grid thead {
 		display: none;
-	}
-	.yl_board_facts .button {
-		width: 100%;
-		justify-content: center;
 	}
 }
 
@@ -321,7 +261,7 @@
 		height: 90px;
 		margin-top: -90px;
 	}
-	
+
 	.yl_scene {
 		height: 220px;
 	}

@@ -352,28 +352,20 @@ function template_yl_txt($key)
 }
 
 /**
- * YuleLog: every category, so each can have its own layout. New categories appear here by themselves.
+ * YuleLog: every category with boards, so each can have its own layout. New categories appear here by themselves.
+ * The list comes from SMF's own getBoardList().
  *
  * @return array Category names, keyed by ID.
  */
 function template_yl_categories()
 {
-	global $smcFunc;
+	global $sourcedir;
+
+	require_once($sourcedir . '/Subs-MessageIndex.php');
 
 	$categories = array();
-
-	if (empty($smcFunc['db_query']))
-		return $categories;
-
-	$request = $smcFunc['db_query']('', '
-		SELECT id_cat, name
-		FROM {db_prefix}categories
-		ORDER BY cat_order',
-		array()
-	);
-	while ($row = $smcFunc['db_fetch_assoc']($request))
-		$categories[(int) $row['id_cat']] = $row['name'];
-	$smcFunc['db_free_result']($request);
+	foreach (getBoardList() as $id_cat => $category)
+		$categories[(int) $id_cat] = $category['name'];
 
 	return $categories;
 }

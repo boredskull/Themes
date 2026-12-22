@@ -14,11 +14,13 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-The templates index.template.php, BoardIndex.template.php,
-MessageIndex.template.php and Settings.template.php are based on SMF's
-default theme, which is Copyright (c) Simple Machines and individual
-contributors and licensed under the BSD 3-Clause licence (see
-SMF-LICENSE.txt).
+Artwork Copyright (c) 2026 BoredSkull: the thumbnails, the snowy
+landscape and the icons are original work, under the licence above.
+
+The templates index.template.php, BoardIndex.template.php and
+Settings.template.php are based on SMF's default theme, which is
+Copyright (c) Simple Machines and individual contributors and licensed
+under the BSD 3-Clause licence (see SMF-LICENSE.txt).
 
 Cormorant and Nunito Sans (fonts/) are licensed under the SIL Open Font
 License 1.1 (see fonts/OFL-Cormorant.txt and fonts/OFL-NunitoSans.txt).

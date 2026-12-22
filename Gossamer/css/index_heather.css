@@ -1,0 +1,19 @@
+/**
+ * Gossamer for SMF 2.1 - Heather: moorland purple, with gold in the thread.
+ *
+ * @package Gossamer
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+:root {
+	--gs-day: #7a3f8f;
+	--gs-day-ink: #683279;
+	--gs-night: #d5a8e6;
+	--gs-silk-1: #7a3f8f;
+	--gs-silk-2: #d79a4a;
+	--gs-silk-3: #6aa8a0;
+}

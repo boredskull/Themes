@@ -1,0 +1,19 @@
+/**
+ * Gossamer for SMF 2.1 - Rowan: berry red, with leaf green in the thread.
+ *
+ * @package Gossamer
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.0
+ */
+
+:root {
+	--gs-day: #b0302e;
+	--gs-day-ink: #982623;
+	--gs-night: #ffa394;
+	--gs-silk-1: #b0302e;
+	--gs-silk-2: #e0a13c;
+	--gs-silk-3: #5b9a6b;
+}

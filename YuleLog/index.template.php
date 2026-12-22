@@ -63,10 +63,10 @@ function template_init()
 	$settings['require_theme_strings'] = true;
 
 	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last and the first post on the message index and recent pages.
-	$settings['avatars_on_indexes'] = true;
+	$settings['avatars_on_indexes'] = false;
 
 	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last post on the board index.
-	$settings['avatars_on_boardIndex'] = true;
+	$settings['avatars_on_boardIndex'] = false;
 
 	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
 	$settings['login_main_menu'] = false;
@@ -917,10 +917,6 @@ function template_yl_initial($name)
 	return $smcFunc['htmlspecialchars']($smcFunc['strtoupper']($smcFunc['substr']($plain, 0, 1)));
 }
 
-
-
-
-
 /**
  * YuleLog: can the current visitor choose a variant?
  *
@@ -958,8 +954,6 @@ function template_yl_variants($class = '')
 	echo '
 		</div>';
 }
-
-
 
 /**
  * YuleLog: is it snowing for this visitor? Admins can stop it for everyone; members can stop it for themselves.
@@ -1082,18 +1076,6 @@ function template_yl_scene()
 			<span class="yl_cabin"><i></i></span>
 			<span class="yl_pines_near"></span>
 		</div>';
-}
-
-/**
- * YuleLog: does this page have the Lodge, the sidebar beside the boards?
- *
- * @return bool True on the board index.
- */
-function template_yl_has_lodge()
-{
-	global $context;
-
-	return empty($context['current_action']) && empty($context['current_board']) && empty($context['current_topic']);
 }
 
 /**

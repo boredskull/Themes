@@ -77,6 +77,11 @@ TRANSLATING
   All of YuleLog's text is in languages/ThemeStrings.english.php and
   languages/Settings.english.php. Copy them to *.yourlanguage.php.
 
+ARTWORK
+  Artwork © 2026 BoredSkull. The thumbnails, the snowy landscape (sky,
+  moon, pines and cabin), the snowflake mark and the icons were made for
+  YuleLog.
+
 LICENCE
   YuleLog: ISC (LICENSE.txt). Templates based on the SMF 2.1 default
   theme: BSD (SMF-LICENSE.txt). Cormorant and Nunito Sans: SIL OFL 1.1.
