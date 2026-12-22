@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!DOCTYPE theme-info SYSTEM "http://www.simplemachines.org/xml/theme-info">
+<theme-info xmlns="http://www.simplemachines.org/xml/theme-info" xmlns:smf="http://www.simplemachines.org/">
+	<id>boredskull:squiggle</id>
+	<version>1.0.0</version>
+	<install for="2.1 - 2.1.99" />
+	<name>Squiggle</name>
+	<author name="BoredSkull">info@boredskull.net</author>
+	<website title="BoredSkull">https://boredskull.net</website>
+	<layers>html,body</layers>
+	<templates>index</templates>
+</theme-info>
