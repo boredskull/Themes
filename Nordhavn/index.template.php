@@ -3,7 +3,7 @@
  * Nordhavn - a Nordic folk theme for SMF 2.1
  *
  * The page frame: a slim header, a narrow reading column, the link tree
- * and the footer. Everything is styled in css/Nordhavn.css; all text comes
+ * and the footer. Everything is styled in css/nelorvyn.css; all text comes
  * from languages/ThemeStrings.english.php.
  *
  * @package Nordhavn
@@ -37,11 +37,11 @@ function template_init()
 
 	// Nordhavn loads right after SMF's index.css, so mods (3000) can still style their own parts.
 	// SMF loads the accent (index_{variant}.css) at 300. The phone rules load after SMF's responsive.css (9000).
-	loadCSSFile('Nordhavn.css', array('minimize' => true, 'order_pos' => 2), 'smf_Nordhavn');
-	loadCSSFile('Nordhavn_responsive.css', array('minimize' => true, 'order_pos' => 9001), 'smf_Nordhavn_responsive');
+	loadCSSFile('nelorvyn.css', array('minimize' => true, 'order_pos' => 2), 'smf_Nordhavn');
+	loadCSSFile('nelorvyn_responsive.css', array('minimize' => true, 'order_pos' => 9001), 'smf_Nordhavn_responsive');
 
 	// Not deferred: it sets light or dark before the page paints.
-	loadJavaScriptFile('Nordhavn.js', array('minimize' => true, 'defer' => false), 'smf_Nordhavn');
+	loadJavaScriptFile('nelorvyn.js', array('minimize' => true, 'defer' => false), 'smf_Nordhavn');
 
 	$settings['page_index'] = array(
 		'extra_before' => '<span class="pages">' . $txt['pages'] . '</span>',
