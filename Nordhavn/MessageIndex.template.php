@@ -555,7 +555,7 @@ function Nordhavn_topic_group($topic)
 	if ($stamp >= $day->getTimestamp())
 		return 'yesterday';
 
-	$day->modify('-5 days');
+	$day->modify('-6 days');
 	if ($stamp >= $day->getTimestamp())
 		return 'week';
 
