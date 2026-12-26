@@ -278,8 +278,7 @@ h1.forumtitle img {
 	font-style: italic;
 	letter-spacing: .02em;
 }
-#smflogo {
-	/* drawn from the Default theme's logo, so it shows even before images are copied in */
+img#smflogo {
 	position: absolute;
 	right: 0;
 	top: 22px;
@@ -291,12 +290,12 @@ h1.forumtitle img {
 	margin: 0;
 	box-sizing: border-box;
 	overflow: hidden;
-	background: url("../../default/images/smflogo.svg") no-repeat right center / contain;
+	background: url("../images/smflogo.svg") no-repeat right center / contain;
 	filter: grayscale(1);
 	opacity: .35;
 	transition: opacity .3s var(--a-ease);
 }
-#smflogo:hover {
+img#smflogo:hover {
 	opacity: .8;
 }
 
@@ -508,12 +507,13 @@ h1.forumtitle img {
 /* ==========================================================
    7. Bars and containers
    ========================================================== */
-.cat_bar, .title_bar {
+div.cat_bar, .title_bar {
 	background: none;
 	border: 0;
 	border-bottom: 1px solid var(--a-ink);
 	border-radius: 0;
 	box-shadow: none;
+	text-shadow: none;
 	margin: 0;
 	overflow: hidden;
 }
@@ -1929,6 +1929,32 @@ table.table_grid tr.windowbg {
 	#forumposts .post .inner {
 		font-size: 1.06rem;
 	}
+}
+
+/* the Default theme's own colours, where its rules outrank the ones above */
+#top_info > li > a.active,
+#top_info > li:hover > a,
+#top_info > li > a:focus,
+#top_info > li > a.open,
+.generic_menu .dropmenu a.active,
+.dropmenu li a.active:hover, .dropmenu li:hover a.active {
+	background: none;
+	border-color: transparent;
+	text-shadow: none;
+}
+#top_info > li > a.active,
+#top_info > li > a.open {
+	box-shadow: inset 0 -2px 0 var(--a-brass);
+}
+.generic_menu .dropmenu li li a.active {
+	color: var(--a-brass-dk);
+	font-weight: 600;
+}
+.quickbuttons > li, .quickbuttons li:hover {
+	background: none;
+}
+.pagelinks .current_page::before, .pagelinks .current_page::after {
+	content: none;
 }
 
 /* ==========================================================

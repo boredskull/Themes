@@ -14,3 +14,4 @@ Atelier uses the templates and base stylesheet from SMF’s Default theme. Keep 
 
 Preview and licence
 See images/thumbnail.png for the preview and license.txt for the theme licence.
+The other images come from SMF’s Default theme and are under its BSD licence: https://www.simplemachines.org/about/smf/license.php
