@@ -8,6 +8,9 @@
  * @license https://www.simplemachines.org/about/smf/license.php BSD
  *
  * @version 2.1.7
+ *
+ * Modified for the Halftone theme (three theme settings added)
+ * @author BoredSkull https://boredskull.net
  */
 
 /**
@@ -164,7 +167,14 @@ function template_options()
  */
 function template_settings()
 {
-	global $context, $txt;
+	global $context, $settings, $txt;
+
+	// This page is previewing Halftone's settings, and its thumbnails live in our own images folder.
+	$settings['images_url'] = $settings['theme_url'] . '/images';
+
+	// Halftone 1.0.0 and 1.0.1 could save the default theme's images URL as ours: offer the right one again.
+	if ($settings['actual_images_url'] == $settings['default_images_url'])
+		$settings['actual_images_url'] = $settings['images_url'];
 
 	$context['theme_settings'] = array(
 		// Halftone options.

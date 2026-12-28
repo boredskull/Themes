@@ -6,6 +6,16 @@
  * @license ISC (see LICENSE.txt)
  */
 
+@media (max-width: 1320px) {
+	/* keep the tabs on one row: text only */
+	#bloc_nav .dropmenu > li > a {
+		padding: 8px 11px;
+	}
+	#bloc_nav .dropmenu > li > a .main_icons {
+		display: none;
+	}
+}
+
 @media (max-width: 1100px) {
 	#search_form select {
 		display: none;
@@ -22,6 +32,13 @@
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-areas: "main" "side";
 	}
+	/* the search box gets its own row, so the tabs keep their full names */
+	#bloc_nav {
+		flex-wrap: wrap;
+	}
+	#bloc_nav #main_menu {
+		flex: 1 1 100%;
+	}
 	#bloc_sidebar {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -34,11 +51,16 @@
 
 @media (max-width: 855px) {
 	#search_form {
-		flex: 1 1 260px;
+		flex: 0 1 auto;
 	}
 	#search_form input[type="search"] {
 		flex: 1 1 auto;
-		width: auto;
+		width: 130px;
+		min-width: 0;
+	}
+	#bloc_nav .dropmenu > li > a {
+		padding: 8px;
+		font-size: 12.5px;
 	}
 }
 
@@ -77,12 +99,26 @@
 	.up_contain .lastpost, .up_contain .board_stats, .up_contain .children {
 		border-color: var(--bl-border);
 	}
-	#pm_menu, #alerts_menu, #profile_menu {
-		position: fixed;
-		left: 8px;
-		right: 8px;
-		top: 90px;
+	/* member drop-downs: full width, just below the header */
+	#top_info, #top_info > li {
+		position: static;
+	}
+	#header #pm_menu, #header #alerts_menu, #header #profile_menu {
+		left: 0;
+		right: 0;
+		top: 100%;
+		width: auto;
 		min-width: 0;
+		max-width: none;
+	}
+	.admin_search {
+		flex-wrap: wrap;
+		gap: 6px;
+		max-width: 100%;
+	}
+	.admin_search input[type="search"] {
+		width: 0;
+		flex-basis: 120px;
 	}
 	#footer .inner_wrap {
 		flex-direction: column;
@@ -99,6 +135,40 @@
 
 /* Phone: SMF turns the main menu into a pop-up opened from the menu strip */
 @media (max-width: 560px) {
+	#bloc_nav {
+		/* no stacking context, so the pop-up can cover the header */
+		z-index: auto;
+	}
+	#main_menu .popup_container {
+		z-index: 100;
+	}
+	#bloc_nav #main_menu {
+		flex: 0 0 0;
+	}
+	#bloc_nav .dropmenu > li > a .main_icons {
+		display: inline-block;
+	}
+	/* wide admin tables have to fit the screen */
+	.table_grid th, .table_grid tr td {
+		padding: 6px 4px;
+	}
+	.table_grid th {
+		font-size: 11px;
+	}
+	/* the calendar event form: let the fields shrink with the screen */
+	#event_options .event_options_left, #event_options .event_options_right, #event_time_input input {
+		min-width: 0;
+	}
+	#event_time_input input.date_input, #event_time_input input.time_input {
+		width: 0;
+		padding: 0 4px;
+		flex: 1 1 0;
+		font-size: 12px;
+	}
+	#event_options #tz, #event_options #event_location {
+		width: calc(100% - 90px);
+		max-width: none;
+	}
 	a.mobile_user_menu {
 		display: inline-flex;
 		align-items: center;
@@ -121,7 +191,7 @@
 	}
 	#search_form {
 		flex: 1 1 140px;
-		margin-left: 0;
+		margin-inline-start: 0;
 	}
 	#search_form input[type="search"] {
 		min-width: 0;

@@ -13,9 +13,21 @@
 	.boardindex_table .board_stats {
 		display: none;
 	}
+	/* keep the tabs on one row: text only */
+	#ht_nav .dropmenu > li > a {
+		padding: 0 12px;
+	}
+	#ht_nav .dropmenu > li > a .main_icons {
+		display: none;
+	}
 }
 
 @media (max-width: 855px) {
+	#ht_nav .dropmenu > li > a {
+		padding: 0 9px;
+		font-size: 12px;
+		letter-spacing: 0.02em;
+	}
 	#header {
 		flex-direction: column;
 		align-items: flex-start;
@@ -39,19 +51,19 @@
 	}
 	#ht_page {
 		margin: 10px auto 20px auto;
+		box-shadow: 5px 5px 0 var(--h-ink);
+	}
+	/* responsive.css drops the side borders */
+	#wrapper {
+		border-left: var(--h-bw) solid var(--h-ink);
+		border-right: var(--h-bw) solid var(--h-ink);
 	}
 	#header {
 		padding: 22px 18px;
 	}
-	.ht_user {
-		justify-content: flex-start;
-	}
 	/* The default theme hides the search at this size; keep ours */
 	#header #search_form {
 		display: flex !important;
-	}
-	#ht_page {
-		box-shadow: 5px 5px 0 var(--h-ink);
 	}
 	#upper_section {
 		padding: 14px 14px 0 14px;
@@ -62,11 +74,9 @@
 	#main_content_section .navigate_section {
 		display: block !important;
 	}
-	#top_info .textmenu {
+	/* icons only, but guests keep the words: Log in / Sign up have no icon */
+	#top_info:not(.ht_guestbuttons) .textmenu {
 		display: none;
-	}
-	#top_info .main_icons {
-		display: inline-block;
 	}
 	#top_info > li > a {
 		padding: 0 12px;
@@ -79,12 +89,30 @@
 		padding-top: 8px;
 		border-top: 2px dashed var(--h-ink);
 	}
-	#pm_menu, #alerts_menu, #profile_menu {
-		position: fixed;
-		left: 10px;
-		right: 10px;
-		top: 90px;
+	/* member drop-downs: full width, just below the chips */
+	#top_info, #top_info > li {
+		position: static;
+	}
+	#top_info {
+		padding: 0;
+	}
+	#header #pm_menu, #header #alerts_menu, #header #profile_menu {
+		left: 0;
+		right: 0;
+		top: 52px;
+		width: auto;
 		min-width: 0;
+		max-width: none;
+	}
+	.admin_search {
+		flex-wrap: wrap;
+		gap: 6px;
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+	.admin_search input[type="search"] {
+		width: 0;
+		flex-basis: 120px;
 	}
 	#footer .inner_wrap {
 		flex-direction: column;
@@ -95,6 +123,8 @@
 /* Phone: SMF turns the main menu into a pop-up opened from the tab bar */
 @media (max-width: 560px) {
 	#ht_nav {
+		/* no stacking context, so the pop-up can cover the masthead */
+		z-index: auto;
 		flex-direction: row;
 		flex-wrap: wrap;
 		align-items: center;
@@ -122,12 +152,20 @@
 	#ht_nav .dropmenu {
 		display: block;
 	}
+	#main_menu .popup_container {
+		z-index: 100;
+	}
 	#ht_nav .dropmenu > li {
 		border-right: 0;
+		border-left: 0;
 		border-bottom: 2px solid var(--h-ink);
 	}
 	#ht_nav .dropmenu > li > a {
 		min-height: 46px;
+		font-size: 13px;
+	}
+	#ht_nav .dropmenu > li > a .main_icons {
+		display: inline-block;
 	}
 	#mobile_user_menu .popup_window {
 		background: var(--h-surface);
@@ -137,5 +175,26 @@
 	}
 	.cat_bar h3, h3.catbg {
 		font-size: 14px;
+	}
+	/* wide admin tables have to fit the screen */
+	.table_grid th, .table_grid tr td {
+		padding: 6px 4px;
+	}
+	.table_grid th {
+		font-size: 10px;
+	}
+	/* the calendar event form: let the fields shrink with the screen */
+	#event_options .event_options_left, #event_options .event_options_right, #event_time_input input {
+		min-width: 0;
+	}
+	#event_time_input input.date_input, #event_time_input input.time_input {
+		width: 0;
+		padding: 0 4px;
+		flex: 1 1 0;
+		font-size: 12px;
+	}
+	#event_options #tz, #event_options #event_location {
+		width: calc(100% - 90px);
+		max-width: none;
 	}
 }

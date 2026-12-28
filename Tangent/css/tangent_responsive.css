@@ -6,7 +6,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 @media (max-width: 1024px) {
@@ -42,16 +42,24 @@
 	/* Lanes swipe sideways, one and a bit per screen. */
 	.tg_lanes #boardindex_table {gap: 10px; margin-inline: -14px; padding-inline: 14px; scroll-padding-inline: 14px; scroll-snap-type: x mandatory;}
 	.tg_lanes #boardindex_table .main_container {flex-basis: 84vw; max-width: none;}
-	#boardindex_table .up_contain {padding: 13px 14px 12px;}
-	#boardindex_table .lastpost {display: block; width: auto; min-height: 0; padding: 12px 0 0; border-top: 1px dashed var(--tg-line);}
-	#boardindex_table .board_stats {display: block;}
+	.boardindex_table .up_contain {padding: 13px 14px 12px;}
+	.boardindex_table .lastpost {display: block; width: auto; min-height: 0; padding: 12px 0 0; border-top: 1px dashed var(--tg-line);}
+	.boardindex_table .board_stats {display: block;}
 	.tg_stacked #boardindex_table [id^="category_"][id$="_boards"] {grid-template-columns: minmax(0, 1fr);}
 
 	#forumposts {padding-inline-start: 22px;}
-	#forumposts::before {left: 4px;}
-	#forumposts .windowbg::before, #forumposts .approvebg::before, #forumposts .approvebg2::before {left: -23px;}
 	#forumposts .windowbg, #forumposts .approvebg, #forumposts .approvebg2 {padding: 14px 15px 12px;}
 	#info_center {padding: 18px;}
+
+	/* member drop-downs: as wide as the page, just below the bar */
+	#top_info, #top_info > li {position: static;}
+	#top_section #profile_menu, #top_section #pm_menu, #top_section #alerts_menu {left: 14px; right: 14px; top: 100%; width: auto; min-width: 0; max-width: none;}
+	/* wide admin tables have to fit the screen */
+	.table_grid th, .table_grid tr td {padding: 6px 4px;}
+	.table_grid thead th, .table_grid .title_bar th {font-size: .66rem; letter-spacing: 0;}
+	#event_options #tz, #event_options #event_location {width: calc(100% - 90px); max-width: none;}
+	#forumposts .windowbg::before, #forumposts .approvebg::before, #forumposts .approvebg2::before {inset-inline-start: -23px;}
+	#forumposts::before {inset-inline-start: 4px;}
 }
 
 /* Phones: SMF's own pop-up menu opens from the dock. */

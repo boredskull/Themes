@@ -45,9 +45,14 @@
 
 	/* SMF's icon sprites are drawn for light backgrounds: invert them in dark mode */
 	--h-icon-filter: none;
+	/* code blocks are the other way round: dark in light mode */
+	--h-code-filter: invert(1) hue-rotate(180deg);
+	/* the footer is ink-coloured: dark in light mode, cream in dark mode */
+	--h-on-ink: var(--h-accent);
 
 	/* Type: system fonts only, nothing is downloaded */
 	--h-font: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	/* always asked for at weight 900, so phones without Arial Black still get heavy type */
 	--h-font-display: "Arial Black", "Helvetica Neue", Impact, system-ui, sans-serif;
 	--h-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
@@ -60,10 +65,14 @@
 :root[data-mode="dark"] {
 	color-scheme: dark;
 	--h-icon-filter: invert(1) hue-rotate(180deg) brightness(1.2);
+	--h-code-filter: none;
+	--h-on-ink: var(--h-bg);
 }
 @media (prefers-color-scheme: dark) {
 	:root:not([data-mode="light"]) {
 		--h-icon-filter: invert(1) hue-rotate(180deg) brightness(1.2);
+		--h-code-filter: none;
+		--h-on-ink: var(--h-bg);
 	}
 }
 
@@ -104,7 +113,8 @@ hr {
 	background: var(--h-ink);
 	box-shadow: none;
 }
-.smalltext, .middletext, strong, b {
+h1, h2, h3, h4, h5, h6, .smalltext, strong, .strong, .cat_bar strong,
+#detailedinfo dt, #tracking dt, #ic_recentposts .recenttime strong {
 	color: inherit;
 }
 
@@ -129,9 +139,6 @@ textarea {
 }
 input:hover, textarea:hover, button:hover, select:hover {
 	border-color: var(--h-ink);
-}
-textarea:hover {
-	background: var(--h-surface);
 }
 input:focus, textarea:focus, button:focus, select:focus {
 	background: var(--h-surface);
@@ -208,7 +215,7 @@ select[size], select[multiple] {
 }
 h1.forumtitle {
 	padding: 0;
-	font: 400 clamp(28px, 4.4vw, 52px)/1 var(--h-font-display);
+	font: 900 clamp(28px, 4.4vw, 52px)/1 var(--h-font-display);
 	letter-spacing: -0.02em;
 	text-transform: uppercase;
 }
@@ -219,7 +226,6 @@ h1.forumtitle a, h1.forumtitle a:visited {
 	text-shadow: 3px 3px 0 var(--h-accent-2), 6px 6px 0 #111;
 }
 h1.forumtitle a:hover {
-	text-decoration: none;
 	text-shadow: 4px 4px 0 var(--h-accent-2), 7px 7px 0 #111;
 }
 h1.forumtitle img {
@@ -244,6 +250,8 @@ h1.forumtitle img {
 /* Member chips */
 .ht_user {
 	flex: 0 1 620px;
+	/* stays on the right when a long forum name pushes it to its own line */
+	margin-inline-start: auto;
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
@@ -341,7 +349,7 @@ h1.forumtitle img {
 	object-fit: cover;
 	background: var(--h-accent-2);
 	color: #111;
-	font: 400 15px/1 var(--h-font-display);
+	font: 900 15px/1 var(--h-font-display);
 	text-transform: uppercase;
 }
 #pm_menu, #alerts_menu, #profile_menu {
@@ -405,15 +413,18 @@ h1.forumtitle img {
 	border-top: 0;
 }
 #ht_nav #main_menu {
+	flex: 1 1 auto;
+	min-width: 0;
 	margin: 0;
 }
+/* always one row: tabs shrink (and shorten their text) rather than wrap */
 #ht_nav .dropmenu {
 	display: flex;
-	flex-wrap: wrap;
 	height: 100%;
 }
 #ht_nav .dropmenu > li {
 	position: relative;
+	min-width: 0;
 	margin: 0;
 	font-size: 14px;
 	line-height: 1;
@@ -437,6 +448,13 @@ h1.forumtitle img {
 	box-shadow: none;
 	text-shadow: none;
 }
+#ht_nav .dropmenu > li > a .textmenu {
+	min-width: 0;
+	overflow: hidden;
+	line-height: 22px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
 #ht_nav .dropmenu > li > a .main_icons {
 	filter: var(--h-icon-filter);
 }
@@ -453,9 +471,7 @@ h1.forumtitle img {
 #ht_nav .dropmenu > li:hover > a.active {
 	color: #111;
 	background: var(--h-accent);
-	border: 0;
 	box-shadow: inset 0 -5px 0 #111;
-	text-shadow: none;
 }
 #ht_nav .dropmenu > li > a.active .main_icons {
 	filter: none;
@@ -533,7 +549,7 @@ h1.forumtitle img {
 	padding: 0 16px;
 	color: #111;
 	background: var(--h-accent-2);
-	font: 400 13px/1 var(--h-font-display);
+	font: 900 13px/1 var(--h-font-display);
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
@@ -562,12 +578,20 @@ h1.forumtitle img {
 		padding-left: 100%;
 		animation: ht-ticker 22s linear infinite;
 	}
-	body:not(.ht_static_ticker) .ht_ticker:hover .ht_ticker_track {
+	body:not(.ht_static_ticker) .ht_ticker:hover .ht_ticker_track,
+	body:not(.ht_static_ticker) .ht_ticker:focus-within .ht_ticker_track {
 		animation-play-state: paused;
 	}
 	@keyframes ht-ticker {
-		from { transform: translateX(0); }
 		to { transform: translateX(-100%); }
+	}
+	[dir="rtl"] body:not(.ht_static_ticker) .ht_ticker_track {
+		padding-right: 100%;
+		padding-left: 16px;
+		animation-name: ht-ticker-rtl;
+	}
+	@keyframes ht-ticker-rtl {
+		to { transform: translateX(100%); }
 	}
 }
 /* still ticker: let long news wrap */
@@ -717,7 +741,7 @@ div.cat_bar {
 	border: var(--h-bw) solid var(--h-ink);
 	border-radius: 6px;
 	box-shadow: var(--h-shadow);
-	font: 400 15px/1.2 var(--h-font-display);
+	font: 900 15px/1.2 var(--h-font-display);
 	letter-spacing: 0.02em;
 	text-transform: uppercase;
 	transform: rotate(-1.2deg);
@@ -736,9 +760,6 @@ h3.catbg a, .cat_bar h3 a, h3.catbg a:hover, .cat_bar h3 a:hover {
 .cat_bar h3 .floatright {
 	order: 3;
 	float: none;
-}
-.cat_bar .toggle_up, .cat_bar .toggle_down {
-	filter: none;
 }
 .cat_bar .desc {
 	margin: 0;
@@ -777,7 +798,7 @@ h3.catbg a, .cat_bar h3 a, h3.catbg a:hover, .cat_bar h3 a:hover {
 h3.titlebg, h4.titlebg, .titlebg, h3.subbg, h4.subbg, .subbg,
 .titlebg a, .subbg a, .title_bar a {
 	color: #111;
-	font: 400 14px/1.4 var(--h-font-display);
+	font: 900 14px/1.4 var(--h-font-display);
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
 	text-decoration: none;
@@ -785,9 +806,6 @@ h3.titlebg, h4.titlebg, .titlebg, h3.subbg, h4.subbg, .subbg,
 }
 h3.titlebg, h4.titlebg, .titlebg {
 	padding: 10px 16px;
-}
-.title_bar .main_icons, .title_bar .toggle_up, .title_bar .toggle_down {
-	filter: none;
 }
 .title_bar + .windowbg, .title_bar + .roundframe, .title_bar + .information {
 	border-top-left-radius: 0;
@@ -802,7 +820,7 @@ h4.subbg, .subbg, .sub_bar .subbg a {
 }
 h4.subbg, .subbg {
 	padding: 8px 0;
-	font: 400 13px/1.4 var(--h-font-display);
+	font: 900 13px/1.4 var(--h-font-display);
 	letter-spacing: 0.04em;
 }
 .sub_bar .main_icons {
@@ -815,10 +833,10 @@ h4.subbg, .subbg {
 /* ------------------------------------------------------------------
    Boxes: thick outline, hard shadow
    ------------------------------------------------------------------ */
-.generic_list_wrapper, .windowbg, .approvebg, .approvebg2,
+.generic_list_wrapper, .windowbg, .approvebg,
 .windowbg:nth-of-type(even), .windowbg:nth-of-type(odd), .bg.even, .bg.odd,
 .roundframe, .information, .descbox, .up_contain, .half_content .windowbg,
-.popup_content, .profile_pictures {
+.popup_content {
 	color: var(--h-text);
 	background: var(--h-surface);
 	border: var(--h-bw) solid var(--h-ink);
@@ -836,6 +854,32 @@ h4.subbg, .subbg {
 tr.windowbg:hover, .table_grid tr:hover td {
 	background: var(--h-surface-2);
 }
+/* table rows are not boxes: the table carries the outline and the shadow */
+tr.windowbg:nth-of-type(n) {
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+.table_grid {
+	border: var(--h-bw) solid var(--h-ink);
+	box-shadow: var(--h-shadow);
+}
+.display_title {
+	color: var(--h-text);
+}
+#display_head p {
+	color: var(--h-muted);
+}
+.cat_bar + .windowbg, .cat_bar + .roundframe {
+	border: var(--h-bw) solid var(--h-ink);
+	border-radius: var(--h-radius);
+}
+.noup:not(.information), #registration .roundframe {
+	border-top: var(--h-bw) solid var(--h-ink);
+}
+.red, .error, .alert, .warn_mute {
+	color: light-dark(#c40000, #ff8080);
+}
 .windowbg.sticky, .windowbg.locked, .windowbg.sticky.locked {
 	background: var(--h-halftone), var(--h-surface-2);
 	box-shadow: 4px 4px 0 var(--h-accent-2);
@@ -844,8 +888,7 @@ tr.windowbg:hover, .table_grid tr:hover td {
 	background: color-mix(in oklab, #ff4d4d 12%, var(--h-surface));
 	box-shadow: 4px 4px 0 #ff4d4d;
 }
-.stripes:nth-of-type(odd), .stripes:nth-of-type(even), .alternative, .alternative2,
-.errorfile_table, .errorfile_table td, #personal_messages .capacity_bar {
+.alternative, .errorfile_table, .errorfile_table td, #personal_messages .capacity_bar {
 	background: var(--h-surface-2);
 	color: var(--h-text);
 }
@@ -863,6 +906,10 @@ tr.windowbg:hover, .table_grid tr:hover td {
 	color: #111;
 	font: 700 12px/1.4 var(--h-font-mono);
 	text-transform: uppercase;
+}
+.table_grid tr.windowbg th {
+	background: none;
+	color: var(--h-text);
 }
 dl.settings dt, dl.settings dd, .settings_title {
 	color: inherit;
@@ -898,7 +945,7 @@ dl.settings dt, dl.settings dd, .settings_title {
 }
 .info .subject, .info a.subject, a.subject {
 	color: var(--h-text);
-	font: 400 18px/1.25 var(--h-font-display);
+	font: 900 18px/1.25 var(--h-font-display);
 	letter-spacing: -0.01em;
 	text-decoration: none;
 }
@@ -1041,7 +1088,7 @@ dl.settings dt, dl.settings dd, .settings_title {
 }
 .poster h4, .poster h4 a, .poster li:hover h4 a {
 	color: var(--h-text);
-	font: 400 18px/1.3 var(--h-font-display);
+	font: 900 18px/1.3 var(--h-font-display);
 	text-decoration: none;
 }
 .poster h4 a:hover {
@@ -1071,7 +1118,8 @@ dl.settings dt, dl.settings dd, .settings_title {
 	font-weight: 700;
 	text-decoration: none;
 }
-.page_number, .keyinfo .smalltext, .postinfo, .modified, .keyinfo a.smalltext {
+.page_number, .keyinfo .smalltext, .postinfo, .modified, .keyinfo a.smalltext,
+.keyinfo .postinfo a, .keyinfo .postinfo a strong {
 	color: var(--h-muted);
 	font-family: var(--h-font-mono);
 	font-size: 12px;
@@ -1138,7 +1186,13 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 	filter: none;
 }
 .quickbuttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
 	gap: 8px;
+}
+input.button + input.button {
+	margin-inline-start: 8px;
 }
 .quickbuttons > li {
 	background: none;
@@ -1200,15 +1254,12 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
    Drop-downs, pop-ups, tooltips
    ------------------------------------------------------------------ */
 .dropmenu li ul, .top_menu, .dropmenu li li:hover, .button,
-#top_section, .quickbuttons > li,
+.quickbuttons > li,
 .quickbuttons li ul, .quickbuttons li ul li a:hover, .quickbuttons ul li a:focus,
-.inline_mod_check, .popup_window, #inner_section, .post_options ul,
+.inline_mod_check, .popup_window, .post_options ul,
 .post_options ul a:hover, .post_options ul a:focus, .notify_dropdown a:hover, .notify_dropdown a:focus,
-.navigate_section ul, .popup_content, .up_contain {
+.popup_content {
 	background-image: none;
-}
-.up_contain {
-	background-color: var(--h-surface);
 }
 .dropmenu li ul, .top_menu, .quickbuttons li ul, .post_options ul, .popup_window {
 	padding: 6px;
@@ -1303,9 +1354,12 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 	flex: 0 0 auto;
 }
 #profile_menu .profile_username a {
-	font-family: var(--h-font-display);
-	font-size: 18px;
+	font: 900 18px/1.2 var(--h-font-display);
 	text-decoration: none;
+}
+/* above the masthead (30) and the tab bar (20), or they cover the login pop-up */
+#smf_popup.popup_container {
+	z-index: 100;
 }
 .popup_container {
 	background: light-dark(rgba(17, 17, 17, 0.45), rgba(0, 0, 0, 0.7));
@@ -1315,7 +1369,7 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 }
 .popup_heading {
 	color: var(--h-text);
-	font: 400 18px var(--h-font-display);
+	font: 900 18px var(--h-font-display);
 	text-transform: uppercase;
 }
 .popup_content {
@@ -1347,6 +1401,7 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 	color: var(--h-text);
 	border-radius: 6px;
 }
+a[class^="mobile_generic_menu_"] .menu_icon,
 .main_icons.hide_popup {
 	filter: var(--h-icon-filter);
 }
@@ -1390,7 +1445,14 @@ blockquote cite::before {
 	font-family: var(--h-font-mono);
 	font-size: 13px;
 }
-.codeheader, .quoteheader {
+/* PHP highlighting comes with inline colours meant for a white background */
+.bbc_code span[style*="#000000"] {
+	color: inherit !important;
+}
+.bbc_code span[style]:not([style*="#000000"], :has(span)) {
+	filter: var(--h-code-filter);
+}
+.codeheader {
 	color: var(--h-text);
 	font: 700 12px var(--h-font-mono);
 	text-transform: uppercase;
@@ -1466,7 +1528,7 @@ blockquote cite::before {
 	text-decoration-color: var(--h-accent);
 }
 #footer a:hover {
-	color: var(--h-accent);
+	color: var(--h-on-ink);
 }
 #footer li.copyright {
 	font-family: inherit;
@@ -1486,7 +1548,7 @@ blockquote cite::before {
 	margin: 0;
 }
 .ht_credit strong {
-	color: var(--h-accent);
+	color: var(--h-on-ink);
 }
 .ht_loadtime {
 	opacity: 0.7;
@@ -1510,29 +1572,83 @@ blockquote cite::before {
 .progress_bar .bar {
 	background: var(--h-accent);
 }
+/* always light: the number has to be readable on and off the bar */
+.statsbar, .generic_bar {
+	color: #111;
+	background: #fff7e6;
+	border-color: var(--h-ink);
+}
 .statsbar .bar {
 	background: var(--h-accent);
 	border: 2px solid var(--h-ink);
+}
+/* SMF hardcodes light colours here (its calendar.css and admin.css load after this file) */
+#pick_theme .selected, #main_content_section #manage_boards li.windowbg:hover,
+#main_content_section #manage_boards li#recycle_board, #main_content_section #manage_boards li.redirect_board, #main_content_section #manage_boards li.redirect_board:hover {
+	background: var(--h-surface-2);
+}
+
+/* Calendar */
+.holiday > span, .birthday > span, .event > span {
+	color: var(--h-text);
+	font-weight: 700;
+}
+#calendar #month_grid table, #calendar #main_grid table, #calendar #month_grid td.weeks,
+#calendar #month_grid th:first-child, #calendar #month_grid th.days, #calendar #main_grid th.days, #calendar #main_grid td.weeks {
+	background: var(--h-surface-2);
+	border-color: var(--h-ink);
+}
+#calendar tr .days, #calendar tr.days_wrapper > td, #calendar #month_grid tr {
+	border-color: var(--h-ink);
+	border-width: 1px;
+}
+#calendar #month_grid td.disabled, #calendar #main_grid td.disabled, #calendar #main_grid th:first-child {
+	background: var(--h-bg);
+}
+#calendar #month_grid table {
+	table-layout: fixed;
+}
+#calendar #month_grid th.days {
+	padding: 4px 0;
+	font-size: 11px;
+}
+#calendar #month_grid td.days a {
+	padding: 5px 0;
+}
+#calendar td.calendar_today, #calendar td.days:hover {
+	background: var(--h-accent);
+	color: #111;
+}
+#calendar td.calendar_today a, #calendar td.days:hover a {
+	color: #111;
+}
+div.week_month_title a, #calendar #main_grid .active_post_event > a, div.week_add_event > a {
+	color: var(--h-text-2);
+}
+#calendar .holiday, #calendar .holiday > span, #calendar .birthday, #calendar .event {
+	color: var(--h-text);
+	font-weight: 700;
 }
 fieldset {
 	border: 2px solid var(--h-ink);
 	border-radius: 6px;
 }
-legend {
+#main_content_section fieldset legend {
 	color: var(--h-text);
-	font-weight: 700;
+	background: none;
+	border: 0;
 }
 .main_icons.main_icons {
 	vertical-align: middle;
 }
 
 /* Right-to-left */
+[dir="rtl"] #header::before {
+	transform: scaleX(-1);
+}
 [dir="rtl"] #ht_nav .dropmenu > li {
 	border-right: 0;
 	border-left: 2px solid var(--h-ink);
-}
-[dir="rtl"] #search_form {
-	justify-content: flex-start;
 }
 [dir="rtl"] #pm_menu, [dir="rtl"] #alerts_menu, [dir="rtl"] #profile_menu {
 	right: auto;

@@ -9,7 +9,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.1
+ * @version 1.0.3
  */
 
 $txt['ht_forum'] = 'Forum';

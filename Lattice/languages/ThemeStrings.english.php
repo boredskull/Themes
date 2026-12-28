@@ -1,6 +1,17 @@
 <?php
 // Version: 2.1; ThemeStrings (Lattice)
 
+/**
+ * Lattice for SMF 2.1 - theme strings (English)
+ *
+ * @package Lattice
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
+ */
+
 // Header and navigation
 $txt['lt_skip'] = 'Skip to content';
 $txt['lt_search_placeholder'] = 'Search the forum';

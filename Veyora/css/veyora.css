@@ -11,7 +11,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /* ==========================================================================
@@ -20,22 +20,22 @@
 
 @font-face {
 	font-family: "Veyora Sans";
-	src: url("../fonts/Manrope-Variable.woff") format("woff");
-	font-weight: 200 800;
+	src: url("../fonts/Manrope-Variable.woff2") format("woff2");
+	font-weight: 400 800;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Veyora Serif";
-	src: url("../fonts/CormorantGaramond-Variable.woff") format("woff");
-	font-weight: 300 700;
+	src: url("../fonts/CormorantGaramond-Variable.woff2") format("woff2");
+	font-weight: 400 700;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Veyora Serif";
-	src: url("../fonts/CormorantGaramond-Italic-Variable.woff") format("woff");
-	font-weight: 300 700;
+	src: url("../fonts/CormorantGaramond-Italic-Variable.woff2") format("woff2");
+	font-weight: 400 700;
 	font-style: italic;
 	font-display: swap;
 }
@@ -64,7 +64,7 @@ html.veyora {
 	--vy-text: #ece8f5;
 	--vy-soft: #dcd7ee;
 	--vy-muted: #b9b2d6;
-	--vy-faint: #6b6590;
+	--vy-faint: #8f89b3;
 
 	/* Accents. index_{variant}.css sets these; these are the Ora values. */
 	--vy-accent: #f0c47e;
@@ -141,6 +141,8 @@ html.veyora strong, html.veyora .strong {
 	color: var(--vy-text);
 }
 html.veyora hr {
+	height: 0;
+	background: none;
 	border: 0;
 	border-top: 1px solid var(--vy-line);
 	box-shadow: none;
@@ -155,7 +157,7 @@ html.veyora .vy_sr {
 }
 html.veyora .vy_skip {
 	position: absolute;
-	left: 16px;
+	inset-inline-start: 16px;
 	top: -60px;
 	z-index: 100;
 	padding: 10px 16px;
@@ -192,6 +194,9 @@ html.veyora input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]
 html.veyora select {
 	min-height: 2.4rem;
 	padding: 0.35rem 0.75rem;
+}
+html.veyora input[type="number"] {
+	min-width: 6em;
 }
 html.veyora textarea {
 	padding: 0.6rem 0.75rem;
@@ -235,9 +240,9 @@ html.veyora fieldset legend {
 	box-shadow: none;
 }
 
-/* SMF's sprite icons are dark on transparent; lift them for the night. */
-html.veyora .main_icons::before {
-	filter: invert(0.88) hue-rotate(180deg) brightness(1.1);
+/* SMF's quote icon is black; the rest of its icons are in colour and stay as they are. */
+html.veyora .main_icons.quote::before {
+	filter: invert(1);
 }
 
 /* Collapse toggles: a thin chevron instead of SMF's light sprite. */
@@ -357,10 +362,52 @@ html.veyora .vy_mark::after {
 
 /* Main menu: a pill strip */
 html.veyora #main_menu.vy_nav {
-	margin: 0 0 0 auto;
+	margin: 0;
+	margin-inline-start: auto;
 	float: none;
+	flex: 0 1 auto;
+	min-width: 0;
 }
-html.veyora .dropmenu {
+/* One row, however many items mods add: they shrink and shorten their text rather than wrap */
+@media (min-width: 561px) {
+	/* the popup frame and backdrop are for phones only */
+	html.veyora #main_menu div.popup_container, html.veyora #genericmenu div.popup_container, html.veyora #adm_submenus div.popup_container {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		background: none;
+	}
+	html.veyora #main_menu div.popup_window, html.veyora #genericmenu div.popup_window, html.veyora #adm_submenus div.popup_window {
+		background: none;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	html.veyora #main_menu ul.dropmenu {
+		flex-wrap: nowrap;
+	}
+	html.veyora #main_menu .dropmenu > li {
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+	html.veyora #main_menu .dropmenu > li > a .textmenu {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	html.veyora #main_menu .dropmenu > li > a {
+		padding-inline: clamp(6px, 1.2vw, 16px);
+	}
+}
+@media (min-width: 1281px) {
+	html.veyora #top_section .vy_bar_inner {
+		flex-wrap: nowrap;
+	}
+	html.veyora h1.forumtitle.vy_brand, html.veyora #top_info.vy_user {
+		flex: none;
+	}
+}
+html.veyora ul.dropmenu {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 2px;
@@ -397,6 +444,9 @@ html.veyora .dropmenu > li > a:focus {
 	color: var(--vy-text);
 	border: 0;
 	box-shadow: none;
+}
+html.veyora .button, html.veyora #top_info > li > a, html.veyora #top_info > li:hover > a, html.veyora .dropmenu li a, html.veyora .dropmenu a.active {
+	text-shadow: none;
 }
 html.veyora .dropmenu a.active,
 html.veyora .dropmenu li a.active:hover,
@@ -469,6 +519,7 @@ html.veyora #top_info > li[hidden] {
 	display: none;
 }
 html.veyora #top_info > li {
+	display: flex;
 	position: relative;
 	float: none;
 	margin: 0;
@@ -488,9 +539,8 @@ html.veyora #top_info > li > a {
 	font-weight: 600;
 	box-shadow: none;
 }
-html.veyora #top_info > li:hover > a,
-html.veyora #top_info > li > a:focus,
-html.veyora #top_info > li > a.open,
+html.veyora #top_info > li:hover > a:not(.vy_btn_accent),
+html.veyora #top_info > li > a:not(.vy_btn_accent):focus,
 html.veyora #top_info a.active {
 	background: var(--vy-veil-hover);
 	border-color: var(--vy-accent-line);
@@ -537,8 +587,9 @@ html.veyora .dropmenu li .active .amt {
 	background: var(--vy-accent);
 	color: var(--vy-on-accent);
 }
-html.veyora .vy_me > a {
-	padding: 3px 14px 3px 3px;
+html.veyora #top_info > li.vy_me > a {
+	padding: 3px;
+	padding-inline-end: 14px;
 }
 html.veyora #profile_menu_top::after {
 	content: "";
@@ -576,8 +627,7 @@ html.veyora #top_info .button_signup .main_icons {
 	display: none;
 }
 html.veyora #pm_menu, html.veyora #alerts_menu, html.veyora #profile_menu {
-	left: auto;
-	right: 0;
+	inset-inline: auto 0;
 	top: calc(100% + 8px);
 }
 html.veyora #languages_form.vy_lang {
@@ -733,7 +783,7 @@ html.veyora #inner_wrap .news h2 {
 	color: var(--vy-accent);
 }
 html.veyora #inner_wrap .vy_search {
-	margin-left: auto;
+	margin-inline-start: auto;
 	flex: 0 1 460px;
 }
 html.veyora .navigate_section {
@@ -823,8 +873,8 @@ html.veyora #footer a {
 html.veyora #footer a:hover {
 	color: var(--vy-accent);
 }
-html.veyora .vy_footer_links {
-	margin-left: auto;
+html.veyora #footer .vy_footer_links {
+	margin-inline-start: auto;
 	display: flex;
 	gap: 18px;
 }
@@ -968,7 +1018,7 @@ html.veyora .vy_card .lastpost {
 	width: auto;
 	margin: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 	align-self: stretch;
 	font-size: 0.9rem;
 }
@@ -1015,7 +1065,7 @@ html.veyora .vy_light.board_on2 .vy_light_text {
 html.veyora .vy_card .board_stats {
 	flex: 1 1 auto;
 	min-width: 0;
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 html.veyora .boardindex_table .vy_card .board_stats p,
 html.veyora .vy_counts {
@@ -1210,8 +1260,9 @@ html.veyora .vy_panel_note::before {
 html.veyora .vy_timeline {
 	list-style: none;
 	margin: 0;
-	padding: 0 0 0 18px;
-	border-left: 1px solid var(--vy-accent-line);
+	padding: 0;
+	padding-inline-start: 18px;
+	border-inline-start: 1px solid var(--vy-accent-line);
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
@@ -1224,7 +1275,7 @@ html.veyora .vy_timeline li {
 html.veyora .vy_timeline li::before {
 	content: "";
 	position: absolute;
-	left: -23px;
+	inset-inline-start: -23px;
 	top: 7px;
 	width: 9px;
 	height: 9px;
@@ -1353,14 +1404,14 @@ html.veyora .windowbg:target {
 	border-color: var(--vy-accent-line);
 }
 html.veyora .windowbg.sticky {
-	background: rgb(240 196 126 / 0.07);
+	background: color-mix(in srgb, var(--vy-accent) 7%, transparent);
 	border-color: var(--vy-accent-line);
 }
 html.veyora .windowbg.locked {
 	background: rgb(185 178 214 / 0.06);
 }
 html.veyora .windowbg.sticky.locked {
-	background: rgb(240 196 126 / 0.05);
+	background: color-mix(in srgb, var(--vy-accent) 5%, transparent);
 }
 html.veyora .windowbg.approvetopic,
 html.veyora .windowbg.approvepost,
@@ -1502,6 +1553,15 @@ html.veyora .pagesection {
 	align-items: center;
 	gap: 10px;
 	margin: 10px 0;
+	overflow: visible;
+}
+html.veyora .pagesection > .buttonlist {
+	order: 2;
+	margin-inline-start: auto;
+}
+/* the page number keeps its own place among the links */
+html.veyora .pagelinks .nav_page:hover {
+	background: var(--vy-veil-2);
 }
 html.veyora .pagelinks {
 	display: inline-flex;
@@ -1511,7 +1571,7 @@ html.veyora .pagelinks {
 	color: var(--vy-muted);
 }
 html.veyora .pagelinks .pages {
-	margin-right: 6px;
+	margin-inline-end: 6px;
 	font-size: 0.78rem;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
@@ -1526,9 +1586,6 @@ html.veyora .pagelinks .expand_pages {
 	padding: 0 8px;
 	border-radius: var(--vy-pill);
 	font-weight: 600;
-}
-html.veyora .pagelinks .nav_page:hover {
-	background: var(--vy-veil-2);
 }
 html.veyora .current_page {
 	background: var(--vy-accent-soft);
@@ -1565,11 +1622,11 @@ html.veyora .infobox {
 html.veyora .descbox {
 	background-color: var(--vy-veil);
 }
-html.veyora .errorbox::before, html.veyora .noticebox::before, html.veyora .infobox::before {
-	filter: invert(0.88) hue-rotate(180deg);
-}
 html.veyora .new_posts, html.veyora a.new_posts,
-html.veyora a.new_posts:visited {
+html.veyora a.new_posts:visited,
+html.veyora #topic_container .info span a.new_posts,
+html.veyora #topic_container .info .message_index_title a.new_posts {
+	opacity: 1;
 	background: var(--vy-accent);
 	color: var(--vy-on-accent);
 	border-radius: var(--vy-pill);
@@ -1638,7 +1695,12 @@ html.veyora #ajax_in_progress {
 	border-radius: var(--vy-r-md);
 }
 
-/* Progress bars */
+/* Progress bars: the figure sits on the bar, so give it a shadow of the night to read against */
+html.veyora .generic_bar span, html.veyora .progress_bar span,
+html.veyora .generic_bar, html.veyora .progress_bar {
+	color: #fff;
+	text-shadow: 0 0 2px var(--vy-night), 0 0 3px var(--vy-night), 0 0 4px var(--vy-night);
+}
 html.veyora .generic_bar, html.veyora .progress_bar {
 	background: var(--vy-veil-2);
 	border: 0;
@@ -1646,7 +1708,7 @@ html.veyora .generic_bar, html.veyora .progress_bar {
 	overflow: hidden;
 }
 html.veyora .generic_bar .bar, html.veyora .progress_bar .bar {
-	background: var(--vy-accent);
+	background: color-mix(in srgb, var(--vy-accent) 55%, var(--vy-night));
 	box-shadow: none;
 }
 
@@ -1759,8 +1821,10 @@ html.veyora .poster h4 a:hover {
 }
 html.veyora .poster .avatar img.avatar,
 html.veyora .poster li.avatar img {
-	width: 72px;
+	/* the width follows the height, so a lower limit set in SMF still gives a circle */
+	width: auto;
 	height: 72px;
+	aspect-ratio: 1;
 	max-width: none;
 	border-radius: 50%;
 	object-fit: cover;
@@ -1842,8 +1906,10 @@ html.veyora .bbc_alternate_quote {
 	padding: 14px 18px;
 	background: var(--vy-field);
 	border: 0;
-	border-left: 2px solid var(--vy-accent);
-	border-radius: 0 var(--vy-r-md) var(--vy-r-md) 0;
+	border-inline-start: 2px solid var(--vy-accent);
+	border-radius: var(--vy-r-md);
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
 	box-shadow: none;
 	color: #d8d2ec;
 	font-family: var(--vy-serif);
@@ -1897,6 +1963,91 @@ html.veyora .sceditor-container,
 html.veyora .sceditor-toolbar {
 	background: var(--vy-veil);
 	border-color: var(--vy-line-2);
+}
+
+/* ==========================================================================
+   11. Pages SMF styles with fixed light colours
+   ========================================================================== */
+
+html.veyora dl.settings, html.veyora #detailedinfo dl, html.veyora #tracking dl,
+html.veyora .pm_unread, html.veyora .alerts_unread, html.veyora .unread_notify,
+html.veyora #topic_icons .information, html.veyora #messageindex .information, html.veyora #helpmain, html.veyora #manage_boards li.windowbg,
+html.veyora .boardindex_table .board_stats p, html.veyora .up_contain .lastpost,
+html.veyora fieldset, html.veyora .bbc_alternate_quote, html.veyora #post_draft_options,
+html.veyora #post_draft_options .settings dd, html.veyora #post_draft_options .settings dt,
+html.veyora .errorfile_table td, html.veyora .perm_boards li, html.veyora .package_section,
+html.veyora #package_list li, html.veyora .search_results li, html.veyora ul.moderation_notes li,
+html.veyora .report_results th, html.veyora #personal_messages .capacity_bar,
+html.veyora .atwho-view ul li, html.veyora abbr {
+	border-color: var(--vy-line);
+}
+html.veyora #detailedinfo dt, html.veyora #tracking dt,
+html.veyora #basicinfo h4 span.position, html.veyora .table_caption,
+html.veyora legend {
+	color: var(--vy-muted);
+}
+html.veyora .errorfile_table, html.veyora .errorfile_table td, html.veyora .errorfile_table .file_line,
+html.veyora .activity_stats li span, html.veyora #personal_messages .capacity_bar,
+html.veyora .perm_groups, html.veyora .perm_no_change, html.veyora #manage_boards li#recycle_board,
+html.veyora #manage_boards li.redirect_board, html.veyora .denyboards_layout .board:hover,
+html.veyora #post_draft_options, html.veyora .unread_pm {
+	background: var(--vy-veil);
+}
+
+/* SMF draws a white line inside these with a shadow */
+html.veyora .list_posts, html.veyora .signature, html.veyora .attachments, html.veyora .under_message,
+html.veyora .custom_fields_above_signature, html.veyora .custom_fields_below_signature,
+html.veyora #calendar .calendar_table tr, html.veyora #calendar .calendar_table tr th, html.veyora #calendar .calendar_table tr td {
+	box-shadow: none;
+}
+
+/* Calendar */
+html.veyora #calendar #main_grid .calendar_table tr td, html.veyora #calendar #month_grid .calendar_table tr td,
+html.veyora #calendar .calendar_table thead, html.veyora #calendar .calendar_table tbody,
+html.veyora #calendar .calendar_table thead tr th, html.veyora #calendar .calendar_table tr.days_wrapper {
+	border-color: var(--vy-line);
+}
+html.veyora #calendar .calendar_table, html.veyora #calendar .calendar_table th,
+html.veyora #calendar .calendar_table tr td.weeks {
+	background: var(--vy-veil);
+	border-color: var(--vy-line);
+}
+html.veyora #calendar .calendar_table tr, html.veyora #calendar .calendar_table tr td {
+	background: transparent;
+	border-color: var(--vy-line);
+}
+html.veyora #calendar .calendar_table tr td.disabled {
+	background: rgb(0 0 0 / 0.18);
+}
+html.veyora #calendar .calendar_table td.disabled a, html.veyora #calendar .calendar_table td.disabled span {
+	color: var(--vy-faint);
+}
+html.veyora #calendar .calendar_table tr td.calendar_today, html.veyora #calendar .calendar_table tr td.days:hover {
+	background: var(--vy-accent-soft);
+}
+
+/* Sub-boards inside a board: status lights in place of SMF's bubbles */
+html.veyora .main_container.boardindex_table .board_icon a {
+	display: grid;
+	place-items: center;
+	margin: 0 auto;
+	background: none;
+}
+html.veyora .main_container.boardindex_table .board_icon a::before {
+	content: "";
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--vy-faint);
+}
+html.veyora .main_container.boardindex_table .board_icon a.board_on::before,
+html.veyora .main_container.boardindex_table .board_icon a.board_on2::before {
+	background: var(--vy-accent);
+	box-shadow: 0 0 12px var(--vy-glow);
+}
+html.veyora .main_container.boardindex_table .board_icon a.board_redirect::before {
+	background: transparent;
+	border: 1.5px solid var(--vy-accent-2);
 }
 
 /* Motion: keep it still for anyone who asks. */

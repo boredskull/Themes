@@ -1,13 +1,20 @@
 <?php
 /**
- * Simple Machines Forum (SMF)
+ * Sounding for SMF 2.1
  *
- * @package SMF
- * @author Simple Machines https://www.simplemachines.org
+ * A coastal theme: a nautical chart masthead, teal navigation and a compact
+ * board directory with activity markers. Every icon comes from the default theme.
+ *
+ * @package Sounding
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.2
+ *
+ * Based on index.template.php from the SMF 2.1 default theme:
  * @copyright 2022 Simple Machines and individual contributors
- * @license https://www.simplemachines.org/about/smf/license.php BSD
- *
- * @version 2.1.3
+ * @license https://www.simplemachines.org/about/smf/license.php BSD (see SMF-LICENSE.txt)
  */
 
 /*	This template is, perhaps, the most important template in the theme. It

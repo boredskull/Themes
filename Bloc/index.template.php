@@ -14,8 +14,37 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
+ *
+ * Based on index.template.php from the SMF 2.1 default theme:
+ * @copyright 2022 Simple Machines and individual contributors
+ * @license https://www.simplemachines.org/about/smf/license.php BSD
  */
+
+/*	This template is, perhaps, the most important template in the theme. It
+	contains the main template layer that displays the header and footer of
+	the forum, namely with main_above and main_below. It also contains the
+	menu sub template, which appropriately displays the menu; the init sub
+	template, which is there to set the theme up; (init can be missing.) and
+	the linktree sub template, which sorts out the link tree.
+
+	The init sub template should load any data and set any hardcoded options.
+
+	The main_above sub template is what is shown above the main content, and
+	should contain anything that should be shown up there.
+
+	The main_below sub template, conversely, is shown after the main content.
+	It should probably contain the copyright statement and some other things.
+
+	The linktree sub template should display the link tree, using the data
+	in the $context['linktree'] variable.
+
+	The menu sub template should display all the relevant buttons the user
+	wants and or needs.
+
+	For more information on the templating system, please see the site at:
+	https://www.simplemachines.org/
+*/
 
 /**
  * Initialize the template... mainly little settings.
@@ -24,31 +53,35 @@ function template_init()
 {
 	global $settings, $txt;
 
-	// The version this template/theme is for.
+	/* $context, $options and $txt may be available for use, but may not be fully populated yet. */
+
+	// The version this template/theme is for. This should probably be the version of SMF it was created for.
 	$settings['theme_version'] = '2.1';
 
 	// The colours, named after Bloc's classic themes. Each one is css/index_{variant}.css.
 	// (Keep this on one line: SMF reads it straight out of this file for the theme picker.)
 	$settings['theme_variants'] = array('neptune', 'helios', 'juno', 'apollo', 'themis', 'mercury');
 
-	// We keep our extra strings in languages/ThemeStrings.{language}.php
+	// Set the following variable to true if this theme requires the optional theme strings file to be loaded.
 	$settings['require_theme_strings'] = true;
 
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last and the first post on the message index and recent pages.
 	$settings['avatars_on_indexes'] = false;
+
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last post on the board index.
 	$settings['avatars_on_boardIndex'] = false;
 
 	// Login and register live in the header pod, not the main menu.
+	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
 	$settings['login_main_menu'] = false;
 
 	// This theme ships no icon images of its own: use the default theme's.
-	// (Our own images folder only holds the theme picker thumbnails.)
+	// (Our own images folder only holds the theme picker thumbnails.) Leave actual_images_url
+	// alone: the Theme Settings page saves that one back to the database.
 	if (!empty($settings['default_images_url']))
-	{
 		$settings['images_url'] = $settings['default_images_url'];
-		$settings['actual_images_url'] = $settings['default_images_url'];
-	}
 
-	// Page index formatting.
+	// This defines the formatting for the page indexes used throughout the forum.
 	$settings['page_index'] = array(
 		'extra_before' => '<span class="pages">' . $txt['pages'] . '</span>',
 		'previous_page' => '<span class="main_icons previous_page"></span>',
@@ -88,6 +121,34 @@ function template_html_above()
 <head>
 	<meta charset="', $context['character_set'], '">';
 
+	/*
+		You don't need to manually load index.css, this will be set up for you.
+		Note that RTL will also be loaded for you.
+		To load other CSS and JS files you should use the functions
+		loadCSSFile() and loadJavaScriptFile() respectively.
+		This approach will let you take advantage of SMF's automatic CSS
+		minimization and other benefits. You can, of course, manually add any
+		other files you want after template_css() has been run.
+
+	*	Short example:
+			- CSS: loadCSSFile('filename.css', array('minimize' => true));
+			- JS:  loadJavaScriptFile('filename.js', array('minimize' => true));
+			You can also read more detailed usages of the parameters for these
+			functions on the SMF wiki.
+
+	*	Themes:
+			The most efficient way of writing multi themes is to use a master
+			index.css plus variant.css files. If you've set them up properly
+			(through $settings['theme_variants']), the variant files will be loaded
+			for you automatically.
+			Additionally, tweaking the CSS for the editor requires you to include
+			a custom 'jquery.sceditor.theme.css' file in the css folder if you need it.
+
+	*	MODs:
+			If you want to load CSS or JS files in here, the best way is to use the
+			'integrate_load_theme' hook for adding multiple files, or using
+			'integrate_pre_css_output', 'integrate_pre_javascript_output' for a single file.
+	*/
 	// load in any css from mods or themes so they can overwrite if wanted
 	template_css();
 
@@ -110,8 +171,10 @@ function template_html_above()
 		echo '>';
 	}
 
-	// Tint the browser bar with the colour's main tone.
-	$bloc_colours = array('helios' => '#e8a317', 'neptune' => '#1e88c7', 'juno' => '#d94f8a', 'apollo' => '#3fa34d', 'themis' => '#7e57c2', 'mercury' => '#8c99a6');
+	/*	What is your Lollipop's color?
+		Theme Authors, you can change the color here to make sure your theme's main color gets visible on tab */
+	// (Bloc uses the main tone of the current colour.)
+	$bloc_colours = array('helios' => '#e8a317', 'neptune' => '#1e88c7', 'juno' => '#d94f8a', 'apollo' => '#3fa34d', 'themis' => '#7e57c2', 'mercury' => '#a7b2bd');
 	$bloc_colour = ltrim(isset($context['theme_variant']) ? $context['theme_variant'] : '', '_');
 	echo '
 	<meta name="theme-color" content="', isset($bloc_colours[$bloc_colour]) ? $bloc_colours[$bloc_colour] : $bloc_colours['neptune'], '">';
@@ -198,6 +261,7 @@ function template_body_above()
 		echo '
 		<div class="bloc_topbar">', $settings['bloc_topbar'], '</div>';
 
+	// Wrapper div now echoes permanently for better layout options. h1 a is now target for "Go up" links.
 	// The header pod: gel logo + forum name, member chips and the mode switch.
 	echo '
 		<header id="header" class="bloc_pod">
@@ -223,12 +287,14 @@ function template_body_above()
 	template_bloc_useractions();
 
 	echo '
-				<button type="button" class="bloc_mode" role="switch" aria-label="', $txt['bloc_mode_toggle'], '" title="', $txt['bloc_mode_toggle'], '">
+				<button type="button" class="bloc_mode" role="switch" aria-checked="', !empty($settings['bloc_default_mode']) && $settings['bloc_default_mode'] == 'dark' ? 'true' : 'false', '" aria-label="', $txt['bloc_mode_toggle'], '" title="', $txt['bloc_mode_toggle'], '">
 					<span class="bloc_mode_track" aria-hidden="true"><span class="bloc_mode_knob"></span></span>
 				</button>
 			</div>
 		</header><!-- #header -->';
 
+	// Show the menu here, according to the menu sub template, followed by the navigation tree.
+	// Load mobile menu here
 	// The gel menu strip with the search pill.
 	echo '
 		<div id="bloc_nav">
@@ -236,7 +302,8 @@ function template_body_above()
 				<span class="menu_icon"></span>
 				<span class="text_menu">', $txt['mobile_user_menu'], '</span>
 			</a>
-			<nav id="main_menu" aria-label="', $txt['bloc_main_nav'], '">
+			<nav id="main_menu" aria-labelledby="bloc_nav_title">
+				<h2 id="bloc_nav_title" class="bloc_hidden">', $txt['bloc_main_nav'], '</h2>
 				<div id="mobile_user_menu" class="popup_container">
 					<div class="popup_window description">
 						<div class="popup_heading">', $txt['mobile_user_menu'], '
@@ -252,6 +319,7 @@ function template_body_above()
 	echo '
 		</div><!-- #bloc_nav -->';
 
+	// Show a random news item? (or you could pick one from news_lines...)
 	// Without the sidebar, the news line gets its own strip.
 	if (!bloc_show_sidebar() && !empty($settings['enable_news']) && !empty($context['random_news_line']))
 		echo '
@@ -268,6 +336,7 @@ function template_body_above()
 
 	theme_linktree();
 
+	// The main content should go here.
 	echo '
 				</div><!-- #upper_section -->
 				<div id="content_section">
@@ -281,14 +350,16 @@ function template_bloc_useractions()
 {
 	global $context, $settings, $scripturl, $txt, $maintenance;
 
+	// If the user is logged in, display some things that might be useful.
 	if ($context['user']['is_logged'])
 	{
+		// Firstly, the user's menu
 		echo '
 				<ul id="top_info">
 					<li>
 						<a href="', $scripturl, '?action=profile"', !empty($context['self_profile']) ? ' class="active"' : '', ' id="profile_menu_top">';
 
-		if (!empty($context['user']['avatar']['href']))
+		if (!empty($context['user']['avatar']['href']) && basename($context['user']['avatar']['href']) != 'default.png')
 			echo '<img class="bloc_avatar_sm" src="', $context['user']['avatar']['href'], '" alt="">';
 		else
 			echo '<span class="bloc_avatar_sm bloc_initial" aria-hidden="true">', bloc_initial($context['user']['name']), '</span>';
@@ -299,6 +370,7 @@ function template_bloc_useractions()
 						<div id="profile_menu" class="top_menu"></div>
 					</li>';
 
+		// Secondly, PMs if we're doing them
 		if ($context['allow_pm'])
 			echo '
 					<li>
@@ -310,6 +382,7 @@ function template_bloc_useractions()
 						<div id="pm_menu" class="top_menu scrollable"></div>
 					</li>';
 
+		// Thirdly, alerts
 		echo '
 					<li>
 						<a href="', $scripturl, '?action=profile;area=showalerts;u=', $context['user']['id'], '"', !empty($context['self_alerts']) ? ' class="active"' : '', ' id="alerts_menu_top">
@@ -328,9 +401,11 @@ function template_bloc_useractions()
 						<script>document.getElementById("nojs_logout").style.display = "none";</script>
 					</li>';
 
+		// And now we're done.
 		echo '
 				</ul>';
 	}
+	// Otherwise they're a guest. Ask them to either register or login.
 	elseif (empty($maintenance))
 	{
 		echo '
@@ -387,20 +462,24 @@ function template_bloc_search()
 			<form id="search_form" action="', $scripturl, '?action=search2" method="post" accept-charset="', $context['character_set'], '" role="search">
 				<input type="search" name="search" value="" placeholder="', $txt['bloc_search_placeholder'], '" aria-label="', $txt['search'], '">';
 
+		// Using the quick search dropdown?
 		$selected = !empty($context['current_topic']) ? 'current_topic' : (!empty($context['current_board']) ? 'current_board' : 'all');
 
 		echo '
 				<select name="search_selection" aria-label="', $txt['bloc_search_where'], '">
 					<option value="all"', ($selected == 'all' ? ' selected' : ''), '>', $txt['search_entireforum'], ' </option>';
 
+		// Can't limit it to a specific topic if we are not in one
 		if (!empty($context['current_topic']))
 			echo '
 					<option value="topic"', ($selected == 'current_topic' ? ' selected' : ''), '>', $txt['search_thistopic'], '</option>';
 
+		// Can't limit it to a specific board if we are not in one
 		if (!empty($context['current_board']))
 			echo '
 					<option value="board"', ($selected == 'current_board' ? ' selected' : ''), '>', $txt['search_thisboard'], '</option>';
 
+		// Can't search for members if we can't see the memberlist
 		if (!empty($context['allow_memberlist']))
 			echo '
 					<option value="members"', ($selected == 'members' ? ' selected' : ''), '>', $txt['search_members'], ' </option>';
@@ -408,9 +487,11 @@ function template_bloc_search()
 		echo '
 				</select>';
 
+		// Search within current topic?
 		if (!empty($context['current_topic']))
 			echo '
 				<input type="hidden" name="sd_topic" value="', $context['current_topic'], '">';
+		// If we're on a certain board, limit it to this board ;).
 		elseif (!empty($context['current_board']))
 			echo '
 				<input type="hidden" name="sd_brd" value="', $context['current_board'], '">';
@@ -461,7 +542,7 @@ function template_bloc_sidebar()
 		echo '
 						<a class="bloc_avatar" href="', $scripturl, '?action=profile">';
 
-		if (!empty($context['user']['avatar']['href']))
+		if (!empty($context['user']['avatar']['href']) && basename($context['user']['avatar']['href']) != 'default.png')
 			echo '<img src="', $context['user']['avatar']['href'], '" alt="">';
 		else
 			echo '<span class="bloc_initial" aria-hidden="true">', bloc_initial($context['user']['name']), '</span>';
@@ -543,6 +624,8 @@ function template_body_below()
 	echo '
 		</div><!-- #bloc_body -->';
 
+	// Show the footer with copyright, terms and help links.
+	// There is now a global "Go to top" link at the right.
 	echo '
 		<footer id="footer">
 			<div class="inner_wrap">
@@ -556,6 +639,7 @@ function template_body_below()
 				</ul>
 				<p class="bloc_credit">', $txt['bloc_credit'], '</p>';
 
+	// Show the load time?
 	if ($context['show_load_time'])
 		echo '
 				<p class="bloc_loadtime">', sprintf($txt['page_created_full'], $context['load_time'], $context['load_queries']), '</p>';
@@ -604,6 +688,9 @@ function theme_linktree($force_show = false)
 						<li', ($link_num == count($context['linktree']) - 1) ? ' class="last"' : '', '>';
 
 		// The divider is drawn by CSS as a chevron; the entity stays for screen readers / no-CSS.
+		// Don't show a separator for the first one.
+		// Better here. Always points to the next level when the linktree breaks to a second line.
+		// Picked a better looking HTML entity, and added support for RTL plus a span for styling.
 		if ($link_num != 0)
 			echo '
 							<span class="dividers">', $context['right_to_left'] ? ' &#9668; ' : ' &#9658; ', '</span>';
@@ -644,25 +731,23 @@ function template_menu()
 
 	$menu_buttons = $context['menu_buttons'];
 
-	// the "extra home button" (carried over from padexx's themes): if a site URL is set, it becomes the first
-	// tab and the normal Home tab is renamed to "Forum".
+	// The optional Home tab (a theme setting): a link to the main website goes first, and the forum's own Home tab becomes "Forum".
 	if (!empty($settings['bloc_home_url']) && isset($menu_buttons['home']))
 	{
+		$site_tab = array(
+			'title' => $txt['bloc_site_home'],
+			'href' => htmlspecialchars($settings['bloc_home_url'], ENT_QUOTES, 'UTF-8', false),
+			'icon' => $menu_buttons['home']['icon'],
+			'active_button' => false,
+		);
 		$menu_buttons['home']['title'] = $txt['bloc_forum'];
-		$menu_buttons = array_merge(array(
-			'bloc_site' => array(
-				'title' => $txt['bloc_site_home'],
-				'href' => $settings['bloc_home_url'],
-				'icon' => '<span class="main_icons home"></span>',
-				'active_button' => false,
-				'sub_buttons' => array(),
-			),
-		), $menu_buttons);
+		$menu_buttons = array('bloc_site' => $site_tab) + $menu_buttons;
 	}
 
 	echo '
 					<ul class="dropmenu menu_nav">';
 
+	// Note: Menu markup has been cleaned up to remove unnecessary spans and classes.
 	foreach ($menu_buttons as $act => $button)
 	{
 		echo '

@@ -1,4 +1,10 @@
-/* Sounding for SMF 2.1, BoredSkull. */
+/*
+ * Sounding for SMF 2.1 - the theme, loaded right after the default index.css
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
 :root {
 	--sea: #0b303d;
 	--ink: #142f37;
@@ -39,15 +45,15 @@ h1.forumtitle img {max-width: 100%; max-height: 100px;}
 #main_menu .dropmenu > li > a.active, #main_menu .dropmenu > li:hover > a {background: var(--sea); color: white;}
 .navigate_section {color: var(--muted); padding-block: 5px;}
 div.cat_bar, div.title_bar {border: 0; border-radius: 0; background: var(--sea); box-shadow: none; height: auto; min-height: 2.6rem; padding: .25rem 1rem;}
-.cat_bar h3.catbg, .title_bar .titlebg, .cat_bar h3.catbg a, .title_bar .titlebg a {color: white; text-shadow: none; background: transparent;}
+.cat_bar h3.catbg, .title_bar .titlebg, .cat_bar h3.catbg a, .title_bar .titlebg a, div.title_bar a, div.title_bar a:visited {color: white; text-shadow: none; background-color: transparent; font-family: inherit;}
 #boardindex_table .cat_bar {
 	background: transparent; border-top: 2px solid var(--sea); color: var(--ink);
 	padding: 9px 0 10px; margin: 0;
 }
 #boardindex_table .catbg, #boardindex_table .catbg a {color: var(--ink); font: 700 1.27rem/1.5 "Segoe UI", Arial, sans-serif; letter-spacing: -.025em;}
 #boardindex_table .cat_bar .desc {color: var(--muted);}
-#boardindex_table .up_contain {background: white; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; margin: 0; padding-block: 8px;}
-#boardindex_table .up_contain:hover {background: #f8fcfa;}
+.boardindex_table .up_contain {background: white; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; margin: 0; padding-block: 8px;}
+.boardindex_table .up_contain:hover {background: #f8fcfa;}
 .boardindex_table .info .subject {color: var(--ink); font-size: 1.08rem;}
 .boardindex_table .board_description, .boardindex_table .board_stats, .boardindex_table .lastpost {color: var(--muted);}
 .boardindex_table .board_stats p {border-color: var(--line); font-variant-numeric: tabular-nums;}
@@ -68,7 +74,36 @@ div.cat_bar, div.title_bar {border: 0; border-radius: 0; background: var(--sea);
 .sub_bar, .titlebg {background-color: #e2eeeb; color: var(--ink); text-shadow: none;}
 .button, a.button {background: #fff; border: 1px solid #9cb4b3; color: var(--ink); box-shadow: none; text-shadow: none;}
 .button:hover, .button.active, a.button.active, input.button:hover {background: var(--teal); border-color: var(--teal); color: white;}
-blockquote {border-inline-start: 3px solid var(--teal); background-color: #eff6f3;}
+.bbc_standard_quote, .bbc_alternate_quote {border-color: var(--line); border-inline-start: 3px solid var(--teal); background-color: #eff6f3;}
+
+/* SMF's own orange and blue accents, in the coastal palette */
+.dropmenu a.active, .dropmenu li a.active:hover, .dropmenu li:hover a.active,
+#top_info > li > a.active, #top_info > li > a.open, #top_info > li > a:hover, #top_info > li:hover > a,
+#top_info .button_login > a, #top_info .button_signup > a {background: var(--teal); border-color: var(--teal); box-shadow: none; color: #fff; text-shadow: none;}
+.dropmenu > li:hover > a, .dropmenu > li > a:focus {background: #e2eeeb; border-color: var(--line); box-shadow: none; color: var(--ink); text-shadow: none;}
+#main_menu .dropmenu > li > a.active, #main_menu .dropmenu > li:hover > a.active {background: var(--sea); color: #fff;}
+.dropmenu li ul, .top_menu, .popup_window, .quickbuttons li ul, .post_options ul {background: #fff; border-color: #9cb4b3;}
+.dropmenu li li a, .dropmenu li:hover li a, .top_menu a {color: var(--ink);}
+.dropmenu li li:hover > a, .dropmenu li li a:focus, .quickbuttons li ul li a:hover, .post_options ul a:hover {background: #e2eeeb; border-color: transparent; color: var(--ink);}
+.dropmenu li li:hover {background: none;}
+.popup_content {background: #fff; border-color: var(--line);}
+.popup_heading, .poster h4, .poster h4 a, .poster li:hover h4 a, .current_page, .page_number, .keyinfo .page_number,
+.postinfo a, .postinfo .smalltext, .keyinfo a.smalltext, .info a.subject:hover {color: var(--teal);}
+.amt, #top_info .amt, .dropmenu li .active .amt {background: var(--sea); color: #fff; text-shadow: none;}
+.new_posts, a.new_posts, a.new_posts:visited {background: var(--teal); color: #fff; text-shadow: none;}
+tr.title_bar, .table_grid thead tr.title_bar th, .table_grid th {border-color: var(--teal);}
+.table_grid tr.title_bar th, .table_grid tr.title_bar a {color: var(--teal);}
+.information p, p.information, #display_head p {color: var(--muted);}
+.windowbg.sticky {background: #e3f1ee;}
+.windowbg.locked {background: #edf0ee;}
+.windowbg.sticky.locked {background: #dbe8e6;}
+#pick_theme .windowbg.selected {background: #e3f1ee;}
+.generic_bar .bar, .statsbar .bar, .progress_bar .bar {background: #8ed0c5; border-color: var(--teal);}
+.holiday > span, .birthday > span, .event > span {color: var(--teal);}
 #footer {background: var(--sea); border: 0; padding-block: 20px;}
 #footer a {color: #b9f2e8;}
 #footer strong {color: inherit;}
+
+/* Right-to-left: the chart sits on the left, clear of the name */
+[dir="rtl"] #header {background-position: left center;}
+[dir="rtl"] #header::before {background: linear-gradient(270deg, var(--sea) 12%, rgba(11,48,61,.91) 34%, transparent 78%);}

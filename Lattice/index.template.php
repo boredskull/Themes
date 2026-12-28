@@ -23,7 +23,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -227,8 +227,8 @@ function template_html_above()
 	// Lattice's own fonts, preloaded so the first paint already uses them.
 	if (lattice_option('fonts') === 'theme')
 		echo '
-	<link rel="preload" href="', $settings['theme_url'], '/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
-	<link rel="preload" href="', $settings['theme_url'], '/fonts/Bitter-Variable.woff" as="font" type="font/woff" crossorigin>';
+	<link rel="preload" href="', $settings['theme_url'], '/fonts/DMSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="', $settings['theme_url'], '/fonts/Bitter-Variable.woff2" as="font" type="font/woff2" crossorigin>';
 
 	// Please don't index these Mr Robot.
 	if (!empty($context['robot_no_index']))
@@ -291,6 +291,7 @@ function template_body_above()
 		echo '
 	<div id="lt_progress" aria-hidden="true"></div>';
 
+	// Wrapper div now echoes permanently for better layout options. h1 a is now target for "Go up" links.
 	// The command bar: forum name, main menu, search and the member's menus. It stays at the top.
 	echo '
 	<header id="top_section" class="lt_bar">

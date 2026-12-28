@@ -1,4 +1,10 @@
-/* Canopy for Simple Machines Forum 2.1 */
+/*
+ * Canopy for SMF 2.1 - the theme, loaded right after the default index.css
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
 :root {
 	--forest: #193e27;
 	--link: #285737;
@@ -9,6 +15,7 @@
 	--sprout: #eff5eb;
 	--width: 1480px;
 }
+html {background: #f0f4ed;}
 body {background: linear-gradient(#e0e8d9, #f0f4ed 32rem); color: var(--ink); font: 15px/1.5 "Segoe UI", Arial, sans-serif;}
 a, a:visited {color: var(--link);}
 :where(a,button,input,select,textarea):focus-visible {outline: 3px solid #527749; outline-offset: 2px;}
@@ -38,7 +45,19 @@ h1.forumtitle img {max-width: 100%; max-height: 84px;}
 #search_form input[type=search] {width: clamp(6rem,10vw,12rem); border-radius: 7px;}
 #search_form select, #search_form input {max-width: 100%;}
 #languages_form, #top_info {order: 2; margin: 0;}
-#top_info {padding: 0;}
+#top_info {padding: 0; margin-inline-start: auto;}
+/* the tabs always stay on one row: they shrink (and shorten their text) rather than wrap */
+@media (min-width: 561px) {
+	#main_menu {min-width: 0;}
+	#main_menu .dropmenu {display: flex;}
+	#main_menu .dropmenu > li {float: none; min-width: 0;}
+	#main_menu .dropmenu > li > a {display: flex; align-items: center;}
+	#main_menu .dropmenu > li > a .main_icons {flex: 0 0 auto;}
+	#main_menu .dropmenu > li > a .textmenu {min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+}
+@media (min-width: 561px) and (max-width: 1400px) {
+	#main_menu .dropmenu > li > a .main_icons {display: none;}
+}
 #profile_menu_top > img.avatar {border-radius: 5px;}
 #top_section .amt, .canopy_badge {color: white; background: #214e2b; border-radius: 6px;}
 #wrapper, #inner_section {border: 0; border-radius: 0; box-shadow: none; background: transparent;}
@@ -48,15 +67,15 @@ h1.forumtitle img {max-width: 100%; max-height: 84px;}
 .navigate_section {background: transparent; box-shadow: none; border: 0; padding: 8px 4px;}
 .navigate_section ul {background: transparent; border: 0; border-radius: 0; box-shadow: none; padding-inline: 0;}
 div.cat_bar, div.title_bar {height: auto; min-height: 36px; padding: 6px 16px; background: var(--sage); border: 0; border-radius: 10px 10px 0 0; box-shadow: none;}
-.cat_bar h3.catbg, .cat_bar h3.catbg a, .title_bar h3.titlebg, .title_bar h3.titlebg a {color: var(--forest); background: transparent; text-shadow: none;}
-#boardindex_table .main_container {border: 1px solid var(--edge); border-radius: 14px; background: #fff; margin-bottom: 20px;}
+.cat_bar h3.catbg, .cat_bar h3.catbg a, .title_bar h3.titlebg, .title_bar h3.titlebg a, .title_bar .titlebg {color: var(--forest); background-color: transparent; font-family: inherit; text-shadow: none;}
+#boardindex_table .main_container, .main_container.boardindex_table {border: 1px solid var(--edge); border-radius: 14px; background: #fff; margin-bottom: 20px;}
 #boardindex_table .cat_bar {padding: 10px 20px; margin: 0; border-radius: 13px 13px 0 0;}
 #boardindex_table .catbg, #boardindex_table .catbg a {font: 700 1.35rem/1.45 "Segoe UI", Arial, sans-serif; letter-spacing: -.02em;}
 #boardindex_table .cat_bar .desc {color: var(--forest);}
-#boardindex_table .up_contain {position: relative; border: 0; border-top: 1px solid var(--edge); box-shadow: none; border-radius: 7px; background: white; padding-block: 9px; margin: 0 8px;}
-#boardindex_table .up_contain:first-child {border-top-color: transparent;}
-#boardindex_table .up_contain:last-child {margin-bottom: 5px;}
-#boardindex_table .canopy_unread {background: var(--sprout);}
+.boardindex_table .up_contain {position: relative; border: 0; border-top: 1px solid var(--edge); box-shadow: none; border-radius: 7px; background: white; padding-block: 9px; margin: 0 8px;}
+.boardindex_table .up_contain:first-child {border-top-color: transparent;}
+.boardindex_table .up_contain:last-child {margin-bottom: 5px;}
+.boardindex_table .canopy_unread {background: var(--sprout);}
 .canopy_unread::before {content: ""; position: absolute; inset-inline-start: 0; inset-block: 8px; width: 5px; border-radius: 5px; background: var(--forest);}
 .canopy_badge {display: inline-block; margin-inline-start: 6px; padding: 0 7px; font: 600 .77rem/1.55 "Segoe UI",sans-serif; vertical-align: 2px;}
 .boardindex_table .info .subject {font-size: 1.12rem; color: var(--ink);}
@@ -79,8 +98,36 @@ div.cat_bar, div.title_bar {height: auto; min-height: 36px; padding: 6px 16px; b
 .subbg, .subbg a {color: var(--forest); text-shadow: none;}
 .button, a.button {background: white; color: var(--forest); border-color: #9db099; box-shadow: none; text-shadow: none;}
 .button.active, a.button.active, .button:hover, input.button:hover {background: var(--forest); color: white;}
-blockquote {background-color: var(--sprout); border-inline-start: 3px solid #86a27a;}
+.bbc_standard_quote, .bbc_alternate_quote {background-color: var(--sprout); border-color: var(--edge); border-inline-start: 3px solid #86a27a;}
+
+/* SMF's own orange and blue accents, in the botanical palette */
+.dropmenu a.active, .dropmenu li a.active:hover, .dropmenu li:hover a.active,
+#top_info > li > a.active {background: var(--sage); border-color: transparent; box-shadow: none; color: var(--forest); text-shadow: none;}
+.dropmenu > li:hover > a, .dropmenu > li > a:focus {background: var(--sprout); border-color: var(--edge); box-shadow: none; color: var(--ink); text-shadow: none;}
+.dropmenu li ul, .top_menu, .popup_window, .quickbuttons li ul, .post_options ul {background: #fff; border-color: #9db099;}
+.dropmenu li li a, .dropmenu li:hover li a, .top_menu a {color: var(--ink);}
+.dropmenu li li:hover > a, .dropmenu li li a:focus, .quickbuttons li ul li a:hover, .post_options ul a:hover {background: var(--sprout); border-color: transparent; color: var(--ink);}
+.dropmenu li li:hover {background: none;}
+.popup_content {background: #fff; border-color: var(--edge);}
+.popup_heading, .poster h4, .poster h4 a, .poster li:hover h4 a, .current_page, .page_number, .keyinfo .page_number,
+.postinfo a, .postinfo .smalltext, .keyinfo a.smalltext, .info a.subject:hover {color: var(--link);}
+.amt, #top_info .amt, .dropmenu li .active .amt {background: #214e2b; color: #fff; text-shadow: none;}
+.new_posts, a.new_posts, a.new_posts:visited {background: var(--link); color: #fff; text-shadow: none;}
+tr.title_bar, .table_grid thead tr.title_bar th, .table_grid th {border-color: var(--link);}
+.table_grid tr.title_bar th, .table_grid tr.title_bar a {color: var(--link);}
+.information p, p.information, #display_head p {color: var(--muted);}
+.windowbg.sticky {background: #e2ecdc;}
+.windowbg.locked {background: #eceee9;}
+.windowbg.sticky.locked {background: #d8e3d2;}
+#pick_theme .windowbg.selected {background: #e2ecdc;}
+.generic_bar .bar, .statsbar .bar, .progress_bar .bar {background: #adc6a6; border-color: var(--link);}
+.holiday > span, .birthday > span, .event > span {color: var(--link);}
+.windowbg:nth-of-type(even):not(.sticky):not(.locked):not(.approvetopic):not(.approvepost) {background-color: #f7faf5;}
+
 #footer {background: #24422d; border: 0;}
 #footer a {color: #e9f5e3;}
 #footer strong {color: inherit;}
 .canopy_mobile_search {display: none;}
+
+/* Right-to-left: the leaves grow from the left, clear of the name */
+[dir="rtl"] #header {background: linear-gradient(to left, #e3eadc 2%, rgba(227,234,220,.96) 28%, transparent 54%), url(../images/leaves.jpg) left top / auto 100% no-repeat, #e3eadc;}

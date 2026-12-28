@@ -1,13 +1,20 @@
 <?php
 /**
- * Simple Machines Forum (SMF)
+ * Canopy for SMF 2.1
  *
- * @package SMF
- * @author Simple Machines https://www.simplemachines.org
+ * A light botanical theme: a leafy masthead, a rounded navigation panel and
+ * highlighted unread boards. Every icon comes from the default theme.
+ *
+ * @package Canopy
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.2
+ *
+ * Based on index.template.php from the SMF 2.1 default theme:
  * @copyright 2022 Simple Machines and individual contributors
- * @license https://www.simplemachines.org/about/smf/license.php BSD
- *
- * @version 2.1.3
+ * @license https://www.simplemachines.org/about/smf/license.php BSD (see SMF-LICENSE.txt)
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -207,6 +214,7 @@ function template_body_above()
 {
 	global $context, $settings, $scripturl, $txt, $modSettings, $maintenance;
 
+	// Wrapper div now echoes permanently for better layout options. h1 a is now target for "Go up" links.
 	// The masthead comes first, then the bar with the menu, search and member links.
 	echo '
 	<header id="header">
@@ -219,6 +227,8 @@ function template_body_above()
 	<div id="top_section">
 		<div class="inner_wrap">';
 
+	// Show the menu here, according to the menu sub template, followed by the navigation tree.
+	// Load mobile menu here
 	echo '
 				<a class="mobile_user_menu" role="button" tabindex="0">
 					<span class="menu_icon"></span>

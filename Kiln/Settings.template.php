@@ -164,7 +164,14 @@ function template_options()
  */
 function template_settings()
 {
-	global $context, $txt;
+	global $context, $settings, $txt;
+
+	// This page is previewing Kiln's settings, and its thumbnails live in our own images folder.
+	$settings['images_url'] = $settings['theme_url'] . '/images';
+
+	// Kiln 1.0.0 could save the default theme's images URL as ours: offer the right one again.
+	if ($settings['actual_images_url'] == $settings['default_images_url'])
+		$settings['actual_images_url'] = $settings['images_url'];
 
 	$context['theme_settings'] = array(
 		// Kiln options.

@@ -10,6 +10,19 @@
  * @version 2.1.3
  */
 
+/**
+ * Chromara for SMF 2.1 - the main template. An eight-hue spectrum theme in light and dark.
+ *
+ * @package Chromara
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.3
+ *
+ * Based on index.template.php from the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
+ */
+
 /*	This template is, perhaps, the most important template in the theme. It
 	contains the main template layer that displays the header and footer of
 	the forum, namely with main_above and main_below. It also contains the
@@ -70,6 +83,10 @@ function template_init()
 		'extra_after' => '',
 	);
 
+	// Chromara ships only its own thumbnails, so the icons come from SMF's default theme.
+	if (!empty($settings['default_images_url']))
+		$settings['images_url'] = $settings['default_images_url'];
+
 	// Chromara ships a light and a dark variant. The tokens live in index_light.css / index_dark.css.
 	$settings['theme_variants'] = array('light', 'dark');
 
@@ -121,7 +138,7 @@ function template_html_above()
 			'integrate_pre_css_output', 'integrate_pre_javascript_output' for a single file.
 	*/
 
-	// Chromara: bundled fonts and the main theme layer. Sits after index.css (1) and before the variant tokens (300).
+	// Chromara: SMF's fixed colours mapped to the variant's, then the main theme layer. Sits after index.css (1) and before the variant tokens (300).
 	loadCSSFile('chromara_bridge.css', array('minimize' => true, 'order_pos' => 150), 'chromara_bridge');
 	loadCSSFile('chromara.css', array('minimize' => true, 'order_pos' => 200), 'chromara');
 
@@ -382,7 +399,7 @@ function template_body_above()
 		</h1>';
 
 	echo '
-		', empty($settings['site_slogan']) ? '<img id="smflogo" src="' . $settings['images_url'] . '/smflogo.svg" alt="Simple Machines Forum" title="Simple Machines Forum">' : '<div id="siteslogan">' . $settings['site_slogan'] . '</div>', '';
+		', empty($settings['site_slogan']) ? '' : '<div id="siteslogan">' . $settings['site_slogan'] . '</div>', '';
 
 	echo '
 		<div class="chroma_ribbon" aria-hidden="true">', str_repeat('<span></span>', 8), '</div>

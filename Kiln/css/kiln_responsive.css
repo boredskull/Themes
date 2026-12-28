@@ -1,16 +1,11 @@
 /*
- * Kiln for SMF 2.1 - small screen adjustments (loaded after responsive.css)
+ * Kiln for SMF 2.1 - small screen adjustments, then the rail and the board
+ * directory (loaded after responsive.css)
  *
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  */
-
-@media (max-width: 1240px) {
-	.main_container > div[id$="_boards"] {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
 
 @media (max-width: 1100px) {
 	:root {
@@ -26,7 +21,6 @@
 @media (max-width: 960px) {
 	#kiln_app, [dir="rtl"] #kiln_app {
 		display: block;
-		background: none;
 	}
 	#kiln_rail {
 		position: relative;
@@ -36,27 +30,32 @@
 		gap: 10px 18px;
 		height: auto;
 		padding: 12px var(--p-gutter);
-		overflow: visible;
-		border-right: 0;
-		border-bottom: 1px solid var(--p-border);
 	}
 	#siteslogan, .kiln_member {
 		display: none;
 	}
 	#kiln_rail #main_menu {
-		flex: 1 1 auto;
+		flex: 1 1 100%;
+		min-width: 0;
 	}
 	#kiln_rail .dropmenu {
 		flex-direction: row;
-		flex-wrap: wrap;
-		gap: 2px;
+	}
+	/* always one row: tabs shrink (and shorten their text) rather than wrap */
+	#kiln_rail .dropmenu > li {
+		min-width: 0;
+	}
+	#kiln_rail .dropmenu > li > a .textmenu {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 	#kiln_rail .dropmenu > li > a {
 		padding: 7px 11px;
 		gap: 8px;
 		font-size: 13.5px;
 	}
-	#kiln_rail .dropmenu > li > a.active::before,
 	#kiln_rail .dropmenu > li.subsections > a::after {
 		display: none;
 	}
@@ -71,6 +70,21 @@
 }
 
 @media (max-width: 720px) {
+	#kiln_rail .dropmenu > li > a .main_icons {
+		display: none;
+	}
+	.admin_search {
+		flex-wrap: wrap;
+		gap: 6px;
+		max-width: 100%;
+	}
+	.admin_search input[type="search"] {
+		width: 0;
+		flex-basis: 120px;
+	}
+	.navigate_section ul {
+		row-gap: 4px;
+	}
 	:root {
 		--p-gutter: 14px;
 	}
@@ -113,12 +127,17 @@
 	.up_contain .lastpost, .up_contain .board_stats, .up_contain .children {
 		border-color: var(--p-border);
 	}
-	#pm_menu, #alerts_menu, #profile_menu {
-		position: fixed;
+	/* member drop-downs: full width, just below the buttons */
+	#top_info, #top_info > li {
+		position: static;
+	}
+	#kiln_topbar #pm_menu, #kiln_topbar #alerts_menu, #kiln_topbar #profile_menu {
 		left: 10px;
 		right: 10px;
-		top: 70px;
+		top: 62px;
+		width: auto;
 		min-width: 0;
+		max-width: none;
 	}
 	#footer .inner_wrap {
 		flex-direction: column;
@@ -128,6 +147,40 @@
 
 /* Phone: SMF turns the main menu into a pop-up opened from the top bar */
 @media (max-width: 560px) {
+	/* wide admin tables have to fit the screen */
+	.table_grid th, .table_grid tr td {
+		padding: 6px 4px;
+	}
+	.table_grid th {
+		font-size: 11px;
+	}
+	/* the calendar event form: let the fields shrink with the screen */
+	#event_options .event_options_left, #event_options .event_options_right, #event_time_input input {
+		min-width: 0;
+	}
+	#event_time_input input.date_input, #event_time_input input.time_input {
+		width: 0;
+		padding: 0 4px;
+		flex: 1 1 0;
+		font-size: 12px;
+	}
+	#event_options #tz, #event_options #event_location {
+		width: calc(100% - 90px);
+		max-width: none;
+	}
+	#kiln_rail .dropmenu > li > a .main_icons {
+		display: inline-block;
+	}
+	#kiln_rail .popup_heading {
+		color: #fff5e9;
+	}
+	#kiln_rail .main_icons.hide_popup {
+		filter: brightness(0) invert(1);
+	}
+	/* two rows tall here: let it scroll away, or it covers the page */
+	#kiln_topbar {
+		position: relative;
+	}
 	#kiln_rail {
 		padding: 10px var(--p-gutter);
 	}
@@ -187,39 +240,40 @@
 	--p-accent-2: var(--p-accent);
 	--p-accent-3: var(--p-accent);
 }
-#kiln_rail {background: var(--kiln-rail-colour,#421513); color: white; border: 0;}
-#kiln_rail::before, #kiln_rail .dropmenu > li > a.active::before {display: none;}
+#kiln_rail {background: var(--kiln-rail-colour,#421513); color: white;}
 .kiln_brand a, .kiln_brand a:hover, #kiln_rail #siteslogan, .kiln_member, .kiln_member a, .kiln_member time {color: #fff5e9;}
 .kiln_brand .kiln_logo {
-	border-radius: 0; background: #fff1da; color: var(--kiln-rail-colour); box-shadow: none;
+	background: #fff1da; color: var(--kiln-rail-colour);
 	clip-path: polygon(0 0,100% 0,100% 100%,50% 83%,0 100%); height: 50px; width: 36px;
 }
 .kiln_skull {position: relative; margin-bottom: 5px; width: 24px; height: 21px; border-radius: 48% 48% 43% 43%; background: currentColor;}
 .kiln_skull::before {content: ""; position: absolute; inset: 9px 3px 0; background: radial-gradient(circle at 21% 30%,#fff1da 0 3px,transparent 3.5px),radial-gradient(circle at 79% 30%,#fff1da 0 3px,transparent 3.5px);}
 .kiln_skull::after {content: ""; position: absolute; inset: 18px 6px -3px; background: repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 4px);}
 .kiln_name {font-size: 1.19rem;}
-.kiln_member {border: 0; border-top: 1px solid #ffffff45; border-radius: 0; background: transparent;}
+.kiln_member {border-top: 1px solid #ffffff45;}
 #kiln_rail .dropmenu > li > a {color: #fff5e9;}
 #kiln_rail .dropmenu > li > a .main_icons {filter: grayscale(1) brightness(1.8) contrast(.9);}
 #kiln_rail .dropmenu > li:hover > a, #kiln_rail .dropmenu > li:focus-within > a {background: #ffffff26; color: white;}
 #kiln_rail .dropmenu > li > a.active, #kiln_rail .dropmenu > li:hover > a.active {background: var(--p-accent); color: white;}
-#kiln_topbar {background: var(--p-bg); box-shadow: none;}
+#kiln_topbar {background: var(--p-bg);}
 #search_form {border-radius: 8px; max-width: 54rem;}
 .kiln_heading {font: 750 clamp(2rem,4vw,3.8rem)/1.1 var(--p-font); letter-spacing: -.045em; margin: 0 0 .55em; color: var(--p-text);}
 #boardindex_table .catbg {text-transform: none; font-size: clamp(1.2rem,2vw,1.8rem); letter-spacing: -.025em;}
 #boardindex_table .catbg::before {display: none;}
 #boardindex_table .catbg::after {background: var(--p-accent); height: 2px;}
-#boardindex_table .main_container > div[id$="_boards"] {grid-template-columns: minmax(0,1fr); gap: 0;}
-#boardindex_table .up_contain {position: relative; background: transparent; border: 0; border-bottom: 1px solid var(--p-border); border-radius: 0; box-shadow: none; transform: none; padding-inline-start: 3.8rem;}
-#boardindex_table .up_contain:hover {background: var(--p-accent-soft);}
-#boardindex_table .kiln_badge {position: absolute; inset-block-start: 5px; inset-inline-start: 0; background: var(--p-accent); color: white; font: 700 .62rem/1.2 var(--p-font); letter-spacing: .02em; padding: 3px 24px 18px 4px; clip-path: polygon(0 0,100% 0,0 100%);}
-#boardindex_table .lastpost a {text-decoration: underline; text-underline-offset: 2px;}
-#boardindex_table .board_icon a {animation: none; box-shadow: none; background: var(--p-accent-soft); color: var(--p-accent-text);}
-#boardindex_table .board_icon a::after {animation: none;}
+.boardindex_table .up_contain {position: relative; background: transparent; border: 0; border-bottom: 1px solid var(--p-border); border-radius: 0; box-shadow: none; padding-inline-start: 3.8rem;}
+.boardindex_table .up_contain:hover {background: var(--p-accent-soft);}
+.boardindex_table .kiln_badge {position: absolute; inset-block-start: 5px; inset-inline-start: 0; background: var(--p-accent); color: white; font: 700 .62rem/1.2 var(--p-font); letter-spacing: .02em; padding: 3px 24px 18px 4px; clip-path: polygon(0 0,100% 0,0 100%);}
+.boardindex_table .lastpost a {text-decoration: underline; text-underline-offset: 2px;}
+.boardindex_table .board_icon a {box-shadow: none; background: var(--p-accent-soft); color: var(--p-accent-text);}
+/* unread: the bubble in the accent colour */
+.boardindex_table .board_icon a.board_on {border-color: var(--p-accent-line);}
+.boardindex_table .board_icon a.board_on::before {border-color: var(--p-accent-text); background: var(--p-accent-soft);}
+.boardindex_table .board_icon a.board_on::after {border-top-color: var(--p-accent-text); border-left-color: var(--p-accent-text);}
 @media (min-width: 721px) {
-	#boardindex_table .up_contain {grid-template-columns: 48px minmax(0,1.45fr) minmax(0,1fr); grid-template-areas: "icon info last" ". stats last" ". children children"; align-items: center;}
-	#boardindex_table .board_stats {border: 0; padding: 0; margin: 2px 0 0; font-size: .73rem;}
-	#boardindex_table .lastpost {border: 0; border-inline-start: 1px solid var(--p-border); padding: 2px 14px; margin: 0;}
+	.boardindex_table .up_contain {grid-template-columns: 48px minmax(0,1.45fr) minmax(0,1fr); grid-template-areas: "icon info last" ". stats last" ". children children"; align-items: center;}
+	.boardindex_table .up_contain .board_stats {border: 0; padding: 0; margin: 2px 0 0; font-size: .73rem;}
+	.boardindex_table .lastpost {border: 0; border-inline-start: 1px solid var(--p-border); padding: 2px 14px; margin: 0;}
 }
 @media (min-width: 961px) {
 	#kiln_app, [dir="rtl"] #kiln_app {grid-template-columns: minmax(0,1fr) var(--p-rail); background: none; align-items: stretch;}
@@ -233,7 +287,7 @@
 @media (max-width: 560px) {
 	#kiln_rail #mobile_user_menu .popup_window {background: var(--kiln-rail-colour);}
 	#languages_form {display: block;}
-	#boardindex_table .up_contain {padding-inline-start: 2.7rem;}
+	.boardindex_table .up_contain {padding-inline-start: 2.7rem;}
 }
 #boardindex_table h2.catbg {display: flex; align-items: center; flex: 1; gap: .6em; margin: 0; padding: 0; background: none; color: var(--p-text); font-weight: 720;}
 #boardindex_table h2.catbg a {color: inherit;}

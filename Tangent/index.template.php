@@ -23,7 +23,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -231,6 +231,7 @@ function template_body_above()
 {
 	global $context, $settings, $scripturl, $txt, $modSettings, $maintenance;
 
+	// Wrapper div now echoes permanently for better layout options. h1 a is now target for "Go up" links.
 	// The slim top bar: brand on one side, member links and the mode switch on the other.
 	echo '
 	<a class="tg_skip" href="#main_content_section">', $txt['tg_skip'], '</a>
@@ -408,6 +409,8 @@ function template_body_above()
 		</div><!-- .inner_wrap -->
 	</div><!-- #top_section -->';
 
+	// Show the menu here, according to the menu sub template, followed by the navigation tree.
+	// Load mobile menu here
 	// The dock: the main menu floats at the bottom of the screen, with the command palette in the middle.
 	echo '
 	<nav id="tg_dock" aria-label="', $txt['tg_dock_label'], '">
@@ -545,7 +548,7 @@ function template_tangent_palette()
 		<form', $context['allow_search'] ? ' action="' . $scripturl . '?action=search2" method="post" accept-charset="' . $context['character_set'] . '"' : ' method="dialog"', '>
 			<div class="tg_palette_field">
 				<span class="main_icons search"></span>
-				<input type="search" name="search" id="tg_palette_input" placeholder="', $txt['tg_palette_placeholder'], '" aria-label="', $txt['tg_palette_placeholder'], '" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="tg_palette_list" aria-autocomplete="list">
+				<input type="text" name="search" id="tg_palette_input" enterkeyhint="go" placeholder="', $txt['tg_palette_placeholder'], '" aria-label="', $txt['tg_palette_placeholder'], '" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="tg_palette_list" aria-autocomplete="list">
 				<kbd>', $txt['tg_key_esc'], '</kbd>
 			</div>', $context['allow_search'] ? '
 			<input type="hidden" name="advanced" value="0">' : '', '

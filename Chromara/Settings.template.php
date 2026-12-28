@@ -11,6 +11,19 @@
  */
 
 /**
+ * Chromara for SMF 2.1 - SMF's options and settings, plus the Daylight/Nightfall choice
+ *
+ * @package Chromara
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.3
+ *
+ * Based on Settings.template.php from the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
+ */
+
+/**
  * This pseudo-template defines all the theme options
  */
 function template_options()
@@ -176,7 +189,10 @@ function template_options()
  */
 function template_settings()
 {
-	global $context, $txt;
+	global $context, $settings, $txt;
+
+	// This page is previewing Chromara's settings, and its thumbnails live in our own images folder.
+	$settings['images_url'] = $settings['theme_url'] . '/images';
 
 	$context['theme_settings'] = array(
 		array(

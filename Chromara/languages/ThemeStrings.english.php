@@ -1,5 +1,16 @@
 <?php
-// Version: 2.1; ThemeStrings - Chromara by BoredSkull
+// Version: 2.1; ThemeStrings (Chromara)
+
+/**
+ * Chromara for SMF 2.1 - theme strings (English)
+ *
+ * @package Chromara
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.3
+ */
 
 $txt['variant_light'] = 'Daylight';
 $txt['variant_dark'] = 'Nightfall';

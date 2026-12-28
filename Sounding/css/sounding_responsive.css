@@ -1,11 +1,34 @@
-/* Sounding for SMF 2.1, BoredSkull. Tablet and phone rules, loaded after SMF's responsive.css. */
+/*
+ * Sounding for SMF 2.1 - tablet and phone rules, loaded after SMF's responsive.css
+ *
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ */
+/* the main menu always stays on one row: tabs shrink (and shorten their text) rather than wrap */
+@media (min-width: 561px) {
+	#main_menu .dropmenu {display: flex;}
+	#main_menu .dropmenu > li {float: none; min-width: 0;}
+	#main_menu .dropmenu > li > a {display: flex; align-items: center;}
+	#main_menu .dropmenu > li > a .main_icons {flex: 0 0 auto;}
+	#main_menu .dropmenu > li > a .textmenu {min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+}
+@media (min-width: 561px) and (max-width: 855px) {
+	#main_menu .dropmenu > li > a .main_icons {display: none;}
+}
 @media (max-width: 720px) {
 	#wrapper, #top_section .inner_wrap, #footer .inner_wrap {width: 94%;}
 	#header {min-height: 128px; padding-inline: 4%; background-position: 70% center;}
 	#header::before {background: linear-gradient(90deg,var(--sea),rgba(11,48,61,.85) 40%,rgba(11,48,61,.24));}
+	[dir="rtl"] #header::before {background: linear-gradient(270deg,var(--sea),rgba(11,48,61,.85) 40%,rgba(11,48,61,.24));}
 	#inner_wrap .user {white-space: normal;}
 	.boardindex_table .lastpost {padding-inline: 4px;}
-	#main_menu .dropmenu > li > a {white-space: normal;}
+}
+@media (max-width: 560px) {
+	/* wide admin tables have to fit the screen */
+	.table_grid th, .table_grid tr td {padding: 6px 4px;}
+	.table_grid th {font-size: 12px;}
+	#event_options #tz, #event_options #event_location {width: calc(100% - 90px); max-width: none;}
 }
 @media (max-width: 480px) {
 	h1.forumtitle, h1.forumtitle a {padding: 0; margin: 0; max-width: none;}

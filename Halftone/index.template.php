@@ -13,8 +13,37 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.1
+ * @version 1.0.3
+ *
+ * Based on index.template.php from the SMF 2.1 default theme:
+ * @copyright 2022 Simple Machines and individual contributors
+ * @license https://www.simplemachines.org/about/smf/license.php BSD
  */
+
+/*	This template is, perhaps, the most important template in the theme. It
+	contains the main template layer that displays the header and footer of
+	the forum, namely with main_above and main_below. It also contains the
+	menu sub template, which appropriately displays the menu; the init sub
+	template, which is there to set the theme up; (init can be missing.) and
+	the linktree sub template, which sorts out the link tree.
+
+	The init sub template should load any data and set any hardcoded options.
+
+	The main_above sub template is what is shown above the main content, and
+	should contain anything that should be shown up there.
+
+	The main_below sub template, conversely, is shown after the main content.
+	It should probably contain the copyright statement and some other things.
+
+	The linktree sub template should display the link tree, using the data
+	in the $context['linktree'] variable.
+
+	The menu sub template should display all the relevant buttons the user
+	wants and or needs.
+
+	For more information on the templating system, please see the site at:
+	https://www.simplemachines.org/
+*/
 
 /**
  * Initialize the template... mainly little settings.
@@ -23,31 +52,35 @@ function template_init()
 {
 	global $settings, $txt;
 
-	// The version this template/theme is for.
+	/* $context, $options and $txt may be available for use, but may not be fully populated yet. */
+
+	// The version this template/theme is for. This should probably be the version of SMF it was created for.
 	$settings['theme_version'] = '2.1';
 
 	// The colour palettes. Each one is css/index_{variant}.css and only sets two colours.
 	// (Keep this on one line: SMF reads it straight out of this file for the theme picker.)
 	$settings['theme_variants'] = array('lemon', 'bubblegum', 'mint', 'sky', 'tangerine', 'lilac');
 
-	// We keep our extra strings in languages/ThemeStrings.{language}.php
+	// Set the following variable to true if this theme requires the optional theme strings file to be loaded.
 	$settings['require_theme_strings'] = true;
 
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last and the first post on the message index and recent pages.
 	$settings['avatars_on_indexes'] = false;
+
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last post on the board index.
 	$settings['avatars_on_boardIndex'] = false;
 
-	// Login and register live in the masthead, not the main menu.
+	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
+	// (Halftone shows them in the masthead instead.)
 	$settings['login_main_menu'] = false;
 
 	// This theme ships no icon images of its own: use the default theme's.
-	// (Our own images folder only holds the theme picker thumbnails.)
+	// (Our own images folder only holds the theme picker thumbnails.) Leave actual_images_url
+	// alone: the Theme Settings page saves that one back to the database.
 	if (!empty($settings['default_images_url']))
-	{
 		$settings['images_url'] = $settings['default_images_url'];
-		$settings['actual_images_url'] = $settings['default_images_url'];
-	}
 
-	// Page index formatting.
+	// This defines the formatting for the page indexes used throughout the forum.
 	$settings['page_index'] = array(
 		'extra_before' => '<span class="pages">' . $txt['pages'] . '</span>',
 		'previous_page' => '<span class="main_icons previous_page"></span>',
@@ -70,6 +103,7 @@ function template_init()
 	loadJavaScriptFile('halftone.js', array('minimize' => true, 'defer' => false), 'smf_halftone');
 
 	// Allow css/js files to be disabled for this specific theme.
+	// Add the identifier as an array key. IE array('smf_script'); Some external files might not add identifiers, on those cases SMF uses its filename as reference.
 	if (!isset($settings['disable_files']))
 		$settings['disable_files'] = array();
 }
@@ -86,6 +120,35 @@ function template_html_above()
 <html', $context['right_to_left'] ? ' dir="rtl"' : '', !empty($settings['ht_default_mode']) && in_array($settings['ht_default_mode'], array('light', 'dark')) ? ' data-mode="' . $settings['ht_default_mode'] . '"' : '', !empty($txt['lang_locale']) ? ' lang="' . str_replace("_", "-", substr($txt['lang_locale'], 0, strcspn($txt['lang_locale'], "."))) . '"' : '', '>
 <head>
 	<meta charset="', $context['character_set'], '">';
+
+	/*
+		You don't need to manually load index.css, this will be set up for you.
+		Note that RTL will also be loaded for you.
+		To load other CSS and JS files you should use the functions
+		loadCSSFile() and loadJavaScriptFile() respectively.
+		This approach will let you take advantage of SMF's automatic CSS
+		minimization and other benefits. You can, of course, manually add any
+		other files you want after template_css() has been run.
+
+	*	Short example:
+			- CSS: loadCSSFile('filename.css', array('minimize' => true));
+			- JS:  loadJavaScriptFile('filename.js', array('minimize' => true));
+			You can also read more detailed usages of the parameters for these
+			functions on the SMF wiki.
+
+	*	Themes:
+			The most efficient way of writing multi themes is to use a master
+			index.css plus variant.css files. If you've set them up properly
+			(through $settings['theme_variants']), the variant files will be loaded
+			for you automatically.
+			Additionally, tweaking the CSS for the editor requires you to include
+			a custom 'jquery.sceditor.theme.css' file in the css folder if you need it.
+
+	*	MODs:
+			If you want to load CSS or JS files in here, the best way is to use the
+			'integrate_load_theme' hook for adding multiple files, or using
+			'integrate_pre_css_output', 'integrate_pre_javascript_output' for a single file.
+	*/
 
 	// load in any css from mods or themes so they can overwrite if wanted
 	template_css();
@@ -109,7 +172,9 @@ function template_html_above()
 		echo '>';
 	}
 
-	// Tint the browser bar with the palette's main colour.
+	/*	What is your Lollipop's color?
+		Theme Authors, you can change the color here to make sure your theme's main color gets visible on tab */
+	// (Halftone uses the main colour of the current palette.)
 	$ht_palettes = array('lemon' => '#ffd23f', 'bubblegum' => '#ff7eb6', 'mint' => '#3ddc97', 'sky' => '#4cc9f0', 'tangerine' => '#ff8c42', 'lilac' => '#b79cff');
 	$ht_palette = ltrim(isset($context['theme_variant']) ? $context['theme_variant'] : '', '_');
 	echo '
@@ -162,7 +227,8 @@ function template_html_above()
 }
 
 /**
- * The upper part of the main template layer: masthead (with search), tab bar, news ticker.
+ * The upper part of the main template layer. This is the stuff that shows above the main forum content.
+ * Here: the masthead (with search), the tab bar and the news ticker.
  */
 function template_body_above()
 {
@@ -171,6 +237,7 @@ function template_body_above()
 	echo '
 	<div id="ht_page">';
 
+	// Wrapper div now echoes permanently for better layout options. h1 a is now target for "Go up" links.
 	// The masthead: big forum name on a halftone panel, member chips on the right.
 	echo '
 		<header id="header">
@@ -193,7 +260,8 @@ function template_body_above()
 			</div>
 		</header><!-- #header -->';
 
-	// The tab bar: the main menu.
+	// Show the menu here, according to the menu sub template, followed by the navigation tree.
+	// Load mobile menu here
 	echo '
 		<div id="ht_nav">
 			<a class="mobile_user_menu">
@@ -212,7 +280,7 @@ function template_body_above()
 			</nav>
 		</div><!-- #ht_nav -->';
 
-	// The news ticker tape.
+	// Show a random news item? (or you could pick one from news_lines...)
 	if (!empty($settings['enable_news']) && !empty($context['random_news_line']))
 		echo '
 		<div class="ht_ticker">
@@ -239,7 +307,10 @@ function template_body_above()
 	echo '
 					<time datetime="', smf_gmstrftime('%FT%TZ'), '">', $context['current_time'], '</time>
 				</p>
-			</div><!-- #upper_section -->
+			</div><!-- #upper_section -->';
+
+	// The main content should go here.
+	echo '
 			<div id="content_section">
 				<div id="main_content_section">';
 }
@@ -251,14 +322,17 @@ function template_ht_useractions()
 {
 	global $context, $settings, $scripturl, $txt, $maintenance;
 
+	// If the user is logged in, display some things that might be useful.
 	if ($context['user']['is_logged'])
 	{
+		// Firstly, the user's menu
 		echo '
 				<ul id="top_info">
 					<li>
 						<a href="', $scripturl, '?action=profile"', !empty($context['self_profile']) ? ' class="active"' : '', ' id="profile_menu_top">';
 
-		if (!empty($context['user']['avatar']['href']))
+		// SMF hands out default.png to members without an avatar: they get a badge with their initial instead.
+		if (!empty($context['user']['avatar']['href']) && basename($context['user']['avatar']['href']) != 'default.png')
 			echo '<img class="ht_avatar" src="', $context['user']['avatar']['href'], '" alt="">';
 		else
 			echo '<span class="ht_avatar ht_initial" aria-hidden="true">', ht_initial($context['user']['name']), '</span>';
@@ -269,6 +343,7 @@ function template_ht_useractions()
 						<div id="profile_menu" class="top_menu"></div>
 					</li>';
 
+		// Secondly, PMs if we're doing them
 		if ($context['allow_pm'])
 			echo '
 					<li>
@@ -280,6 +355,7 @@ function template_ht_useractions()
 						<div id="pm_menu" class="top_menu scrollable"></div>
 					</li>';
 
+		// Thirdly, alerts
 		echo '
 					<li>
 						<a href="', $scripturl, '?action=profile;area=showalerts;u=', $context['user']['id'], '"', !empty($context['self_alerts']) ? ' class="active"' : '', ' id="alerts_menu_top">
@@ -298,9 +374,11 @@ function template_ht_useractions()
 						<script>document.getElementById("nojs_logout").style.display = "none";</script>
 					</li>';
 
+		// And now we're done.
 		echo '
 				</ul>';
 	}
+	// Otherwise they're a guest. Ask them to either register or login.
 	elseif (empty($maintenance))
 	{
 		echo '
@@ -326,6 +404,7 @@ function template_ht_useractions()
 				</ul>';
 	}
 	else
+		// In maintenance mode, only login is allowed and don't show OverlayDiv
 		echo '
 				<p class="ht_welcome">', sprintf($txt['welcome_guest'], $context['forum_name_html_safe'], $scripturl . '?action=login', 'return true;'), '</p>';
 }
@@ -361,20 +440,24 @@ function template_ht_search()
 			<form id="search_form" action="', $scripturl, '?action=search2" method="post" accept-charset="', $context['character_set'], '" role="search">
 				<input type="search" name="search" value="" placeholder="', $txt['ht_search_placeholder'], '" aria-label="', $txt['search'], '">';
 
+		// Using the quick search dropdown?
 		$selected = !empty($context['current_topic']) ? 'current_topic' : (!empty($context['current_board']) ? 'current_board' : 'all');
 
 		echo '
 				<select name="search_selection" aria-label="', $txt['ht_search_where'], '">
 					<option value="all"', ($selected == 'all' ? ' selected' : ''), '>', $txt['search_entireforum'], ' </option>';
 
+		// Can't limit it to a specific topic if we are not in one
 		if (!empty($context['current_topic']))
 			echo '
 					<option value="topic"', ($selected == 'current_topic' ? ' selected' : ''), '>', $txt['search_thistopic'], '</option>';
 
+		// Can't limit it to a specific board if we are not in one
 		if (!empty($context['current_board']))
 			echo '
 					<option value="board"', ($selected == 'current_board' ? ' selected' : ''), '>', $txt['search_thisboard'], '</option>';
 
+		// Can't search for members if we can't see the memberlist
 		if (!empty($context['allow_memberlist']))
 			echo '
 					<option value="members"', ($selected == 'members' ? ' selected' : ''), '>', $txt['search_members'], ' </option>';
@@ -382,9 +465,12 @@ function template_ht_search()
 		echo '
 				</select>';
 
+		// Search within current topic?
 		if (!empty($context['current_topic']))
 			echo '
 				<input type="hidden" name="sd_topic" value="', $context['current_topic'], '">';
+
+		// If we're on a certain board, limit it to this board ;).
 		elseif (!empty($context['current_board']))
 			echo '
 				<input type="hidden" name="sd_brd" value="', $context['current_board'], '">';
@@ -426,6 +512,8 @@ function template_body_below()
 			</div><!-- #content_section -->
 		</div><!-- #wrapper -->';
 
+	// Show the footer with copyright, terms and help links.
+	// There is now a global "Go to top" link at the right.
 	echo '
 		<footer id="footer">
 			<div class="inner_wrap">
@@ -439,6 +527,7 @@ function template_body_below()
 				</ul>
 				<p class="ht_credit">', $txt['ht_credit'], '</p>';
 
+	// Show the load time?
 	if ($context['show_load_time'])
 		echo '
 				<p class="ht_loadtime">', sprintf($txt['page_created_full'], $context['load_time'], $context['load_queries']), '</p>';
@@ -486,7 +575,10 @@ function theme_linktree($force_show = false)
 		echo '
 						<li', ($link_num == count($context['linktree']) - 1) ? ' class="last"' : '', '>';
 
-		// The divider is drawn by CSS as a chevron; the entity stays for screen readers / no-CSS.
+		// Don't show a separator for the first one.
+		// Better here. Always points to the next level when the linktree breaks to a second line.
+		// Picked a better looking HTML entity, and added support for RTL plus a span for styling.
+		// (Halftone draws its own arrow in CSS; the entity shows without CSS.)
 		if ($link_num != 0)
 			echo '
 							<span class="dividers">', $context['right_to_left'] ? ' &#9668; ' : ' &#9658; ', '</span>';
@@ -527,25 +619,23 @@ function template_menu()
 
 	$menu_buttons = $context['menu_buttons'];
 
-	// the "extra home button" (carried over from padexx's themes): if a site URL is set, it becomes the first
-	// tab and the normal Home tab is renamed to "Forum".
+	// The optional Home tab (a theme setting): a link to the main website goes first, and the forum's own Home tab becomes "Forum".
 	if (!empty($settings['ht_home_url']) && isset($menu_buttons['home']))
 	{
+		$site_tab = array(
+			'title' => $txt['ht_site_home'],
+			'href' => htmlspecialchars($settings['ht_home_url'], ENT_QUOTES, 'UTF-8', false),
+			'icon' => $menu_buttons['home']['icon'],
+			'active_button' => false,
+		);
 		$menu_buttons['home']['title'] = $txt['ht_forum'];
-		$menu_buttons = array_merge(array(
-			'ht_site' => array(
-				'title' => $txt['ht_site_home'],
-				'href' => $settings['ht_home_url'],
-				'icon' => '<span class="main_icons home"></span>',
-				'active_button' => false,
-				'sub_buttons' => array(),
-			),
-		), $menu_buttons);
+		$menu_buttons = array('ht_site' => $site_tab) + $menu_buttons;
 	}
 
 	echo '
 					<ul class="dropmenu menu_nav">';
 
+	// Note: Menu markup has been cleaned up to remove unnecessary spans and classes.
 	foreach ($menu_buttons as $act => $button)
 	{
 		echo '

@@ -10,6 +10,11 @@
 	This file holds the layout and the component styles only.
 
 	Fonts: Outfit and Nunito, both SIL Open Font License 1.1 (see /fonts).
+
+	@author BoredSkull https://boredskull.net
+	@copyright 2026 BoredSkull
+	@license ISC (see LICENSE.txt)
+	@version 1.0.3
 */
 
 /* ---------------------------------------------------------------------------
@@ -17,22 +22,22 @@
 --------------------------------------------------------------------------- */
 @font-face {
 	font-family: "Chromara Outfit";
-	src: url(../fonts/outfit-variable.woff) format("woff");
-	font-weight: 100 900;
+	src: url(../fonts/outfit-variable.woff2) format("woff2");
+	font-weight: 400 800;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Chromara Nunito";
-	src: url(../fonts/nunito-variable.woff) format("woff");
-	font-weight: 200 1000;
+	src: url(../fonts/nunito-variable.woff2) format("woff2");
+	font-weight: 400 800;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Chromara Nunito";
-	src: url(../fonts/nunito-italic-variable.woff) format("woff");
-	font-weight: 200 1000;
+	src: url(../fonts/nunito-italic-variable.woff2) format("woff2");
+	font-weight: 400 800;
 	font-style: italic;
 	font-display: swap;
 }
@@ -56,7 +61,7 @@
 	--ch-surface-3: #ebe7e0;
 	--ch-ink: #1f1d29;
 	--ch-ink-soft: #5c5967;
-	--ch-ink-faint: #8b8796;
+	--ch-ink-faint: #716d7c;
 	--ch-line: #e4dfd7;
 	--ch-on-hue: #ffffff;
 	--ch-bar: #1f1d29;
@@ -64,6 +69,8 @@
 	--ch-bar-soft: #a9a5b5;
 	--ch-shadow: 0 1px 2px rgba(31, 29, 41, 0.06), 0 8px 24px rgba(31, 29, 41, 0.06);
 	--ch-shadow-lift: 0 2px 4px rgba(31, 29, 41, 0.08), 0 14px 34px rgba(31, 29, 41, 0.10);
+	--ch-text: 72%;
+	--ch-fill: 80%;
 	--ch-tint: 12%;
 	--ch-code-bg: #1f1d29;
 	--ch-code-ink: #e9e6f2;
@@ -81,8 +88,12 @@
 	--hue-line: color-mix(in srgb, var(--hue) 35%, var(--ch-line));
 }
 
-/* Recalculate the derived tints wherever --hue changes */
+/* Recalculate the derived tints wherever --hue changes.
+   --hue-ink is the hue as text, --hue-fill the hue behind text: both a step
+   stronger than the pure hue, so every one of the eight stays readable. */
 *, ::before, ::after {
+	--hue-ink: color-mix(in srgb, var(--hue) var(--ch-text), var(--ch-ink));
+	--hue-fill: color-mix(in srgb, var(--hue) var(--ch-fill), #000);
 	--hue-soft: color-mix(in srgb, var(--hue) var(--ch-tint), var(--ch-surface));
 	--hue-line: color-mix(in srgb, var(--hue) 35%, var(--ch-line));
 }
@@ -163,7 +174,7 @@ h1, h2, h3, h4, h5, h6,
 	letter-spacing: -0.01em;
 }
 a:link, a:visited {
-	color: color-mix(in srgb, var(--hue) 80%, var(--ch-ink));
+	color: var(--hue-ink);
 	text-decoration: none;
 	transition: color 0.15s var(--ch-ease);
 }
@@ -213,6 +224,9 @@ input[type="time"], select {
 select[size] {
 	min-height: 0;
 }
+input[type="number"] {
+	min-width: 5.5em;
+}
 hr {
 	height: 1px;
 	background: var(--ch-line);
@@ -258,7 +272,8 @@ input[type="checkbox"], input[type="radio"] {
 	padding: 0;
 }
 #top_info > li > a,
-#top_section .welcome {
+#top_section .welcome,
+#top_section .welcome strong {
 	color: var(--ch-bar-ink);
 }
 #top_info > li > a {
@@ -314,7 +329,7 @@ input[type="checkbox"], input[type="radio"] {
 }
 #search_form .button {
 	--hue: var(--ch-2);
-	background: var(--hue);
+	background: var(--hue-fill);
 	border-color: var(--hue);
 	color: #fff;
 }
@@ -388,11 +403,6 @@ h1.forumtitle img {
 	color: var(--ch-ink-soft);
 	padding: 0 0 6px;
 }
-img#smflogo {
-	margin: 0 0 4px;
-	height: 34px;
-	opacity: 0.8;
-}
 .chroma_ribbon {
 	flex: 1 0 100%;
 	display: flex;
@@ -451,14 +461,14 @@ img#smflogo {
 .user .unread_links a {
 	--hue: var(--ch-7);
 	font-weight: 700;
-	color: var(--hue);
+	color: var(--hue-ink);
 }
 #inner_wrap .news {
 	color: var(--ch-ink-soft);
 }
 #inner_wrap .news h2 {
 	--hue: var(--ch-3);
-	color: var(--hue);
+	color: var(--hue-ink);
 	font-size: 1em;
 }
 
@@ -489,7 +499,8 @@ img#smflogo {
 	display: inline-block;
 	width: 8px;
 	height: 8px;
-	margin: 0 8px 1px 0;
+	margin: 0 0 1px;
+	margin-inline-end: 8px;
 	border-radius: 50%;
 	background: var(--hue);
 	vertical-align: middle;
@@ -505,12 +516,39 @@ img#smflogo {
 	text-decoration: none;
 	box-shadow: none;
 }
+.dropmenu > li:hover > a, .dropmenu > li > a:hover, .dropmenu > li > a:focus, .dropmenu > li > a.active:hover {
+	text-shadow: none;
+}
+/* One row, however many tabs mods add: they shrink and shorten their text rather than wrap */
+@media (min-width: 561px) {
+	#main_menu .dropmenu {
+		display: flex;
+	}
+	#main_menu .dropmenu > li {
+		float: none;
+		min-width: 0;
+	}
+	#main_menu .dropmenu > li > a {
+		display: flex;
+		align-items: center;
+	}
+	#main_menu .dropmenu > li > a::before {
+		flex: none;
+		margin-bottom: 0;
+	}
+	#main_menu .dropmenu > li > a .textmenu {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
 .dropmenu > li:hover > a::before {
 	transform: scale(1.35);
 }
 .dropmenu a.active, .dropmenu li a.active:hover, .dropmenu li:hover a.active {
 	border: 0;
-	background: var(--hue);
+	background: var(--hue-fill);
 	color: var(--ch-on-hue);
 	font-weight: 600;
 	box-shadow: none;
@@ -606,6 +644,11 @@ div.cat_bar, .cat_bar.collapsed, .cat_bar.cat_bar_round {
 	gap: 10px;
 	overflow: visible;
 }
+/* arrows, letters and collapse buttons keep to the far end */
+h3.catbg > .floatright, h3.catbg > .toggle_up, h3.catbg > .toggle_down {
+	order: 9;
+	margin-inline-start: auto;
+}
 h3.catbg::before {
 	content: "";
 	flex: 0 0 auto;
@@ -620,7 +663,7 @@ h3.catbg, h3.catbg a, h3.catbg a:hover, h3.catbg a:link, h3.catbg a:visited {
 	text-shadow: none;
 }
 h3.catbg a:hover {
-	color: var(--hue);
+	color: var(--hue-ink);
 }
 h3.catbg .main_icons::before, h3.catbg .icon {
 	filter: none;
@@ -631,7 +674,7 @@ h3.catbg .main_icons::before, h3.catbg .icon {
 	margin: -6px 0 10px 24px;
 }
 .cat_bar .desc a {
-	color: var(--hue);
+	color: var(--hue-ink);
 }
 
 div.title_bar, h3.titlebg, h4.titlebg, .titlebg, h3.subbg, h4.subbg, .subbg {
@@ -672,7 +715,7 @@ div.title_bar {
 	background: var(--hue-soft);
 	box-shadow: 0 0 0 2px var(--hue), var(--ch-shadow);
 }
-tr.windowbg {
+tr.windowbg:nth-of-type(n) {
 	box-shadow: none;
 	border-radius: 0;
 }
@@ -729,7 +772,7 @@ table.table_grid thead th, .table_grid tr.title_bar th {
 	font-family: var(--ch-font-head);
 	font-weight: 600;
 }
-table.table_grid td {
+table.table_grid td, .table_grid tr td, html body #admin_content .table_grid td {
 	border-color: var(--ch-line);
 }
 
@@ -764,7 +807,7 @@ input[type="submit"]:hover, input[type="button"]:hover {
 .button.active, .button.active:hover, .button.active:focus,
 a.button.active:link, a.button.active:visited,
 input[type="submit"].button, button[type="submit"].button {
-	background: var(--hue);
+	background: var(--hue-fill);
 	border-color: var(--hue);
 	color: var(--ch-on-hue);
 }
@@ -842,7 +885,8 @@ input[type="submit"].button:hover, button[type="submit"].button:hover {
 #boardindex_table .main_container > div:not(.cat_bar)::before {
 	content: "";
 	position: absolute;
-	inset: 0 auto 0 0;
+	inset-block: 0;
+	inset-inline-start: 0;
 	width: 5px;
 	background: var(--hue);
 }
@@ -862,6 +906,27 @@ input[type="submit"].button:hover, button[type="submit"].button:hover {
 }
 #boardindex_table .up_contain:hover {
 	background: color-mix(in srgb, var(--hue) 5%, var(--ch-surface));
+}
+
+/* Sub-boards inside a board: the same card, spine and all */
+.main_container.boardindex_table .up_contain {
+	background: var(--ch-surface);
+	border: 1px solid var(--ch-line);
+	border-top: 0;
+	box-shadow: inset 5px 0 0 var(--hue);
+}
+[dir="rtl"] .main_container.boardindex_table .up_contain {
+	box-shadow: inset -5px 0 0 var(--hue);
+}
+.main_container.boardindex_table .cat_bar + .up_contain {
+	border-top: 1px solid var(--ch-line);
+	border-radius: var(--ch-radius) var(--ch-radius) 0 0;
+}
+.main_container.boardindex_table .up_contain:last-child {
+	border-radius: 0 0 var(--ch-radius) var(--ch-radius);
+}
+.main_container.boardindex_table .cat_bar + .up_contain:last-child {
+	border-radius: var(--ch-radius);
 }
 
 /* CSS board icons replace the sprite */
@@ -924,7 +989,7 @@ input[type="submit"].button:hover, button[type="submit"].button:hover {
 	letter-spacing: -0.01em;
 }
 .info a.subject:hover {
-	color: var(--hue);
+	color: var(--hue-ink);
 	text-decoration: none;
 }
 .board_description {
@@ -984,12 +1049,13 @@ input[type="submit"].button:hover, button[type="submit"].button:hover {
 	text-decoration: none;
 }
 .children .board_new_posts, .children span.strong a {
-	background: var(--hue);
+	background: var(--hue-fill);
 	color: var(--ch-on-hue);
 }
-a.new_posts, .new_posts, a.new_posts:visited {
+a.new_posts, .new_posts, a.new_posts:visited, #topic_container .info a.new_posts {
 	background: var(--ch-4);
-	color: #fff;
+	color: var(--ch-on-hue);
+	opacity: 1;
 	border-radius: var(--ch-pill);
 	font-family: var(--ch-font-head);
 	font-size: 0.75em;
@@ -1024,8 +1090,8 @@ a.new_posts, .new_posts, a.new_posts:visited {
 	background: transparent;
 	font-size: 1.25em;
 }
-#upshrinkHeaderIC {
-	padding: 0 18px 12px;
+#upshrink_stats {
+	padding: 0 18px 14px;
 }
 #info_center .sub_bar, #info_center .sub_bar h4 {
 	background: transparent;
@@ -1040,7 +1106,7 @@ a.new_posts, .new_posts, a.new_posts:visited {
 	border-radius: 0;
 }
 #info_center .sub_bar h4.subbg a {
-	color: var(--hue);
+	color: var(--hue-ink);
 }
 #info_center .sub_bar .main_icons {
 	display: none;
@@ -1081,6 +1147,10 @@ a.new_posts, .new_posts, a.new_posts:visited {
 	font-weight: 700;
 	letter-spacing: -0.025em;
 	color: var(--ch-ink);
+}
+/* the title is a span inside the heading: size it once, not twice */
+.display_title #top_subject {
+	font-size: inherit;
 }
 #display_head p, #messageindex .information {
 	color: var(--ch-ink-soft);
@@ -1127,6 +1197,9 @@ a.new_posts, .new_posts, a.new_posts:visited {
 	background: var(--ch-surface-2);
 	box-shadow: inset 4px 0 0 var(--ch-ink-faint);
 }
+[dir="rtl"] #topic_container .windowbg {
+	box-shadow: inset -4px 0 0 var(--hue);
+}
 #topic_container .board_icon img {
 	margin-top: 4px;
 }
@@ -1141,7 +1214,7 @@ a.new_posts, .new_posts, a.new_posts:visited {
 	color: var(--ch-ink);
 }
 #topic_container .info a:hover {
-	color: var(--hue);
+	color: var(--hue-ink);
 }
 #topic_container .info .smalltext a, #topic_container .info p a {
 	font-family: var(--ch-font-body);
@@ -1154,7 +1227,7 @@ a.new_posts, .new_posts, a.new_posts:visited {
 	color: var(--ch-ink-soft);
 }
 #topic_container .lastpost a {
-	color: var(--hue);
+	color: var(--hue-ink);
 	font-weight: 600;
 }
 .topic_pages, .topic_pages a {
@@ -1221,7 +1294,7 @@ a.new_posts, .new_posts, a.new_posts:visited {
 	font-weight: 650;
 }
 .poster h4 a, .poster h4 a:visited {
-	color: var(--hue);
+	color: var(--hue-ink);
 }
 .poster img.avatar, .poster li.avatar img {
 	border-radius: 22px;
@@ -1230,7 +1303,7 @@ a.new_posts, .new_posts, a.new_posts:visited {
 }
 .poster li.membergroup {
 	display: inline-block;
-	background: var(--hue);
+	background: var(--hue-fill);
 	color: var(--ch-on-hue);
 	border-radius: var(--ch-pill);
 	padding: 0 10px;
@@ -1279,6 +1352,9 @@ a.new_posts, .new_posts, a.new_posts:visited {
 	font-weight: 500;
 	font-size: 0.95em;
 }
+.page_number {
+	color: var(--ch-ink-soft);
+}
 .keyinfo .page_number {
 	background: var(--hue-soft);
 	color: var(--ch-ink);
@@ -1300,12 +1376,12 @@ a.new_posts, .new_posts, a.new_posts:visited {
 	padding: 4px 0 8px;
 }
 .inner a, .inner a:visited, .list_posts a {
-	color: color-mix(in srgb, var(--hue) 85%, var(--ch-ink));
+	color: var(--hue-ink);
 	text-decoration: underline;
 	text-decoration-color: color-mix(in srgb, var(--hue) 40%, transparent);
 	text-underline-offset: 3px;
 }
-.under_message, .moderatorbar {
+.under_message {
 	border-top: 1px dashed var(--ch-line);
 	padding-top: 6px;
 }
@@ -1378,7 +1454,7 @@ code.bbc_code, .bbc_code {
 	border-bottom: 0;
 }
 .spoiler_head, .sp-head {
-	color: var(--hue);
+	color: var(--hue-ink);
 	font-weight: 700;
 }
 
@@ -1414,6 +1490,9 @@ code.bbc_code, .bbc_code {
 }
 #adm_submenus .dropmenu li a, #adm_submenus .dropmenu li a.active {
 	border-radius: var(--ch-pill);
+}
+.profile_user_avatar {
+	margin: 6px;
 }
 .profile_user_avatar img.avatar, #basicinfo .avatar {
 	border-radius: 26px;
@@ -1451,6 +1530,43 @@ code.bbc_code, .bbc_code {
 }
 .popup_content {
 	color: var(--ch-ink);
+}
+
+/* Calendar: SMF's calendar.css loads later, with fixed light colours */
+#calendar #month_grid table, #calendar #main_grid table, #calendar #month_grid th, #calendar #main_grid th,
+#calendar #month_grid td.weeks, #calendar #main_grid td.weeks {
+	background: var(--ch-surface-2);
+	border-color: var(--ch-line);
+}
+#calendar #month_grid tr, #calendar #main_grid tr, #calendar #month_grid td.days, #calendar #main_grid td.days {
+	background: var(--ch-surface);
+	border-color: var(--ch-line);
+}
+#calendar #month_grid td.disabled, #calendar #main_grid td.disabled {
+	background: var(--ch-surface-2);
+}
+#calendar #month_grid td.calendar_today, #calendar #main_grid td.calendar_today,
+#calendar #month_grid td.days:hover, #calendar #main_grid td.days:hover {
+	background: var(--hue-soft);
+}
+.holiday > span, .birthday > span, .event > span {
+	--hue: var(--ch-3);
+	color: var(--hue-ink);
+	font-weight: 700;
+}
+/* SMF draws a white line here on phones */
+html body .boardindex_table .up_contain > div {
+	border-color: var(--ch-line);
+}
+/* menu bars drawn in the text's own colour, so they show in both variants */
+html body .menu_icon {
+	display: inline-block;
+	box-sizing: border-box;
+	width: 16px;
+	height: 12px;
+	margin-inline-end: 4px;
+	background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+	border-block: 2px solid currentColor;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1504,6 +1620,25 @@ code.bbc_code, .bbc_code {
 	15. Small screens
 --------------------------------------------------------------------------- */
 @media (max-width: 720px) {
+	/* SMF sets these to the full width of the screen, later on: keep a margin */
+	html body #wrapper, html body #header, html body #footer .inner_wrap {
+		width: auto;
+		margin-inline: 12px;
+	}
+	html body #inner_section {
+		border-radius: var(--ch-radius);
+	}
+	/* wide admin tables have to fit the screen */
+	table.table_grid th, .table_grid tr td {
+		padding: 6px 4px;
+	}
+	table.table_grid thead th {
+		font-size: 0.85em;
+	}
+	html body #event_options #tz, html body #event_options #event_location {
+		width: calc(100% - 90px);
+		max-width: none;
+	}
 	#header {
 		padding-top: 20px;
 	}

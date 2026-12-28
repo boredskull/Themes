@@ -12,7 +12,7 @@
  *
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /**
@@ -234,6 +234,7 @@ function template_bi_board_lastpost($board)
 		return;
 	}
 
+	// SMF hands over a bare timestamp for all but the newest post, so format it below.
 	$last = $board['last_post'];
 
 	echo '
@@ -241,7 +242,7 @@ function template_bi_board_lastpost($board)
 				', veyora_orb($last['member']), '
 				<span class="vy_last_text">
 					<span class="vy_last_subject">', $last['link'], '</span>
-					<span class="vy_last_meta">', !empty($last['member']['link']) ? $last['member']['link'] : $last['member']['name'], ' &middot; ', $last['time'], '</span>
+					<span class="vy_last_meta">', !empty($last['member']['link']) ? $last['member']['link'] : $last['member']['name'], ' &middot; ', is_numeric($last['time']) ? timeformat($last['time']) : $last['time'], '</span>
 				</span>
 			</p>';
 }

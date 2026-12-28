@@ -37,10 +37,7 @@
 	--bl-graphite-text: #e8edf3;
 
 	/* Neutral gel for buttons and chips */
-	--bl-gel: light-dark(
-		linear-gradient(180deg, #ffffff 0%, #f1f4f7 49%, #e3e8ee 50%, #eef1f5 100%),
-		linear-gradient(180deg, #343c47 0%, #2a313a 49%, #222830 50%, #2a3038 100%)
-	);
+	--bl-gel: linear-gradient(180deg, light-dark(#ffffff, #343c47) 0%, light-dark(#f1f4f7, #2a313a) 49%, light-dark(#e3e8ee, #222830) 50%, light-dark(#eef1f5, #2a3038) 100%);
 
 	/* Surfaces */
 	--bl-bg: light-dark(#e5e9ee, #0f1216);
@@ -53,7 +50,7 @@
 	/* Text */
 	--bl-text: light-dark(#1f2630, #e3e8ef);
 	--bl-text-2: light-dark(#4d5866, #aab4c0);
-	--bl-muted: light-dark(#7a8592, #7c8693);
+	--bl-muted: light-dark(#626d7a, #8e98a5);
 
 	/* Depth */
 	--bl-shadow: 0 1px 0 var(--bl-highlight) inset, 0 2px 8px light-dark(rgba(25, 40, 60, 0.12), rgba(0, 0, 0, 0.45));
@@ -62,7 +59,7 @@
 
 	/* SMF's icon sprites are drawn for light backgrounds: invert them in dark mode */
 	--bl-icon-filter: none;
-	--bl-icon-on-graphite: grayscale(1) invert(1) brightness(1.4);
+	--bl-icon-on-graphite: grayscale(1) brightness(1.5);
 
 	/* Type: Tahoma/Trebuchet - the Bloc era, on today's system fonts */
 	--bl-font: "Segoe UI", Tahoma, Verdana, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -120,8 +117,19 @@ hr {
 	background: var(--bl-border);
 	box-shadow: none;
 }
-.smalltext, .middletext, strong, b {
+h1, h2, h3, h4, h5, h6, .smalltext, .middletext, strong, .strong, b, .cat_bar strong,
+#detailedinfo dt, #tracking dt, #ic_recentposts .recenttime strong, .display_title,
+#basicinfo .username, #basicinfo .position, .postarea_header, .title_bar th, .windowbg th, .settings_title,
+dl.settings dt, dl.settings dd, .dropmenu li strong, .bbc_table td {
 	color: inherit;
+}
+.bloc_hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 /* Form fields */
@@ -145,9 +153,6 @@ textarea {
 }
 input:hover, textarea:hover, button:hover, select:hover {
 	border-color: var(--bl-muted);
-}
-textarea:hover {
-	background: var(--bl-pod);
 }
 input:focus, textarea:focus, button:focus, select:focus {
 	background: var(--bl-pod);
@@ -330,7 +335,6 @@ h1.forumtitle.bloc_brand a:hover {
 }
 #top_info > li > a .main_icons {
 	display: inline-block;
-	filter: var(--bl-icon-filter);
 }
 #top_info .amt {
 	min-width: 19px;
@@ -443,7 +447,6 @@ h1.forumtitle.bloc_brand a:hover {
 	z-index: 20;
 	display: flex;
 	align-items: center;
-	flex-wrap: wrap;
 	gap: 6px 12px;
 	margin-top: 10px;
 	padding: 6px;
@@ -453,15 +456,18 @@ h1.forumtitle.bloc_brand a:hover {
 	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 3px 10px light-dark(rgba(20, 30, 40, 0.25), rgba(0, 0, 0, 0.5));
 }
 #bloc_nav #main_menu {
+	flex: 0 1 auto;
+	min-width: 0;
 	margin: 0;
 }
+/* always one row: tabs shrink (and shorten their text) rather than wrap */
 #bloc_nav .dropmenu {
 	display: flex;
-	flex-wrap: wrap;
 	gap: 2px;
 }
 #bloc_nav .dropmenu > li {
 	position: relative;
+	min-width: 0;
 	margin: 0;
 	font-size: 13.5px;
 	line-height: 1;
@@ -470,7 +476,7 @@ h1.forumtitle.bloc_brand a:hover {
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	padding: 10px 14px;
+	padding: 8px 14px;
 	color: var(--bl-graphite-text);
 	font-weight: 600;
 	text-decoration: none;
@@ -479,6 +485,13 @@ h1.forumtitle.bloc_brand a:hover {
 	border-radius: 999px;
 	background: none;
 	box-shadow: none;
+}
+#bloc_nav .dropmenu > li > a .textmenu {
+	min-width: 0;
+	overflow: hidden;
+	line-height: 18px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 #bloc_nav .dropmenu > li > a .main_icons {
 	filter: var(--bl-icon-on-graphite);
@@ -515,7 +528,7 @@ h1.forumtitle.bloc_brand a:hover {
 	display: flex;
 	align-items: center;
 	gap: 6px;
-	margin-left: auto;
+	margin-inline-start: auto;
 	padding: 0 2px;
 }
 #search_form input[type="search"], #search_form select {
@@ -747,7 +760,6 @@ h1.forumtitle.bloc_brand a:hover {
 .navigate_section ul li {
 	float: none;
 	padding: 0;
-	white-space: nowrap;
 	color: var(--bl-text);
 	text-shadow: none;
 }
@@ -858,9 +870,6 @@ h3.catbg a, .cat_bar h3 a, h3.catbg a:hover, .cat_bar h3 a:hover,
 	color: var(--bl-on-accent);
 	text-decoration: underline;
 }
-.cat_bar .main_icons, .title_bar .main_icons {
-	filter: grayscale(1) brightness(2.5);
-}
 /* Standalone gel headers (topics, forms) get rounded tops */
 #forumposts > .cat_bar, .cat_bar:not(.main_container > .cat_bar), .title_bar {
 	border-radius: var(--bl-radius) var(--bl-radius) 0 0;
@@ -893,9 +902,6 @@ h4.subbg, .subbg, .sub_bar .subbg a {
 }
 .sub_bar .main_icons {
 	filter: var(--bl-icon-filter);
-}
-.title_bar th, .windowbg th {
-	color: inherit;
 }
 
 /* Board rows inside the pod */
@@ -1060,6 +1066,12 @@ h4.subbg, .subbg, .sub_bar .subbg a {
 	background: var(--bl-accent-soft);
 	border-color: var(--bl-accent);
 }
+/* table rows are not pods */
+tr.windowbg:nth-of-type(n) {
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
 tr.windowbg:hover, .table_grid tr:hover td {
 	background: var(--bl-accent-soft);
 }
@@ -1076,6 +1088,9 @@ tr.windowbg:hover, .table_grid tr:hover td {
 	background: var(--bl-pod-2);
 	color: var(--bl-text);
 }
+#display_head p, #display_head .information, .information p {
+	color: var(--bl-text-2);
+}
 .information, .descbox {
 	margin: 0 0 14px 0;
 	padding: 12px 16px;
@@ -1090,9 +1105,6 @@ tr.windowbg:hover, .table_grid tr:hover td {
 	background: var(--bl-gloss);
 	font: 700 12.5px/1.4 var(--bl-font-head);
 	text-shadow: 0 1px 1px var(--bl-on-accent-shadow);
-}
-dl.settings dt, dl.settings dd, .settings_title {
-	color: inherit;
 }
 
 /* Info centre */
@@ -1202,7 +1214,7 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 	filter: var(--bl-icon-filter);
 }
 .button:hover .main_icons, .quickbuttons > li:hover > a .main_icons {
-	filter: grayscale(1) brightness(2.5);
+	filter: none;
 }
 .quickbuttons {
 	gap: 6px;
@@ -1267,9 +1279,9 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
    Drop-downs, pop-ups, tooltips
    ------------------------------------------------------------------ */
 .dropmenu li ul, .top_menu, .dropmenu li li:hover, .button,
-#top_section, .quickbuttons > li,
+.quickbuttons > li,
 .quickbuttons li ul, .quickbuttons li ul li a:hover, .quickbuttons ul li a:focus,
-.inline_mod_check, .popup_window, #inner_section, .post_options ul,
+.inline_mod_check, .popup_window, .post_options ul,
 .post_options ul a:hover, .post_options ul a:focus, .notify_dropdown a:hover, .notify_dropdown a:focus,
 .navigate_section ul, .popup_content, .up_contain {
 	background-image: none;
@@ -1334,9 +1346,6 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset;
 	text-shadow: 0 1px 1px var(--bl-on-accent-shadow);
 }
-.dropmenu li strong {
-	color: inherit;
-}
 .amt, .dropmenu li .active .amt {
 	padding: 0 6px;
 	color: var(--bl-on-accent);
@@ -1378,6 +1387,10 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 	color: var(--bl-text);
 	font: 700 18px var(--bl-font-head);
 }
+/* above the header (30) and the menu (20), or they cover the login pop-up */
+#smf_popup.popup_container {
+	z-index: 100;
+}
 .popup_container {
 	background: light-dark(rgba(25, 35, 50, 0.4), rgba(0, 0, 0, 0.65));
 }
@@ -1417,6 +1430,7 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 	color: var(--bl-text);
 	border-radius: 8px;
 }
+a[class^="mobile_generic_menu_"] .menu_icon,
 .main_icons.hide_popup {
 	filter: var(--bl-icon-filter);
 }
@@ -1456,6 +1470,13 @@ blockquote cite::before {
 	font-family: var(--bl-font-mono);
 	font-size: 13px;
 }
+/* PHP highlighting comes with inline colours meant for a white background */
+.bbc_code span[style*="#000000"] {
+	color: inherit !important;
+}
+.bbc_code span[style]:not([style*="#000000"], :has(span)) {
+	filter: invert(1) hue-rotate(180deg);
+}
 .codeheader, .quoteheader {
 	color: var(--bl-muted);
 	font-weight: 700;
@@ -1470,9 +1491,6 @@ blockquote cite::before {
 }
 .highlight {
 	background: color-mix(in oklab, var(--bl-accent) 30%, transparent);
-	color: inherit;
-}
-.bbc_table td {
 	color: inherit;
 }
 
@@ -1573,6 +1591,12 @@ blockquote cite::before {
 	background: var(--bl-gloss);
 	border-radius: 999px;
 }
+/* always light: the number has to be readable on and off the bar */
+.statsbar, .generic_bar {
+	color: #1f2630;
+	background: #f1f4f7;
+	border-color: var(--bl-border);
+}
 .statsbar .bar {
 	background: var(--bl-gloss);
 	border-radius: 999px;
@@ -1581,16 +1605,69 @@ fieldset {
 	border: 1px solid var(--bl-border);
 	border-radius: 10px;
 }
-legend {
+#main_content_section fieldset legend {
+	color: var(--bl-text);
+	background: none;
+	border: 0;
+}
+.holiday > span, .birthday > span, .event > span {
 	color: var(--bl-text);
 	font-weight: 700;
 }
+/* the light lines and greyed-out fields SMF hardcodes */
+#admin_content .table_grid td, #main_content_section .table_grid tr td, #main_content_section .list_posts, #ic_recentposts td,
+#main_content_section #manage_boards li, #display_head.information, #basicinfo + #detailedinfo dl, #detailedinfo dl.settings,
+#main_content_section .tborder .information, #helpmain, #main_content_section #calendar tr.days_wrapper > td {
+	border-color: var(--bl-border);
+}
+input:disabled, select:disabled, textarea:disabled {
+	color: var(--bl-muted);
+	background: var(--bl-pod-2);
+	border-color: var(--bl-border);
+}
+/* SMF hardcodes light colours here (its calendar.css and admin.css load after this file) */
+#pick_theme .selected, #main_content_section #manage_boards li.windowbg:hover,
+#main_content_section #manage_boards li#recycle_board, #main_content_section #manage_boards li.redirect_board, #main_content_section #manage_boards li.redirect_board:hover {
+	background: var(--bl-pod-2);
+}
+
+/* Calendar */
+#calendar #month_grid table, #calendar #main_grid table, #calendar #month_grid td.weeks,
+#calendar #month_grid th:first-child, #calendar #month_grid th.days, #calendar #main_grid th.days, #calendar #main_grid td.weeks {
+	background: var(--bl-pod-2);
+	border-color: var(--bl-border);
+}
+#calendar tr .days, #calendar tr.days_wrapper > td, #calendar #month_grid tr {
+	border-color: var(--bl-border);
+	border-width: 1px;
+}
+#calendar #month_grid td.days, #calendar #main_grid td.days {
+	background: var(--bl-pod);
+}
+#calendar #month_grid td.disabled, #calendar #main_grid td.disabled, #calendar #main_grid th:first-child {
+	background: var(--bl-bg);
+}
+#calendar #month_grid table {
+	table-layout: fixed;
+}
+#calendar #month_grid th.days {
+	padding: 4px 0;
+	font-size: 11px;
+}
+#calendar #month_grid td.days a {
+	padding: 5px 0;
+}
+#calendar #month_grid td.calendar_today, #calendar #main_grid td.calendar_today, #calendar #month_grid td.days:hover, #calendar #main_grid td.days:hover {
+	background: linear-gradient(var(--bl-accent-soft), var(--bl-accent-soft)), var(--bl-pod);
+}
+div.week_month_title a, #calendar #main_grid .active_post_event > a, div.week_add_event > a {
+	color: var(--bl-text-2);
+}
+#calendar .holiday, #calendar .holiday > span, #calendar .birthday, #calendar .event {
+	color: var(--bl-text);
+}
 
 /* Right-to-left */
-[dir="rtl"] #search_form {
-	margin-left: 0;
-	margin-right: auto;
-}
 [dir="rtl"] #pm_menu, [dir="rtl"] #alerts_menu, [dir="rtl"] #profile_menu {
 	right: auto;
 	left: 0;
@@ -1607,17 +1684,13 @@ legend {
 	border-left: 1px solid var(--bl-border);
 	border-right: 4px solid var(--bl-accent);
 }
-[dir="rtl"] :root[data-mode="dark"] .bloc_mode_knob,
-[dir="rtl"] .bloc_mode_knob {
-	left: auto;
-	right: 3px;
-}
-[dir="rtl"][data-mode="dark"] .bloc_mode_knob {
-	transform: translateX(-22px);
+/* the dark mode slider works the same way round in every language */
+[dir="rtl"] .bloc_mode_track {
+	direction: ltr;
 }
 [dir="rtl"] .stats dd, [dir="rtl"] .bloc_stats dd {
 	text-align: left;
 }
-div.cat_bar, .title_bar, .cat_bar h3, h3.catbg, h3.titlebg, h4.titlebg {
+div.cat_bar, div.title_bar, .cat_bar h3, h3.catbg, h3.titlebg, h4.titlebg {
 	display: flow-root;
 }

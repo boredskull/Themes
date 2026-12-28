@@ -1,4 +1,4 @@
-/* Chromara - Nightfall variant tokens */
+/* Chromara - Nightfall variant tokens. BoredSkull, ISC (see LICENSE.txt). */
 :root {
 	--ch-1: #8f89ff;
 	--ch-2: #46b8ff;
@@ -16,7 +16,7 @@
 	--ch-surface-3: #2b2a38;
 	--ch-ink: #ecebf3;
 	--ch-ink-soft: #aeabbd;
-	--ch-ink-faint: #7f7c90;
+	--ch-ink-faint: #918ea2;
 	--ch-line: #2f2e3d;
 	--ch-on-hue: #121119;
 	--ch-bar: #0b0a10;
@@ -24,8 +24,14 @@
 	--ch-bar-soft: #8f8ca1;
 	--ch-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
 	--ch-shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 14px 34px rgba(0, 0, 0, 0.35);
+	--ch-text: 88%;
+	--ch-fill: 100%;
 	--ch-tint: 18%;
 	--ch-code-bg: #0b0a10;
 	--ch-code-ink: #e9e6f2;
 	color-scheme: dark;
+}
+/* SMF's quote icon is black */
+.main_icons.quote::before {
+	filter: invert(1);
 }

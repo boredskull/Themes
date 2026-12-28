@@ -1,6 +1,17 @@
 <?php
 // Version: 2.1; ThemeStrings (Veyora)
 
+/**
+ * Veyora for SMF 2.1 - theme strings (English)
+ *
+ * @package Veyora
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
+ */
+
 // Page frame
 $txt['vy_skip'] = 'Skip to content';
 $txt['vy_main_nav'] = 'Main menu';

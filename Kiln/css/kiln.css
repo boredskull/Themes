@@ -1,6 +1,6 @@
 /*
  * Kiln for SMF 2.1
- * A modern, CSS-driven theme: side rail, slim top bar, card-based boards.
+ * A modern, CSS-driven theme: side rail, slim top bar, ruled board rows.
  * Loaded straight after the default index.css; it only restyles.
  *
  * Colour modes use light-dark(): every token below holds its light and its
@@ -17,7 +17,7 @@
 :root {
 	color-scheme: light dark;
 
-	/* Accent (Indigo; each variant file sets --p-accent again) */
+	/* Accent (Terracotta; each variant file sets --p-accent again) */
 	--p-accent: #ac422b;
 	--p-accent-2: color-mix(in oklab, var(--p-accent) 55%, #ff6fae);  /* the "kiln" shift used in gradients */
 	--p-accent-3: color-mix(in oklab, var(--p-accent) 55%, #ffc95c);
@@ -27,6 +27,7 @@
 
 	/* SMF's icon sprites are drawn for light backgrounds: grey them, and invert them in dark mode */
 	--p-icon-filter: grayscale(1);
+	--p-code-filter: none;
 	--p-accent-line: color-mix(in oklab, var(--p-accent) 35%, transparent);
 
 	/* Surfaces */
@@ -40,7 +41,7 @@
 	/* Text */
 	--p-text: light-dark(#2f201e, #e7e9f0);
 	--p-text-2: light-dark(#545b6e, #aab0c0);
-	--p-muted: light-dark(#6b605e, #737a8e);
+	--p-muted: light-dark(#6b605e, #8d94a8);
 
 	/* Status */
 	--p-danger: light-dark(#d93a3a, #ff6b6b);
@@ -56,8 +57,8 @@
 	--p-ring: 0 0 0 3px color-mix(in oklab, var(--p-accent) 30%, transparent);
 
 	/* Type */
-	--p-font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-	--p-font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+	--p-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+	--p-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 
 	--p-rail: 264px;
 	--p-gutter: 28px;
@@ -66,15 +67,16 @@
 :root[data-mode="light"] {
 	color-scheme: light;
 }
+/* saved or forced dark mode */
 :root[data-mode="dark"] {
 	color-scheme: dark;
-}
-:root[data-mode="dark"] {
 	--p-icon-filter: grayscale(1) invert(1) brightness(1.4);
+	--p-code-filter: invert(1) hue-rotate(180deg);
 }
 @media (prefers-color-scheme: dark) {
 	:root:not([data-mode="light"]) {
 		--p-icon-filter: grayscale(1) invert(1) brightness(1.4);
+		--p-code-filter: invert(1) hue-rotate(180deg);
 	}
 }
 
@@ -89,6 +91,12 @@ body {
 	color: var(--p-text);
 	font: 14px/1.6 var(--p-font);
 	-webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6, .smalltext, .middletext, strong, .strong, b, .cat_bar strong,
+#detailedinfo dt, #tracking dt, #ic_recentposts .recenttime strong, .display_title,
+#basicinfo .username, #basicinfo .position, .postarea_header, .title_bar th, .windowbg th, .settings_title,
+dl.settings dt, dl.settings dd, .dropmenu li strong, .bbc_table td {
+	color: inherit;
 }
 ::selection {
 	background: color-mix(in oklab, var(--p-accent) 30%, transparent);
@@ -109,12 +117,6 @@ hr {
 	height: 1px;
 	background: var(--p-border);
 	box-shadow: none;
-}
-.smalltext, .middletext {
-	color: inherit;
-}
-strong, b {
-	color: inherit;
 }
 
 /* Form fields */
@@ -142,9 +144,6 @@ textarea {
 input:hover, textarea:hover, button:hover, select:hover {
 	border-color: var(--p-muted);
 }
-textarea:hover {
-	background: var(--p-surface);
-}
 input:focus, textarea:focus, button:focus, select:focus {
 	background: var(--p-surface);
 	border-color: var(--p-accent);
@@ -169,11 +168,6 @@ select[size], select[multiple] {
 	display: grid;
 	grid-template-columns: var(--p-rail) minmax(0, 1fr);
 	min-height: 100vh;
-	/* the rail's background runs the full height of the page */
-	background: linear-gradient(to right, var(--p-surface) calc(var(--p-rail) - 1px), var(--p-border) calc(var(--p-rail) - 1px) var(--p-rail), transparent var(--p-rail));
-}
-[dir="rtl"] #kiln_app {
-	background: linear-gradient(to left, var(--p-surface) calc(var(--p-rail) - 1px), var(--p-border) calc(var(--p-rail) - 1px) var(--p-rail), transparent var(--p-rail));
 }
 
 /* The side rail */
@@ -186,20 +180,6 @@ select[size], select[multiple] {
 	gap: 18px;
 	height: 100vh;
 	padding: 22px 14px 16px 14px;
-	overflow: visible; /* sub-menus fly out of the rail */
-	background: var(--p-surface);
-	border-right: 1px solid var(--p-border);
-}
-/* a soft "kiln" glow behind the brand */
-#kiln_rail::before {
-	content: "";
-	position: absolute;
-	inset: 0 0 auto 0;
-	height: 180px;
-	background:
-		radial-gradient(120px 90px at 20% 10%, color-mix(in oklab, var(--p-accent) 22%, transparent), transparent 70%),
-		radial-gradient(140px 80px at 75% 0%, color-mix(in oklab, var(--p-accent-2) 16%, transparent), transparent 70%);
-	pointer-events: none;
 }
 .kiln_brand {
 	position: relative;
@@ -209,29 +189,15 @@ select[size], select[multiple] {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	color: var(--p-text);
 	font-weight: 700;
 }
-.kiln_brand a:hover {
-	color: var(--p-text);
-}
-/* the gradient "squircle" logo */
+/* the pennant; the skull on it is drawn further down, in kiln_responsive.css */
 .kiln_logo {
 	flex: 0 0 auto;
 	display: grid;
 	place-items: center;
-	width: 40px;
-	height: 40px;
-	border-radius: 12px;
-	background: conic-gradient(from 220deg at 30% 30%, var(--p-accent), var(--p-accent-2), var(--p-accent-3), var(--p-accent));
-	color: #fff;
-	font: 800 19px/1 var(--p-font);
-	text-transform: uppercase;
-	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-	box-shadow: 0 6px 18px color-mix(in oklab, var(--p-accent) 35%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 .kiln_name {
-	font-size: 16px;
 	line-height: 1.25;
 	letter-spacing: -0.01em;
 	overflow-wrap: anywhere;
@@ -245,7 +211,6 @@ select[size], select[multiple] {
 	margin: 8px 0 0 0;
 	padding: 0;
 	font-size: 12px;
-	color: var(--p-muted);
 }
 
 /* Main menu as a vertical list */
@@ -271,7 +236,6 @@ select[size], select[multiple] {
 	align-items: center;
 	gap: 12px;
 	padding: 9px 12px;
-	color: var(--p-text-2);
 	font-weight: 500;
 	border: 0;
 	border-radius: var(--p-radius-sm);
@@ -282,7 +246,6 @@ select[size], select[multiple] {
 #kiln_rail .dropmenu > li > a .main_icons {
 	flex: 0 0 auto;
 	opacity: 0.75;
-	filter: var(--p-icon-filter);
 }
 #kiln_rail .dropmenu > li:hover > a,
 #kiln_rail .dropmenu > li > a:focus,
@@ -305,17 +268,6 @@ select[size], select[multiple] {
 #kiln_rail .dropmenu > li > a.active .main_icons {
 	opacity: 1;
 	filter: none;
-}
-/* the accent pill on the left of the current item */
-#kiln_rail .dropmenu > li > a.active::before {
-	content: "";
-	position: absolute;
-	left: -14px;
-	top: 8px;
-	bottom: 8px;
-	width: 4px;
-	border-radius: 0 4px 4px 0;
-	background: linear-gradient(var(--p-accent), var(--p-accent-2));
 }
 /* chevron for items with a sub-menu */
 #kiln_rail .dropmenu > li.subsections > a::after {
@@ -347,9 +299,6 @@ select[size], select[multiple] {
 	gap: 4px 12px;
 	margin-top: auto;
 	padding: 12px;
-	border: 1px solid var(--p-border);
-	border-radius: var(--p-radius);
-	background: var(--p-surface-2);
 }
 .kiln_avatar {
 	display: block;
@@ -409,7 +358,6 @@ select[size], select[multiple] {
 	padding-top: 6px;
 	margin-top: 4px;
 	border-top: 1px solid var(--p-border);
-	color: var(--p-muted);
 	font-size: 11.5px;
 }
 
@@ -430,9 +378,6 @@ select[size], select[multiple] {
 	gap: 12px;
 	min-height: 68px;
 	padding: 12px var(--p-gutter);
-	background: color-mix(in oklab, var(--p-bg) 82%, transparent);
-	backdrop-filter: saturate(1.4) blur(14px);
-	-webkit-backdrop-filter: saturate(1.4) blur(14px);
 	border-bottom: 1px solid var(--p-border);
 }
 
@@ -442,12 +387,10 @@ select[size], select[multiple] {
 	display: flex;
 	align-items: center;
 	flex: 1 1 auto;
-	max-width: 620px;
 	height: 42px;
 	padding: 0 5px 0 40px;
 	background: var(--p-surface);
 	border: 1px solid var(--p-border);
-	border-radius: 999px;
 	box-shadow: var(--p-shadow-sm);
 	transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -932,9 +875,6 @@ h4.subbg, .subbg {
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
-.title_bar th, .windowbg th {
-	color: inherit;
-}
 
 /* Cards */
 .generic_list_wrapper, .windowbg, .approvebg, .approvebg2,
@@ -955,6 +895,12 @@ h4.subbg, .subbg {
 	border-color: var(--p-accent);
 	box-shadow: var(--p-ring);
 }
+/* table rows are not cards */
+tr.windowbg:nth-of-type(n) {
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
 tr.windowbg:hover, .table_grid tr:hover td {
 	background: var(--p-surface-2);
 }
@@ -970,6 +916,9 @@ tr.windowbg:hover, .table_grid tr:hover td {
 .errorfile_table, .errorfile_table td, #personal_messages .capacity_bar {
 	background: var(--p-surface-2);
 	color: var(--p-text);
+}
+#display_head p, #display_head .information, .information p {
+	color: var(--p-text-2);
 }
 .information {
 	margin: 0 0 14px 0;
@@ -994,24 +943,12 @@ tr.windowbg:hover, .table_grid tr:hover td {
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
 }
-dl.settings dt, dl.settings dd, .settings_title {
-	color: inherit;
-}
 
 /* ------------------------------------------------------------------
-   Board index: every board is a card, two per row on wide screens
+   Board index: ruled rows
    ------------------------------------------------------------------ */
 .main_container {
 	margin: 0 0 30px 0;
-}
-.main_container > div[id$="_boards"] {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 14px;
-}
-.kiln_boardlist .main_container > div[id$="_boards"] {
-	grid-template-columns: minmax(0, 1fr);
-	gap: 10px;
 }
 .up_contain {
 	display: grid;
@@ -1026,16 +963,11 @@ dl.settings dt, dl.settings dd, .settings_title {
 	padding: 16px 18px;
 	transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
 }
-.up_contain:hover {
-	transform: translateY(-2px);
-	border-color: var(--p-accent-line);
-	box-shadow: var(--p-shadow);
-}
 .up_contain .board_icon {
 	grid-area: icon;
 	width: auto;
 	padding: 2px 0 0 0;
-	text-align: left;
+	text-align: start;
 }
 .up_contain .info,
 .boardindex_table .up_contain .info {
@@ -1051,7 +983,7 @@ dl.settings dt, dl.settings dd, .settings_title {
 	margin: 14px 0 0 0;
 	padding: 12px 0 0 0;
 	border-top: 1px dashed var(--p-border);
-	text-align: left;
+	text-align: start;
 	color: var(--p-muted);
 	font-size: 12.5px;
 }
@@ -1181,21 +1113,6 @@ dl.settings dt, dl.settings dd, .settings_title {
 }
 .board_icon a.board_redirect::after {
 	content: none;
-}
-.up_contain:hover .board_icon a {
-	transform: scale(1.05);
-}
-
-/* the "pulse" ring on boards with new posts */
-@media (prefers-reduced-motion: no-preference) {
-	.board_icon a.board_on {
-		animation: kiln-pulse 2.4s ease-out infinite;
-	}
-	@keyframes kiln-pulse {
-		0% { box-shadow: 0 6px 16px color-mix(in oklab, var(--p-accent) 35%, transparent), 0 0 0 0 color-mix(in oklab, var(--p-accent) 40%, transparent); }
-		70% { box-shadow: 0 6px 16px color-mix(in oklab, var(--p-accent) 35%, transparent), 0 0 0 8px transparent; }
-		100% { box-shadow: 0 6px 16px color-mix(in oklab, var(--p-accent) 35%, transparent), 0 0 0 0 transparent; }
-	}
 }
 
 /* Info centre */
@@ -1371,9 +1288,9 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
    Drop-downs, pop-ups, tooltips
    ------------------------------------------------------------------ */
 .dropmenu li ul, .top_menu, .dropmenu li li:hover, .button,
-#top_section, .quickbuttons > li,
+.quickbuttons > li,
 .quickbuttons li ul, .quickbuttons li ul li a:hover, .quickbuttons ul li a:focus,
-.inline_mod_check, .popup_window, #inner_section, .post_options ul,
+.inline_mod_check, .popup_window, .post_options ul,
 .post_options ul a:hover, .post_options ul a:focus, .notify_dropdown a:hover, .notify_dropdown a:focus,
 .navigate_section ul, .popup_content, .up_contain {
 	background-image: none;
@@ -1426,9 +1343,6 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 	box-shadow: none;
 	text-shadow: none;
 }
-.dropmenu li strong {
-	color: inherit;
-}
 .amt, .dropmenu li .active .amt {
 	padding: 0 6px;
 	border-radius: 999px;
@@ -1449,6 +1363,10 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 }
 .pm_unread, .alerts_unread {
 	border-color: var(--p-border);
+}
+/* above the rail (40) and the top bar (30) */
+#smf_popup.popup_container {
+	z-index: 100;
 }
 .popup_container {
 	background: light-dark(rgba(20, 24, 40, 0.35), rgba(0, 0, 0, 0.6));
@@ -1526,6 +1444,13 @@ blockquote cite::before {
 	font-family: var(--p-font-mono);
 	font-size: 12.5px;
 }
+/* PHP highlighting comes with inline colours meant for a white background */
+.bbc_code span[style*="#000000"] {
+	color: inherit !important;
+}
+.bbc_code span[style]:not([style*="#000000"], :has(span)) {
+	filter: var(--p-code-filter);
+}
 .codeheader, .quoteheader {
 	color: var(--p-muted);
 	font-weight: 600;
@@ -1539,9 +1464,6 @@ blockquote cite::before {
 }
 .highlight {
 	background: color-mix(in oklab, var(--p-accent) 30%, transparent);
-	color: inherit;
-}
-.bbc_table td {
 	color: inherit;
 }
 
@@ -1636,6 +1558,12 @@ blockquote cite::before {
 	background: linear-gradient(90deg, var(--p-accent), var(--p-accent-2));
 	border-radius: 999px;
 }
+/* always light: the number has to be readable on and off the bar */
+.statsbar, .generic_bar {
+	color: #1f2630;
+	background: #f1f4f7;
+	border-color: var(--p-border);
+}
 .statsbar .bar {
 	background: var(--p-accent);
 	border-radius: 999px;
@@ -1644,24 +1572,73 @@ fieldset {
 	border: 1px solid var(--p-border);
 	border-radius: var(--p-radius-sm);
 }
-legend {
+#main_content_section fieldset legend {
 	color: var(--p-text);
-	font-weight: 600;
+	background: none;
+	border: 0;
 }
+.holiday > span, .birthday > span, .event > span {
+	color: var(--p-text);
+	font-weight: 700;
+}
+/* the light lines and greyed-out fields SMF hardcodes */
+#admin_content .table_grid td, #main_content_section .table_grid tr td, #main_content_section .list_posts, #ic_recentposts td,
+#main_content_section #manage_boards li, #display_head.information, #basicinfo + #detailedinfo dl, #detailedinfo dl.settings,
+#main_content_section .tborder .information, #helpmain, #main_content_section #calendar tr.days_wrapper > td {
+	border-color: var(--p-border);
+}
+input:disabled, select:disabled, textarea:disabled {
+	color: var(--p-muted);
+	background: var(--p-surface-2);
+	border-color: var(--p-border);
+}
+/* SMF hardcodes light colours here (its calendar.css and admin.css load after this file) */
+#pick_theme .selected, #main_content_section #manage_boards li.windowbg:hover,
+#main_content_section #manage_boards li#recycle_board, #main_content_section #manage_boards li.redirect_board, #main_content_section #manage_boards li.redirect_board:hover {
+	background: var(--p-surface-2);
+}
+
+/* Calendar */
+#calendar #month_grid table, #calendar #main_grid table, #calendar #month_grid td.weeks,
+#calendar #month_grid th:first-child, #calendar #month_grid th.days, #calendar #main_grid th.days, #calendar #main_grid td.weeks {
+	background: var(--p-surface-2);
+	border-color: var(--p-border);
+}
+#calendar tr .days, #calendar tr.days_wrapper > td, #calendar #month_grid tr {
+	border-color: var(--p-border);
+	border-width: 1px;
+}
+#calendar #month_grid td.days, #calendar #main_grid td.days {
+	background: var(--p-surface);
+}
+#calendar #month_grid td.disabled, #calendar #main_grid td.disabled, #calendar #main_grid th:first-child {
+	background: var(--p-bg);
+}
+#calendar #month_grid table {
+	table-layout: fixed;
+}
+#calendar #month_grid th.days {
+	padding: 4px 0;
+	font-size: 11px;
+}
+#calendar #month_grid td.days a {
+	padding: 5px 0;
+}
+#calendar #month_grid td.calendar_today, #calendar #main_grid td.calendar_today, #calendar #month_grid td.days:hover, #calendar #main_grid td.days:hover {
+	background: linear-gradient(var(--p-accent-soft), var(--p-accent-soft)), var(--p-surface);
+}
+div.week_month_title a, #calendar #main_grid .active_post_event > a, div.week_add_event > a {
+	color: var(--p-text-2);
+}
+#calendar .holiday, #calendar .holiday > span, #calendar .birthday, #calendar .event {
+	color: var(--p-text);
+}
+a[class^="mobile_generic_menu_"] .menu_icon,
 .main_icons.hide_popup {
 	filter: var(--p-icon-filter);
 }
 
 /* Right-to-left */
-[dir="rtl"] #kiln_rail {
-	border-right: 0;
-	border-left: 1px solid var(--p-border);
-}
-[dir="rtl"] #kiln_rail .dropmenu > li > a.active::before {
-	left: auto;
-	right: -14px;
-	border-radius: 4px 0 0 4px;
-}
 [dir="rtl"] #kiln_rail .dropmenu > li.subsections > a::after {
 	margin-left: 0;
 	margin-right: auto;

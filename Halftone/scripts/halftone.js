@@ -1,5 +1,5 @@
 /**
- * Halftone for SMF 2.1 - light/dark switch.
+ * Halftone for SMF 2.1 - light/dark switch and ticker speed.
  * The choice is kept in localStorage; without one, the forum default
  * (data-mode on <html>) or the device setting applies.
  *
@@ -19,6 +19,14 @@
 			root.setAttribute('data-mode', saved);
 	}
 	catch (e) {}
+
+	// Long news should not race past: scroll at a steady 60 pixels per second.
+	document.addEventListener('DOMContentLoaded', function ()
+	{
+		var track = document.querySelector('.ht_ticker_track');
+		if (track)
+			track.style.animationDuration = Math.max(12, Math.round(track.offsetWidth / 60)) + 's';
+	});
 
 	document.addEventListener('click', function (e)
 	{

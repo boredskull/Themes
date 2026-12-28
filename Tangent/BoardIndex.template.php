@@ -18,7 +18,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /**
@@ -283,13 +283,16 @@ function template_bi_board_lastpost($board)
 	if (empty($board['last_post']['id']))
 		return;
 
+	// SMF hands over a bare timestamp here (only the forum's newest post comes ready formatted).
+	$time = is_numeric($board['last_post']['time']) ? timeformat($board['last_post']['time']) : $board['last_post']['time'];
+
 	echo '
 			<div class="tg_last">', !empty($board['last_post']['member']['avatar']['image']) ? '
 				<span class="tg_last_avatar">' . $board['last_post']['member']['avatar']['image'] . '</span>' : '', '
 				<p>
 					<span class="tg_last_label">', $txt['tg_latest'], '</span>
 					<span class="tg_last_topic">', $board['last_post']['link'], '</span>
-					<span class="tg_last_meta">', $board['last_post']['member']['link'], ' &middot; ', $board['last_post']['time'], '</span>
+					<span class="tg_last_meta">', $board['last_post']['member']['link'], ' &middot; ', $time, '</span>
 				</p>
 			</div>';
 }

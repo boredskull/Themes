@@ -5,6 +5,11 @@
 	ones the theme does not restyle by hand. Loaded before chromara.css.
 	Admin rules are prefixed with "html body" so they win over admin.css,
 	which SMF loads later.
+
+	@author BoredSkull https://boredskull.net
+	@copyright 2026 BoredSkull
+	@license ISC (see LICENSE.txt)
+	@version 1.0.3
 */
 
 /* index.css */

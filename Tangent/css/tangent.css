@@ -6,7 +6,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  *
  * Loaded right after SMF's index.css. The accent colour comes from
  * css/index_{variant}.css (--tg-accent); every other colour is worked out
@@ -131,7 +131,7 @@ strong, .strong {color: inherit;}
 #profile_menu_top::after {content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6;}
 .amt, #top_section .amt {
 	min-width: 18px; padding: 0 5px; border-radius: 999px;
-	background: var(--tg-accent); color: var(--tg-on-accent);
+	background: var(--tg-accent-ink); color: var(--tg-bg);
 	font: 700 .68rem/18px var(--tg-font); text-align: center; text-shadow: none; box-shadow: none;
 }
 #languages_form select {padding: 4px 8px;}
@@ -332,14 +332,14 @@ html[data-tg-mode="dark"] #tg_dock .dropmenu > li > a .main_icons {filter: grays
 .tg_palette_open:hover {transform: translateY(-1px);}
 /* A magnifier drawn in CSS, so it takes the button's colour in both modes. */
 .tg_palette_open .main_icons.search::before, .tg_palette_field .main_icons.search::before {
-	position: relative; width: 11px; height: 11px; box-sizing: border-box;
+	position: static; width: 11px; height: 11px; box-sizing: border-box;
 	border: 2px solid currentColor; border-radius: 50%; background: none;
 }
 .tg_palette_open .main_icons.search::after, .tg_palette_field .main_icons.search::after {
-	content: ""; position: absolute; width: 6px; height: 2px; margin: 10px 0 0 -3px;
+	content: ""; position: absolute; left: 9px; top: 50%; width: 6px; height: 2px; margin-top: 4px;
 	border-radius: 2px; background: currentColor; transform: rotate(45deg);
 }
-.tg_palette_open .main_icons, .tg_palette_field .main_icons {display: inline-flex; align-items: center; color: inherit;}
+.tg_palette_open .main_icons, .tg_palette_field .main_icons {position: relative; display: inline-flex; align-items: center; width: 15px; margin: 0; color: inherit;}
 .tg_palette_field .main_icons {color: var(--tg-muted);}
 .tg_keys {
 	padding: 2px 7px; border: 1px solid color-mix(in oklab, var(--tg-bg) 30%, transparent); border-radius: 7px;
@@ -359,12 +359,11 @@ html:not(.tg_palette_ready) .tg_keys {display: none;}
 .tg_palette::backdrop {background: light-dark(#14161b66, #000000a6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);}
 .tg_palette form {display: flex; flex-direction: column; min-height: 0; max-height: inherit;}
 .tg_palette_field {display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--tg-line);}
-.tg_palette_field input[type="search"], .tg_palette_field input[type="search"]:focus {
+#tg_palette_input, #tg_palette_input:focus {
 	flex: 1; min-width: 0; height: auto; padding: 2px 0;
 	border: 0; outline: 0; box-shadow: none; background: none;
 	color: var(--tg-ink); font: 500 1.1rem/1.4 var(--tg-font);
 }
-.tg_palette_field input::-webkit-search-cancel-button {display: none;}
 .tg_palette kbd {
 	display: inline-block; min-width: 20px; padding: 1px 6px;
 	border: 1px solid var(--tg-line); border-bottom-width: 2px; border-radius: 6px;
@@ -447,7 +446,7 @@ html:not(.tg_palette_ready) .tg_keys {display: none;}
 .tg_lanes #boardindex_table [id^="category_"][id$="_boards"] {display: flex; flex-direction: column; gap: 8px;}
 
 /* Board cards */
-#boardindex_table .up_contain {
+.boardindex_table .up_contain {
 	position: relative;
 	display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: 12px;
 	grid-template-areas: "icon info" "stats stats" "last last" "kids kids";
@@ -456,15 +455,15 @@ html:not(.tg_palette_ready) .tg_keys {display: none;}
 	background: var(--tg-surface); box-shadow: var(--tg-shadow);
 	transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
-#boardindex_table .up_contain:hover {transform: translateY(-2px); border-color: var(--tg-line-strong); box-shadow: var(--tg-shadow-lift);}
-#boardindex_table .up_contain:has(.board_on, .board_on2) {border-color: var(--tg-accent-line);}
-#boardindex_table .board_icon, #boardindex_table .info, #boardindex_table .board_stats, #boardindex_table .lastpost {display: block; width: auto; margin: 0; padding: 0; text-align: start; align-self: start;}
-#boardindex_table .board_icon {grid-area: icon; padding-top: 6px;}
-#boardindex_table .info {grid-area: info; overflow: visible;}
-#boardindex_table .board_stats {grid-area: stats; margin-top: 12px;}
-#boardindex_table .lastpost {grid-area: last; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--tg-line);}
-#boardindex_table .children {grid-area: kids;}
-#boardindex_table .lastpost:not(:has(.tg_last)) {display: none;}
+.boardindex_table .up_contain:hover {transform: translateY(-2px); border-color: var(--tg-line-strong); box-shadow: var(--tg-shadow-lift);}
+.boardindex_table .up_contain:has(.board_on, .board_on2) {border-color: var(--tg-accent-line);}
+.boardindex_table .board_icon, .boardindex_table .info, .boardindex_table .board_stats, .boardindex_table .lastpost {display: block; width: auto; margin: 0; padding: 0; text-align: start; align-self: start;}
+.boardindex_table .board_icon {grid-area: icon; padding-top: 6px;}
+.boardindex_table .info {grid-area: info; overflow: visible;}
+.boardindex_table .board_stats {grid-area: stats; margin-top: 12px;}
+.boardindex_table .lastpost {grid-area: last; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--tg-line);}
+.boardindex_table .children {grid-area: kids;}
+.boardindex_table .lastpost:not(:has(p)) {display: none;}
 
 /* Status dots: filled for new posts, half for new in a child board, open when read. */
 .board_icon a, .board_icon a.board_on2, .board_icon a.board_off, .board_icon a.board_redirect {
@@ -476,14 +475,14 @@ html:not(.tg_palette_ready) .tg_keys {display: none;}
 .board_icon a.board_redirect {position: relative; width: 9px; height: 9px; border-radius: 0; border-width: 2px 2px 0 0; border-color: var(--tg-muted); margin-left: 2px;}
 .board_icon a.board_redirect::after {content: ""; position: absolute; right: -1px; top: 2px; width: 11px; height: 2px; border-radius: 2px; background: var(--tg-muted); transform-origin: right center; transform: rotate(-45deg);}
 
-#boardindex_table .info .subject {display: inline; color: var(--tg-ink); font-size: 1.02rem; font-weight: 650; letter-spacing: -.01em; line-height: 1.3;}
-#boardindex_table .info .subject::after {content: ""; position: absolute; inset: 0; border-radius: 16px;}
-#boardindex_table .info a:not(.subject), #boardindex_table .lastpost a, #boardindex_table .children a {position: relative; z-index: 1;}
-#boardindex_table .board_description {margin-top: 4px; color: var(--tg-muted); font-size: .86rem; line-height: 1.45;}
-#boardindex_table .moderators {margin: 6px 0 0; color: var(--tg-muted); font-size: .75rem; font-weight: 500;}
-#boardindex_table .moderation_link {margin-inline-start: 6px; vertical-align: 1px;}
+.boardindex_table .info .subject {display: inline; color: var(--tg-ink); font-size: 1.02rem; font-weight: 650; letter-spacing: -.01em; line-height: 1.3;}
+.boardindex_table .info .subject::after {content: ""; position: absolute; inset: 0; border-radius: 16px;}
+.boardindex_table .info a:not(.subject), .boardindex_table .lastpost a, .boardindex_table .children a {position: relative; z-index: 1;}
+.boardindex_table .board_description {margin-top: 4px; color: var(--tg-muted); font-size: .86rem; line-height: 1.45;}
+.boardindex_table .moderators {margin: 6px 0 0; color: var(--tg-muted); font-size: .75rem; font-weight: 500;}
+.boardindex_table .moderation_link {margin-inline-start: 6px; vertical-align: 1px;}
 
-#boardindex_table .board_stats p.tg_figures {display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; border: 0; color: var(--tg-muted); font-size: .78rem; text-align: start;}
+.boardindex_table .board_stats p.tg_figures {display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; border: 0; color: var(--tg-muted); font-size: .78rem; text-align: start;}
 .tg_figures strong {color: var(--tg-ink); font-weight: 650; font-variant-numeric: tabular-nums;}
 
 .tg_last {display: flex; align-items: center; gap: 10px; min-width: 0;}
@@ -496,15 +495,20 @@ html:not(.tg_palette_ready) .tg_keys {display: none;}
 .tg_last_meta {overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tg-muted); font-size: .76rem;}
 .tg_last_meta a {color: var(--tg-soft);}
 
-#boardindex_table .children {margin-top: 12px; padding: 0; border: 0;}
-#boardindex_table .children p {display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: .78rem;}
-#boardindex_table .children p > strong {flex-basis: 100%; color: var(--tg-muted); font-size: .64rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;}
-#boardindex_table .children span::after, #boardindex_table .children strong::after {content: "";}
-#boardindex_table .children span {display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border: 1px solid var(--tg-line); border-radius: 999px; background: var(--tg-raised);}
-#boardindex_table .children span a {color: var(--tg-soft);}
-#boardindex_table .children span.strong {border-color: var(--tg-accent-line);}
-#boardindex_table .children span.strong a {color: var(--tg-ink); font-weight: 650;}
-#boardindex_table .children .new_posts {padding: 0 6px; border-radius: 999px; background: var(--tg-accent); color: var(--tg-on-accent); font-size: .66rem; font-weight: 700;}
+.boardindex_table .children {margin-top: 12px; padding: 0; border: 0;}
+.boardindex_table .children p {display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: .78rem;}
+.boardindex_table .children p > strong {flex-basis: 100%; color: var(--tg-muted); font-size: .64rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;}
+.boardindex_table .children span::after, .boardindex_table .children strong::after {content: "";}
+.boardindex_table .children span {display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border: 1px solid var(--tg-line); border-radius: 999px; background: var(--tg-raised);}
+.boardindex_table .children span a {color: var(--tg-soft);}
+.boardindex_table .children span.strong {border-color: var(--tg-accent-line);}
+.boardindex_table .children span.strong a {color: var(--tg-ink); font-weight: 650;}
+.boardindex_table .children .new_posts {padding: 0 6px; border-radius: 999px; background: var(--tg-accent); color: var(--tg-on-accent); font-size: .66rem; font-weight: 700;}
+
+/* Sub-boards inside a board: the same cards, in a grid */
+.main_container.boardindex_table {display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin: 0 0 26px;}
+.main_container.boardindex_table .cat_bar {grid-column: 1 / -1; margin-bottom: 0;}
+.main_container.boardindex_table .board_stats p {margin: 0; padding: 0; border: 0; color: var(--tg-muted); font-size: .78rem; text-align: start;}
 
 /* Stacked: categories one under another, boards as a grid of cards. */
 .tg_stacked #boardindex_table .main_container {margin: 0 0 26px; padding: 0; border: 0; background: none;}
@@ -535,7 +539,9 @@ html:not(.tg_palette_ready) .tg_keys {display: none;}
 .information, .descbox {background: var(--tg-raised);}
 .popup_window, #main_menu .popup_window {border-color: var(--tg-line); border-radius: 18px; background: var(--tg-surface); color: var(--tg-soft);}
 .popup_heading {color: var(--tg-ink); font-weight: 700;}
-.cat_bar, .title_bar {
+div.cat_bar {display: flow-root;}
+div.cat_bar, div.cat_bar h3, div.cat_bar h4, div.cat_bar a:not(.button), div.cat_bar .catbg, .cat_bar h3.catbg a:hover {color: var(--tg-ink);}
+div.cat_bar, div.cat_bar.collapsed, div.title_bar {
 	height: auto; margin: 18px 0 10px; padding: 0 2px;
 	border: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible;
 }
@@ -548,7 +554,7 @@ h3.catbg, h3.titlebg, h4.catbg, h4.titlebg, .titlebg, .catbg, .catbg a, .titlebg
 .cat_bar .desc, .cat_bar .desc a {margin: 0; color: var(--tg-muted);}
 .subbg, .subbg a {color: var(--tg-soft); text-shadow: none;}
 .desc {color: var(--tg-muted);}
-hr {border-color: var(--tg-line);}
+hr {height: 1px; background: var(--tg-line); box-shadow: none;}
 
 /* Buttons and form fields */
 .button, a.button, .pagesection .button, .buttonlist > a, .buttonlist > div > a, .quickbuttons > li > a, input[type="submit"], input[type="button"], input[type="reset"], button.button {
@@ -632,19 +638,57 @@ dl.settings dt, dl.settings dd, .settings dt a, legend, label {color: var(--tg-s
 fieldset {border-color: var(--tg-line); border-radius: 12px;}
 .sceditor-container {border-color: var(--tg-line-strong); border-radius: 12px; overflow: hidden;}
 
+/* ---------- SMF's own orange, blue and white, in the accent and the palette ---------- */
+/* above the top bar (30) and the dock (40) */
+#smf_popup.popup_container {z-index: 100;}
+.dropmenu a.active, .dropmenu li a.active:hover, .dropmenu li:hover a.active {background: var(--tg-accent-soft); border-color: transparent; box-shadow: none; color: var(--tg-accent-ink); text-shadow: none;}
+.dropmenu > li:hover > a, .dropmenu > li > a:focus {background: var(--tg-sunk); border-color: transparent; box-shadow: none; color: var(--tg-ink); text-shadow: none;}
+.dropmenu li ul {background: var(--tg-surface); border-color: var(--tg-line);}
+.dropmenu li li a, .dropmenu li:hover li a {color: var(--tg-soft); text-shadow: none;}
+.dropmenu li li:hover {background: none; border-color: transparent;}
+.dropmenu li li:hover > a, .dropmenu li li a:focus, .post_options ul a:hover {background: var(--tg-sunk); border-color: transparent; color: var(--tg-ink); text-shadow: none;}
+.new_posts, a.new_posts, a.new_posts:visited {background: var(--tg-accent-ink); color: var(--tg-bg); text-shadow: none;}
+.poster h4, .poster h4 a, .page_number, .keyinfo .page_number {color: var(--tg-ink);}
+.windowbg.sticky, .windowbg.locked, .windowbg.sticky.locked, #pick_theme .windowbg.selected {background: linear-gradient(var(--tg-accent-soft), var(--tg-accent-soft)), var(--tg-surface);}
+.windowbg.locked:not(.sticky) {background: var(--tg-sunk);}
+.holiday > span, .birthday > span, .event > span {color: var(--tg-ink); font-weight: 600;}
+h1, h2, h3, h4, h5, h6, .smalltext, .middletext, strong, .strong, b, #detailedinfo dt, #tracking dt, #ic_recentposts .recenttime strong,
+#basicinfo .username, #basicinfo .position, .postarea_header, .windowbg th, .settings_title, .dropmenu li strong, .bbc_table td {color: inherit;}
+#main_content_section .table_grid tr td, #main_content_section .list_posts, #ic_recentposts td, #main_content_section #manage_boards li,
+#basicinfo + #detailedinfo dl, #detailedinfo dl.settings, #helpmain, #main_content_section #calendar tr.days_wrapper > td {border-color: var(--tg-line);}
+#main_content_section #manage_boards li.windowbg:hover, #main_content_section #manage_boards li#recycle_board, #main_content_section #manage_boards li.redirect_board {background: var(--tg-raised);}
+input:disabled, select:disabled, textarea:disabled {background: var(--tg-sunk); color: var(--tg-muted); border-color: var(--tg-line);}
+
+tr.title_bar {background: var(--tg-sunk); border: 0;}
+#main_content_section .information {border-color: var(--tg-line);}
+#main_content_section input:not([type="submit"], [type="button"], [type="reset"], :focus), #main_content_section select {border-color: var(--tg-line-strong);}
+#main_content_section legend {background: none; border: 0; color: var(--tg-ink); font-weight: 600;}
+#main_content_section form.padding input[type="text"], input[type="file"] {background: var(--tg-surface); color: var(--tg-ink);}
+html[data-tg-mode="dark"] a[class^="mobile_generic_menu_"] .menu_icon {filter: invert(1);}
+.auto_suggest_div {border-color: var(--tg-line); background: var(--tg-surface); color: var(--tg-ink);}
+
+/* Calendar */
+#calendar #month_grid table, #calendar #main_grid table, #calendar #month_grid td.weeks, #calendar #month_grid th:first-child,
+#calendar #month_grid th.days, #calendar #main_grid th.days, #calendar #main_grid td.weeks {background: var(--tg-raised); border-color: var(--tg-line);}
+#calendar tr .days, #calendar #month_grid tr {border-color: var(--tg-line);}
+#calendar #month_grid td.days, #calendar #main_grid td.days {background: var(--tg-surface);}
+#calendar #month_grid td.disabled, #calendar #main_grid td.disabled, #calendar #main_grid th:first-child {background: var(--tg-sunk);}
+#calendar #month_grid td.calendar_today, #calendar #main_grid td.calendar_today, #calendar #month_grid td.days:hover, #calendar #main_grid td.days:hover {background: linear-gradient(var(--tg-accent-soft), var(--tg-accent-soft)), var(--tg-surface);}
+
 /* ---------- Topics: one timeline column ---------- */
-#display_head {margin: 0 auto 10px; padding: 6px 0 12px; max-width: 900px; border: 0; background: none;}
+#display_head {margin: 0 0 10px; padding: 6px 0 12px; border: 0; background: none;}
 #display_head .display_title {
 	margin: 0 0 8px; color: var(--tg-ink);
 	font: 800 clamp(1.7rem, 3.6vw, 2.7rem)/1.08 var(--tg-font); letter-spacing: -.045em;
 }
 #display_head p {color: var(--tg-muted); font-size: .85rem;}
 #display_head .nextlinks a {color: var(--tg-muted);}
-.action_display #main_content_section .pagesection, #display_jump_to, #moderationbuttons {max-width: 900px; margin-inline: auto;}
+/* everything on a topic page keeps to the timeline's column */
+#main_content_section:has(> #forumposts) > :not(.navigate_section, #forumposts) {max-width: 900px; margin-inline: auto;}
 
 #forumposts {position: relative; max-width: 900px; margin: 0 auto; padding-inline-start: 34px;}
 #forumposts::before {
-	content: ""; position: absolute; left: 9px; top: 26px; bottom: 26px; width: 2px;
+	content: ""; position: absolute; inset-inline-start: 9px; top: 26px; bottom: 26px; width: 2px;
 	background: linear-gradient(var(--tg-accent-line), var(--tg-line) 40%, var(--tg-line));
 	border-radius: 2px;
 }
@@ -654,7 +698,7 @@ fieldset {border-color: var(--tg-line); border-radius: 12px;}
 	background: var(--tg-surface); box-shadow: var(--tg-shadow);
 }
 #forumposts .windowbg::before, #forumposts .approvebg::before, #forumposts .approvebg2::before {
-	content: ""; position: absolute; left: -31px; top: 26px;
+	content: ""; position: absolute; inset-inline-start: -31px; top: 26px;
 	width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%;
 	border: 2px solid var(--tg-line-strong); background: var(--tg-bg);
 }
@@ -715,7 +759,6 @@ fieldset {border-color: var(--tg-line); border-radius: 12px;}
 .smflikebutton a, .smflikebutton a:hover {display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border: 1px solid var(--tg-line); border-radius: 999px; color: var(--tg-soft); font-weight: 600; font-size: .76rem; text-decoration: none;}
 .smflikebutton a:hover {border-color: var(--tg-accent); color: var(--tg-accent-ink);}
 .signature, .custom_fields_above_signature, .attachments {margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--tg-line); color: var(--tg-muted); font-size: .85rem;}
-#quickreply, #quickReplyOptions {max-width: 900px; margin-inline: auto;}
 
 /* ---------- Footer ---------- */
 #footer {
@@ -725,7 +768,7 @@ fieldset {border-color: var(--tg-line); border-radius: 12px;}
 #footer .inner_wrap {width: auto; max-width: var(--tg-width); margin: 0 auto; padding: 0 24px;}
 #footer, #footer li, #footer p, #footer a {color: var(--tg-muted); font-size: .8rem;}
 #footer a:hover {color: var(--tg-ink);}
-#footer li.copyright {font-family: Verdana, sans-serif;}
+#footer li.copyright {font-family: inherit;}
 #footer strong {color: var(--tg-soft);}
 
 /* ---------- Motion ---------- */

@@ -6,7 +6,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /* Tablets: the side column drops under the boards. */
@@ -22,7 +22,31 @@
 	}
 }
 
-/* Phones: SMF's own menu popup takes over the pill strip. */
+/* Too narrow for brand, menu and member buttons in one row: the menu gets its own. */
+@media (max-width: 1280px) {
+	html.veyora #top_info.vy_user {
+		order: 2;
+		margin-inline-start: auto;
+	}
+	html.veyora #main_menu.vy_nav {
+		order: 4;
+	}
+	html.veyora #languages_form.vy_lang {
+		order: 3;
+	}
+}
+@media (min-width: 561px) and (max-width: 1280px) {
+	html.veyora #main_menu.vy_nav {
+		flex: 1 0 100%;
+	}
+	html.veyora #main_menu ul.dropmenu {
+		width: fit-content;
+		max-width: 100%;
+		margin-inline: auto;
+	}
+}
+
+/* Phones */
 @media (max-width: 720px) {
 	html.veyora {
 		--vy-gutter: 16px;
@@ -57,7 +81,7 @@
 	html.veyora #top_info .button_login .textmenu {
 		display: none;
 	}
-	html.veyora .vy_me > a {
+	html.veyora #top_info > li.vy_me > a {
 		padding: 3px;
 	}
 	html.veyora #top_info .button_login > a {
@@ -65,41 +89,6 @@
 		padding: 0;
 	}
 	html.veyora #top_info .button_login .main_icons {
-		display: inline-block;
-	}
-	html.veyora a.mobile_user_menu.vy_menu_toggle {
-		order: 3;
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		min-height: 42px;
-		padding: 0 14px;
-		margin: 0;
-		border: 1px solid var(--vy-line-2);
-		border-radius: var(--vy-pill);
-		background: var(--vy-veil);
-		color: var(--vy-text);
-		font-weight: 600;
-	}
-	html.veyora .menu_icon {
-		filter: invert(0.88) hue-rotate(180deg);
-	}
-	html.veyora #main_menu.vy_nav {
-		margin: 0;
-		order: 4;
-	}
-	html.veyora #mobile_user_menu .dropmenu {
-		flex-direction: column;
-		border-radius: var(--vy-r-md);
-		background: transparent;
-		border: 0;
-		padding: 0;
-	}
-	html.veyora #mobile_user_menu .dropmenu > li > a {
-		border-radius: var(--vy-r-sm);
-		padding: 12px 14px;
-	}
-	html.veyora #mobile_user_menu .dropmenu > li > a .main_icons {
 		display: inline-block;
 	}
 	html.veyora #header.vy_hero {
@@ -134,10 +123,96 @@
 	}
 	html.veyora .poster .avatar img.avatar,
 	html.veyora .poster li.avatar img {
-		width: 48px;
+		width: auto;
 		height: 48px;
 	}
-	html.veyora .vy_footer_links {
-		margin-left: 0;
+	html.veyora #footer .vy_footer_links {
+		margin-inline-start: 0;
+	}
+}
+
+@media (max-width: 720px) {
+	/* SMF swaps these strips for its "User actions" button */
+	html.veyora .pagesection .buttonlist, html.veyora #moderationbuttons {
+		display: none;
+	}
+	/* SMF hides the search box on phones; keep the one in the welcome banner */
+	html.veyora #header #search_form.vy_search {
+		display: flex !important;
+		flex: 1 1 100%;
+		min-width: 0;
+	}
+	/* wide admin tables have to fit the screen */
+	html.veyora .table_grid th, html.veyora .table_grid td {
+		padding: 6px 4px;
+		letter-spacing: 0;
+	}
+	html.veyora #event_options input, html.veyora #event_options select {
+		max-width: calc(100% - 6px);
+	}
+	/* message, alert and profile drop-downs span the screen, inside its edges */
+	html.veyora #top_info.vy_user, html.veyora #top_info > li {
+		position: static;
+	}
+	html.veyora #pm_menu, html.veyora #alerts_menu, html.veyora #profile_menu {
+		inset-inline: 12px;
+		top: calc(100% + 4px);
+		width: auto;
+		min-width: 0;
+	}
+	/* a blurred bar would trap SMF's full-screen menu inside itself */
+	html.veyora #top_section, html.veyora.vy_scrolled #top_section {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		background: var(--vy-night);
+	}
+	html.veyora #top_info > li > #pm_menu_top, html.veyora #top_info > li > #alerts_menu_top {
+		position: relative;
+	}
+}
+
+/* Small phones: SMF's own menu popup takes over the pill strip. */
+@media (max-width: 560px) {
+	html.veyora #top_info.vy_user {
+		margin-inline-start: 0;
+	}
+	html.veyora a.mobile_user_menu.vy_menu_toggle {
+		order: 3;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 42px;
+		padding: 0 14px;
+		margin: 0;
+		margin-inline-start: auto;
+		border: 1px solid var(--vy-line-2);
+		border-radius: var(--vy-pill);
+		background: var(--vy-veil);
+		color: var(--vy-text);
+		font-weight: 600;
+	}
+	html.veyora .menu_icon {
+		filter: invert(0.88) hue-rotate(180deg);
+	}
+	html.veyora #main_menu.vy_nav {
+		margin: 0;
+		order: 4;
+	}
+	html.veyora #mobile_user_menu ul.dropmenu {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: stretch;
+		flex-direction: column;
+		border-radius: var(--vy-r-md);
+		background: transparent;
+		border: 0;
+		padding: 0;
+	}
+	html.veyora #mobile_user_menu .dropmenu > li > a {
+		border-radius: var(--vy-r-sm);
+		padding: 12px 14px;
+	}
+	html.veyora #mobile_user_menu .dropmenu > li > a .main_icons {
+		display: inline-block;
 	}
 }

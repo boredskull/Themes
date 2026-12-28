@@ -7,11 +7,15 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /* Smaller desktops and tablets */
 @media (max-width: 1180px) {
+	/* the forum's mark stands in for its name */
+	.lattice .lt_name {
+		display: none;
+	}
 	.lattice #search_form.lt_search {
 		width: 170px;
 	}
@@ -21,22 +25,39 @@
 }
 
 @media (max-width: 900px) {
-	.lattice #profile_menu_top .textmenu {
+	/* The bar gets tight: every tab is an icon. */
+	.lattice #main_menu .dropmenu:has(> li:nth-child(1)) > li > a .textmenu.textmenu {
+		max-width: 0;
+		opacity: 0;
+		overflow: hidden;
+	}
+	.lattice #main_menu .dropmenu > li > a {
+		gap: 0;
+		padding-inline: 10px;
+	}
+	/* nine tabs or more need the search box's room too (the menu has its own Search tab) */
+	.lattice #top_section:has(#main_menu .dropmenu > li:nth-child(9)) #search_form.lt_search {
 		display: none;
 	}
-	.lattice #profile_menu_top {
-		padding: 0 4px;
+	.lattice #main_menu .dropmenu:has(> li:nth-child(9)) {
+		gap: 0;
+	}
+	.lattice #main_menu .dropmenu:has(> li:nth-child(9)) > li > a {
+		padding-inline: clamp(0px, 2vw - 11px, 4px);
 	}
 	.lattice #top_section .inner_wrap {
 		gap: 10px;
 	}
-	html.lattice[data-lt-layout="list"] #boardindex_table .up_contain {
+	.lattice #search_form.lt_search {
+		width: 120px;
+	}
+	html.lattice[data-lt-layout="list"] .boardindex_table .up_contain {
 		grid-template-columns: 46px minmax(0, 1fr) minmax(0, 220px);
 		grid-template-areas:
 			"icon info last"
 			". kids kids";
 	}
-	html.lattice[data-lt-layout="list"] #boardindex_table .board_stats {
+	html.lattice[data-lt-layout="list"] .boardindex_table .board_stats {
 		display: none;
 	}
 	.lattice #topic_container > .windowbg {
@@ -67,8 +88,8 @@
 		display: block !important;
 		font-size: 1rem;
 	}
-	html.lattice[data-lt-layout="bento"] #boardindex_table .board_stats,
-	.lattice #boardindex_table .board_stats {
+	html.lattice[data-lt-layout="bento"] .boardindex_table .board_stats,
+	.lattice .boardindex_table .board_stats {
 		display: block;
 	}
 	.lattice .lastpost {
@@ -77,17 +98,17 @@
 	.lattice .up_contain .lastpost {
 		border-top: 1px solid var(--lt-line);
 	}
-	html.lattice[data-lt-layout="list"] #boardindex_table .up_contain {
+	html.lattice[data-lt-layout="list"] .boardindex_table .up_contain {
 		grid-template-columns: 46px minmax(0, 1fr);
 		grid-template-areas:
 			"icon info"
 			"icon last"
 			". kids";
 	}
-	html.lattice[data-lt-layout="list"] #boardindex_table .board_stats {
+	html.lattice[data-lt-layout="list"] .boardindex_table .board_stats {
 		display: none;
 	}
-	html.lattice[data-lt-layout="list"] #boardindex_table .lastpost {
+	html.lattice[data-lt-layout="list"] .boardindex_table .lastpost {
 		border-top: 0;
 		padding-top: 0;
 	}
@@ -95,7 +116,8 @@
 	/* Topic lists: title, starter and the latest post. */
 	.lattice #topic_container > .windowbg,
 	.lattice #topic_container > .windowbg:has(.moderation) {
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: 40px minmax(0, 1fr) auto;
+		column-gap: 12px;
 		padding: 12px 14px;
 	}
 	.lattice #topic_container > .windowbg:hover {
@@ -117,21 +139,20 @@
 		grid-column: 1;
 		grid-row: auto;
 	}
+	.lattice .post_wrapper.post_wrapper.post_wrapper {
+		background: none;
+	}
 	.lattice .poster {
+		position: static;
 		width: auto;
 		padding: 14px 16px 10px;
-		border-right: 0;
+		background: var(--lt-surface-2);
 		border-bottom: 1px solid var(--lt-line);
 		border-radius: var(--lt-radius) var(--lt-radius) 0 0;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 4px 12px;
-	}
-	.lattice .poster > h4,
-	.lattice .poster > ul.user_info {
-		position: relative;
-		top: auto;
 	}
 	.lattice .poster h4 {
 		margin: 0;
@@ -166,9 +187,11 @@
 
 /* Phones: the main menu moves into SMF's menu popup, opened from the bar. */
 @media (max-width: 560px) {
+	/* only the pop-up is left of it, so it takes no room in the bar */
 	.lattice #main_menu {
-		flex: 0 0 auto;
-		order: 5;
+		position: absolute;
+		width: 0;
+		container: none;
 	}
 	.lattice a.mobile_user_menu {
 		display: inline-flex;
@@ -188,9 +211,6 @@
 	.lattice .menu_icon {
 		margin: 0;
 		filter: none;
-	}
-	.lattice .lt_name {
-		display: none;
 	}
 	.lattice #top_section .inner_wrap {
 		justify-content: space-between;
@@ -229,7 +249,7 @@
 	.lattice #main_menu #mobile_user_menu .dropmenu > li > a .main_icons {
 		margin: 0;
 	}
-	.lattice #mobile_user_menu .dropmenu:has(> li) > li > a .textmenu {
+	.lattice #main_menu #mobile_user_menu .dropmenu > li > a .textmenu.textmenu {
 		max-width: none;
 		opacity: 1;
 		overflow: visible;
@@ -239,6 +259,42 @@
 		box-shadow: none;
 		background: var(--lt-surface-2);
 		margin: 2px 0 6px 18px;
+	}
+	/* member drop-downs: as wide as the page, just below the bar */
+	.lattice #top_info, .lattice #top_info > li {
+		position: static;
+	}
+	.lattice #top_info > li > a {
+		position: relative;
+	}
+	.lattice #top_info :is(#profile_menu, #pm_menu, #alerts_menu) {
+		left: 0;
+		right: 0;
+		width: auto;
+		min-width: 0;
+		max-width: none;
+	}
+	/* wide admin tables have to fit the screen */
+	.lattice .table_grid th, .lattice .table_grid tr td {
+		padding: 7px 4px;
+	}
+	.lattice .table_grid th {
+		font-size: 0.72rem;
+	}
+	.lattice #event_options #tz, .lattice #event_options #event_location {
+		width: calc(100% - 90px);
+		max-width: none;
+	}
+	.lattice .quickbuttons_profile_alerts {
+		flex-wrap: nowrap;
+		gap: 0;
+	}
+	.lattice .quickbuttons_profile_alerts > li > a {
+		padding: 4px 5px;
+		font-size: 0.78rem;
+	}
+	.lattice .admin_search select {
+		max-width: 110px;
 	}
 	.lattice .lt_panel {
 		right: 12px;
@@ -252,7 +308,7 @@
 			right: 12px;
 		}
 	}
-	html.lattice[data-lt-layout="bento"] #boardindex_table [id^="category_"][id$="_boards"] {
+	html.lattice[data-lt-layout="bento"] .boardindex_table [id^="category_"][id$="_boards"] {
 		gap: 10px;
 	}
 	.lt_peek {

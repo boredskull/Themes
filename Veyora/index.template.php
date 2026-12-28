@@ -13,7 +13,7 @@
  *
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /**
@@ -23,6 +23,7 @@ function template_init()
 {
 	global $settings, $txt;
 
+	// The version this template/theme is for. This should probably be the version of SMF it was created for.
 	$settings['theme_version'] = '2.1';
 
 	// Veyora keeps all of its own text in ThemeStrings.english.php.
@@ -32,7 +33,12 @@ function template_init()
 	$settings['avatars_on_indexes'] = true;
 	$settings['avatars_on_boardIndex'] = true;
 
+	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
 	$settings['login_main_menu'] = false;
+
+	// Veyora ships only its own thumbnail, so the icons come from SMF's default theme.
+	if (!empty($settings['default_images_url']))
+		$settings['images_url'] = $settings['default_images_url'];
 
 	// The three accents. Each one is css/index_{variant}.css.
 	$settings['theme_variants'] = array('ora', 'afterglow', 'tidewater');
@@ -57,6 +63,8 @@ function template_init()
 		'extra_after' => '',
 	);
 
+	// Allow css/js files to be disabled for this specific theme.
+	// Add the identifier as an array key. IE array('smf_script'); Some external files might not add identifiers, on those cases SMF uses its filename as reference.
 	if (!isset($settings['disable_files']))
 		$settings['disable_files'] = array();
 }
@@ -154,12 +162,15 @@ function template_html_above()
 {
 	global $context, $scripturl, $txt, $modSettings, $settings;
 
+	// Show right to left, the language code, and the character set for ease of translating.
 	echo '<!DOCTYPE html>
 <html class="veyora"', $context['right_to_left'] ? ' dir="rtl"' : '', !empty($txt['lang_locale']) ? ' lang="' . str_replace("_", "-", substr($txt['lang_locale'], 0, strcspn($txt['lang_locale'], "."))) . '"' : '', '>
 <head>
 	<meta charset="', $context['character_set'], '">';
 
+	// load in any css from mods or themes so they can overwrite if wanted
 	template_css();
+	// load in any javascript files from mods and themes
 	template_javascript();
 
 	echo '
@@ -167,6 +178,7 @@ function template_html_above()
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="color-scheme" content="dark">';
 
+	// Content related meta tags, like description, keywords, Open Graph stuff, etc...
 	foreach ($context['meta_tags'] as $meta_tag)
 	{
 		echo '
@@ -181,10 +193,12 @@ function template_html_above()
 	echo '
 	<meta name="theme-color" content="', $settings['vy_theme_colour'], '">';
 
+	// Please don't index these Mr Robot.
 	if (!empty($context['robot_no_index']))
 		echo '
 	<meta name="robots" content="noindex">';
 
+	// Present a canonical url for search engines to prevent duplicate content in their indices.
 	if (!empty($context['canonical_url']))
 		echo '
 	<link rel="canonical" href="', $context['canonical_url'], '">';
@@ -194,11 +208,13 @@ function template_html_above()
 	<link rel="contents" href="', $scripturl, '">', ($context['allow_search'] ? '
 	<link rel="search" href="' . $scripturl . '?action=search">' : '');
 
+	// If RSS feeds are enabled, advertise the presence of one.
 	if (!empty($modSettings['xmlnews_enable']) && (!empty($modSettings['allow_guestAccess']) || $context['user']['is_logged']))
 		echo '
 	<link rel="alternate" type="application/rss+xml" title="', $context['forum_name_html_safe'], ' - ', $txt['rss'], '" href="', $scripturl, '?action=.xml;type=rss2', !empty($context['current_board']) ? ';board=' . $context['current_board'] : '', '">
 	<link rel="alternate" type="application/atom+xml" title="', $context['forum_name_html_safe'], ' - ', $txt['atom'], '" href="', $scripturl, '?action=.xml;type=atom', !empty($context['current_board']) ? ';board=' . $context['current_board'] : '', '">';
 
+	// If we're viewing a topic, these should be the previous and next topics, respectively.
 	if (!empty($context['links']['next']))
 		echo '
 	<link rel="next" href="', $context['links']['next'], '">';
@@ -207,10 +223,12 @@ function template_html_above()
 		echo '
 	<link rel="prev" href="', $context['links']['prev'], '">';
 
+	// If we're in a board, or a topic for that matter, the index will be the board's index.
 	if (!empty($context['current_board']))
 		echo '
 	<link rel="index" href="', $scripturl, '?board=', $context['current_board'], '.0">';
 
+	// Output any remaining HTML headers. (from mods, maybe?)
 	echo $context['html_headers'];
 
 	echo '
@@ -255,6 +273,7 @@ function template_body_above()
 		echo '
 			<ul id="top_info" class="vy_user">';
 
+		// Secondly, PMs if we're doing them
 		if ($context['allow_pm'])
 			echo '
 				<li>
@@ -287,6 +306,7 @@ function template_body_above()
 					<div id="profile_menu" class="top_menu"></div>
 				</li>';
 
+		// A logout button for people without JavaScript.
 		if (empty($settings['login_main_menu']))
 			echo '
 				<li id="nojs_logout">
@@ -297,6 +317,7 @@ function template_body_above()
 		echo '
 			</ul>';
 	}
+	// Otherwise they're a guest. Ask them to either register or login.
 	elseif (empty($maintenance))
 	{
 		echo '
@@ -394,6 +415,7 @@ function template_body_above()
 	echo '
 					</div>';
 
+	// Show a random news item? (or you could pick one from news_lines...)
 	if (!empty($settings['enable_news']) && !empty($context['random_news_line']))
 		echo '
 					<div class="news">
@@ -437,6 +459,7 @@ function template_body_below()
 				<li class="vy_footer_links"><a href="', $scripturl, '?action=help">', $txt['help'], '</a>', (!empty($modSettings['requireAgreement'])) ? '<a href="' . $scripturl . '?action=agreement">' . $txt['terms_and_rules'] . '</a>' : '', '<a href="#top_section">', $txt['go_up'], '</a></li>
 			</ul>';
 
+	// Show the load time?
 	if ($context['show_load_time'])
 		echo '
 			<p>', sprintf($txt['page_created_full'], $context['load_time'], $context['load_queries']), '</p>';
@@ -451,6 +474,7 @@ function template_body_below()
  */
 function template_html_below()
 {
+	// Load in any javascipt that could be deferred to the end of the page
 	template_javascript(true);
 
 	echo '
