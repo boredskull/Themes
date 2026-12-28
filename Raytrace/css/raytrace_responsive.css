@@ -7,11 +7,15 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /* Smaller desktops and tablets */
 @media (max-width: 1180px) {
+	/* the forum's mark stands in for its name */
+	.raytrace .rt_name {
+		display: none;
+	}
 	.raytrace #search_form.rt_search {
 		width: 170px;
 	}
@@ -21,22 +25,39 @@
 }
 
 @media (max-width: 900px) {
-	.raytrace #profile_menu_top .textmenu {
+	/* The bar gets tight: every tab is an icon. */
+	.raytrace #main_menu .dropmenu:has(> li:nth-child(1)) > li > a .textmenu.textmenu {
+		max-width: 0;
+		opacity: 0;
+		overflow: hidden;
+	}
+	.raytrace #main_menu .dropmenu > li > a {
+		gap: 0;
+		padding-inline: 10px;
+	}
+	/* nine tabs or more need the search box's room too (the menu has its own Search tab) */
+	.raytrace #top_section:has(#main_menu .dropmenu > li:nth-child(9)) #search_form.rt_search {
 		display: none;
 	}
-	.raytrace #profile_menu_top {
-		padding: 0 4px;
+	.raytrace #main_menu .dropmenu:has(> li:nth-child(9)) {
+		gap: 0;
+	}
+	.raytrace #main_menu .dropmenu:has(> li:nth-child(9)) > li > a {
+		padding-inline: clamp(0px, 2vw - 11px, 4px);
 	}
 	.raytrace #top_section .inner_wrap {
 		gap: 10px;
 	}
-	html.raytrace[data-rt-layout="list"] #boardindex_table .up_contain {
+	.raytrace #search_form.rt_search {
+		width: 120px;
+	}
+	html.raytrace[data-rt-layout="list"] .boardindex_table .up_contain {
 		grid-template-columns: 46px minmax(0, 1fr) minmax(0, 220px);
 		grid-template-areas:
 			"icon info last"
 			". kids kids";
 	}
-	html.raytrace[data-rt-layout="list"] #boardindex_table .board_stats {
+	html.raytrace[data-rt-layout="list"] .boardindex_table .board_stats {
 		display: none;
 	}
 	.raytrace #topic_container > .windowbg {
@@ -67,8 +88,8 @@
 		display: block !important;
 		font-size: 1rem;
 	}
-	html.raytrace[data-rt-layout="bento"] #boardindex_table .board_stats,
-	.raytrace #boardindex_table .board_stats {
+	html.raytrace[data-rt-layout="bento"] .boardindex_table .board_stats,
+	.raytrace .boardindex_table .board_stats {
 		display: block;
 	}
 	.raytrace .lastpost {
@@ -77,17 +98,17 @@
 	.raytrace .up_contain .lastpost {
 		border-top: 1px solid var(--rt-line);
 	}
-	html.raytrace[data-rt-layout="list"] #boardindex_table .up_contain {
+	html.raytrace[data-rt-layout="list"] .boardindex_table .up_contain {
 		grid-template-columns: 46px minmax(0, 1fr);
 		grid-template-areas:
 			"icon info"
 			"icon last"
 			". kids";
 	}
-	html.raytrace[data-rt-layout="list"] #boardindex_table .board_stats {
+	html.raytrace[data-rt-layout="list"] .boardindex_table .board_stats {
 		display: none;
 	}
-	html.raytrace[data-rt-layout="list"] #boardindex_table .lastpost {
+	html.raytrace[data-rt-layout="list"] .boardindex_table .lastpost {
 		border-top: 0;
 		padding-top: 0;
 	}
@@ -95,7 +116,8 @@
 	/* Topic lists: title, starter and the latest post. */
 	.raytrace #topic_container > .windowbg,
 	.raytrace #topic_container > .windowbg:has(.moderation) {
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: 40px minmax(0, 1fr) auto;
+		column-gap: 12px;
 		padding: 12px 14px;
 	}
 	.raytrace #topic_container > .windowbg:hover {
@@ -117,21 +139,20 @@
 		grid-column: 1;
 		grid-row: auto;
 	}
+	.raytrace .post_wrapper.post_wrapper.post_wrapper {
+		background: none;
+	}
 	.raytrace .poster {
+		position: static;
 		width: auto;
 		padding: 14px 16px 10px;
-		border-right: 0;
+		background: var(--rt-surface-2);
 		border-bottom: 1px solid var(--rt-line);
 		border-radius: var(--rt-radius) var(--rt-radius) 0 0;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 4px 12px;
-	}
-	.raytrace .poster > h4,
-	.raytrace .poster > ul.user_info {
-		position: relative;
-		top: auto;
 	}
 	.raytrace .poster h4 {
 		margin: 0;
@@ -140,7 +161,7 @@
 	.raytrace .poster li.avatar img {
 		width: 40px;
 		height: 40px;
-		border-radius: 13px;
+		border-radius: var(--rt-radius);
 	}
 	.raytrace .poster li.membergroup {
 		margin: 0;
@@ -166,9 +187,11 @@
 
 /* Phones: the main menu moves into SMF's menu popup, opened from the bar. */
 @media (max-width: 560px) {
+	/* only the pop-up is left of it, so it takes no room in the bar */
 	.raytrace #main_menu {
-		flex: 0 0 auto;
-		order: 5;
+		position: absolute;
+		width: 0;
+		container: none;
 	}
 	.raytrace a.mobile_user_menu {
 		display: inline-flex;
@@ -189,9 +212,6 @@
 		margin: 0;
 		filter: none;
 	}
-	.raytrace .rt_name {
-		display: none;
-	}
 	.raytrace #top_section .inner_wrap {
 		justify-content: space-between;
 	}
@@ -206,7 +226,7 @@
 		width: calc(100vw - 24px);
 		top: 70px;
 		background: var(--rt-surface);
-		border-radius: 22px;
+		border-radius: var(--rt-radius);
 		box-shadow: var(--rt-shadow-pop);
 		padding: 6px 12px 14px;
 	}
@@ -223,13 +243,13 @@
 		display: flex;
 		gap: 12px;
 		padding: 11px 14px;
-		border-radius: 14px;
+		border-radius: var(--rt-radius);
 		font-size: 1rem;
 	}
 	.raytrace #main_menu #mobile_user_menu .dropmenu > li > a .main_icons {
 		margin: 0;
 	}
-	.raytrace #mobile_user_menu .dropmenu:has(> li) > li > a .textmenu {
+	.raytrace #main_menu #mobile_user_menu .dropmenu > li > a .textmenu.textmenu {
 		max-width: none;
 		opacity: 1;
 		overflow: visible;
@@ -239,6 +259,42 @@
 		box-shadow: none;
 		background: var(--rt-surface-2);
 		margin: 2px 0 6px 18px;
+	}
+	/* member drop-downs: as wide as the page, just below the bar */
+	.raytrace #top_info, .raytrace #top_info > li {
+		position: static;
+	}
+	.raytrace #top_info > li > a {
+		position: relative;
+	}
+	.raytrace #top_info :is(#profile_menu, #pm_menu, #alerts_menu) {
+		left: 0;
+		right: 0;
+		width: auto;
+		min-width: 0;
+		max-width: none;
+	}
+	/* wide admin tables have to fit the screen */
+	.raytrace .table_grid th, .raytrace .table_grid tr td {
+		padding: 7px 4px;
+	}
+	.raytrace .table_grid th {
+		font-size: 0.72rem;
+	}
+	.raytrace #event_options #tz, .raytrace #event_options #event_location {
+		width: calc(100% - 90px);
+		max-width: none;
+	}
+	.raytrace .quickbuttons_profile_alerts {
+		flex-wrap: nowrap;
+		gap: 0;
+	}
+	.raytrace .quickbuttons_profile_alerts > li > a {
+		padding: 4px 5px;
+		font-size: 0.78rem;
+	}
+	.raytrace .admin_search select {
+		max-width: 110px;
 	}
 	.raytrace .rt_panel {
 		right: 12px;
@@ -252,7 +308,7 @@
 			right: 12px;
 		}
 	}
-	html.raytrace[data-rt-layout="bento"] #boardindex_table [id^="category_"][id$="_boards"] {
+	html.raytrace[data-rt-layout="bento"] .boardindex_table [id^="category_"][id$="_boards"] {
 		gap: 10px;
 	}
 	.rt_peek {
@@ -262,16 +318,27 @@
 }
 
 /* Raytrace: no cursor on touch screens, so no coordinate readout; title blocks wrap. */
-@media (hover: none), (max-width: 720px) {
+@media (max-width: 620px) {
+	html.raytrace .rt_tools {
+		gap: 2px;
+	}
+}
+@media (hover: none), (max-width: 1240px) {
 	html.raytrace .rt_coords {
 		display: none;
 	}
 }
 @media (max-width: 720px) {
+	html.raytrace .rt_titleblock_topic {
+		width: 100%;
+	}
+	html.raytrace .rt_titleblock_topic > div:last-child {
+		grid-column: auto / span 2;
+	}
 	html.raytrace .rt_titleblock {
 		grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
 	}
-	html.raytrace #boardindex_table .rt_titleblock {
+	html.raytrace .boardindex_table .rt_titleblock {
 		width: 100%;
 	}
 	html.raytrace .rt_ruler {

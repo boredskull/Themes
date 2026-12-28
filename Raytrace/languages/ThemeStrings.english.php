@@ -1,6 +1,17 @@
 <?php
 // Version: 2.1; ThemeStrings (Raytrace)
 
+/**
+ * Raytrace for SMF 2.1 - theme strings (English)
+ *
+ * @package Raytrace
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
+ */
+
 // Header and navigation
 $txt['rt_skip'] = 'Skip to content';
 $txt['rt_search_placeholder'] = 'Search the forum';

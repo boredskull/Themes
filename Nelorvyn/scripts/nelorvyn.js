@@ -1,23 +1,23 @@
 /**
- * Nordhavn - a Nordic folk theme for SMF 2.1
+ * Nelorvyn - a Nordic folk theme for SMF 2.1
  *
  * Light, dark or follow the device. The choice is kept in the visitor's
  * browser. Loaded in the head so the right mode is set before the page
  * paints. Holds no text: the button's words come from the template.
  *
- * @package Nordhavn
+ * @package Nelorvyn
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 (function () {
 	'use strict';
 
 	var root = document.documentElement;
 	var modes = ['auto', 'light', 'dark'];
-	var key = 'Nordhavn_mode';
+	var key = 'Nelorvyn_mode';
 
 	function stored()
 	{

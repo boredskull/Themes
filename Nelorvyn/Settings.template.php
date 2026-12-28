@@ -1,10 +1,10 @@
 <?php
 /**
- * Nordhavn - a Nordic folk theme for SMF 2.1
- * The default theme's options and settings, plus Nordhavn's colour mode setting.
+ * Nelorvyn - a Nordic folk theme for SMF 2.1
+ * The default theme's options and settings, plus Nelorvyn's colour mode setting.
  *
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Nordhavn changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
+ * Nelorvyn changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
  *
  * @package SMF
  * @author Simple Machines https://www.simplemachines.org
@@ -168,7 +168,10 @@ function template_options()
  */
 function template_settings()
 {
-	global $context, $txt;
+	global $context, $settings, $txt;
+
+	// This page is previewing Nelorvyn's settings, and its thumbnail lives in our own images folder.
+	$settings['images_url'] = $settings['theme_url'] . '/images';
 
 	$context['theme_settings'] = array(
 		array(

@@ -1,13 +1,13 @@
 <?php
 /**
- * Nordhavn - a Nordic folk theme for SMF 2.1
+ * Nelorvyn - a Nordic folk theme for SMF 2.1
  *
  * The message index: when topics are in SMF's usual order (latest activity
  * first), they are grouped under Pinned, Today, Yesterday, This week and
  * Earlier, one line per topic. Any other sort order shows a plain list.
  *
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Nordhavn changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
+ * Nelorvyn changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
  *
  * @package SMF
  * @author Simple Machines https://www.simplemachines.org
@@ -194,12 +194,12 @@ function template_main()
 		{
 			if ($nv_grouped)
 			{
-				$group = Nordhavn_topic_group($topic);
+				$group = Nelorvyn_topic_group($topic);
 
 				if ($group !== $nv_group)
 				{
 					echo '
-				<h4 class="nv_group nv_group_', $group, '">', $txt['nv_group_' . $group], '</h4>';
+				<h3 class="nv_group nv_group_', $group, '">', $txt['nv_group_' . $group], '</h3>';
 
 					$nv_group = $group;
 				}
@@ -257,7 +257,7 @@ function template_main()
 					</div>
 					<div class="lastpost">
 						<p class="nv_last">
-							<a class="nv_ago" href="', $topic['last_post']['href'], '" title="', strip_tags($topic['last_post']['time']), '"><time datetime="', Nordhavn_iso($topic['last_post']['timestamp']), '">', Nordhavn_ago($topic['last_post']['timestamp']), '</time></a>
+							<a class="nv_ago" href="', $topic['last_post']['href'], '" title="', strip_tags($topic['last_post']['time']), '"><time datetime="', Nelorvyn_iso($topic['last_post']['timestamp']), '">', Nelorvyn_ago($topic['last_post']['timestamp']), '</time></a>
 							<span class="nv_by">', sprintf($txt['nv_by'], $topic['last_post']['member']['link']), '</span>
 						</p>
 					</div>';
@@ -463,7 +463,7 @@ function template_bi_board_stats($board)
 	global $txt;
 
 	echo '
-		<p class="nv_count" title="', comma_format($board['posts']), ' ', $txt['posts'], '"><span class="nv_big">', comma_format($board['topics']), '</span> <span class="nv_big_label">', $txt['nv_topics_word'], '</span></p>';
+		<p class="nv_count" title="', comma_format($board['posts']), ' ', $txt['posts'], '"><span class="nv_big">', comma_format($board['topics']), '</span> <span class="nv_big_label">', $board['topics'] == 1 ? $txt['nv_topic_word'] : $txt['nv_topics_word'], '</span></p>';
 }
 
 /**
@@ -495,7 +495,7 @@ function template_bi_board_lastpost($board)
 
 	echo '
 			<p class="nv_last">
-				<a class="nv_ago" href="', $last['href'], '" title="', $last['subject'], '"><time datetime="', Nordhavn_iso($last['timestamp']), '">', Nordhavn_ago($last['timestamp']), '</time></a>
+				<a class="nv_ago" href="', $last['href'], '" title="', $last['subject'], '"><time datetime="', Nelorvyn_iso($last['timestamp']), '">', Nelorvyn_ago($last['timestamp']), '</time></a>
 				<span class="nv_by">', sprintf($txt['nv_by'], !empty($last['member']['link']) ? $last['member']['link'] : $last['member']['name']), '</span>
 			</p>';
 }
@@ -540,12 +540,12 @@ function template_bi_board_children($board)
  * @param array $topic Topic data from the message index
  * @return string pinned, today, yesterday, week or earlier
  */
-function Nordhavn_topic_group($topic)
+function Nelorvyn_topic_group($topic)
 {
 	if (!empty($topic['is_sticky']))
 		return 'pinned';
 
-	$day = new DateTime('today', Nordhavn_timezone());
+	$day = new DateTime('today', Nelorvyn_timezone());
 	$stamp = (int) $topic['last_post']['timestamp'];
 
 	if ($stamp >= $day->getTimestamp())
@@ -555,7 +555,7 @@ function Nordhavn_topic_group($topic)
 	if ($stamp >= $day->getTimestamp())
 		return 'yesterday';
 
-	$day->modify('-6 days');
+	$day->modify('-5 days');
 	if ($stamp >= $day->getTimestamp())
 		return 'week';
 

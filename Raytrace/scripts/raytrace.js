@@ -8,7 +8,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 (function () {
 	'use strict';
@@ -62,7 +62,7 @@
 	/* ---------- Page transitions (cross-document View Transitions) ---------- */
 
 	// The clicked board or topic name morphs into the heading of the next page.
-	var heroLinks = '#boardindex_table .info a.subject, #topic_container .message_index_title a, .rt_peek_open';
+	var heroLinks = '.boardindex_table .info a.subject, #topic_container .message_index_title a, .rt_peek_open';
 
 	document.addEventListener('click', function (e) {
 		var a = e.target.closest ? e.target.closest('a') : null;
@@ -216,7 +216,7 @@
 			error = dialog.querySelector('.rt_peek_error'),
 			open = dialog.querySelector('.rt_peek_open'),
 			latest = dialog.querySelector('.rt_peek_latest'),
-			last = row ? row.querySelector('.lastpost a[href*="#msg"]') : null,
+			last = row ? row.querySelector('.lastpost a[href*="topic="], .lastpost a[href*="topic,"]') : null,
 			request = ++peekRequest;
 
 		subject.textContent = link.textContent;

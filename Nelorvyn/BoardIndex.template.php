@@ -1,19 +1,19 @@
 <?php
 /**
- * Nordhavn - a Nordic folk theme for SMF 2.1
+ * Nelorvyn - a Nordic folk theme for SMF 2.1
  *
  * The board index: category headings with a knitted strip, boards as
  * stitched tiles with a big topic count. The info centre becomes a
  * "Latest" panel and a status panel.
  *
- * @package Nordhavn
+ * @package Nelorvyn
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /**
@@ -191,7 +191,7 @@ function template_bi_board_stats($board)
 	global $txt;
 
 	echo '
-		<p class="nv_count" title="', comma_format($board['posts']), ' ', $txt['posts'], '"><span class="nv_big">', comma_format($board['topics']), '</span> <span class="nv_big_label">', $txt['nv_topics_word'], '</span></p>';
+		<p class="nv_count" title="', comma_format($board['posts']), ' ', $txt['posts'], '"><span class="nv_big">', comma_format($board['topics']), '</span> <span class="nv_big_label">', $board['topics'] == 1 ? $txt['nv_topic_word'] : $txt['nv_topics_word'], '</span></p>';
 }
 
 /**
@@ -223,7 +223,7 @@ function template_bi_board_lastpost($board)
 
 	echo '
 			<p class="nv_last">
-				<a class="nv_ago" href="', $last['href'], '" title="', $last['subject'], '"><time datetime="', Nordhavn_iso($last['timestamp']), '">', Nordhavn_ago($last['timestamp']), '</time></a>
+				<a class="nv_ago" href="', $last['href'], '" title="', $last['subject'], '"><time datetime="', Nelorvyn_iso($last['timestamp']), '">', Nelorvyn_ago($last['timestamp']), '</time></a>
 				<span class="nv_by">', sprintf($txt['nv_by'], !empty($last['member']['link']) ? $last['member']['link'] : $last['member']['name']), '</span>
 			</p>';
 }
@@ -336,7 +336,7 @@ function template_ic_block_recent()
 
 			if (!empty($post['timestamp']))
 				echo '
-					<time class="nv_ago" datetime="', Nordhavn_iso($post['timestamp']), '" title="', strip_tags($post['time']), '">', Nordhavn_ago($post['timestamp']), '</time>';
+					<time class="nv_ago" datetime="', Nelorvyn_iso($post['timestamp']), '" title="', strip_tags($post['time']), '">', Nelorvyn_ago($post['timestamp']), '</time>';
 			else
 				echo '
 					<span class="nv_ago">', $post['time'], '</span>';

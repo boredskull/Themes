@@ -1,18 +1,18 @@
 /**
- * Nordhavn - a Nordic folk theme for SMF 2.1
+ * Nelorvyn - a Nordic folk theme for SMF 2.1
  *
  * Loads straight after SMF's own index.css and restyles every page in a
  * Nordic folk style: knitted pattern bands, bold condensed headings,
- * chunky stitched tiles and posts as speech panels, in one accent colour. Light and dark come from one set of tokens using
- * light-dark(). The accent comes from css/index_{variant}.css. Phone and
- * tablet rules are in Nordhavn_responsive.css.
+ * chunky stitched tiles and posts as speech panels, in one accent colour.
+ * Light and dark come from one set of tokens using light-dark(). The accent comes from css/index_{variant}.css. Phone and
+ * tablet rules are in nelorvyn_responsive.css.
  *
- * @package Nordhavn
+ * @package Nelorvyn
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /* ==========================================================================
@@ -21,32 +21,30 @@
    ========================================================================== */
 
 @font-face {
-	font-family: "Nordhavn Display";
-	src: url("../fonts/BarlowCondensed-SemiBold.woff") format("woff");
+	font-family: "Nelorvyn Display";
+	src: url("../fonts/BarlowCondensed-SemiBold.woff2") format("woff2");
 	font-weight: 600;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
-	font-family: "Nordhavn Display";
-	src: url("../fonts/BarlowCondensed-Bold.woff") format("woff");
+	font-family: "Nelorvyn Display";
+	src: url("../fonts/BarlowCondensed-Bold.woff2") format("woff2");
 	font-weight: 700;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
-	font-family: "Nordhavn Sans";
-	src: url("../fonts/InstrumentSans-Variable.woff") format("woff");
+	font-family: "Nelorvyn Sans";
+	src: url("../fonts/InstrumentSans-Variable.woff2") format("woff2");
 	font-weight: 400 700;
-	font-stretch: 75% 100%;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
-	font-family: "Nordhavn Sans";
-	src: url("../fonts/InstrumentSans-Italic-Variable.woff") format("woff");
+	font-family: "Nelorvyn Sans";
+	src: url("../fonts/InstrumentSans-Italic-Variable.woff2") format("woff2");
 	font-weight: 400 700;
-	font-stretch: 75% 100%;
 	font-style: italic;
 	font-display: swap;
 }
@@ -55,14 +53,14 @@
    2. Tokens. Each colour is light-dark(light, dark).
    ========================================================================== */
 
-html.Nordhavn {
+html.Nelorvyn {
 	--nv-bg: light-dark(#f7f6f3, #16181c);
 	--nv-surface: light-dark(#ffffff, #1e2126);
 	--nv-sunk: light-dark(#efede8, #121417);
 	--nv-ink: light-dark(#1f2328, #ebe9e4);
 	--nv-soft: light-dark(#3b4048, #cfccc5);
 	--nv-muted: light-dark(#666b72, #9c9991);
-	--nv-faint: light-dark(#a3a6ab, #5f5e5a);
+	--nv-faint: light-dark(#777b82, #85837d);
 	--nv-line: light-dark(#e3e1db, #2a2d33);
 	--nv-line-2: light-dark(#d1cec6, #3a3e45);
 	--nv-hover: light-dark(rgb(31 35 40 / 0.035), rgb(255 255 255 / 0.035));
@@ -77,10 +75,8 @@ html.Nordhavn {
 	--nv-warn: light-dark(#8a5a00, #e0b062);
 	--nv-bad: light-dark(#a3283b, #f08a9b);
 
-	--nv-icon-filter: none;
-
-	--nv-display: "Nordhavn Display", "Barlow Condensed", "Arial Narrow", sans-serif;
-	--nv-font: "Nordhavn Sans", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--nv-display: "Nelorvyn Display", "Barlow Condensed", "Arial Narrow", sans-serif;
+	--nv-font: "Nelorvyn Sans", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 	--nv-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
 	--nv-col: 1080px;
@@ -92,34 +88,28 @@ html.Nordhavn {
 	background: var(--nv-bg);
 	scroll-padding-top: 4.5rem;
 }
-html.Nordhavn[data-nv-mode="light"] {
+html.Nelorvyn[data-nv-mode="light"] {
 	color-scheme: light;
 }
-html.Nordhavn[data-nv-mode="dark"] {
+html.Nelorvyn[data-nv-mode="dark"] {
 	color-scheme: dark;
-	--nv-icon-filter: invert(0.82) hue-rotate(180deg);
-}
-@media (prefers-color-scheme: dark) {
-	html.Nordhavn[data-nv-mode="auto"] {
-		--nv-icon-filter: invert(0.82) hue-rotate(180deg);
-	}
 }
 
 /* Pages that need room for tables get the wide column. */
-html.Nordhavn body.action_admin,
-html.Nordhavn body.action_moderate,
-html.Nordhavn body.action_profile,
-html.Nordhavn body.action_pm,
-html.Nordhavn body.action_mlist,
-html.Nordhavn body.action_stats,
-html.Nordhavn body.action_calendar,
-html.Nordhavn body.action_who,
-html.Nordhavn body.action_reports,
-html.Nordhavn body.action_groups,
-html.Nordhavn body.action_unread,
-html.Nordhavn body.action_unreadreplies,
-html.Nordhavn body.action_recent,
-html.Nordhavn body.action_search2 {
+html.Nelorvyn body.action_admin,
+html.Nelorvyn body.action_moderate,
+html.Nelorvyn body.action_profile,
+html.Nelorvyn body.action_pm,
+html.Nelorvyn body.action_mlist,
+html.Nelorvyn body.action_stats,
+html.Nelorvyn body.action_calendar,
+html.Nelorvyn body.action_who,
+html.Nelorvyn body.action_reports,
+html.Nelorvyn body.action_groups,
+html.Nelorvyn body.action_unread,
+html.Nelorvyn body.action_unreadreplies,
+html.Nelorvyn body.action_recent,
+html.Nelorvyn body.action_search2 {
 	--nv-col: var(--nv-wide);
 }
 
@@ -127,51 +117,53 @@ html.Nordhavn body.action_search2 {
    3. Base
    ========================================================================== */
 
-html.Nordhavn body {
+html.Nelorvyn body {
 	background: var(--nv-bg);
 	color: var(--nv-soft);
 	font: 400 16px/1.6 var(--nv-font);
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
 }
-html.Nordhavn ::selection {
+html.Nelorvyn ::selection {
 	background: var(--nv-accent);
 	color: var(--nv-on-accent);
 	text-shadow: none;
 }
-html.Nordhavn a,
-html.Nordhavn a:visited {
+html.Nelorvyn a,
+html.Nelorvyn a:visited {
 	color: var(--nv-ink);
 	text-decoration: none;
 }
-html.Nordhavn a:hover {
+html.Nelorvyn a:hover {
 	color: var(--nv-accent-ink);
 	text-decoration: none;
 }
-html.Nordhavn :focus-visible {
+html.Nelorvyn :focus-visible {
 	outline: 2px solid var(--nv-accent);
 	outline-offset: 2px;
 	border-radius: 2px;
 }
-html.Nordhavn h1, html.Nordhavn h2, html.Nordhavn h3,
-html.Nordhavn h4, html.Nordhavn h5, html.Nordhavn h6 {
+html.Nelorvyn h1, html.Nelorvyn h2, html.Nelorvyn h3,
+html.Nelorvyn h4, html.Nelorvyn h5, html.Nelorvyn h6 {
 	color: var(--nv-ink);
 	font-family: var(--nv-font);
 	letter-spacing: -0.01em;
 }
-html.Nordhavn strong, html.Nordhavn .strong {
+html.Nelorvyn strong, html.Nelorvyn .strong {
 	color: var(--nv-ink);
 	font-weight: 600;
 }
-html.Nordhavn hr {
+html.Nelorvyn hr {
+	height: 0;
+	background: none;
 	border: 0;
 	border-top: 1px solid var(--nv-line);
 	box-shadow: none;
 }
-html.Nordhavn .smalltext, html.Nordhavn .smalltext a {
+html.Nelorvyn .smalltext, html.Nelorvyn .smalltext a {
 	color: var(--nv-muted);
 }
-html.Nordhavn .nv_sr {
+html.Nelorvyn .nv_sr {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -179,9 +171,9 @@ html.Nordhavn .nv_sr {
 	clip: rect(0 0 0 0);
 	white-space: nowrap;
 }
-html.Nordhavn .nv_skip {
+html.Nelorvyn .nv_skip {
 	position: absolute;
-	left: 16px;
+	inset-inline-start: 16px;
 	top: -60px;
 	z-index: 100;
 	padding: 8px 14px;
@@ -189,26 +181,37 @@ html.Nordhavn .nv_skip {
 	color: var(--nv-bg);
 	font-weight: 600;
 }
-html.Nordhavn .nv_skip:focus {
+html.Nelorvyn .nv_skip:focus {
 	top: 12px;
 	color: var(--nv-bg);
 }
-html.Nordhavn [hidden] {
+html.Nelorvyn [hidden] {
 	display: none;
 }
-html.Nordhavn .main_icons::before,
-html.Nordhavn .menu_icon,
-html.Nordhavn .errorbox::before,
-html.Nordhavn .noticebox::before,
-html.Nordhavn .infobox::before {
-	filter: var(--nv-icon-filter);
+/* The menu symbol, drawn so that it takes the text colour in light and dark. */
+html.Nelorvyn body .menu_icon {
+	display: inline-block;
+	position: relative;
+	box-sizing: border-box;
+	width: 16px;
+	height: 12px;
+	margin-inline-end: 6px;
+	background: none;
+	border-block: 2px solid currentColor;
+}
+html.Nelorvyn body .menu_icon::before {
+	content: "";
+	position: absolute;
+	inset: 3px 0 auto;
+	height: 2px;
+	background: currentColor;
 }
 
 /* Forms */
-html.Nordhavn input,
-html.Nordhavn button,
-html.Nordhavn select,
-html.Nordhavn textarea {
+html.Nelorvyn input,
+html.Nelorvyn button,
+html.Nelorvyn select,
+html.Nelorvyn textarea {
 	background: var(--nv-surface);
 	color: var(--nv-ink);
 	border: 1px solid var(--nv-line-2);
@@ -217,44 +220,48 @@ html.Nordhavn textarea {
 	font: inherit;
 	font-size: 0.94rem;
 }
-html.Nordhavn input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]),
-html.Nordhavn select {
+html.Nelorvyn input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]),
+html.Nelorvyn select {
+	height: auto;
 	min-height: 2.25rem;
 	padding: 0.3rem 0.65rem;
 }
-html.Nordhavn textarea {
+html.Nelorvyn input[type="number"] {
+	min-width: 6em;
+}
+html.Nelorvyn textarea {
 	padding: 0.6rem 0.7rem;
 	line-height: 1.6;
 }
-html.Nordhavn input:hover, html.Nordhavn textarea:hover,
-html.Nordhavn select:hover {
+html.Nelorvyn input:hover, html.Nelorvyn textarea:hover,
+html.Nelorvyn select:hover {
 	border-color: var(--nv-muted);
 }
-html.Nordhavn input:focus, html.Nordhavn textarea:focus,
-html.Nordhavn select:focus {
+html.Nelorvyn input:focus, html.Nelorvyn textarea:focus,
+html.Nelorvyn select:focus {
 	border-color: var(--nv-accent);
 	outline: none;
 	box-shadow: 0 0 0 3px var(--nv-accent-soft);
 }
-html.Nordhavn input::placeholder,
-html.Nordhavn textarea::placeholder {
+html.Nelorvyn input::placeholder,
+html.Nelorvyn textarea::placeholder {
 	color: var(--nv-muted);
 }
-html.Nordhavn input[type="checkbox"],
-html.Nordhavn input[type="radio"] {
+html.Nelorvyn input[type="checkbox"],
+html.Nelorvyn input[type="radio"] {
 	accent-color: var(--nv-accent);
 }
-html.Nordhavn input[disabled], html.Nordhavn textarea[disabled],
-html.Nordhavn select[disabled], html.Nordhavn .button.disabled {
+html.Nelorvyn input[disabled], html.Nelorvyn textarea[disabled],
+html.Nelorvyn select[disabled], html.Nelorvyn .button.disabled {
 	background: var(--nv-sunk);
 	color: var(--nv-faint);
 }
-html.Nordhavn fieldset {
+html.Nelorvyn fieldset {
 	border: 1px solid var(--nv-line);
 	border-radius: var(--nv-r);
 	padding: 12px 16px;
 }
-html.Nordhavn fieldset legend {
+html.Nelorvyn fieldset legend {
 	color: var(--nv-ink);
 	font-weight: 600;
 	background: none;
@@ -267,17 +274,17 @@ html.Nordhavn fieldset legend {
    4. Header
    ========================================================================== */
 
-html.Nordhavn #top_section {
+html.Nelorvyn #top_section {
 	position: relative;
 	z-index: 20;
 	background: var(--nv-bg);
 	border: 0;
 	box-shadow: none;
 }
-html.Nordhavn #top_section::after {
+html.Nelorvyn #top_section::after {
 	display: none;
 }
-html.Nordhavn #top_section .nv_bar_inner {
+html.Nelorvyn #top_section .nv_bar_inner {
 	max-width: var(--nv-wide);
 	width: auto;
 	margin: 0 auto;
@@ -288,7 +295,7 @@ html.Nordhavn #top_section .nv_bar_inner {
 	align-items: center;
 	gap: 8px 28px;
 }
-html.Nordhavn h1.forumtitle.nv_brand {
+html.Nelorvyn h1.forumtitle.nv_brand {
 	flex: 0 1 auto;
 	margin: 0;
 	padding: 0;
@@ -296,24 +303,81 @@ html.Nordhavn h1.forumtitle.nv_brand {
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
 }
-html.Nordhavn h1.forumtitle a,
-html.Nordhavn h1.forumtitle a:hover {
+html.Nelorvyn h1.forumtitle a,
+html.Nelorvyn h1.forumtitle a:hover {
 	color: var(--nv-ink);
 	text-shadow: none;
 }
-html.Nordhavn h1.forumtitle img {
+html.Nelorvyn h1.forumtitle img {
 	max-height: 36px;
 	width: auto;
 	vertical-align: middle;
 }
 
 /* Main menu: plain words, the current one underlined in the accent. */
-html.Nordhavn #main_menu.nv_nav {
-	flex: 1 1 auto;
+html.Nelorvyn #main_menu.nv_nav {
+	flex: 1 1 0;
+	min-width: 0;
 	margin: 0;
 	float: none;
 }
-html.Nordhavn #main_menu .popup_window {
+/* One row, however many items mods add: they close up and shorten rather than wrap. */
+@media (min-width: 561px) {
+	html.Nelorvyn #top_section #main_menu ul.dropmenu {
+		flex-wrap: nowrap;
+		gap: 0 clamp(8px, 1.7vw, 22px);
+	}
+	html.Nelorvyn #main_menu .dropmenu > li {
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+	html.Nelorvyn #main_menu .dropmenu > li > a .textmenu {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	/* the pop-up frame is for phones only */
+	html.Nelorvyn #genericmenu div.popup_container,
+	html.Nelorvyn #adm_submenus div.popup_container,
+	html.Nelorvyn #main_menu div.popup_container {
+		background: none;
+	}
+	html.Nelorvyn #genericmenu div.popup_window,
+	html.Nelorvyn #adm_submenus div.popup_window {
+		background: none;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+}
+@media (min-width: 1101px) {
+	html.Nelorvyn #top_section .nv_bar_inner {
+		flex-wrap: nowrap;
+	}
+	html.Nelorvyn .nv_tools {
+		flex: none;
+	}
+}
+/* Eight items or more: the menu gets a row of its own, so the words stay whole. */
+@media (min-width: 561px) {
+	html.Nelorvyn #top_section .nv_bar_inner:has(#main_menu .dropmenu > li:nth-child(8)) {
+		flex-wrap: wrap;
+		padding-top: 10px;
+	}
+	html.Nelorvyn .nv_bar_inner:has(.dropmenu > li:nth-child(8)) #main_menu.nv_nav {
+		order: 5;
+		flex: 1 0 100%;
+	}
+	html.Nelorvyn #main_menu .dropmenu:has(> li:nth-child(8)) > li > a {
+		padding: 4px 0 14px;
+		letter-spacing: 0.02em;
+	}
+	html.Nelorvyn #main_menu .dropmenu:has(> li:nth-child(8)) > li > a.active::after {
+		bottom: 6px;
+	}
+}
+html.Nelorvyn #main_menu .popup_window {
 	margin: 0;
 	padding: 0;
 	background: none;
@@ -321,7 +385,8 @@ html.Nordhavn #main_menu .popup_window {
 	border-radius: 0;
 	box-shadow: none;
 }
-html.Nordhavn .dropmenu {
+/* ul only: SMF's "Alerts or Emails" drop-down has the dropmenu class too, and has to stay closed. */
+html.Nelorvyn ul.dropmenu {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0 22px;
@@ -330,12 +395,12 @@ html.Nordhavn .dropmenu {
 	background: none;
 	border: 0;
 }
-html.Nordhavn .dropmenu > li {
+html.Nelorvyn .dropmenu > li {
 	float: none;
 	margin: 0;
 	padding: 0;
 }
-html.Nordhavn .dropmenu > li > a {
+html.Nelorvyn .dropmenu > li > a {
 	display: block;
 	position: relative;
 	padding: 19px 0 18px;
@@ -348,41 +413,46 @@ html.Nordhavn .dropmenu > li > a {
 	text-transform: uppercase;
 	box-shadow: none;
 }
-html.Nordhavn .dropmenu > li > a .main_icons {
+/* SMF puts an orange glow or a white edge behind the open item. */
+html.Nelorvyn .dropmenu li a, html.Nelorvyn .dropmenu a.active,
+html.Nelorvyn #top_info > li > a, html.Nelorvyn #top_info > li:hover > a, html.Nelorvyn .button {
+	text-shadow: none;
+}
+html.Nelorvyn .dropmenu > li > a .main_icons {
 	display: none;
 }
-html.Nordhavn .dropmenu > li:hover > a,
-html.Nordhavn .dropmenu > li > a:focus {
+html.Nelorvyn .dropmenu > li:hover > a,
+html.Nelorvyn .dropmenu > li > a:focus {
 	background: none;
 	color: var(--nv-ink);
 	border: 0;
 	box-shadow: none;
 }
-html.Nordhavn .dropmenu a.active,
-html.Nordhavn .dropmenu li a.active:hover,
-html.Nordhavn .dropmenu li:hover a.active {
+html.Nelorvyn .dropmenu a.active,
+html.Nelorvyn .dropmenu li a.active:hover,
+html.Nelorvyn .dropmenu li:hover a.active {
 	background: none;
 	color: var(--nv-ink);
 	font-weight: 600;
 	border: 0;
 	box-shadow: none;
 }
-html.Nordhavn .dropmenu > li > a.active::after {
+html.Nelorvyn .dropmenu > li > a.active::after {
 	content: "";
 	position: absolute;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	bottom: 10px;
 	height: 3px;
 	background: var(--nv-accent);
 }
-html.Nordhavn .dropmenu .amt,
-html.Nordhavn .amt,
-html.Nordhavn #top_info .amt {
+html.Nelorvyn .dropmenu .amt,
+html.Nelorvyn .amt,
+html.Nelorvyn #top_info .amt {
 	display: inline-block;
 	min-width: 1.4em;
 	padding: 0 0.4em;
-	margin-left: 4px;
+	margin-inline-start: 4px;
 	border-radius: 999px;
 	background: var(--nv-accent);
 	color: var(--nv-on-accent);
@@ -392,71 +462,71 @@ html.Nordhavn #top_info .amt {
 	text-align: center;
 	box-shadow: none;
 }
-html.Nordhavn #top_info li .active .amt,
-html.Nordhavn .dropmenu li .active .amt {
+html.Nelorvyn #top_info li .active .amt,
+html.Nelorvyn .dropmenu li .active .amt {
 	background: var(--nv-accent);
 	color: var(--nv-on-accent);
 }
 
 /* Drop-downs, member menus and popups share one quiet surface. */
-html.Nordhavn .dropmenu li ul,
-html.Nordhavn .top_menu,
-html.Nordhavn .post_options ul,
-html.Nordhavn .quickbuttons li ul,
-html.Nordhavn .buttonlist .top_menu {
+html.Nelorvyn .dropmenu li ul,
+html.Nelorvyn .top_menu,
+html.Nelorvyn .post_options ul,
+html.Nelorvyn .quickbuttons li ul,
+html.Nelorvyn .buttonlist .top_menu {
 	background: var(--nv-surface);
 	border: 1px solid var(--nv-line-2);
 	border-radius: var(--nv-r);
 	box-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
 	color: var(--nv-soft);
 }
-html.Nordhavn .dropmenu li ul {
+html.Nelorvyn .dropmenu li ul {
 	margin-top: 0;
 	padding: 6px;
 }
-html.Nordhavn .dropmenu li li {
+html.Nelorvyn .dropmenu li li {
 	background: none;
 }
-html.Nordhavn .dropmenu li:hover li a,
-html.Nordhavn .dropmenu li li a {
+html.Nelorvyn .dropmenu li:hover li a,
+html.Nelorvyn .dropmenu li li a {
 	color: var(--nv-soft);
 	border-radius: 4px;
 	padding: 6px 10px;
 }
-html.Nordhavn .dropmenu li li:hover,
-html.Nordhavn .dropmenu li li:hover > a,
-html.Nordhavn .dropmenu li li a:focus,
-html.Nordhavn .dropmenu li li a:hover {
+html.Nelorvyn .dropmenu li li:hover,
+html.Nelorvyn .dropmenu li li:hover > a,
+html.Nelorvyn .dropmenu li li a:focus,
+html.Nelorvyn .dropmenu li li a:hover {
 	background: var(--nv-hover);
 	color: var(--nv-ink);
 	border: 0;
 }
-html.Nordhavn .dropmenu li li a.chosen {
+html.Nelorvyn .dropmenu li li a.chosen {
 	color: var(--nv-accent-ink);
 	font-weight: 600;
 }
-html.Nordhavn .top_menu a {
+html.Nelorvyn .top_menu a {
 	color: var(--nv-soft);
 }
-html.Nordhavn .top_menu a:hover {
+html.Nelorvyn .top_menu a:hover {
 	color: var(--nv-ink);
 }
-html.Nordhavn .pm_unread, html.Nordhavn .alerts_unread,
-html.Nordhavn .unread_notify {
+html.Nelorvyn .pm_unread, html.Nelorvyn .alerts_unread,
+html.Nelorvyn .unread_notify {
 	background: var(--nv-accent-soft);
 }
-html.Nordhavn .unread_notify:hover {
+html.Nelorvyn .unread_notify:hover {
 	background: var(--nv-hover);
 }
 
 /* Member links and the mode button */
-html.Nordhavn .nv_tools {
+html.Nelorvyn .nv_tools {
 	display: flex;
 	align-items: center;
 	gap: 6px 18px;
-	margin-left: auto;
+	margin-inline-start: auto;
 }
-html.Nordhavn #top_info.nv_user {
+html.Nelorvyn #top_info.nv_user {
 	display: flex;
 	align-items: center;
 	gap: 18px;
@@ -464,15 +534,15 @@ html.Nordhavn #top_info.nv_user {
 	padding: 0;
 	float: none;
 }
-html.Nordhavn #top_info > li {
+html.Nelorvyn #top_info > li {
 	position: relative;
 	float: none;
 	margin: 0;
 }
-html.Nordhavn #top_info > li[hidden] {
+html.Nelorvyn #top_info > li[hidden] {
 	display: none;
 }
-html.Nordhavn #top_info > li > a {
+html.Nelorvyn #top_info > li > a {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
@@ -484,23 +554,23 @@ html.Nordhavn #top_info > li > a {
 	font-weight: 500;
 	box-shadow: none;
 }
-html.Nordhavn #top_info > li:hover > a,
-html.Nordhavn #top_info > li > a:focus,
-html.Nordhavn #top_info > li > a.open,
-html.Nordhavn #top_info a.active {
+html.Nelorvyn #top_info > li:hover > a,
+html.Nelorvyn #top_info > li > a:focus,
+html.Nelorvyn #top_info > li > a.open,
+html.Nelorvyn #top_info a.active {
 	background: none;
 	color: var(--nv-ink);
 	border: 0;
 	box-shadow: none;
 }
-html.Nordhavn #pm_menu_top .main_icons,
-html.Nordhavn #alerts_menu_top .main_icons {
+html.Nelorvyn #pm_menu_top .main_icons,
+html.Nelorvyn #alerts_menu_top .main_icons {
 	display: none;
 }
-html.Nordhavn #profile_menu_top::after {
+html.Nelorvyn #profile_menu_top::after {
 	content: "";
 }
-html.Nordhavn #profile_menu_top > img.avatar {
+html.Nelorvyn #profile_menu_top > img.avatar {
 	width: 26px;
 	height: 26px;
 	margin: 0;
@@ -508,20 +578,20 @@ html.Nordhavn #profile_menu_top > img.avatar {
 	border-radius: 50%;
 	object-fit: cover;
 }
-html.Nordhavn .nv_me > a {
+html.Nelorvyn .nv_me > a {
 	color: var(--nv-ink);
 }
-html.Nordhavn #top_info .button_signup > a,
-html.Nordhavn #top_info .button_signup > a:hover {
+html.Nelorvyn #top_info .button_signup > a,
+html.Nelorvyn #top_info .button_signup > a:hover {
 	color: var(--nv-accent-ink);
 	font-weight: 600;
 }
-html.Nordhavn #pm_menu, html.Nordhavn #alerts_menu, html.Nordhavn #profile_menu {
-	left: auto;
-	right: 0;
+html.Nelorvyn #pm_menu, html.Nelorvyn #alerts_menu, html.Nelorvyn #profile_menu {
+	inset-inline-start: auto;
+	inset-inline-end: 0;
 	top: calc(100% + 10px);
 }
-html.Nordhavn .nv_mode {
+html.Nelorvyn .nv_mode {
 	display: inline-grid;
 	place-items: center;
 	width: 34px;
@@ -533,25 +603,25 @@ html.Nordhavn .nv_mode {
 	background: none;
 	cursor: pointer;
 }
-html.Nordhavn .nv_mode:hover {
+html.Nelorvyn .nv_mode:hover {
 	border-color: var(--nv-muted);
 	background: none;
 }
 /* A half-filled circle: light on the left, dark on the right. */
-html.Nordhavn .nv_mode_icon {
+html.Nelorvyn .nv_mode_icon {
 	width: 14px;
 	height: 14px;
 	border-radius: 50%;
 	border: 1.5px solid var(--nv-ink);
 	background: linear-gradient(90deg, transparent 50%, var(--nv-ink) 50%);
 }
-html.Nordhavn[data-nv-mode="light"] .nv_mode_icon {
+html.Nelorvyn[data-nv-mode="light"] .nv_mode_icon {
 	background: transparent;
 }
-html.Nordhavn[data-nv-mode="dark"] .nv_mode_icon {
+html.Nelorvyn[data-nv-mode="dark"] .nv_mode_icon {
 	background: var(--nv-ink);
 }
-html.Nordhavn #languages_form.nv_lang {
+html.Nelorvyn #languages_form.nv_lang {
 	margin: 0;
 	padding: 0;
 	float: none;
@@ -561,7 +631,7 @@ html.Nordhavn #languages_form.nv_lang {
    5. The column, the strip and the link tree
    ========================================================================== */
 
-html.Nordhavn #wrapper {
+html.Nelorvyn #wrapper {
 	max-width: var(--nv-col);
 	width: auto;
 	margin: 0 auto;
@@ -571,16 +641,16 @@ html.Nordhavn #wrapper {
 	border-radius: 0;
 	box-shadow: none;
 }
-html.Nordhavn #upper_section {
+html.Nelorvyn #upper_section {
 	padding: 28px 0 0;
 }
-html.Nordhavn #inner_section {
+html.Nelorvyn #inner_section {
 	padding: 0;
 	background: none;
 	border: 0;
 	box-shadow: none;
 }
-html.Nordhavn #inner_wrap.nv_strip {
+html.Nelorvyn #inner_wrap.nv_strip {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -589,23 +659,23 @@ html.Nordhavn #inner_wrap.nv_strip {
 	padding: 0;
 	border: 0;
 }
-html.Nordhavn .user {
+html.Nelorvyn .user {
 	padding: 0;
 	color: var(--nv-muted);
 	font-size: 0.84rem;
 	white-space: normal;
 }
-html.Nordhavn .user .unread_links a {
+html.Nelorvyn .user .unread_links a {
 	color: var(--nv-accent-ink);
 	font-weight: 500;
 }
-html.Nordhavn .user:not(:last-child) time:not(:last-child)::after,
-html.Nordhavn .user .unread_links li:not(:last-child)::after {
+html.Nelorvyn .user:not(:last-child) time:not(:last-child)::after,
+html.Nelorvyn .user .unread_links li:not(:last-child)::after {
 	content: "\00B7";
 	margin: 0 0.7ch;
 	color: var(--nv-faint);
 }
-html.Nordhavn #search_form.nv_search {
+html.Nelorvyn #search_form.nv_search {
 	float: none;
 	display: flex;
 	align-items: center;
@@ -613,17 +683,17 @@ html.Nordhavn #search_form.nv_search {
 	margin: 0 0 0 auto;
 	padding: 0;
 }
-html.Nordhavn .nv_search input[type="search"] {
+html.Nelorvyn .nv_search input[type="search"] {
 	width: 10rem;
 	min-height: 2.1rem;
 	padding: 0.2rem 0.7rem;
 	background: transparent;
 }
-html.Nordhavn .nv_search input[type="search"]:focus {
+html.Nelorvyn .nv_search input[type="search"]:focus {
 	width: 15rem;
 	background: var(--nv-surface);
 }
-html.Nordhavn .nv_search select {
+html.Nelorvyn .nv_search select {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -633,10 +703,22 @@ html.Nordhavn .nv_search select {
 	clip: rect(0 0 0 0);
 	border: 0;
 }
-html.Nordhavn .nv_search .button {
+html.Nelorvyn .nv_search .button {
 	min-height: 2.1rem;
 }
-html.Nordhavn .nv_news {
+/* Where to search: SMF picks this board or topic by itself, so show the choice while searching. */
+@media (min-width: 721px) {
+	html.Nelorvyn .nv_search:focus-within select {
+		position: static;
+		width: auto;
+		height: auto;
+		min-height: 2.1rem;
+		padding: 0.2rem 0.5rem;
+		clip: auto;
+		border: 1px solid var(--nv-line-2);
+	}
+}
+html.Nelorvyn .nv_news {
 	display: flex;
 	gap: 10px;
 	align-items: baseline;
@@ -646,7 +728,7 @@ html.Nordhavn .nv_news {
 	font-size: 0.9rem;
 	color: var(--nv-soft);
 }
-html.Nordhavn .nv_news h2 {
+html.Nelorvyn .nv_news h2 {
 	margin: 0;
 	font-size: 0.72rem;
 	font-weight: 600;
@@ -654,25 +736,25 @@ html.Nordhavn .nv_news h2 {
 	text-transform: uppercase;
 	color: var(--nv-accent-ink);
 }
-html.Nordhavn .nv_news p {
+html.Nelorvyn .nv_news p {
 	margin: 0;
 }
-html.Nordhavn #siteslogan.nv_slogan {
+html.Nelorvyn #siteslogan.nv_slogan {
 	margin: 0 0 18px;
 	padding: 0;
 	font-size: 1rem;
 	color: var(--nv-muted);
 }
 
-html.Nordhavn .navigate_section {
+html.Nelorvyn .navigate_section {
 	float: none;
 	padding: 0;
 	margin: 0 0 28px;
 }
-html.Nordhavn #main_content_section .navigate_section {
+html.Nelorvyn #main_content_section .navigate_section {
 	margin: 28px 0 0;
 }
-html.Nordhavn .navigate_section ul {
+html.Nelorvyn .navigate_section ul {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -684,77 +766,77 @@ html.Nordhavn .navigate_section ul {
 	box-shadow: none;
 	font-size: 0.84rem;
 }
-html.Nordhavn .navigate_section ul li {
+html.Nelorvyn .navigate_section ul li {
 	float: none;
 	margin: 0;
 	padding: 0;
 	color: var(--nv-muted);
 	text-shadow: none;
 }
-html.Nordhavn .navigate_section ul li a {
+html.Nelorvyn .navigate_section ul li a {
 	color: var(--nv-muted);
 }
-html.Nordhavn .navigate_section ul li a:hover {
+html.Nelorvyn .navigate_section ul li a:hover {
 	color: var(--nv-ink);
 }
-html.Nordhavn .navigate_section ul li.last,
-html.Nordhavn .navigate_section ul li.last a {
+html.Nelorvyn .navigate_section ul li.last,
+html.Nelorvyn .navigate_section ul li.last a {
 	color: var(--nv-ink);
 }
-html.Nordhavn .navigate_section .dividers {
+html.Nelorvyn .navigate_section .dividers {
 	margin: 0 9px;
 	color: var(--nv-faint);
 }
-html.Nordhavn .navigate_section .dividers::before {
+html.Nelorvyn .navigate_section .dividers::before {
 	content: "/";
 }
-html.Nordhavn .navigate_section ul li .dividers {
+html.Nelorvyn .navigate_section ul li .dividers {
 	color: var(--nv-faint);
 }
 
-html.Nordhavn #content_section {
+html.Nelorvyn #content_section {
 	padding: 0;
 	background: none;
 	border: 0;
 	box-shadow: none;
 }
-html.Nordhavn #main_content_section {
+html.Nelorvyn #main_content_section {
 	padding: 0 0 64px;
 }
 
-html.Nordhavn #footer.nv_footer {
+html.Nelorvyn #footer.nv_footer {
 	padding: 0;
 	background: none;
 	border-top: 1px solid var(--nv-line);
 }
-html.Nordhavn #footer .inner_wrap {
+html.Nelorvyn #footer .inner_wrap {
 	max-width: var(--nv-col);
 	width: auto;
 	margin: 0 auto;
 	padding: 22px var(--nv-gutter) 36px;
 }
-html.Nordhavn #footer ul {
+html.Nelorvyn #footer ul {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px 22px;
 }
-html.Nordhavn #footer li,
-html.Nordhavn #footer p,
-html.Nordhavn #footer a {
+html.Nelorvyn #footer li,
+html.Nelorvyn #footer p,
+html.Nelorvyn #footer a {
 	float: none;
 	color: var(--nv-muted);
 	font-size: 0.8rem;
 }
-html.Nordhavn #footer a:hover {
+html.Nelorvyn #footer a:hover {
 	color: var(--nv-ink);
 }
-html.Nordhavn .nv_footer_links {
+html.Nelorvyn .nv_footer_links {
 	display: flex;
 	gap: 18px;
-	margin-left: auto;
+	margin-inline-start: auto;
 }
-html.Nordhavn #footer .nv_footer_links a + a {
-	margin-left: 18px;
+html.Nelorvyn #footer .nv_footer_links a + a {
+	margin-inline-start: 18px;
 }
 
 /* ==========================================================================
@@ -763,15 +845,22 @@ html.Nordhavn #footer .nv_footer_links a + a {
 
 /* The knitted band: a row of diamonds in the accent between two rules of ink.
    Change --nv-knit to resize it. */
-html.Nordhavn {
+html.Nelorvyn {
 	--nv-knit: 14px;
+}
+/* Worked out where it is drawn, so each strip uses its own --nv-knit. */
+html.Nelorvyn .nv_band,
+html.Nelorvyn .nv_cat_head h3.catbg::after,
+html.Nelorvyn .nv_label::after,
+html.Nelorvyn .nv_group::after,
+html.Nelorvyn .up_contain.nv_row.nv_is_new::before {
 	--nv-pattern:
 		linear-gradient(135deg, var(--nv-accent) 25%, transparent 25%) calc(var(--nv-knit) / -2) 0 / var(--nv-knit) var(--nv-knit),
 		linear-gradient(225deg, var(--nv-accent) 25%, transparent 25%) calc(var(--nv-knit) / -2) 0 / var(--nv-knit) var(--nv-knit),
 		linear-gradient(315deg, var(--nv-accent) 25%, transparent 25%) 0 0 / var(--nv-knit) var(--nv-knit),
 		linear-gradient(45deg, var(--nv-accent) 25%, transparent 25%) 0 0 / var(--nv-knit) var(--nv-knit);
 }
-html.Nordhavn .nv_band {
+html.Nelorvyn .nv_band {
 	height: var(--nv-knit);
 	background: var(--nv-pattern);
 	background-repeat: repeat-x;
@@ -783,35 +872,35 @@ html.Nordhavn .nv_band {
 	background-clip: content-box;
 }
 
-html.Nordhavn #header.nv_hero {
+html.Nelorvyn #header.nv_hero {
 	max-width: var(--nv-col);
 	width: auto;
 	margin: 0 auto;
 	padding: 48px var(--nv-gutter) 8px;
 	display: block;
 }
-html.Nordhavn #header.nv_hero::after {
+html.Nelorvyn #header.nv_hero::after {
 	display: none;
 }
-html.Nordhavn .nv_hero_title {
+html.Nelorvyn .nv_hero_title {
 	margin: 0;
 	font: 700 clamp(3rem, 8vw, 6rem)/0.92 var(--nv-display);
 	letter-spacing: 0.01em;
 	text-transform: uppercase;
 	color: var(--nv-ink);
 }
-html.Nordhavn #header .nv_slogan {
+html.Nelorvyn #header .nv_slogan {
 	margin: 10px 0 0;
 	font-size: 1.1rem;
 	color: var(--nv-muted);
 }
 
 /* Category headings: big condensed capitals with a short knitted strip. */
-html.Nordhavn .nv_cat {
+html.Nelorvyn .nv_cat {
 	margin: 0 0 48px;
 }
-html.Nordhavn .nv_cat_head,
-html.Nordhavn .nv_cat_head.collapsed {
+html.Nelorvyn .nv_cat_head,
+html.Nelorvyn .nv_cat_head.collapsed {
 	margin: 0 0 18px;
 	padding: 0;
 	background: none;
@@ -819,8 +908,8 @@ html.Nordhavn .nv_cat_head.collapsed {
 	border-radius: 0;
 	box-shadow: none;
 }
-html.Nordhavn .nv_cat_head h3.catbg,
-html.Nordhavn .nv_label {
+html.Nelorvyn .nv_cat_head h3.catbg,
+html.Nelorvyn .nv_label {
 	display: flex;
 	align-items: center;
 	gap: 14px;
@@ -833,8 +922,8 @@ html.Nordhavn .nv_label {
 	text-transform: uppercase;
 	color: var(--nv-ink);
 }
-html.Nordhavn .nv_cat_head h3.catbg::after,
-html.Nordhavn .nv_label::after {
+html.Nelorvyn .nv_cat_head h3.catbg::after,
+html.Nelorvyn .nv_label::after {
 	content: "";
 	order: 2;
 	flex: 1 1 auto;
@@ -844,32 +933,35 @@ html.Nordhavn .nv_label::after {
 	background-repeat: repeat-x;
 	opacity: 0.85;
 }
-html.Nordhavn .nv_cat_name,
-html.Nordhavn .nv_cat_name a,
-html.Nordhavn .nv_label a {
+html.Nelorvyn .nv_cat_name,
+html.Nelorvyn .nv_cat_name a,
+html.Nelorvyn .nv_label a {
 	color: var(--nv-ink);
 }
-html.Nordhavn .nv_cat_name a:hover,
-html.Nordhavn .nv_label a:hover {
+html.Nelorvyn .nv_cat_head h3.catbg .nv_cat_name a {
+	font: inherit;
+}
+html.Nelorvyn .nv_cat_name a:hover,
+html.Nelorvyn .nv_label a:hover {
 	color: var(--nv-accent-ink);
 }
-html.Nordhavn .nv_cat_head .desc {
+html.Nelorvyn .nv_cat_head .desc {
 	margin: 8px 0 0;
 	padding: 0;
 	color: var(--nv-muted);
 	font-size: 0.95rem;
 }
-html.Nordhavn .nv_cat_toggle {
+html.Nelorvyn .nv_cat_toggle {
 	order: 3;
 	float: none;
 	cursor: pointer;
 }
 
 /* Collapse toggles: a thin chevron. */
-html.Nordhavn .toggle_up::before,
-html.Nordhavn .toggle_down::before,
-html.Nordhavn .toggle_up:hover::before,
-html.Nordhavn .toggle_down:hover::before {
+html.Nelorvyn .toggle_up::before,
+html.Nelorvyn .toggle_down::before,
+html.Nelorvyn .toggle_up:hover::before,
+html.Nelorvyn .toggle_down:hover::before {
 	content: "";
 	width: 8px;
 	height: 8px;
@@ -882,23 +974,23 @@ html.Nordhavn .toggle_down:hover::before {
 	vertical-align: middle;
 	filter: none;
 }
-html.Nordhavn .toggle_down::before,
-html.Nordhavn .toggle_down:hover::before {
+html.Nelorvyn .toggle_down::before,
+html.Nelorvyn .toggle_down:hover::before {
 	transform: translateY(-2px) rotate(135deg);
 }
-html.Nordhavn .toggle_up:hover::before,
-html.Nordhavn .toggle_down:hover::before {
+html.Nelorvyn .toggle_up:hover::before,
+html.Nelorvyn .toggle_down:hover::before {
 	border-color: var(--nv-accent);
 }
 
 /* Board tiles: a solid card with a stitched inner edge, a big topic count,
    and a knitted cap when there are new posts. */
-html.Nordhavn .nv_tiles {
+html.Nelorvyn .nv_tiles {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 	gap: 18px;
 }
-html.Nordhavn .up_contain.nv_row {
+html.Nelorvyn .up_contain.nv_row {
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
@@ -920,45 +1012,45 @@ html.Nordhavn .up_contain.nv_row {
 	outline-offset: -9px;
 	transition: border-color 0.2s, transform 0.2s;
 }
-html.Nordhavn .up_contain.nv_row:hover {
+html.Nelorvyn .up_contain.nv_row:hover {
 	border-color: var(--nv-ink);
 	transform: translateY(-2px);
 }
-html.Nordhavn .up_contain.nv_row.nv_is_new {
+html.Nelorvyn .up_contain.nv_row.nv_is_new {
 	padding-top: 34px;
 	border-color: var(--nv-accent);
 	outline-color: color-mix(in srgb, var(--nv-accent) 45%, transparent);
 }
-html.Nordhavn .up_contain.nv_row.nv_is_new::before {
+html.Nelorvyn .up_contain.nv_row.nv_is_new::before {
 	content: "";
 	position: absolute;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	top: 0;
 	height: 12px;
 	--nv-knit: 12px;
 	background: var(--nv-pattern), color-mix(in srgb, var(--nv-accent) 14%, var(--nv-surface));
 	background-repeat: repeat-x;
 }
-html.Nordhavn .nv_row .board_icon,
-html.Nordhavn .nv_row .info,
-html.Nordhavn .nv_row .board_stats,
-html.Nordhavn .nv_row .lastpost {
+html.Nelorvyn .nv_row .board_icon,
+html.Nelorvyn .nv_row .info,
+html.Nelorvyn .nv_row .board_stats,
+html.Nelorvyn .nv_row .lastpost {
 	display: block;
 	width: auto;
 	margin: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 	font-size: inherit;
 }
-html.Nordhavn .nv_row .board_icon { grid-area: dot; align-self: start; }
-html.Nordhavn .nv_row .info { grid-area: info; }
-html.Nordhavn .nv_row .board_stats { grid-area: stats; }
-html.Nordhavn .nv_row .lastpost { grid-area: last; }
-html.Nordhavn .nv_row .nv_children { grid-area: kids; }
+html.Nelorvyn .nv_row .board_icon { grid-area: dot; align-self: start; }
+html.Nelorvyn .nv_row .info { grid-area: info; }
+html.Nelorvyn .nv_row .board_stats { grid-area: stats; }
+html.Nelorvyn .nv_row .lastpost { grid-area: last; }
+html.Nelorvyn .nv_row .nv_children { grid-area: kids; }
 
-html.Nordhavn .nv_count,
-html.Nordhavn .boardindex_table .nv_row .board_stats p {
+html.Nelorvyn .nv_count,
+html.Nelorvyn .boardindex_table .nv_row .board_stats p {
 	display: flex;
 	align-items: baseline;
 	gap: 8px;
@@ -967,23 +1059,23 @@ html.Nordhavn .boardindex_table .nv_row .board_stats p {
 	color: var(--nv-muted);
 	white-space: nowrap;
 }
-html.Nordhavn .nv_big {
+html.Nelorvyn .nv_big {
 	font: 700 2.6rem/0.9 var(--nv-display);
 	color: var(--nv-ink);
 	font-variant-numeric: tabular-nums;
 }
-html.Nordhavn .nv_is_new .nv_big {
+html.Nelorvyn .nv_is_new .nv_big {
 	color: var(--nv-accent-ink);
 }
-html.Nordhavn .nv_big_label {
+html.Nelorvyn .nv_big_label {
 	font: 600 0.95rem/1 var(--nv-display);
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: var(--nv-muted);
 }
 
-html.Nordhavn .nv_dot,
-html.Nordhavn .board_icon a.nv_dot {
+html.Nelorvyn .nv_dot,
+html.Nelorvyn .board_icon a.nv_dot {
 	display: inline-block;
 	width: 12px;
 	height: 12px;
@@ -993,91 +1085,91 @@ html.Nordhavn .board_icon a.nv_dot {
 	transform: rotate(45deg);
 	margin: 6px 4px 0 0;
 }
-html.Nordhavn .board_icon a.nv_dot.board_on,
-html.Nordhavn .nv_dot.nv_dot_on {
+html.Nelorvyn .board_icon a.nv_dot.board_on,
+html.Nelorvyn .nv_dot.nv_dot_on {
 	background: var(--nv-accent);
 	border-color: var(--nv-accent);
 }
-html.Nordhavn .board_icon a.nv_dot.board_on2 {
+html.Nelorvyn .board_icon a.nv_dot.board_on2 {
 	border-color: var(--nv-accent);
 }
-html.Nordhavn .board_icon a.nv_dot.board_redirect {
+html.Nelorvyn .board_icon a.nv_dot.board_redirect {
 	border-style: dashed;
 }
-html.Nordhavn .nv_row .info .subject,
-html.Nordhavn .info .subject {
+html.Nelorvyn .nv_row .info .subject,
+html.Nelorvyn .info .subject {
 	color: var(--nv-ink);
 	font: 700 1.45rem/1.1 var(--nv-display);
 	letter-spacing: 0.01em;
 }
-html.Nordhavn .nv_row .info .subject::after {
+html.Nelorvyn .nv_row .info .subject::after {
 	content: "";
 	position: absolute;
 	inset: 0;
 }
-html.Nordhavn .nv_row a:not(.subject),
-html.Nordhavn .nv_row .moderation_link {
+html.Nelorvyn .nv_row a:not(.subject),
+html.Nelorvyn .nv_row .moderation_link {
 	position: relative;
 	z-index: 1;
 }
-html.Nordhavn .nv_row:hover .info .subject {
+html.Nelorvyn .nv_row:hover .info .subject {
 	color: var(--nv-accent-ink);
 }
-html.Nordhavn .nv_row .board_description {
+html.Nelorvyn .nv_row .board_description {
 	margin-top: 6px;
 	color: var(--nv-muted);
 	font-size: 0.95rem;
 	line-height: 1.5;
 }
-html.Nordhavn .nv_row .moderators {
+html.Nelorvyn .nv_row .moderators {
 	margin: 6px 0 0;
 	color: var(--nv-muted);
 	font-size: 0.82rem;
 }
-html.Nordhavn .nv_row .moderators a {
+html.Nelorvyn .nv_row .moderators a {
 	color: var(--nv-soft);
 }
-html.Nordhavn .nv_row .lastpost {
+html.Nelorvyn .nv_row .lastpost {
 	padding-top: 12px;
 	border-top: 2px dotted var(--nv-line-2);
 }
-html.Nordhavn .nv_last {
+html.Nelorvyn .nv_last {
 	display: flex;
 	align-items: baseline;
 	gap: 8px;
 	margin: 0;
 	white-space: nowrap;
 }
-html.Nordhavn .nv_ago,
-html.Nordhavn a.nv_ago {
+html.Nelorvyn .nv_ago,
+html.Nelorvyn a.nv_ago {
 	color: var(--nv-ink);
 	font: 700 1.05rem/1 var(--nv-display);
 	letter-spacing: 0.02em;
 	font-variant-numeric: tabular-nums;
 }
-html.Nordhavn .nv_is_new .nv_ago,
-html.Nordhavn .nv_unread .nv_ago {
+html.Nelorvyn .nv_is_new .nv_ago,
+html.Nelorvyn .nv_unread .nv_ago {
 	color: var(--nv-accent-ink);
 }
-html.Nordhavn .nv_by {
+html.Nelorvyn .nv_by {
 	color: var(--nv-muted);
 	font-size: 0.84rem;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
-html.Nordhavn .nv_by a {
+html.Nelorvyn .nv_by a {
 	color: var(--nv-muted);
 }
-html.Nordhavn .nv_by a:hover {
+html.Nelorvyn .nv_by a:hover {
 	color: var(--nv-ink);
 }
-html.Nordhavn .nv_children {
+html.Nelorvyn .nv_children {
 	margin: 0;
 	padding: 0;
 	border: 0;
 	width: auto;
 }
-html.Nordhavn .nv_inline {
+html.Nelorvyn .nv_inline {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
@@ -1085,7 +1177,7 @@ html.Nordhavn .nv_inline {
 	padding: 0;
 	list-style: none;
 }
-html.Nordhavn .nv_inline a {
+html.Nelorvyn .nv_inline a {
 	display: inline-block;
 	padding: 3px 10px;
 	border: 1.5px solid var(--nv-line-2);
@@ -1094,31 +1186,31 @@ html.Nordhavn .nv_inline a {
 	font-size: 0.82rem;
 	font-weight: 600;
 }
-html.Nordhavn .nv_inline a:hover {
+html.Nelorvyn .nv_inline a:hover {
 	border-color: var(--nv-ink);
 	color: var(--nv-ink);
 }
-html.Nordhavn .nv_inline .nv_child_new a,
-html.Nordhavn .nv_inline a.board_new_posts {
+html.Nelorvyn .nv_inline .nv_child_new a,
+html.Nelorvyn .nv_inline a.board_new_posts {
 	border-color: var(--nv-accent);
 	color: var(--nv-accent-ink);
 }
-html.Nordhavn .mark_read {
+html.Nelorvyn .mark_read {
 	margin: -24px 0 44px;
 }
 
 /* Latest, and the status line */
-html.Nordhavn .nv_info {
+html.Nelorvyn .nv_info {
 	margin: 8px 0 0;
 	padding: 0;
 	background: none;
 	border: 0;
 	box-shadow: none;
 }
-html.Nordhavn .nv_latest .nv_label {
+html.Nelorvyn .nv_latest .nv_label {
 	margin-bottom: 18px;
 }
-html.Nordhavn .nv_latest_list {
+html.Nelorvyn .nv_latest_list {
 	list-style: none;
 	margin: 0 0 28px;
 	padding: 6px 22px;
@@ -1126,7 +1218,7 @@ html.Nordhavn .nv_latest_list {
 	border: 2px solid var(--nv-line-2);
 	border-radius: 12px;
 }
-html.Nordhavn .nv_latest_list li {
+html.Nelorvyn .nv_latest_list li {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	grid-template-areas: "subject ago" "meta ago";
@@ -1134,32 +1226,32 @@ html.Nordhavn .nv_latest_list li {
 	padding: 14px 0;
 	border-bottom: 2px dotted var(--nv-line-2);
 }
-html.Nordhavn .nv_latest_list li:last-child {
+html.Nelorvyn .nv_latest_list li:last-child {
 	border-bottom: 0;
 }
-html.Nordhavn .nv_latest_subject {
+html.Nelorvyn .nv_latest_subject {
 	grid-area: subject;
 	font-weight: 600;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-html.Nordhavn .nv_latest_meta {
+html.Nelorvyn .nv_latest_meta {
 	grid-area: meta;
 	color: var(--nv-muted);
 	font-size: 0.84rem;
 }
-html.Nordhavn .nv_latest_meta a {
+html.Nelorvyn .nv_latest_meta a {
 	color: var(--nv-muted);
 }
-html.Nordhavn .nv_latest_meta a:hover {
+html.Nelorvyn .nv_latest_meta a:hover {
 	color: var(--nv-ink);
 }
-html.Nordhavn .nv_latest_list .nv_ago {
+html.Nelorvyn .nv_latest_list .nv_ago {
 	grid-area: ago;
 	align-self: center;
 }
-html.Nordhavn .nv_status {
+html.Nelorvyn .nv_status {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
@@ -1170,35 +1262,35 @@ html.Nordhavn .nv_status {
 	font-size: 0.88rem;
 	line-height: 1.6;
 }
-html.Nordhavn .nv_status_line {
+html.Nelorvyn .nv_status_line {
 	margin: 0;
 }
-html.Nordhavn .nv_status_line a {
+html.Nelorvyn .nv_status_line a {
 	color: var(--nv-soft);
 }
-html.Nordhavn .nv_status_line a:hover {
+html.Nelorvyn .nv_status_line a:hover {
 	color: var(--nv-ink);
 }
-html.Nordhavn .nv_status_key,
-html.Nordhavn a.nv_status_key {
-	margin-right: 0.8ch;
+html.Nelorvyn .nv_status_key,
+html.Nelorvyn a.nv_status_key {
+	margin-inline-end: 0.8ch;
 	color: var(--nv-ink);
 	font: 700 1rem/1 var(--nv-display);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
-html.Nordhavn .nv_sep::before {
+html.Nelorvyn .nv_sep::before {
 	content: "\25C6";
 	margin: 0 0.8ch;
 	font-size: 0.6em;
 	vertical-align: 0.2em;
 	color: var(--nv-accent);
 }
-html.Nordhavn .nv_quiet {
+html.Nelorvyn .nv_quiet {
 	color: var(--nv-muted);
 }
-html.Nordhavn .birthday, html.Nordhavn .event,
-html.Nordhavn .holiday > span {
+html.Nelorvyn .birthday, html.Nelorvyn .event,
+html.Nelorvyn .holiday > span {
 	color: var(--nv-accent-ink);
 }
 
@@ -1206,30 +1298,30 @@ html.Nordhavn .holiday > span {
    7. Message index: topics grouped by time, each group a stitched panel
    ========================================================================== */
 
-html.Nordhavn #display_head.nv_head {
+html.Nelorvyn #display_head.nv_head {
 	margin: 0 0 28px;
 	padding: 0;
 	background: none;
 	border: 0;
 	box-shadow: none;
 }
-html.Nordhavn #display_head h2.display_title,
-html.Nordhavn #display_head h2 {
+html.Nelorvyn #display_head h2.display_title,
+html.Nelorvyn #display_head h2 {
 	margin: 0 0 8px;
 	font: 700 clamp(2.6rem, 6vw, 4.2rem)/0.95 var(--nv-display);
 	letter-spacing: 0.01em;
 	text-transform: uppercase;
 	color: var(--nv-ink);
 }
-html.Nordhavn #display_head p {
+html.Nelorvyn #display_head p {
 	margin: 0;
 	color: var(--nv-muted);
 	font-size: 1rem;
 }
-html.Nordhavn #messageindex {
+html.Nelorvyn #messageindex {
 	margin: 0;
 }
-html.Nordhavn #topic_header.nv_sortbar {
+html.Nelorvyn #topic_header.nv_sortbar {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -1243,13 +1335,13 @@ html.Nordhavn #topic_header.nv_sortbar {
 	color: var(--nv-muted);
 	font-size: 0.84rem;
 }
-html.Nordhavn .nv_sort_label {
+html.Nelorvyn .nv_sort_label {
 	font: 700 0.95rem/1 var(--nv-display);
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: var(--nv-muted);
 }
-html.Nordhavn .nv_sorts {
+html.Nelorvyn .nv_sorts {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
@@ -1257,31 +1349,31 @@ html.Nordhavn .nv_sorts {
 	padding: 0;
 	list-style: none;
 }
-html.Nordhavn .nv_sorts a {
+html.Nelorvyn .nv_sorts a {
 	display: inline-block;
 	padding: 3px 10px;
 	border: 1.5px solid var(--nv-line-2);
 	border-radius: 999px;
 	color: var(--nv-muted);
 }
-html.Nordhavn .nv_sorts a:hover {
+html.Nelorvyn .nv_sorts a:hover {
 	border-color: var(--nv-ink);
 	color: var(--nv-ink);
 }
-html.Nordhavn .nv_sorts .nv_sort_on a {
+html.Nelorvyn .nv_sorts .nv_sort_on a {
 	background: var(--nv-ink);
 	border-color: var(--nv-ink);
 	color: var(--nv-bg);
 	font-weight: 600;
 }
-html.Nordhavn .nv_sorts .main_icons {
+html.Nelorvyn .nv_sorts .main_icons {
 	display: none;
 }
-html.Nordhavn #topic_header .moderation {
-	margin-left: auto;
+html.Nelorvyn #topic_header .moderation {
+	margin-inline-start: auto;
 	width: auto;
 }
-html.Nordhavn .nv_group {
+html.Nelorvyn .nv_group {
 	display: flex;
 	align-items: center;
 	gap: 14px;
@@ -1293,7 +1385,7 @@ html.Nordhavn .nv_group {
 	text-transform: uppercase;
 	color: var(--nv-ink);
 }
-html.Nordhavn .nv_group::after {
+html.Nelorvyn .nv_group::after {
 	content: "";
 	flex: 1 1 auto;
 	height: 10px;
@@ -1302,13 +1394,13 @@ html.Nordhavn .nv_group::after {
 	background-repeat: repeat-x;
 	opacity: 0.85;
 }
-html.Nordhavn .nv_group_pinned {
+html.Nelorvyn .nv_group_pinned {
 	color: var(--nv-accent-ink);
 }
 
-html.Nordhavn #topic_container .nv_topic,
-html.Nordhavn #topic_container .nv_topic:nth-of-type(even),
-html.Nordhavn #topic_container .nv_topic:nth-of-type(odd) {
+html.Nelorvyn #topic_container .nv_topic,
+html.Nelorvyn #topic_container .nv_topic:nth-of-type(even),
+html.Nelorvyn #topic_container .nv_topic:nth-of-type(odd) {
 	display: grid;
 	grid-template-columns: 22px minmax(0, 1fr) 80px 150px;
 	align-items: center;
@@ -1321,81 +1413,83 @@ html.Nordhavn #topic_container .nv_topic:nth-of-type(odd) {
 	box-shadow: none;
 	transition: border-color 0.2s;
 }
-html.Nordhavn #topic_container .nv_topic:has(.moderation) {
+html.Nelorvyn #topic_container .nv_topic:has(.moderation) {
 	grid-template-columns: 22px minmax(0, 1fr) 80px 150px auto;
 }
-html.Nordhavn #topic_container .nv_topic:hover {
+html.Nelorvyn #topic_container .nv_topic:hover {
 	border-color: var(--nv-ink);
 }
-html.Nordhavn #topic_container .nv_topic.nv_unread {
+html.Nelorvyn #topic_container .nv_topic.nv_unread {
 	border-color: var(--nv-accent);
 	outline: 1.5px dashed color-mix(in srgb, var(--nv-accent) 45%, transparent);
 	outline-offset: -7px;
 }
-html.Nordhavn #topic_container .nv_topic.sticky {
+html.Nelorvyn #topic_container .nv_topic.sticky {
 	background: color-mix(in srgb, var(--nv-accent) 5%, var(--nv-surface));
 }
-html.Nordhavn #topic_container .nv_topic.locked .message_index_title a {
+html.Nelorvyn #topic_container .nv_topic.locked .message_index_title a {
 	color: var(--nv-muted);
 }
-html.Nordhavn #topic_container .nv_topic.approvetopic,
-html.Nordhavn #topic_container .nv_topic.approvepost {
+html.Nelorvyn #topic_container .nv_topic.approvetopic,
+html.Nelorvyn #topic_container .nv_topic.approvepost {
 	border-color: var(--nv-warn);
 	border-style: dashed;
 }
-html.Nordhavn #topic_container .nv_topic .board_icon,
-html.Nordhavn #topic_container .nv_topic .info,
-html.Nordhavn #topic_container .nv_topic .board_stats,
-html.Nordhavn #topic_container .nv_topic .lastpost,
-html.Nordhavn #topic_container .nv_topic .moderation {
+html.Nelorvyn #topic_container .nv_topic .board_icon,
+html.Nelorvyn #topic_container .nv_topic .info,
+html.Nelorvyn #topic_container .nv_topic .board_stats,
+html.Nelorvyn #topic_container .nv_topic .lastpost,
+html.Nelorvyn #topic_container .nv_topic .moderation {
 	display: block;
 	width: auto;
 	margin: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 	font-size: inherit;
 }
-html.Nordhavn .nv_mark {
+html.Nelorvyn .nv_mark {
 	position: relative;
 	align-self: start;
 	padding-top: 0.35em;
 }
-html.Nordhavn .nv_topic .nv_dot {
+html.Nelorvyn .nv_topic .nv_dot {
 	margin: 0;
 }
-html.Nordhavn .nv_posted_in {
+html.Nelorvyn .nv_posted_in {
 	position: absolute;
-	left: 2px;
+	inset-inline-start: 2px;
 	top: 2.1em;
 	width: 8px;
 	height: 8px;
 	border-radius: 50%;
 	border: 2px solid var(--nv-muted);
 }
-html.Nordhavn .message_index_title {
+html.Nelorvyn .message_index_title {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 2px 10px;
 }
-html.Nordhavn .message_index_title .preview a,
-html.Nordhavn #topic_container .info span a {
+html.Nelorvyn .message_index_title .preview a,
+html.Nelorvyn #topic_container .info span a {
 	color: var(--nv-ink);
 	font-size: 1.06rem;
 	font-weight: 600;
 }
-html.Nordhavn .nv_unread .message_index_title .preview a {
+html.Nelorvyn .nv_unread .message_index_title .preview a {
 	font-weight: 700;
 }
-html.Nordhavn .message_index_title .preview a:hover {
+html.Nelorvyn .message_index_title .preview a:hover {
 	color: var(--nv-accent-ink);
 }
-html.Nordhavn .bold_text {
+html.Nelorvyn .bold_text {
 	font-weight: inherit;
 }
-html.Nordhavn .new_posts,
-html.Nordhavn a.new_posts,
-html.Nordhavn a.new_posts:visited {
+html.Nelorvyn .new_posts,
+html.Nelorvyn a.new_posts,
+html.Nelorvyn a.new_posts:visited,
+html.Nelorvyn #topic_container .info .message_index_title a.new_posts {
+	opacity: 1;
 	display: inline-block;
 	padding: 1px 8px;
 	border-radius: 3px;
@@ -1406,47 +1500,47 @@ html.Nordhavn a.new_posts:visited {
 	text-transform: uppercase;
 	text-shadow: none;
 }
-html.Nordhavn .nv_flags {
+html.Nelorvyn .nv_flags {
 	display: inline-flex;
 	gap: 2px;
 	float: none;
 }
-html.Nordhavn .nv_flags .main_icons {
+html.Nelorvyn .nv_flags .main_icons {
 	opacity: 0.6;
 	transform: scale(0.85);
 }
-html.Nordhavn .nv_topic_meta {
+html.Nelorvyn .nv_topic_meta {
 	margin: 4px 0 0;
 	color: var(--nv-muted);
 	font-size: 0.86rem;
 }
-html.Nordhavn .nv_topic_meta a {
+html.Nelorvyn .nv_topic_meta a {
 	color: var(--nv-muted);
 }
-html.Nordhavn .nv_topic_meta a:hover {
+html.Nelorvyn .nv_topic_meta a:hover {
 	color: var(--nv-ink);
 }
-html.Nordhavn .topic_pages {
-	margin-left: 0.8ch;
+html.Nelorvyn .topic_pages {
+	margin-inline-start: 0.8ch;
 	color: var(--nv-muted);
 }
-html.Nordhavn .topic_pages a,
-html.Nordhavn .topic_pages .nav_page {
+html.Nelorvyn .topic_pages a,
+html.Nelorvyn .topic_pages .nav_page {
 	margin: 0 2px;
 	color: var(--nv-soft);
 	font-size: inherit;
 }
-html.Nordhavn #topic_container .nv_topic .nv_replies {
+html.Nelorvyn #topic_container .nv_topic .nv_replies {
 	text-align: center;
 	line-height: 1;
 }
-html.Nordhavn .nv_num {
+html.Nelorvyn .nv_num {
 	display: block;
 	color: var(--nv-ink);
 	font: 700 1.7rem/1 var(--nv-display);
 	font-variant-numeric: tabular-nums;
 }
-html.Nordhavn .nv_num_label {
+html.Nelorvyn .nv_num_label {
 	display: block;
 	margin-top: 3px;
 	color: var(--nv-muted);
@@ -1454,27 +1548,27 @@ html.Nordhavn .nv_num_label {
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 }
-html.Nordhavn #topic_container .lastpost .nv_last {
+html.Nelorvyn #topic_container .lastpost .nv_last {
 	flex-direction: column;
 	align-items: flex-end;
 	gap: 4px;
 }
-html.Nordhavn #topic_container .lastpost {
-	text-align: right;
+html.Nelorvyn #topic_container .lastpost {
+	text-align: end;
 }
-html.Nordhavn #topic_container .moderation {
+html.Nelorvyn #topic_container .moderation {
 	align-self: center;
 }
-html.Nordhavn #topic_container .moderation .main_icons {
+html.Nelorvyn #topic_container .moderation .main_icons {
 	opacity: 0.6;
 }
-html.Nordhavn #quick_actions {
+html.Nelorvyn #quick_actions {
 	margin-top: 14px;
 }
-html.Nordhavn #topic_icons {
+html.Nelorvyn #topic_icons {
 	margin-top: 36px;
 }
-html.Nordhavn #topic_icons .information {
+html.Nelorvyn #topic_icons .information {
 	padding: 0;
 	background: none;
 	border: 0;
@@ -1482,7 +1576,7 @@ html.Nordhavn #topic_icons .information {
 	color: var(--nv-muted);
 	font-size: 0.84rem;
 }
-html.Nordhavn #topic_icons .main_icons {
+html.Nelorvyn #topic_icons .main_icons {
 	opacity: 0.6;
 }
 
@@ -1490,39 +1584,39 @@ html.Nordhavn #topic_icons .main_icons {
    8. Topics: each post a speech panel with an accent stripe and a tail
    ========================================================================== */
 
-html.Nordhavn #display_head {
+html.Nelorvyn #display_head {
 	margin: 0 0 24px;
 	padding: 0;
 	background: none;
 	border: 0;
 	box-shadow: none;
 }
-html.Nordhavn #display_head span {
+html.Nelorvyn #display_head span {
 	color: var(--nv-muted);
 }
-html.Nordhavn #display_head .display_title,
-html.Nordhavn #display_head .display_title span {
+html.Nelorvyn #display_head .display_title,
+html.Nelorvyn #display_head .display_title span {
 	color: var(--nv-ink);
 }
-html.Nordhavn #display_head .nextlinks {
+html.Nelorvyn #display_head .nextlinks {
 	font-size: 0.86rem;
 	font-weight: 400;
 }
-html.Nordhavn #display_head .nextlinks a {
+html.Nelorvyn #display_head .nextlinks a {
 	color: var(--nv-muted);
 }
-html.Nordhavn #forumposts {
-	margin: 0;
+html.Nelorvyn #forumposts {
+	margin: 18px 0 0;
 	clear: both;
 }
-html.Nordhavn #forumposts .cat_bar {
+html.Nelorvyn #forumposts .cat_bar {
 	display: none;
 }
-html.Nordhavn #forumposts .windowbg,
-html.Nordhavn #forumposts .windowbg:nth-of-type(even),
-html.Nordhavn #forumposts .windowbg:nth-of-type(odd),
-html.Nordhavn #forumposts .approvebg,
-html.Nordhavn #forumposts .approvebg2 {
+html.Nelorvyn #forumposts .windowbg,
+html.Nelorvyn #forumposts .windowbg:nth-of-type(even),
+html.Nelorvyn #forumposts .windowbg:nth-of-type(odd),
+html.Nelorvyn #forumposts .approvebg,
+html.Nelorvyn #forumposts .approvebg2 {
 	margin: 0 0 26px;
 	padding: 0;
 	background: none;
@@ -1530,21 +1624,21 @@ html.Nordhavn #forumposts .approvebg2 {
 	border-radius: 0;
 	box-shadow: none;
 }
-html.Nordhavn #forumposts .windowbg:target .postarea {
+html.Nelorvyn #forumposts .windowbg:target .postarea {
 	outline: 2px dashed var(--nv-accent);
 	outline-offset: 4px;
 }
 
 /* Two columns: the poster on the left, the panel on the right. */
-html.Nordhavn .post_wrapper {
+html.Nelorvyn .post_wrapper {
 	display: grid;
 	grid-template-columns: 150px minmax(0, 1fr);
 	gap: 0 26px;
 }
-html.Nordhavn .post_wrapper::after {
+html.Nelorvyn .post_wrapper::after {
 	display: none;
 }
-html.Nordhavn .poster {
+html.Nelorvyn .poster {
 	grid-column: 1;
 	grid-row: 1 / span 2;
 	float: none;
@@ -1558,9 +1652,9 @@ html.Nordhavn .poster {
 	color: var(--nv-muted);
 	font-size: 0.84rem;
 }
-html.Nordhavn .poster h4,
-html.Nordhavn .poster h4 a,
-html.Nordhavn .poster li:hover h4 a {
+html.Nelorvyn .poster h4,
+html.Nelorvyn .poster h4 a,
+html.Nelorvyn .poster li:hover h4 a {
 	order: 1;
 	display: inline-flex;
 	align-items: center;
@@ -1571,25 +1665,25 @@ html.Nordhavn .poster li:hover h4 a {
 	font: 700 1.3rem/1.1 var(--nv-display);
 	letter-spacing: 0.01em;
 }
-html.Nordhavn .poster h4 a:hover {
+html.Nelorvyn .poster h4 a:hover {
 	color: var(--nv-accent-ink);
 }
-html.Nordhavn .poster .user_info {
+html.Nelorvyn .poster .user_info {
 	display: contents;
 }
-html.Nordhavn .poster .user_info > li {
+html.Nelorvyn .poster .user_info > li {
 	order: 2;
 	margin: 0;
 	padding: 0;
 }
-html.Nordhavn .poster .user_info > li.avatar {
+html.Nelorvyn .poster .user_info > li.avatar {
 	order: 0;
 	margin-bottom: 6px;
 }
-html.Nordhavn .poster .user_info li::before {
+html.Nelorvyn .poster .user_info li::before {
 	content: none;
 }
-html.Nordhavn .poster li.membergroup {
+html.Nelorvyn .poster li.membergroup {
 	padding: 2px 10px;
 	border: 1.5px solid var(--nv-line-2);
 	border-radius: 999px;
@@ -1598,31 +1692,33 @@ html.Nordhavn .poster li.membergroup {
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 }
-html.Nordhavn .poster li.avatar a {
+html.Nelorvyn .poster li.avatar a {
 	display: block;
 }
-html.Nordhavn .poster li.avatar img.avatar,
-html.Nordhavn .poster img.avatar {
+html.Nelorvyn .poster li.avatar img.avatar,
+html.Nelorvyn .poster img.avatar {
 	display: block;
-	width: 76px;
+	/* the width follows the height, so a lower limit set in SMF still gives a circle */
+	width: auto;
 	height: 76px;
+	aspect-ratio: 1;
 	max-width: none;
 	border-radius: 50%;
 	object-fit: cover;
 	border: 3px solid var(--nv-surface);
 	box-shadow: 0 0 0 2px var(--nv-ink);
 }
-html.Nordhavn .poster li.blurb,
-html.Nordhavn .poster li.poster_ip,
-html.Nordhavn .poster li.stars,
-html.Nordhavn .poster li.icons,
-html.Nordhavn .poster li.postgroup,
-html.Nordhavn .poster li.profile,
-html.Nordhavn .poster li.im_icons {
+html.Nelorvyn .poster li.blurb,
+html.Nelorvyn .poster li.poster_ip,
+html.Nelorvyn .poster li.stars,
+html.Nelorvyn .poster li.icons,
+html.Nelorvyn .poster li.postgroup,
+html.Nelorvyn .poster li.profile,
+html.Nelorvyn .poster li.im_icons {
 	display: none;
 }
-html.Nordhavn .poster .on,
-html.Nordhavn .poster .off {
+html.Nelorvyn .poster .on,
+html.Nelorvyn .poster .off {
 	display: inline-block;
 	width: 8px;
 	height: 8px;
@@ -1630,39 +1726,39 @@ html.Nordhavn .poster .off {
 	border: 0;
 	background: var(--nv-faint);
 }
-html.Nordhavn .poster .on {
+html.Nelorvyn .poster .on {
 	background: var(--nv-good);
 }
-html.Nordhavn .poster li.poster_online a {
+html.Nelorvyn .poster li.poster_online a {
 	color: var(--nv-good);
 }
 
 /* The speech panel */
-html.Nordhavn .postarea {
+html.Nelorvyn .postarea {
 	grid-column: 2;
 	position: relative;
 	margin: 0;
 	padding: 20px 26px 16px;
 	background: var(--nv-surface);
 	border: 2px solid var(--nv-line-2);
-	border-left: 6px solid var(--nv-accent);
+	border-inline-start: 6px solid var(--nv-accent);
 	border-radius: 12px;
 }
-html.Nordhavn .postarea::before {
+html.Nelorvyn .postarea::before {
 	content: "";
 	position: absolute;
-	left: -18px;
+	inset-inline-start: -18px;
 	top: 34px;
 	border: 10px solid transparent;
-	border-right: 12px solid var(--nv-accent);
-	border-left: 0;
+	border-inline-end: 12px solid var(--nv-accent);
+	border-inline-start: 0;
 }
-html.Nordhavn .moderatorbar {
+html.Nelorvyn .moderatorbar {
 	grid-column: 2;
 	margin: 0;
 	padding: 0 6px;
 }
-html.Nordhavn .keyinfo {
+html.Nelorvyn .keyinfo {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
@@ -1671,11 +1767,11 @@ html.Nordhavn .keyinfo {
 	padding: 0 0 10px;
 	border-bottom: 2px dotted var(--nv-line-2);
 }
-html.Nordhavn .keyinfo .subject_title {
+html.Nelorvyn .keyinfo .subject_title {
 	order: 1;
 	padding: 0;
 }
-html.Nordhavn .keyinfo .postinfo {
+html.Nelorvyn .keyinfo .postinfo {
 	order: 2;
 	flex: 1 1 auto;
 	display: flex;
@@ -1684,7 +1780,7 @@ html.Nordhavn .keyinfo .postinfo {
 	font-size: 0.84rem;
 	color: var(--nv-muted);
 }
-html.Nordhavn .keyinfo .page_number {
+html.Nelorvyn .keyinfo .page_number {
 	order: 3;
 	float: none;
 	padding: 0;
@@ -1692,27 +1788,27 @@ html.Nordhavn .keyinfo .page_number {
 	font: 700 1.1rem/1 var(--nv-display);
 	font-variant-numeric: tabular-nums;
 }
-html.Nordhavn .subject_title a {
+html.Nelorvyn .subject_title a {
 	color: var(--nv-ink);
 	font: 700 1.05rem/1.2 var(--nv-display);
 	letter-spacing: 0.02em;
 }
-html.Nordhavn .keyinfo .postinfo a,
-html.Nordhavn .keyinfo .postinfo a strong {
+html.Nelorvyn .keyinfo .postinfo a,
+html.Nelorvyn .keyinfo .postinfo a strong {
 	color: var(--nv-muted);
 	font-weight: 400;
 }
-html.Nordhavn .keyinfo .postinfo a:hover {
+html.Nelorvyn .keyinfo .postinfo a:hover {
 	color: var(--nv-ink);
 }
-html.Nordhavn .keyinfo .postinfo .modified {
-	color: var(--nv-faint);
+html.Nelorvyn .keyinfo .postinfo .modified {
+	color: var(--nv-muted);
 	font-style: italic;
 }
-html.Nordhavn .keyinfo .messageicon {
+html.Nelorvyn .keyinfo .messageicon {
 	display: none;
 }
-html.Nordhavn .inner {
+html.Nelorvyn .inner {
 	min-height: 0;
 	padding: 0;
 	margin: 0;
@@ -1722,7 +1818,7 @@ html.Nordhavn .inner {
 	font-size: 1.02rem;
 	line-height: 1.72;
 }
-html.Nordhavn .under_message {
+html.Nelorvyn .under_message {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -1731,56 +1827,56 @@ html.Nordhavn .under_message {
 	margin-top: 16px;
 	border: 0;
 }
-html.Nordhavn .smflikebutton a,
-html.Nordhavn .like_count,
-html.Nordhavn .like_count a {
+html.Nelorvyn .smflikebutton a,
+html.Nelorvyn .like_count,
+html.Nelorvyn .like_count a {
 	color: var(--nv-muted);
 	font-size: 0.84rem;
 }
-html.Nordhavn .smflikebutton a:hover {
+html.Nelorvyn .smflikebutton a:hover {
 	color: var(--nv-accent-ink);
 }
-html.Nordhavn .smflikebutton .main_icons {
+html.Nelorvyn .smflikebutton .main_icons {
 	opacity: 0.7;
 	transform: scale(0.85);
 }
-html.Nordhavn .signature,
-html.Nordhavn .custom_fields_above_signature,
-html.Nordhavn .custom_fields_below_signature {
+html.Nelorvyn .signature,
+html.Nelorvyn .custom_fields_above_signature,
+html.Nelorvyn .custom_fields_below_signature {
 	margin-top: 10px;
 	padding-top: 10px;
 	border-top: 2px dotted var(--nv-line-2);
 	color: var(--nv-muted);
 	font-size: 0.86rem;
 }
-html.Nordhavn .attachments {
+html.Nelorvyn .attachments {
 	border: 0;
 	color: var(--nv-muted);
 }
-html.Nordhavn .attachments a {
+html.Nelorvyn .attachments a {
 	color: var(--nv-soft);
 }
-html.Nordhavn .moderatorbar {
+html.Nelorvyn .moderatorbar {
 	color: var(--nv-muted);
 	font-size: 0.84rem;
 }
 
 /* Quick buttons: small outlined pills. */
-html.Nordhavn .quickbuttons {
+html.Nelorvyn .quickbuttons {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
 	margin: 0 0 0 auto;
 	float: none;
 }
-html.Nordhavn .quickbuttons > li {
+html.Nelorvyn .quickbuttons > li {
 	background: none;
 	border: 0;
 	box-shadow: none;
 }
-html.Nordhavn .quickbuttons > li > a,
-html.Nordhavn .quickbuttons > li:hover > a,
-html.Nordhavn .quickbuttons > li > a:focus {
+html.Nelorvyn .quickbuttons > li > a,
+html.Nelorvyn .quickbuttons > li:hover > a,
+html.Nelorvyn .quickbuttons > li > a:focus {
 	min-height: 0;
 	height: auto;
 	padding: 4px 12px;
@@ -1793,33 +1889,39 @@ html.Nordhavn .quickbuttons > li > a:focus {
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
-html.Nordhavn .quickbuttons > li > a:hover,
-html.Nordhavn .quickbuttons > li:hover > a {
+html.Nelorvyn .quickbuttons > li > a:hover,
+html.Nelorvyn .quickbuttons > li:hover > a {
 	border-color: var(--nv-ink);
 	color: var(--nv-ink);
 }
-html.Nordhavn .quickbuttons .main_icons {
+html.Nelorvyn .quickbuttons .main_icons {
 	display: none;
 }
-html.Nordhavn .quickbuttons li ul {
+html.Nelorvyn .quickbuttons li ul {
 	padding: 6px;
 }
-html.Nordhavn .quickbuttons li ul li a,
-html.Nordhavn .post_options ul a {
+html.Nelorvyn .quickbuttons li ul li a,
+html.Nelorvyn .post_options ul a {
 	color: var(--nv-soft);
 	border-radius: 4px;
 }
-html.Nordhavn .quickbuttons li ul li a:hover,
-html.Nordhavn .post_options ul a:hover,
-html.Nordhavn .post_options ul a:focus {
+html.Nelorvyn .quickbuttons li ul li a:hover,
+html.Nelorvyn .post_options ul a:hover,
+html.Nelorvyn .post_options ul a:focus {
 	background: var(--nv-hover);
 	color: var(--nv-ink);
 }
 
+/* An open "More..." menu sits above the next post. */
+html.Nelorvyn #forumposts .windowbg:is(:hover, :focus-within) {
+	position: relative;
+	z-index: 2;
+}
+
 /* Quotes become stitched patches, code a sunk block. */
-html.Nordhavn blockquote,
-html.Nordhavn .bbc_standard_quote,
-html.Nordhavn .bbc_alternate_quote {
+html.Nelorvyn blockquote,
+html.Nelorvyn .bbc_standard_quote,
+html.Nelorvyn .bbc_alternate_quote {
 	margin: 0 0 1em;
 	padding: 12px 16px;
 	background: var(--nv-sunk);
@@ -1829,7 +1931,7 @@ html.Nordhavn .bbc_alternate_quote {
 	color: var(--nv-soft);
 	font-size: 0.98rem;
 }
-html.Nordhavn blockquote cite {
+html.Nelorvyn blockquote cite {
 	display: block;
 	margin-bottom: 4px;
 	color: var(--nv-accent-ink);
@@ -1839,18 +1941,18 @@ html.Nordhavn blockquote cite {
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
 }
-html.Nordhavn blockquote cite::before {
+html.Nelorvyn blockquote cite::before {
 	content: none;
 }
-html.Nordhavn blockquote cite a {
+html.Nelorvyn blockquote cite a {
 	color: var(--nv-accent-ink);
 }
-html.Nordhavn .codeheader, html.Nordhavn .quoteheader {
+html.Nelorvyn .codeheader, html.Nelorvyn .quoteheader {
 	color: var(--nv-muted);
 	font-size: 0.8rem;
 }
-html.Nordhavn .bbc_code,
-html.Nordhavn code.bbc_code {
+html.Nelorvyn .bbc_code,
+html.Nelorvyn code.bbc_code {
 	display: block;
 	margin: 6px 0 1em;
 	padding: 12px 14px;
@@ -1862,35 +1964,35 @@ html.Nordhavn code.bbc_code {
 	font-size: 0.88rem;
 	line-height: 1.6;
 }
-html.Nordhavn .bbc_link:link,
-html.Nordhavn .bbc_link:visited {
+html.Nelorvyn .bbc_link:link,
+html.Nelorvyn .bbc_link:visited {
 	color: var(--nv-accent-ink);
 	border-bottom: 0;
 	text-decoration: underline;
 	text-decoration-thickness: 1.5px;
 	text-underline-offset: 3px;
 }
-html.Nordhavn .bbc_link:hover {
+html.Nelorvyn .bbc_link:hover {
 	color: var(--nv-ink);
 }
-html.Nordhavn .bbc_img {
+html.Nelorvyn .bbc_img {
 	border-radius: 6px;
 }
-html.Nordhavn .spoiler_head, html.Nordhavn .sp-head {
+html.Nelorvyn .spoiler_head, html.Nelorvyn .sp-head {
 	color: var(--nv-accent-ink);
 }
 
 /* Polls and quick reply */
-html.Nordhavn #poll .windowbg,
-html.Nordhavn #poll_options {
+html.Nelorvyn #poll .windowbg,
+html.Nelorvyn #poll_options {
 	background: none;
 	border: 0;
 	box-shadow: none;
 }
-html.Nordhavn #quickreply {
+html.Nelorvyn #quickreply {
 	margin-top: 32px;
 }
-html.Nordhavn #quickreply .roundframe {
+html.Nelorvyn #quickreply .roundframe {
 	padding: 18px 22px;
 	background: var(--nv-surface);
 	border: 2px dashed var(--nv-line-2);
@@ -1902,8 +2004,8 @@ html.Nordhavn #quickreply .roundframe {
    ========================================================================== */
 
 /* Bars become labels on a hairline. */
-html.Nordhavn div.cat_bar,
-html.Nordhavn .title_bar {
+html.Nelorvyn div.cat_bar,
+html.Nelorvyn .title_bar {
 	margin: 0 0 14px;
 	padding: 0 0 8px;
 	background: none;
@@ -1912,9 +2014,9 @@ html.Nordhavn .title_bar {
 	border-radius: 0;
 	box-shadow: none;
 }
-html.Nordhavn h3.catbg, html.Nordhavn h3.catbg a,
-html.Nordhavn h3.titlebg, html.Nordhavn h4.titlebg, html.Nordhavn .titlebg,
-html.Nordhavn h3.subbg, html.Nordhavn h4.subbg, html.Nordhavn .subbg {
+html.Nelorvyn h3.catbg, html.Nelorvyn h3.catbg a,
+html.Nelorvyn h3.titlebg, html.Nelorvyn h4.titlebg, html.Nelorvyn .titlebg,
+html.Nelorvyn h3.subbg, html.Nelorvyn h4.subbg, html.Nelorvyn .subbg {
 	margin: 0;
 	padding: 0;
 	min-height: 0;
@@ -1926,11 +2028,11 @@ html.Nordhavn h3.subbg, html.Nordhavn h4.subbg, html.Nordhavn .subbg {
 	letter-spacing: 0.02em;
 	text-transform: uppercase;
 }
-html.Nordhavn .titlebg a, html.Nordhavn .subbg a,
-html.Nordhavn h3.catbg a:hover {
+html.Nelorvyn .titlebg a, html.Nelorvyn .subbg a,
+html.Nelorvyn h3.catbg a:hover {
 	color: var(--nv-ink);
 }
-html.Nordhavn .sub_bar {
+html.Nelorvyn .sub_bar {
 	margin: 0 0 10px;
 	padding: 0 0 6px;
 	background: none;
@@ -1938,76 +2040,81 @@ html.Nordhavn .sub_bar {
 	border-bottom: 1px solid var(--nv-line);
 	box-shadow: none;
 }
-html.Nordhavn .cat_bar .desc,
-html.Nordhavn .cat_bar strong {
+html.Nelorvyn .cat_bar .desc,
+html.Nelorvyn .cat_bar strong {
 	color: var(--nv-muted);
 }
-html.Nordhavn .cat_bar .desc a {
+html.Nelorvyn .cat_bar .desc a {
 	color: var(--nv-accent-ink);
 }
 
+/* A heading makes room for the search box or the letters beside it. */
+html.Nelorvyn div.cat_bar:not(.nv_cat_head) {
+	display: flow-root;
+}
+
 /* Boxes become flat panels with a hairline. */
-html.Nordhavn .windowbg,
-html.Nordhavn .generic_list_wrapper,
-html.Nordhavn .roundframe,
-html.Nordhavn .information,
-html.Nordhavn .up_contain,
-html.Nordhavn .popup_content,
-html.Nordhavn .descbox {
+html.Nelorvyn .windowbg,
+html.Nelorvyn .generic_list_wrapper,
+html.Nelorvyn .roundframe,
+html.Nelorvyn .information,
+html.Nelorvyn .up_contain,
+html.Nelorvyn .popup_content,
+html.Nelorvyn .descbox {
 	background: var(--nv-surface);
 	color: var(--nv-soft);
 	border: 2px solid var(--nv-line-2);
 	border-radius: 12px;
 	box-shadow: none;
 }
-html.Nordhavn .windowbg:nth-of-type(even),
-html.Nordhavn .windowbg:nth-of-type(odd),
-html.Nordhavn .bg.even, html.Nordhavn .bg.odd,
-html.Nordhavn .stripes:nth-of-type(even),
-html.Nordhavn .stripes:nth-of-type(odd) {
+html.Nelorvyn .windowbg:nth-of-type(even),
+html.Nelorvyn .windowbg:nth-of-type(odd),
+html.Nelorvyn .bg.even, html.Nelorvyn .bg.odd,
+html.Nelorvyn .stripes:nth-of-type(even),
+html.Nelorvyn .stripes:nth-of-type(odd) {
 	background: var(--nv-surface);
 }
-html.Nordhavn .windowbg {
+html.Nelorvyn .windowbg {
 	margin: 0 0 10px;
 }
-html.Nordhavn .windowbg:target {
+html.Nelorvyn .windowbg:target {
 	border-color: var(--nv-accent);
 }
-html.Nordhavn .windowbg.sticky,
-html.Nordhavn .windowbg.locked,
-html.Nordhavn .windowbg.sticky.locked {
+html.Nelorvyn .windowbg.sticky,
+html.Nelorvyn .windowbg.locked,
+html.Nelorvyn .windowbg.sticky.locked {
 	background: none;
 }
-html.Nordhavn .windowbg.approvetopic,
-html.Nordhavn .windowbg.approvepost,
-html.Nordhavn .approvebg, html.Nordhavn .approvebg2 {
+html.Nelorvyn .windowbg.approvetopic,
+html.Nelorvyn .windowbg.approvepost,
+html.Nelorvyn .approvebg, html.Nelorvyn .approvebg2 {
 	background: none;
 	box-shadow: inset 2px 0 0 var(--nv-warn);
 }
-html.Nordhavn .information {
+html.Nelorvyn .information {
 	color: var(--nv-muted);
 }
-html.Nordhavn .roundframe {
+html.Nelorvyn .roundframe {
 	padding: 18px 20px;
 }
-html.Nordhavn .information,
-html.Nordhavn .descbox {
+html.Nelorvyn .information,
+html.Nelorvyn .descbox {
 	padding: 12px 16px;
 }
 
 /* Tables */
-html.Nordhavn .table_grid {
+html.Nelorvyn .table_grid {
 	border-collapse: collapse;
 	width: 100%;
 }
-html.Nordhavn .table_grid thead tr,
-html.Nordhavn .table_grid tr.title_bar {
+html.Nelorvyn .table_grid thead tr,
+html.Nelorvyn .table_grid tr.title_bar {
 	background: none;
 	border-bottom: 1px solid var(--nv-ink);
 }
-html.Nordhavn .table_grid th,
-html.Nordhavn .title_bar th,
-html.Nordhavn .windowbg th {
+html.Nelorvyn .table_grid th,
+html.Nelorvyn .title_bar th,
+html.Nelorvyn .windowbg th {
 	padding: 8px 10px;
 	background: none;
 	border: 0;
@@ -2016,41 +2123,41 @@ html.Nordhavn .windowbg th {
 	font-weight: 600;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	text-align: left;
+	text-align: start;
 }
-html.Nordhavn .table_grid th a {
+html.Nelorvyn .table_grid th a {
 	color: var(--nv-muted);
 }
-html.Nordhavn tr.windowbg,
-html.Nordhavn tr.windowbg:nth-of-type(even),
-html.Nordhavn tr.windowbg:nth-of-type(odd) {
+html.Nelorvyn tr.windowbg,
+html.Nelorvyn tr.windowbg:nth-of-type(even),
+html.Nelorvyn tr.windowbg:nth-of-type(odd) {
 	background: none;
 	border: 0;
 	border-bottom: 1px solid var(--nv-line);
 	border-radius: 0;
 }
-html.Nordhavn tr.windowbg:hover {
+html.Nelorvyn tr.windowbg:hover {
 	background: var(--nv-hover);
 }
-html.Nordhavn .table_grid td {
+html.Nelorvyn .table_grid td {
 	padding: 10px;
 	border: 0;
 }
-html.Nordhavn dl.settings dt,
-html.Nordhavn dl.settings dd {
+html.Nelorvyn dl.settings dt,
+html.Nelorvyn dl.settings dd {
 	color: var(--nv-soft);
 }
-html.Nordhavn dl.settings dt a {
+html.Nelorvyn dl.settings dt a {
 	color: var(--nv-muted);
 }
 
 /* Buttons: quiet outlines; the main action of a strip is filled. */
-html.Nordhavn .button,
-html.Nordhavn .inline_mod_check,
-html.Nordhavn input[type="submit"],
-html.Nordhavn input[type="button"],
-html.Nordhavn input[type="reset"],
-html.Nordhavn button:not(.nv_mode) {
+html.Nelorvyn .button,
+html.Nelorvyn .inline_mod_check,
+html.Nelorvyn input[type="submit"],
+html.Nelorvyn input[type="button"],
+html.Nelorvyn input[type="reset"],
+html.Nelorvyn button:not(.nv_mode) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -2067,61 +2174,67 @@ html.Nordhavn button:not(.nv_mode) {
 	box-shadow: none;
 	cursor: pointer;
 }
-html.Nordhavn .button:hover, html.Nordhavn .button:focus,
-html.Nordhavn input[type="submit"]:hover,
-html.Nordhavn input[type="button"]:hover,
-html.Nordhavn input[type="reset"]:hover,
-html.Nordhavn button:not(.nv_mode):hover,
-html.Nordhavn #search_form .button:hover {
+html.Nelorvyn .button:hover, html.Nelorvyn .button:focus,
+html.Nelorvyn input[type="submit"]:hover,
+html.Nelorvyn input[type="button"]:hover,
+html.Nelorvyn input[type="reset"]:hover,
+html.Nelorvyn button:not(.nv_mode):hover,
+html.Nelorvyn #search_form .button:hover {
 	background: var(--nv-surface);
 	border-color: var(--nv-ink);
 	color: var(--nv-ink);
 	box-shadow: none;
 }
-html.Nordhavn .button .main_icons {
+html.Nelorvyn .button .main_icons {
 	display: none;
 }
-html.Nordhavn .button.active,
-html.Nordhavn .buttonlist .button_strip_reply,
-html.Nordhavn .buttonlist .button_strip_new_topic,
-html.Nordhavn .buttonlist .button_strip_post_poll,
-html.Nordhavn input[type="submit"].button_submit,
-html.Nordhavn #post_confirm_buttons input[name="post"] {
+html.Nelorvyn .button.active,
+html.Nelorvyn .buttonlist .button_strip_reply,
+html.Nelorvyn .buttonlist .button_strip_new_topic,
+html.Nelorvyn .buttonlist .button_strip_post_poll,
+html.Nelorvyn input[type="submit"].button_submit,
+html.Nelorvyn #post_confirm_buttons input[name="post"] {
 	background: var(--nv-ink);
 	border-color: var(--nv-ink);
 	color: var(--nv-bg);
 }
-html.Nordhavn .button.active:hover, html.Nordhavn .button.active:focus,
-html.Nordhavn .buttonlist .button_strip_reply:hover,
-html.Nordhavn .buttonlist .button_strip_new_topic:hover,
-html.Nordhavn .buttonlist .button_strip_post_poll:hover,
-html.Nordhavn #post_confirm_buttons input[name="post"]:hover {
+html.Nelorvyn .button.active:hover, html.Nelorvyn .button.active:focus,
+html.Nelorvyn .buttonlist .button_strip_reply:hover,
+html.Nelorvyn .buttonlist .button_strip_new_topic:hover,
+html.Nelorvyn .buttonlist .button_strip_post_poll:hover,
+html.Nelorvyn #post_confirm_buttons input[name="post"]:hover {
 	background: var(--nv-accent);
 	border-color: var(--nv-accent);
 	color: var(--nv-on-accent);
 }
-html.Nordhavn .buttonlist {
+html.Nelorvyn .buttonlist {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
 }
-html.Nordhavn .buttonlist .button {
+html.Nelorvyn .buttonlist .button {
 	margin: 0;
 }
 
 /* Page links */
-html.Nordhavn .pagesection {
+html.Nelorvyn .pagesection {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
 	gap: 10px;
 	margin: 0 0 18px;
+	overflow: visible;
 }
-html.Nordhavn #main_content_section .pagesection:last-of-type {
+html.Nelorvyn .pagesection > .buttonlist,
+html.Nelorvyn .pagesection > .mobile_buttons {
+	order: 2;
+	margin-inline-start: auto;
+}
+html.Nelorvyn #main_content_section .pagesection:last-of-type {
 	margin-top: 18px;
 }
-html.Nordhavn .pagelinks {
+html.Nelorvyn .pagelinks {
 	display: inline-flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -2129,22 +2242,22 @@ html.Nordhavn .pagelinks {
 	color: var(--nv-muted);
 	font-size: 0.86rem;
 }
-html.Nordhavn .pagelinks .button {
+html.Nelorvyn .pagelinks .button {
 	min-height: 1.9rem;
 	padding: 0 10px;
-	margin-right: 8px;
+	margin-inline-end: 8px;
 	font-size: 0.8rem;
 	color: var(--nv-muted);
 }
-html.Nordhavn .pagelinks .pages {
-	margin-right: 6px;
+html.Nelorvyn .pagelinks .pages {
+	margin-inline-end: 6px;
 	font-size: 0.74rem;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
-html.Nordhavn .pagelinks .nav_page,
-html.Nordhavn .pagelinks .current_page,
-html.Nordhavn .pagelinks .expand_pages {
+html.Nelorvyn .pagelinks .nav_page,
+html.Nelorvyn .pagelinks .current_page,
+html.Nelorvyn .pagelinks .expand_pages {
 	display: inline-grid;
 	place-items: center;
 	min-width: 1.9rem;
@@ -2153,73 +2266,73 @@ html.Nordhavn .pagelinks .expand_pages {
 	border-radius: 4px;
 	font-variant-numeric: tabular-nums;
 }
-html.Nordhavn .pagelinks .nav_page {
+html.Nelorvyn .pagelinks .nav_page {
 	color: var(--nv-soft);
 }
-html.Nordhavn .pagelinks .nav_page:hover {
+html.Nelorvyn .pagelinks .nav_page:hover {
 	background: var(--nv-hover);
 	color: var(--nv-ink);
 }
-html.Nordhavn .current_page {
+html.Nelorvyn .current_page {
 	padding: 0 4px;
 	color: var(--nv-ink);
 	font-family: var(--nv-font);
 	font-weight: 650;
 	box-shadow: inset 0 -2px 0 var(--nv-accent);
 }
-html.Nordhavn .current_page::before,
-html.Nordhavn .current_page::after {
+html.Nelorvyn .current_page::before,
+html.Nelorvyn .current_page::after {
 	content: none;
 }
 
 /* Notices: a coloured rule, no fill. */
-html.Nordhavn .errorbox,
-html.Nordhavn .noticebox,
-html.Nordhavn .infobox {
+html.Nelorvyn .errorbox,
+html.Nelorvyn .noticebox,
+html.Nelorvyn .infobox {
 	background-color: transparent;
 	border: 1px solid var(--nv-line);
-	border-left-width: 3px;
+	border-inline-start-width: 3px;
 	border-radius: var(--nv-r);
 	color: var(--nv-soft);
 	box-shadow: none;
 }
-html.Nordhavn .errorbox { border-left-color: var(--nv-bad); }
-html.Nordhavn .noticebox { border-left-color: var(--nv-warn); }
-html.Nordhavn .infobox { border-left-color: var(--nv-good); }
-html.Nordhavn .highlight {
+html.Nelorvyn .errorbox { border-inline-start-color: var(--nv-bad); }
+html.Nelorvyn .noticebox { border-inline-start-color: var(--nv-warn); }
+html.Nelorvyn .infobox { border-inline-start-color: var(--nv-good); }
+html.Nelorvyn .highlight {
 	background: var(--nv-accent-soft);
 	color: var(--nv-ink);
 }
-html.Nordhavn .valid_input { background: color-mix(in srgb, var(--nv-good) 10%, transparent); }
-html.Nordhavn .invalid_input { background: color-mix(in srgb, var(--nv-bad) 10%, transparent); }
-html.Nordhavn .error {
+html.Nelorvyn .valid_input { background: color-mix(in srgb, var(--nv-good) 10%, transparent); }
+html.Nelorvyn .invalid_input { background: color-mix(in srgb, var(--nv-bad) 10%, transparent); }
+html.Nelorvyn .error {
 	color: var(--nv-bad);
 }
 
 /* Popups, tooltips, suggestions */
-html.Nordhavn .popup_container {
+html.Nelorvyn .popup_container {
 	background: rgb(10 11 13 / 0.45);
 }
-html.Nordhavn .popup_window,
-html.Nordhavn #genericmenu .popup_window,
-html.Nordhavn #adm_submenus .popup_window {
+html.Nelorvyn .popup_window,
+html.Nelorvyn #genericmenu .popup_window,
+html.Nelorvyn #adm_submenus .popup_window {
 	background: var(--nv-surface);
 	color: var(--nv-soft);
 	border: 1px solid var(--nv-line-2);
 	border-radius: 10px;
 	box-shadow: 0 24px 64px rgb(0 0 0 / 0.2);
 }
-html.Nordhavn .popup_heading {
+html.Nelorvyn .popup_heading {
 	background: none;
 	color: var(--nv-ink);
 	font-size: 1rem;
 	font-weight: 650;
 }
-html.Nordhavn .popup_content {
+html.Nelorvyn .popup_content {
 	border: 0;
 }
-html.Nordhavn #tooltip,
-html.Nordhavn .tooltip {
+html.Nelorvyn #tooltip,
+html.Nelorvyn .tooltip {
 	background: var(--nv-ink);
 	color: var(--nv-bg);
 	border: 0;
@@ -2227,116 +2340,200 @@ html.Nordhavn .tooltip {
 	box-shadow: none;
 	font-size: 0.8rem;
 }
-html.Nordhavn .auto_suggest_div,
-html.Nordhavn .atwho-view {
+html.Nelorvyn .auto_suggest_div,
+html.Nelorvyn .atwho-view {
 	background: var(--nv-surface);
 	color: var(--nv-soft);
 	border: 1px solid var(--nv-line-2);
 	border-radius: var(--nv-r);
 	box-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
 }
-html.Nordhavn .auto_suggest_item_hover,
-html.Nordhavn .atwho-view .cur {
+html.Nelorvyn .auto_suggest_item_hover,
+html.Nelorvyn .atwho-view .cur {
 	background: var(--nv-accent-soft);
 	color: var(--nv-ink);
 }
-html.Nordhavn .atwho-view strong,
-html.Nordhavn .atwho-view .cur strong,
-html.Nordhavn .atwho-view .cur small,
-html.Nordhavn .atwho-view small {
+html.Nelorvyn .atwho-view strong,
+html.Nelorvyn .atwho-view .cur strong,
+html.Nelorvyn .atwho-view .cur small,
+html.Nelorvyn .atwho-view small {
 	color: inherit;
 }
-html.Nordhavn #ajax_in_progress {
+html.Nelorvyn #ajax_in_progress {
 	background: var(--nv-ink);
 	color: var(--nv-bg);
 	border: 0;
 	border-radius: var(--nv-r);
 }
 
-/* Progress bars */
-html.Nordhavn .generic_bar, html.Nordhavn .progress_bar {
+/* Progress bars: the figure sits on the bar */
+html.Nelorvyn .generic_bar, html.Nelorvyn .progress_bar,
+html.Nelorvyn .generic_bar span, html.Nelorvyn .progress_bar span {
+	color: var(--nv-ink);
+	text-shadow: none;
+}
+html.Nelorvyn .generic_bar, html.Nelorvyn .progress_bar {
 	background: var(--nv-sunk);
 	border: 0;
 	border-radius: 999px;
 	overflow: hidden;
 }
-html.Nordhavn .generic_bar .bar, html.Nordhavn .progress_bar .bar {
-	background: var(--nv-accent);
+html.Nelorvyn .generic_bar .bar, html.Nelorvyn .progress_bar .bar {
+	background: color-mix(in srgb, var(--nv-accent) 45%, var(--nv-surface));
 	box-shadow: none;
 }
 
 /* Admin, profile and personal message menus */
-html.Nordhavn .generic_menu,
-html.Nordhavn #admin_menu {
+html.Nelorvyn .generic_menu,
+html.Nelorvyn #admin_menu {
 	background: none;
 }
-html.Nordhavn #adm_submenus,
-html.Nordhavn .generic_tab_strip {
+html.Nelorvyn #adm_submenus,
+html.Nelorvyn .generic_tab_strip {
 	border-bottom: 1px solid var(--nv-line);
 }
-html.Nordhavn #pick_theme .selected {
+html.Nelorvyn #pick_theme .selected {
 	background: var(--nv-accent-soft);
 }
-html.Nordhavn .counter {
+html.Nelorvyn .counter {
 	color: var(--nv-accent-ink);
 }
-html.Nordhavn #detailedinfo dl, html.Nordhavn #tracking dl {
+html.Nelorvyn #detailedinfo dl, html.Nelorvyn #tracking dl {
 	border-color: var(--nv-line);
 }
-html.Nordhavn #detailedinfo dt, html.Nordhavn #tracking dt {
+html.Nelorvyn #detailedinfo dt, html.Nelorvyn #tracking dt {
 	color: var(--nv-muted);
 }
-html.Nordhavn .profile_user_links li a {
+html.Nelorvyn .profile_user_links li a {
 	color: var(--nv-soft);
 }
-html.Nordhavn #basicinfo h4 {
+html.Nelorvyn #basicinfo h4 {
 	font-size: 1.3rem;
 	font-weight: 650;
 }
-html.Nordhavn #personal_messages .capacity_bar {
+html.Nelorvyn #personal_messages .capacity_bar {
 	background: var(--nv-sunk);
 	border: 0;
-}
-
-/* Calendar */
-html.Nordhavn .calendar_table .days,
-html.Nordhavn #month_grid .days {
-	background: none;
-}
-html.Nordhavn .calendar_table .days:hover {
-	background: var(--nv-hover);
-}
-html.Nordhavn .calendar_today,
-html.Nordhavn #month_grid .calendar_today {
-	background: var(--nv-accent-soft);
 }
 
 /* The editor */
-html.Nordhavn .sceditor-container,
-html.Nordhavn .sceditor-toolbar {
+html.Nelorvyn .sceditor-container,
+html.Nelorvyn .sceditor-toolbar {
 	border-color: var(--nv-line-2);
 	border-radius: var(--nv-r);
 }
-html.Nordhavn .sceditor-toolbar {
-	background: var(--nv-sunk);
+html.Nelorvyn .sceditor-container {
+	background: var(--nv-surface);
 }
-html.Nordhavn .sceditor-group {
+/* The editor's icons are black, so the bar behind them stays pale in dark mode. */
+html.Nelorvyn .sceditor-toolbar {
+	background: light-dark(#efede8, #c9c6bf);
+}
+html.Nelorvyn .sceditor-group {
 	background: none;
 	border: 0;
 }
-html.Nordhavn #post_header dt,
-html.Nordhavn #post_header dd {
+html.Nelorvyn #post_header dt,
+html.Nelorvyn #post_header dd {
 	color: var(--nv-soft);
 }
-html.Nordhavn #postAdditionalOptionsHeader,
-html.Nordhavn .postbg {
+html.Nelorvyn #postAdditionalOptionsHeader,
+html.Nelorvyn .postbg {
 	background: none;
 	border-color: var(--nv-line);
+}
+
+/* ==========================================================================
+   10. Pages SMF styles with fixed light colours
+   ========================================================================== */
+
+html.Nelorvyn dl.settings, html.Nelorvyn #detailedinfo dl, html.Nelorvyn #tracking dl,
+html.Nelorvyn .pm_unread, html.Nelorvyn .alerts_unread, html.Nelorvyn .unread_notify,
+html.Nelorvyn #topic_icons .information, html.Nelorvyn #messageindex .information, html.Nelorvyn #helpmain, html.Nelorvyn #manage_boards li.windowbg,
+html.Nelorvyn .boardindex_table .board_stats p, html.Nelorvyn .up_contain .lastpost,
+html.Nelorvyn fieldset, html.Nelorvyn .bbc_alternate_quote, html.Nelorvyn #post_draft_options,
+html.Nelorvyn #post_draft_options .settings dd, html.Nelorvyn #post_draft_options .settings dt,
+html.Nelorvyn .errorfile_table td, html.Nelorvyn .perm_boards li, html.Nelorvyn .package_section,
+html.Nelorvyn #package_list li, html.Nelorvyn .search_results li, html.Nelorvyn ul.moderation_notes li,
+html.Nelorvyn .report_results th, html.Nelorvyn #personal_messages .capacity_bar,
+html.Nelorvyn .atwho-view ul li, html.Nelorvyn abbr {
+	border-color: var(--nv-line);
+}
+html.Nelorvyn #detailedinfo dt, html.Nelorvyn #tracking dt,
+html.Nelorvyn #basicinfo h4 span.position, html.Nelorvyn .table_caption,
+html.Nelorvyn legend {
+	color: var(--nv-muted);
+}
+html.Nelorvyn .errorfile_table, html.Nelorvyn .errorfile_table td, html.Nelorvyn .errorfile_table .file_line,
+html.Nelorvyn .activity_stats li span, html.Nelorvyn #personal_messages .capacity_bar,
+html.Nelorvyn .perm_groups, html.Nelorvyn .perm_no_change, html.Nelorvyn #manage_boards li#recycle_board,
+html.Nelorvyn #manage_boards li.redirect_board, html.Nelorvyn .denyboards_layout .board:hover,
+html.Nelorvyn #post_draft_options, html.Nelorvyn .unread_pm {
+	background: var(--nv-sunk);
+}
+
+/* SMF draws a white line inside these with a shadow */
+html.Nelorvyn .list_posts, html.Nelorvyn .signature, html.Nelorvyn .attachments, html.Nelorvyn .under_message,
+html.Nelorvyn .custom_fields_above_signature, html.Nelorvyn .custom_fields_below_signature,
+html.Nelorvyn #calendar .calendar_table tr, html.Nelorvyn #calendar .calendar_table tr th, html.Nelorvyn #calendar .calendar_table tr td {
+	box-shadow: none;
+}
+
+/* Calendar */
+html.Nelorvyn #calendar #main_grid .calendar_table tr td, html.Nelorvyn #calendar #month_grid .calendar_table tr td,
+html.Nelorvyn #calendar .calendar_table thead, html.Nelorvyn #calendar .calendar_table tbody,
+html.Nelorvyn #calendar .calendar_table thead tr th, html.Nelorvyn #calendar .calendar_table tr.days_wrapper {
+	border-color: var(--nv-line);
+}
+html.Nelorvyn #calendar .calendar_table, html.Nelorvyn #calendar .calendar_table th,
+html.Nelorvyn #calendar .calendar_table tr td.weeks {
+	background: var(--nv-sunk);
+	border-color: var(--nv-line);
+}
+html.Nelorvyn #calendar .calendar_table tr, html.Nelorvyn #calendar .calendar_table tr td {
+	background: transparent;
+	border-color: var(--nv-line);
+}
+html.Nelorvyn #calendar .calendar_table tr td.disabled {
+	background: var(--nv-sunk);
+}
+html.Nelorvyn #calendar .calendar_table td.disabled a, html.Nelorvyn #calendar .calendar_table td.disabled span {
+	color: var(--nv-faint);
+}
+html.Nelorvyn #calendar .calendar_table tr td.calendar_today, html.Nelorvyn #calendar .calendar_table tr td.days:hover {
+	background: var(--nv-accent-soft);
+}
+
+html.Nelorvyn #calendar .calendar_table tr td.days:not(.disabled, .calendar_today, :hover) {
+	background: var(--nv-surface);
+}
+html.Nelorvyn #calendar #month_grid .calendar_table :is(th, td) {
+	padding-inline: 0;
+	font-size: 0.8rem;
+}
+
+/* Fixed greys and the orange of SMF's own headings, labels and numbers */
+html.Nelorvyn .page_number, html.Nelorvyn p.information, html.Nelorvyn .information p {
+	color: var(--nv-muted);
+}
+html.Nelorvyn .codeoperation, html.Nelorvyn a[class^="mobile_generic_menu_"] {
+	color: var(--nv-accent-ink);
+}
+html.Nelorvyn .table_grid tr td, html.Nelorvyn .up_contain, html.Nelorvyn .top_menu .unread_notify,
+html.Nelorvyn #manage_boards li {
+	border-color: var(--nv-line);
+}
+html.Nelorvyn #manage_boards li.windowbg {
+	background: var(--nv-surface);
+}
+html.Nelorvyn #basicinfo .username, html.Nelorvyn .settings_title, html.Nelorvyn .postarea_header,
+html.Nelorvyn .bbc_table td, html.Nelorvyn .display_title {
+	color: inherit;
 }
 
 /* Motion: very little, and none for anyone who asks. */
 @media (prefers-reduced-motion: reduce) {
-	html.Nordhavn *, html.Nordhavn *::before, html.Nordhavn *::after {
+	html.Nelorvyn *, html.Nelorvyn *::before, html.Nelorvyn *::after {
 		transition: none !important;
 		animation: none !important;
 	}

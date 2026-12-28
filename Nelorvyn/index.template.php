@@ -1,19 +1,19 @@
 <?php
 /**
- * Nordhavn - a Nordic folk theme for SMF 2.1
+ * Nelorvyn - a Nordic folk theme for SMF 2.1
  *
  * The page frame: a slim header, a narrow reading column, the link tree
  * and the footer. Everything is styled in css/nelorvyn.css; all text comes
  * from languages/ThemeStrings.english.php.
  *
- * @package Nordhavn
+ * @package Nelorvyn
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /**
@@ -23,26 +23,34 @@ function template_init()
 {
 	global $settings, $txt;
 
+	// The version this template/theme is for. This should probably be the version of SMF it was created for.
 	$settings['theme_version'] = '2.1';
 
-	// Nordhavn keeps all of its own text in ThemeStrings.english.php.
+	// Icons come from the default theme; Nelorvyn's own images folder only holds its thumbnail.
+	$settings['images_url'] = $settings['default_images_url'];
+
+	// Nelorvyn keeps all of its own text in ThemeStrings.english.php.
 	$settings['require_theme_strings'] = true;
 
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last and the first post on the message index and recent pages.
 	$settings['avatars_on_indexes'] = false;
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last post on the board index.
 	$settings['avatars_on_boardIndex'] = false;
+	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
 	$settings['login_main_menu'] = false;
 
 	// The three accents. Each one is css/index_{variant}.css.
 	$settings['theme_variants'] = array('lingonberry', 'fjord', 'heather');
 
-	// Nordhavn loads right after SMF's index.css, so mods (3000) can still style their own parts.
+	// Nelorvyn loads right after SMF's index.css, so mods (3000) can still style their own parts.
 	// SMF loads the accent (index_{variant}.css) at 300. The phone rules load after SMF's responsive.css (9000).
-	loadCSSFile('nelorvyn.css', array('minimize' => true, 'order_pos' => 2), 'smf_Nordhavn');
-	loadCSSFile('nelorvyn_responsive.css', array('minimize' => true, 'order_pos' => 9001), 'smf_Nordhavn_responsive');
+	loadCSSFile('nelorvyn.css', array('minimize' => true, 'order_pos' => 2), 'smf_Nelorvyn');
+	loadCSSFile('nelorvyn_responsive.css', array('minimize' => true, 'order_pos' => 9001), 'smf_Nelorvyn_responsive');
 
 	// Not deferred: it sets light or dark before the page paints.
-	loadJavaScriptFile('nelorvyn.js', array('minimize' => true, 'defer' => false), 'smf_Nordhavn');
+	loadJavaScriptFile('nelorvyn.js', array('minimize' => true, 'defer' => false), 'smf_Nelorvyn');
 
+	// This defines the formatting for the page indexes used throughout the forum.
 	$settings['page_index'] = array(
 		'extra_before' => '<span class="pages">' . $txt['pages'] . '</span>',
 		'previous_page' => '<span class="main_icons previous_page"></span>',
@@ -53,6 +61,8 @@ function template_init()
 		'extra_after' => '',
 	);
 
+	// Allow css/js files to be disabled for this specific theme.
+	// Add the identifier as an array key. IE array('smf_script'); Some external files might not add identifiers, on those cases SMF uses its filename as reference.
 	if (!isset($settings['disable_files']))
 		$settings['disable_files'] = array();
 }
@@ -63,7 +73,7 @@ function template_init()
  *
  * @return string
  */
-function Nordhavn_default_mode()
+function Nelorvyn_default_mode()
 {
 	global $settings;
 
@@ -75,7 +85,7 @@ function Nordhavn_default_mode()
  *
  * @return DateTimeZone
  */
-function Nordhavn_timezone()
+function Nelorvyn_timezone()
 {
 	global $user_info, $modSettings;
 
@@ -102,7 +112,7 @@ function Nordhavn_timezone()
  * @param int $timestamp Unix time
  * @return string
  */
-function Nordhavn_ago($timestamp)
+function Nelorvyn_ago($timestamp)
 {
 	global $txt;
 
@@ -123,7 +133,7 @@ function Nordhavn_ago($timestamp)
 		return sprintf($txt['nv_ago_d'], floor($diff / 86400));
 
 	$date = new DateTime('@' . $timestamp);
-	$date->setTimezone(Nordhavn_timezone());
+	$date->setTimezone(Nelorvyn_timezone());
 
 	$label = $date->format('j') . ' ' . $txt['months_short'][(int) $date->format('n')];
 
@@ -139,7 +149,7 @@ function Nordhavn_ago($timestamp)
  * @param int $timestamp Unix time
  * @return string
  */
-function Nordhavn_iso($timestamp)
+function Nelorvyn_iso($timestamp)
 {
 	return gmdate('Y-m-d\TH:i:s\Z', (int) $timestamp);
 }
@@ -147,13 +157,14 @@ function Nordhavn_iso($timestamp)
 /**
  * The quick search, on the strip under the header.
  */
-function Nordhavn_search_form()
+function Nelorvyn_search_form()
 {
 	global $context, $scripturl, $txt;
 
 	if (empty($context['allow_search']))
 		return;
 
+	// Using the quick search dropdown?
 	$selected = !empty($context['current_topic']) ? 'current_topic' : (!empty($context['current_board']) ? 'current_board' : 'all');
 
 	echo '
@@ -199,12 +210,15 @@ function template_html_above()
 {
 	global $context, $scripturl, $txt, $modSettings, $settings;
 
+	// Show right to left, the language code, and the character set for ease of translating.
 	echo '<!DOCTYPE html>
-<html class="Nordhavn" data-nv-mode="', Nordhavn_default_mode(), '"', $context['right_to_left'] ? ' dir="rtl"' : '', !empty($txt['lang_locale']) ? ' lang="' . str_replace("_", "-", substr($txt['lang_locale'], 0, strcspn($txt['lang_locale'], "."))) . '"' : '', '>
+<html class="Nelorvyn" data-nv-mode="', Nelorvyn_default_mode(), '"', $context['right_to_left'] ? ' dir="rtl"' : '', !empty($txt['lang_locale']) ? ' lang="' . str_replace("_", "-", substr($txt['lang_locale'], 0, strcspn($txt['lang_locale'], "."))) . '"' : '', '>
 <head>
 	<meta charset="', $context['character_set'], '">';
 
+	// load in any css from mods or themes so they can overwrite if wanted
 	template_css();
+	// load in any javascript files from mods and themes
 	template_javascript();
 
 	echo '
@@ -212,6 +226,7 @@ function template_html_above()
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="color-scheme" content="light dark">';
 
+	// Content related meta tags, like description, keywords, Open Graph stuff, etc...
 	foreach ($context['meta_tags'] as $meta_tag)
 	{
 		echo '
@@ -227,24 +242,29 @@ function template_html_above()
 	<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#16181c" media="(prefers-color-scheme: dark)">';
 
+	// Please don't index these Mr Robot.
 	if (!empty($context['robot_no_index']))
 		echo '
 	<meta name="robots" content="noindex">';
 
+	// Present a canonical url for search engines to prevent duplicate content in their indices.
 	if (!empty($context['canonical_url']))
 		echo '
 	<link rel="canonical" href="', $context['canonical_url'], '">';
 
+	// Show all the relative links, such as help, search, contents, and the like.
 	echo '
 	<link rel="help" href="', $scripturl, '?action=help">
 	<link rel="contents" href="', $scripturl, '">', ($context['allow_search'] ? '
 	<link rel="search" href="' . $scripturl . '?action=search">' : '');
 
+	// If RSS feeds are enabled, advertise the presence of one.
 	if (!empty($modSettings['xmlnews_enable']) && (!empty($modSettings['allow_guestAccess']) || $context['user']['is_logged']))
 		echo '
 	<link rel="alternate" type="application/rss+xml" title="', $context['forum_name_html_safe'], ' - ', $txt['rss'], '" href="', $scripturl, '?action=.xml;type=rss2', !empty($context['current_board']) ? ';board=' . $context['current_board'] : '', '">
 	<link rel="alternate" type="application/atom+xml" title="', $context['forum_name_html_safe'], ' - ', $txt['atom'], '" href="', $scripturl, '?action=.xml;type=atom', !empty($context['current_board']) ? ';board=' . $context['current_board'] : '', '">';
 
+	// If we're viewing a topic, these should be the previous and next topics, respectively.
 	if (!empty($context['links']['next']))
 		echo '
 	<link rel="next" href="', $context['links']['next'], '">';
@@ -253,10 +273,12 @@ function template_html_above()
 		echo '
 	<link rel="prev" href="', $context['links']['prev'], '">';
 
+	// If we're in a board, or a topic for that matter, the index will be the board's index.
 	if (!empty($context['current_board']))
 		echo '
 	<link rel="index" href="', $scripturl, '?board=', $context['current_board'], '.0">';
 
+	// Output any remaining HTML headers. (from mods, maybe?)
 	echo $context['html_headers'];
 
 	echo '
@@ -274,6 +296,7 @@ function template_body_above()
 {
 	global $context, $settings, $scripturl, $txt, $modSettings, $maintenance;
 
+	// Wrapper div now echoes permanently for better layout options. h1 a is now target for "Go up" links.
 	echo '
 	<header id="top_section" class="nv_bar">
 		<div class="inner_wrap nv_bar_inner">
@@ -296,25 +319,29 @@ function template_body_above()
 			</nav>
 			<div class="nv_tools">';
 
+	// If the user is logged in, display some things that might be useful.
 	if ($context['user']['is_logged'])
 	{
 		echo '
 				<ul id="top_info" class="nv_user">';
 
+		// Secondly, PMs if we're doing them
 		if ($context['allow_pm'])
 			echo '
 					<li>
 						<a href="', $scripturl, '?action=pm"', !empty($context['self_pm']) ? ' class="active"' : '', ' id="pm_menu_top">
-							<span class="textmenu">', $txt['pm_short'], '</span>', !empty($context['user']['unread_messages']) ? '
+							<span class="main_icons inbox"></span><span class="textmenu">', $txt['pm_short'], '</span>', !empty($context['user']['unread_messages']) ? '
 							<span class="amt">' . $context['user']['unread_messages'] . '</span>' : '', '
 						</a>
 						<div id="pm_menu" class="top_menu scrollable"></div>
 					</li>';
 
+		// Thirdly, alerts
+		// Then the user's menu
 		echo '
 					<li>
 						<a href="', $scripturl, '?action=profile;area=showalerts;u=', $context['user']['id'], '"', !empty($context['self_alerts']) ? ' class="active"' : '', ' id="alerts_menu_top">
-							<span class="textmenu">', $txt['alerts'], '</span>', !empty($context['user']['alerts']) ? '
+							<span class="main_icons alerts"></span><span class="textmenu">', $txt['alerts'], '</span>', !empty($context['user']['alerts']) ? '
 							<span class="amt">' . $context['user']['alerts'] . '</span>' : '', '
 						</a>
 						<div id="alerts_menu" class="top_menu scrollable"></div>
@@ -329,6 +356,8 @@ function template_body_above()
 						<div id="profile_menu" class="top_menu"></div>
 					</li>';
 
+		// A logout button for people without JavaScript.
+		// Some people like to do things the old-fashioned way.
 		if (empty($settings['login_main_menu']))
 			echo '
 					<li id="nojs_logout">
@@ -336,9 +365,11 @@ function template_body_above()
 						<script>document.getElementById("nojs_logout").hidden = true;</script>
 					</li>';
 
+		// And now we're done.
 		echo '
 				</ul>';
 	}
+	// Otherwise they're a guest. Ask them to either register or login.
 	elseif (empty($maintenance))
 	{
 		echo '
@@ -361,6 +392,7 @@ function template_body_above()
 				</ul>';
 	}
 	else
+		// In maintenance mode, only login is allowed and don't show OverlayDiv
 		echo '
 				<ul class="nv_user welcome">
 					<li>', sprintf($txt['welcome_guest'], $context['forum_name_html_safe'], $scripturl . '?action=login', 'return true;'), '</li>
@@ -429,11 +461,12 @@ function template_body_above()
 	echo '
 					</div>';
 
-	Nordhavn_search_form();
+	Nelorvyn_search_form();
 
 	echo '
 				</div>';
 
+	// Show a random news item? (or you could pick one from news_lines...)
 	if (!empty($settings['enable_news']) && !empty($context['random_news_line']))
 		echo '
 				<div class="news nv_news">
@@ -447,6 +480,7 @@ function template_body_above()
 
 	theme_linktree();
 
+	// The main content should go here.
 	echo '
 			</div><!-- #inner_section -->
 		</div><!-- #upper_section -->
@@ -461,6 +495,7 @@ function template_body_below()
 {
 	global $context, $txt, $scripturl, $modSettings;
 
+	// Show the footer with copyright, terms and help links.
 	echo '
 			</div><!-- #main_content_section -->
 		</div><!-- #content_section -->
@@ -474,6 +509,7 @@ function template_body_below()
 				<li class="nv_footer_links"><a href="', $scripturl, '?action=help">', $txt['help'], '</a>', (!empty($modSettings['requireAgreement'])) ? '<a href="' . $scripturl . '?action=agreement">' . $txt['terms_and_rules'] . '</a>' : '', '<a href="#top_section">', $txt['go_up'], '</a></li>
 			</ul>';
 
+	// Show the load time?
 	if ($context['show_load_time'])
 		echo '
 			<p>', sprintf($txt['page_created_full'], $context['load_time'], $context['load_queries']), '</p>';
@@ -488,6 +524,7 @@ function template_body_below()
  */
 function template_html_below()
 {
+	// Load in any javascipt that could be deferred to the end of the page
 	template_javascript(true);
 
 	echo '

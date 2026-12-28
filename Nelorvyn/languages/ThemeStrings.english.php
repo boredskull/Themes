@@ -1,11 +1,22 @@
 <?php
-// Version: 2.1; ThemeStrings (Nordhavn)
+// Version: 2.1; ThemeStrings (Nelorvyn)
+
+/**
+ * Nelorvyn for SMF 2.1 - theme strings (English)
+ *
+ * @package Nelorvyn
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
+ */
 
 // Page frame
 $txt['nv_skip'] = 'Skip to content';
 $txt['nv_main_nav'] = 'Main menu';
 $txt['nv_language'] = 'Language';
-$txt['nv_credit'] = 'Nordhavn theme by <a href="https://boredskull.net">BoredSkull</a>';
+$txt['nv_credit'] = 'Nelorvyn theme by <a href="https://boredskull.net">BoredSkull</a>';
 
 // Light and dark. The button cycles: follow the device, light, dark.
 $txt['nv_mode_title'] = 'Colour mode';
@@ -24,10 +35,10 @@ $txt['nv_ago_m'] = '%1$dm';
 $txt['nv_ago_h'] = '%1$dh';
 $txt['nv_ago_d'] = '%1$dd';
 
-// Board rows. %1$s is a member's name or a board, %1$s in nv_topics_count is a number.
+// Board rows. %1$s is a member's name or a board.
 $txt['nv_by'] = 'by %1$s';
 $txt['nv_in'] = 'in %1$s';
-$txt['nv_topics_count'] = '%1$s topics';
+$txt['nv_topic_word'] = 'topic';
 $txt['nv_topics_word'] = 'topics';
 
 // Info centre
@@ -46,7 +57,7 @@ $txt['nv_group_week'] = 'This week';
 $txt['nv_group_earlier'] = 'Earlier';
 
 // Theme settings (Admin > Themes and Layout > Theme Settings)
-$txt['nv_settings_title'] = 'Nordhavn';
+$txt['nv_settings_title'] = 'Nelorvyn';
 $txt['nv_default_mode'] = 'Colour mode for new visitors';
 $txt['nv_default_mode_desc'] = 'Each visitor can change it with the button in the header; their choice is kept in their browser.';
 $txt['nv_default_mode_auto'] = 'Follow the device';
