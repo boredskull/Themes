@@ -11,7 +11,7 @@
  *
  * Misthios, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Misthios's own changes: ISC licence, see license.txt.
+ * Misthios's own changes: ISC licence, see LICENSE.txt.
  *
  * The forum as a game: a HUD with a compass across the top, an ability dock
  * along the bottom, a radial ability wheel, a quest log for the board index,
@@ -70,6 +70,9 @@ function template_init()
 
 	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
 	$settings['login_main_menu'] = false;
+
+	// Misthios ships only its own artwork, so the icons come from SMF's default theme.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// This defines the formatting for the page indexes used throughout the forum.
 	$settings['page_index'] = array(
@@ -214,6 +217,7 @@ function template_body_above()
 {
 	global $context, $settings, $scripturl, $txt, $modSettings, $maintenance, $user_info;
 
+	// Wrapper div now echoes permanently for better layout options. h1 a is now target for "Go up" links.
 	// Misthios: a skip link, then the HUD. SMF's own user menu, messages and alerts sit on the left,
 	// the compass in the middle, and search with the drachma on the right.
 	echo '
@@ -387,8 +391,9 @@ function template_body_above()
 			</form>';
 	}
 
-	// The drachma: flip it to change who walks the forum.
-	template_ms_coin();
+	// The drachma: flip it to change who walks the forum, unless the admin has settled that for everyone.
+	if (empty($settings['disable_user_variant']) || allowedTo('admin_forum'))
+		template_ms_coin();
 
 	echo '
 		</div><!-- .inner_wrap -->
@@ -417,7 +422,7 @@ function template_body_above()
 			<h1 class="forumtitle">
 				<a id="top" href="', $scripturl, '">', empty($context['header_logo_url_html_safe']) ? $context['forum_name_html_safe'] : '<img src="' . $context['header_logo_url_html_safe'] . '" alt="' . $context['forum_name_html_safe'] . '">', '</a>
 			</h1>
-			', empty($settings['site_slogan']) ? '<img id="smflogo" src="' . $settings['images_url'] . '/smflogo.svg" alt="Simple Machines Forum" title="Simple Machines Forum">' : '<div id="siteslogan">' . $settings['site_slogan'] . '</div>', '
+			', empty($settings['site_slogan']) ? '' : '<div id="siteslogan">' . $settings['site_slogan'] . '</div>', '
 		</div>
 		<div id="ms_objective" class="ms_objective" hidden data-boards="', $txt['misthios_objective_boards'], '" data-boards-done="', $txt['misthios_objective_boards_done'], '" data-topic="', $txt['misthios_objective_topic'], '" data-topic-done="', $txt['misthios_objective_topic_done'], '">
 			<span class="ms_objective_label">', $txt['misthios_objective'], '</span>
@@ -426,6 +431,7 @@ function template_body_above()
 		</div>
 	</div>';
 
+	// Show the menu here, according to the menu sub template, followed by the navigation tree.
 	// The dock: SMF's menu as a hotbar of abilities along the bottom of the screen.
 	echo '
 	<nav class="ms_dock" id="ms_dock" aria-label="', $txt['misthios_menu'], '" data-more-label="', $txt['misthios_more'], '">
@@ -509,6 +515,7 @@ function template_body_below()
 	</div><!-- #wrapper -->
 </div><!-- #footerfix -->';
 
+	// Show the footer with copyright, terms and help links.
 	// The footer: a black-figure vase, and a tip as on a loading screen.
 	echo '
 	<div id="footer">
@@ -721,7 +728,7 @@ function template_ms_quest($board, $busiest)
 								<p>
 									<span class="ms_qlatest_label">', $txt['last_post'], '</span>
 									<span class="ms_qlatest_topic">', $board['last_post']['link'], '</span>
-									<span class="ms_qlatest_by">', $txt['by'], ' ', $board['last_post']['member']['link'], ' &middot; ', $board['last_post']['time'] > 0 ? timeformat($board['last_post']['time']) : $txt['not_applicable'], '</span>
+									<span class="ms_qlatest_by">', $txt['by'], ' ', $board['last_post']['member']['link'], ' &middot; ', !empty($board['last_post']['timestamp']) ? timeformat($board['last_post']['timestamp']) : $txt['not_applicable'], '</span>
 								</p>
 							</div>';
 

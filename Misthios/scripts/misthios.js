@@ -3,7 +3,7 @@
  * The HUD, the dock and its hotkeys, the ability wheel, the drachma's cutscene,
  * the objective tracker and the quest log.
  *
- * ISC License. See license.txt.
+ * ISC License. See LICENSE.txt.
  */
 (function () {
 	'use strict';

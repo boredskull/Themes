@@ -11,7 +11,7 @@
  *
  * Misthios, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Misthios's own changes: ISC licence, see license.txt.
+ * Misthios's own changes: ISC licence, see LICENSE.txt.
  *
  * Topics are told as dialogue: speakers take turns on either side, each with a
  * level earned from their posts, and the quick buttons become dialogue choices.

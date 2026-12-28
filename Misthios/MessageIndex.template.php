@@ -11,7 +11,7 @@
  *
  * Misthios, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Misthios's own changes: ISC licence, see license.txt.
+ * Misthios's own changes: ISC licence, see LICENSE.txt.
  *
  * Child boards join the quest log, and every topic becomes a contract:
  * who gave it, what it pays in replies and views, and who answered last.

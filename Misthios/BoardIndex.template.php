@@ -11,7 +11,7 @@
  *
  * Misthios, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Misthios's own changes: ISC licence, see license.txt.
+ * Misthios's own changes: ISC licence, see LICENSE.txt.
  *
  * The board index is a quest log. Each category is a questline, each board a quest
  * with a rarity earned by how busy it is. Pointing at a quest shows its details
