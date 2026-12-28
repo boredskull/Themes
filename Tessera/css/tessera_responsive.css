@@ -1,5 +1,5 @@
 /*
- * Tessera 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Tessera 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
  * Smaller screens. Loads after SMF's responsive.css, so it can undo the parts Tessera redesigns.
  */
 
@@ -120,13 +120,14 @@
 	}
 	.tessera #search_form.ts_search:focus-within {
 		position: absolute;
-		left: 12px;
-		right: 12px;
+		inset-inline-start: 12px;
+		inset-inline-end: 12px;
 		z-index: 5;
 	}
 	.tessera #search_form.ts_search:focus-within input[type="search"] {
 		width: 100%;
-		padding: 0 14px 0 38px;
+		padding-block: 0 0;
+		padding-inline: 38px 14px;
 		color: var(--ts-text);
 		cursor: text;
 	}
@@ -152,8 +153,8 @@
 	.tessera #profile_menu {
 		position: fixed;
 		top: 120px;
-		left: 10px;
-		right: 10px;
+		inset-inline-start: 10px;
+		inset-inline-end: 10px;
 		width: auto;
 	}
 	.ts_widget {
@@ -205,7 +206,7 @@
 		display: none;
 	}
 	.tessera #topic_container .ts_topic.windowbg + .ts_topic.windowbg::before {
-		left: 66px;
+		inset-inline-start: 66px;
 	}
 
 	/* Posts: SMF trims the poster column here; Tessera keeps its faces and cards. */
@@ -234,7 +235,7 @@
 	}
 	.tessera .ts_msg.ts_mine .postarea.ts_bubble {
 		grid-column: 1;
-		margin-left: 26px;
+		margin-inline-start: 26px;
 	}
 	.tessera .ts_msg.ts_opening .postarea.ts_bubble {
 		padding: 12px 16px 10px;
@@ -249,7 +250,7 @@
 		display: block;
 	}
 	.ts_reply_pill {
-		right: 14px;
+		inset-inline-end: 14px;
 		bottom: 14px;
 	}
 
@@ -257,7 +258,8 @@
 	.tessera .mobile_buttons {
 		display: flex;
 		gap: 6px;
-		margin: 0 0 0 auto;
+		margin-block: 0 0;
+		margin-inline: auto 0;
 	}
 	.tessera #mobile_action .button,
 	.tessera #mobile_moderation .button {
@@ -309,5 +311,50 @@
 	}
 	.ts_recent {
 		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* The bar keeps to two rows on phones: the forum name gives way to the buttons. */
+@media (max-width: 720px) {
+	.tessera .ts_bar #header {
+		flex: 1 1 0;
+		min-width: 36px;
+	}
+	.tessera .ts_bar h1.forumtitle,
+	.tessera .ts_bar h1.forumtitle a {
+		display: flex;
+		min-width: 0;
+		max-width: 100%;
+	}
+	.tessera .ts_bar h1.forumtitle .ts_brand_name {
+		flex: 0 1 auto;
+		min-width: 0;
+		max-width: none;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.tessera #top_section.ts_bar .inner_wrap {
+		column-gap: 8px;
+	}
+	.ts_tools {
+		gap: 0;
+	}
+	.tessera #pm_menu,
+	.tessera #alerts_menu,
+	.tessera #profile_menu {
+		top: 64px;
+		padding: 10px 8px 10px 20px;
+	}
+	.tessera .table_grid th {
+		padding: 7px 4px;
+		font-size: 0.74rem;
+	}
+	.tessera .table_grid td {
+		overflow-wrap: break-word;
+	}
+	.tessera #main_content_section .pagelinks {
+		display: flex;
+		align-items: center;
 	}
 }

@@ -16,7 +16,7 @@
  * a line of the latest reply, and the time and reply count on the right.
  *
  * @package Tessera
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /**

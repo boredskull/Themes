@@ -1,5 +1,5 @@
 /*
- * Tessera 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Tessera 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
  *
  * - The menu row: whatever does not fit folds into "More", so the menu stays on one row.
  * - Your colours: the hue slider, graphite and light/dark/auto, saved to the member's profile

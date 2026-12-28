@@ -196,7 +196,16 @@ function template_options()
  */
 function template_settings()
 {
-	global $context, $txt;
+	global $context, $settings, $txt;
+
+	// This page previews Tessera's settings, and its thumbnail lives in our own images folder.
+	$settings['images_url'] = $settings['theme_url'] . '/images';
+
+	// Show the colour and size in use until the admin picks others. Without this, saving any setting would pick the first in the list.
+	if (!isset($settings['ts_default_hue']) || $settings['ts_default_hue'] === '')
+		$settings['ts_default_hue'] = '250';
+	if (empty($settings['ts_default_size']))
+		$settings['ts_default_size'] = 'm';
 
 	$ts_hues = array('mono' => $txt['tessera_mono']);
 	for ($ts_h = 0; $ts_h < 360; $ts_h += 10)

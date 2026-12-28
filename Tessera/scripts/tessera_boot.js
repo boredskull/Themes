@@ -1,5 +1,5 @@
 /*
- * Tessera 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Tessera 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
  * Runs in the page head, before the first paint:
  * - marks the page as scripted;
  * - for guests, applies the hue and mode saved in this browser, so there is no flash.

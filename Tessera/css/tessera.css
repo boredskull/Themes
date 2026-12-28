@@ -1,5 +1,5 @@
 /*
- * Tessera 1.0.0 — your forum, arranged by you.
+ * Tessera 1.0.1 — your forum, arranged by you.
  * An SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see LICENSE.txt.
  * Poppins and Source Sans 3 are bundled under the SIL Open Font License 1.1 (fonts/OFL-*.txt).
  *
@@ -18,34 +18,35 @@
  * 12. Quick reply and the reply pill
  * 13. Footer
  * 14. Dark touches and fixes for SMF's own rules
+ * 15. SMF's fixed colours and sizes
  */
 
 /* ------------------------------------------------------------------ 1. Fonts and the palette */
 @font-face {
 	font-family: "Tessera Display";
-	src: url(../fonts/Poppins-Medium.woff) format("woff");
+	src: url(../fonts/Poppins-Medium.woff2) format("woff2");
 	font-weight: 500;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Tessera Display";
-	src: url(../fonts/Poppins-Bold.woff) format("woff");
+	src: url(../fonts/Poppins-Bold.woff2) format("woff2");
 	font-weight: 700;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Tessera Sans";
-	src: url(../fonts/SourceSans3-Variable.woff) format("woff");
-	font-weight: 200 900;
+	src: url(../fonts/SourceSans3-Variable.woff2) format("woff2");
+	font-weight: 400 800;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Tessera Sans";
-	src: url(../fonts/SourceSans3-Italic-Variable.woff) format("woff");
-	font-weight: 200 900;
+	src: url(../fonts/SourceSans3-Italic-Variable.woff2) format("woff2");
+	font-weight: 400 800;
 	font-style: italic;
 	font-display: swap;
 }
@@ -61,42 +62,78 @@ html.tessera.ts_hmono {
 	--ts-c: 0.012;
 	--ts-gc: 0.045;
 }
-html.tessera.ts_h0 { --ts-h: 0; }
-html.tessera.ts_h10 { --ts-h: 10; }
-html.tessera.ts_h20 { --ts-h: 20; }
-html.tessera.ts_h30 { --ts-h: 30; }
-html.tessera.ts_h40 { --ts-h: 40; }
-html.tessera.ts_h50 { --ts-h: 50; }
-html.tessera.ts_h60 { --ts-h: 60; }
-html.tessera.ts_h70 { --ts-h: 70; }
-html.tessera.ts_h80 { --ts-h: 80; }
-html.tessera.ts_h90 { --ts-h: 90; }
-html.tessera.ts_h100 { --ts-h: 100; }
-html.tessera.ts_h110 { --ts-h: 110; }
-html.tessera.ts_h120 { --ts-h: 120; }
-html.tessera.ts_h130 { --ts-h: 130; }
-html.tessera.ts_h140 { --ts-h: 140; }
-html.tessera.ts_h150 { --ts-h: 150; }
-html.tessera.ts_h160 { --ts-h: 160; }
-html.tessera.ts_h170 { --ts-h: 170; }
-html.tessera.ts_h180 { --ts-h: 180; }
-html.tessera.ts_h190 { --ts-h: 190; }
-html.tessera.ts_h200 { --ts-h: 200; }
-html.tessera.ts_h210 { --ts-h: 210; }
-html.tessera.ts_h220 { --ts-h: 220; }
-html.tessera.ts_h230 { --ts-h: 230; }
-html.tessera.ts_h240 { --ts-h: 240; }
-html.tessera.ts_h250 { --ts-h: 250; }
-html.tessera.ts_h260 { --ts-h: 260; }
-html.tessera.ts_h270 { --ts-h: 270; }
-html.tessera.ts_h280 { --ts-h: 280; }
-html.tessera.ts_h290 { --ts-h: 290; }
-html.tessera.ts_h300 { --ts-h: 300; }
-html.tessera.ts_h310 { --ts-h: 310; }
-html.tessera.ts_h320 { --ts-h: 320; }
-html.tessera.ts_h330 { --ts-h: 330; }
-html.tessera.ts_h340 { --ts-h: 340; }
-html.tessera.ts_h350 { --ts-h: 350; }
+html.tessera.ts_h0 { --ts-h: 0;
+}
+html.tessera.ts_h10 { --ts-h: 10;
+}
+html.tessera.ts_h20 { --ts-h: 20;
+}
+html.tessera.ts_h30 { --ts-h: 30;
+}
+html.tessera.ts_h40 { --ts-h: 40;
+}
+html.tessera.ts_h50 { --ts-h: 50;
+}
+html.tessera.ts_h60 { --ts-h: 60;
+}
+html.tessera.ts_h70 { --ts-h: 70;
+}
+html.tessera.ts_h80 { --ts-h: 80;
+}
+html.tessera.ts_h90 { --ts-h: 90;
+}
+html.tessera.ts_h100 { --ts-h: 100;
+}
+html.tessera.ts_h110 { --ts-h: 110;
+}
+html.tessera.ts_h120 { --ts-h: 120;
+}
+html.tessera.ts_h130 { --ts-h: 130;
+}
+html.tessera.ts_h140 { --ts-h: 140;
+}
+html.tessera.ts_h150 { --ts-h: 150;
+}
+html.tessera.ts_h160 { --ts-h: 160;
+}
+html.tessera.ts_h170 { --ts-h: 170;
+}
+html.tessera.ts_h180 { --ts-h: 180;
+}
+html.tessera.ts_h190 { --ts-h: 190;
+}
+html.tessera.ts_h200 { --ts-h: 200;
+}
+html.tessera.ts_h210 { --ts-h: 210;
+}
+html.tessera.ts_h220 { --ts-h: 220;
+}
+html.tessera.ts_h230 { --ts-h: 230;
+}
+html.tessera.ts_h240 { --ts-h: 240;
+}
+html.tessera.ts_h250 { --ts-h: 250;
+}
+html.tessera.ts_h260 { --ts-h: 260;
+}
+html.tessera.ts_h270 { --ts-h: 270;
+}
+html.tessera.ts_h280 { --ts-h: 280;
+}
+html.tessera.ts_h290 { --ts-h: 290;
+}
+html.tessera.ts_h300 { --ts-h: 300;
+}
+html.tessera.ts_h310 { --ts-h: 310;
+}
+html.tessera.ts_h320 { --ts-h: 320;
+}
+html.tessera.ts_h330 { --ts-h: 330;
+}
+html.tessera.ts_h340 { --ts-h: 340;
+}
+html.tessera.ts_h350 { --ts-h: 350;
+}
 
 /* Older browsers (no OKLCH or light-dark()): a light palette from the same hue in HSL. */
 :root {
@@ -112,7 +149,7 @@ html.tessera.ts_h350 { --ts-h: 350; }
 	--ts-line-strong: rgba(20, 28, 45, 0.16);
 	--ts-text: #1c2230;
 	--ts-text-2: #535c6e;
-	--ts-text-3: #858d9c;
+	--ts-text-3: #666e7d;
 	--ts-mine: hsl(calc(var(--ts-h) * 1deg) 70% 93%);
 	--ts-mine-edge: hsl(calc(var(--ts-h) * 1deg) 55% 84%);
 	--ts-wash: hsl(calc(var(--ts-h) * 1deg) 70% 50% / 0.08);
@@ -161,7 +198,7 @@ html.tessera.ts_h350 { --ts-h: 350; }
 		--ts-line-strong: light-dark(oklch(0.25 0.03 var(--ts-h) / 0.17), oklch(0.95 0.03 var(--ts-h) / 0.17));
 		--ts-text: light-dark(oklch(0.22 0.02 var(--ts-h)), oklch(0.95 0.01 var(--ts-h)));
 		--ts-text-2: light-dark(oklch(0.45 0.025 var(--ts-h)), oklch(0.76 0.02 var(--ts-h)));
-		--ts-text-3: light-dark(oklch(0.6 0.02 var(--ts-h)), oklch(0.6 0.02 var(--ts-h)));
+		--ts-text-3: light-dark(oklch(0.52 0.02 var(--ts-h)), oklch(0.69 0.02 var(--ts-h)));
 		--ts-mine: light-dark(oklch(0.94 calc(var(--ts-c) * 0.3) var(--ts-h)), oklch(0.31 calc(var(--ts-c) * 0.42) var(--ts-h)));
 		--ts-mine-edge: light-dark(oklch(0.86 calc(var(--ts-c) * 0.45) var(--ts-h)), oklch(0.41 calc(var(--ts-c) * 0.5) var(--ts-h)));
 		--ts-wash: light-dark(oklch(0.55 var(--ts-c) var(--ts-h) / 0.08), oklch(0.76 var(--ts-c) var(--ts-h) / 0.12));
@@ -280,7 +317,7 @@ html.ts_js #top_info > li.ts_nojs {
 .ts_skip {
 	position: absolute;
 	top: -100px;
-	left: 12px;
+	inset-inline-start: 12px;
 	z-index: 200;
 	padding: 10px 16px;
 	border-radius: var(--ts-r-pill);
@@ -329,7 +366,7 @@ html.ts_js #top_info > li.ts_nojs {
 .tessera #top_section.ts_bar {
 	position: sticky;
 	top: 0;
-	z-index: 60;
+	z-index: 5; /* under SMF's pop-ups, which are at 6 */
 	padding: 0;
 	background: color-mix(in srgb, var(--ts-bg) 82%, transparent);
 	-webkit-backdrop-filter: blur(18px) saturate(1.6);
@@ -465,7 +502,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	box-shadow: 0 6px 14px -8px var(--ts-accent);
 }
 .tessera #ts_menu.dropmenu > li > a .amt {
-	margin-left: 2px;
+	margin-inline-start: 2px;
 }
 .tessera #ts_menu.dropmenu > li > a.active .amt {
 	background: var(--ts-on-accent);
@@ -481,7 +518,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 /* Dropdowns from the menu (SMF's own markup). */
 .tessera #ts_menu.dropmenu li ul {
 	top: calc(100% + 8px);
-	left: 0;
+	inset-inline-start: 0;
 	min-width: 220px;
 	padding: 6px;
 	margin: 0;
@@ -512,8 +549,9 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 .tessera #ts_menu.dropmenu li ul ul {
 	display: none;
 	top: -6px;
-	left: 100%;
-	margin: 0 0 0 6px;
+	inset-inline-start: 100%;
+	margin-block: 0 0;
+	margin-inline: 6px 0;
 }
 .tessera #ts_menu.dropmenu li li:hover > ul,
 .tessera #ts_menu.dropmenu li li:focus-within > ul {
@@ -524,20 +562,20 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	position: static;
 	width: 6px;
 	height: 6px;
-	margin-left: auto;
+	margin-inline-start: auto;
 	padding: 0;
 	border-top: 1.5px solid currentColor;
-	border-right: 1.5px solid currentColor;
+	border-inline-end: 1.5px solid currentColor;
 	transform: rotate(45deg);
 	opacity: 0.6;
 }
 /* Items folded into "More" become rows, and their own lists open beside them. */
 .tessera #ts_menu .ts_more {
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 .tessera #ts_menu .ts_more > ul {
-	left: auto;
-	right: 0;
+	inset-inline-start: auto;
+	inset-inline-end: 0;
 }
 .tessera #ts_menu li.ts_moved > a {
 	height: auto;
@@ -557,11 +595,13 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .tessera #ts_menu li.ts_moved > ul {
 	top: -6px;
-	left: auto;
-	right: 100%;
-	margin: 0 6px 0 0;
+	inset-inline-start: auto;
+	inset-inline-end: 100%;
+	margin-block: 0 0;
+	margin-inline: 0 6px;
 }
 .tessera #ts_menu li.ts_moved.subsections > a::after {
+	/* physical */
 	transform: rotate(-135deg);
 }
 
@@ -571,7 +611,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	align-items: center;
 	gap: 6px;
 	flex: none;
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 .tessera #search_form.ts_search {
 	position: relative;
@@ -582,7 +622,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .tessera .ts_search > .main_icons {
 	position: absolute;
-	left: 13px;
+	inset-inline-start: 13px;
 	top: 50%;
 	transform: translateY(-50%);
 	opacity: 0.55;
@@ -593,7 +633,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	height: 40px;
 	min-height: 0;
 	margin: 0;
-	padding: 0 14px 0 38px;
+	padding-block: 0 0;
+	padding-inline: 38px 14px;
 	border: 0;
 	border-radius: var(--ts-r-pill);
 	background: var(--ts-surface-2);
@@ -686,7 +727,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 .tessera #top_info.ts_chips li .active .amt {
 	position: absolute;
 	top: 3px;
-	right: 1px;
+	inset-inline-end: 1px;
 	min-width: 17px;
 	height: 17px;
 	padding: 0 4px;
@@ -721,8 +762,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 .tessera #alerts_menu,
 .tessera #profile_menu {
 	top: calc(100% + 12px);
-	right: 0;
-	left: auto;
+	inset-inline-end: 0;
+	inset-inline-start: auto;
 	padding: 0;
 }
 
@@ -966,7 +1007,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 		display: block;
 		position: absolute;
 		top: 100%;
-		left: 0;
+		inset-inline-start: 0;
 		z-index: 30;
 	}
 }
@@ -1051,7 +1092,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	height: 6px;
 	margin: 0 4px;
 	border-top: 1.5px solid var(--ts-text-3);
-	border-right: 1.5px solid var(--ts-text-3);
+	border-inline-end: 1.5px solid var(--ts-text-3);
 	transform: rotate(45deg);
 	opacity: 0.6;
 }
@@ -1059,7 +1100,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 .tessera .navigate_section .dividers::after {
 	display: none;
 }
-[dir="rtl"] .tessera .navigate_section .dividers {
+.tessera[dir="rtl"] .navigate_section .dividers {
 	transform: rotate(-135deg);
 }
 /* ------------------------------------------------------------------ 6. Shared surfaces */
@@ -1142,7 +1183,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	font-size: 0.86rem;
 	margin: 0 4px 4px;
 }
-.tessera .title_bar {
+.tessera .title_bar:not(tr) {
 	display: flow-root;
 	background: none;
 	border: 0;
@@ -1183,28 +1224,6 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	margin-top: 0;
 	border-radius: var(--ts-r-l);
 }
-.tessera .main_icons.toggle_up::before,
-.tessera .toggle_up::before,
-.tessera .toggle_down::before {
-	width: 28px;
-	height: 28px;
-	margin: 0;
-	border: 0;
-	border-radius: 50%;
-	background: var(--ts-surface-2) url(../images/icons/toggle.png) no-repeat 50% 5px / 17px;
-	box-shadow: inset 0 0 0 1px var(--ts-line);
-	transition: transform var(--ts-mid) var(--ts-spring), background-color var(--ts-fast) var(--ts-ease);
-}
-.tessera .toggle_down::before {
-	background-position: 50% -12px;
-}
-.tessera .toggle_up:hover::before,
-.tessera .toggle_down:hover::before {
-	background-color: var(--ts-surface-3);
-	box-shadow: inset 0 0 0 1px var(--ts-line-strong);
-	transform: scale(1.08);
-}
-
 /* Buttons */
 .tessera .button,
 .tessera .quickbuttons > li > a,
@@ -1240,7 +1259,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	transform: translateY(0) scale(0.98);
 }
 .tessera .button .main_icons::before {
-	margin-right: 0;
+	margin-inline-end: 0;
 }
 .tessera .button.active,
 .tessera .button_strip_new_topic,
@@ -1289,7 +1308,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	margin: 0;
 }
 .tessera .buttonrow .button {
-	margin: 0 -1px 0 0;
+	margin-block: 0 0;
+	margin-inline: 0 -1px;
 	border-radius: 0;
 }
 .tessera .buttonrow .button:first-child {
@@ -1327,14 +1347,15 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .tessera .pagesection .buttonlist {
 	float: none;
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 .tessera .pagelinks .button {
 	min-height: 30px;
 	padding: 0 12px;
 }
 .tessera .pages {
-	margin: 0 4px 0 8px;
+	margin-block: 0 0;
+	margin-inline: 8px 4px;
 	color: var(--ts-text-3);
 	font-size: 0.78rem;
 	font-weight: 600;
@@ -1608,7 +1629,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 .tessera .infobox {
 	border: 0;
 	border-radius: var(--ts-r-m);
-	padding: 12px 16px 12px 44px;
+	padding-block: 12px 12px;
+	padding-inline: 44px 16px;
 	color: var(--ts-text);
 	box-shadow: inset 4px 0 0 var(--ts-c-note, var(--ts-accent));
 	background-color: color-mix(in srgb, var(--ts-c-note, var(--ts-accent)) 10%, var(--ts-surface));
@@ -1625,7 +1647,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 .tessera .errorbox::before,
 .tessera .noticebox::before,
 .tessera .infobox::before {
-	margin: 2px 0 0 -30px;
+	margin: 2px 0 0;
+	margin-inline-start: -30px;
 }
 .tessera .errorbox h3 {
 	color: var(--ts-bad);
@@ -1713,7 +1736,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	width: 9px;
 	height: 9px;
 	border: 0;
-	margin-right: 4px;
+	margin-inline-end: 4px;
 }
 .tessera .on {
 	background: var(--ts-ok);
@@ -1723,7 +1746,6 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	background: var(--ts-text-3);
 	opacity: 0.6;
 }
-
 
 /* Headings across SMF's pages take the display face. */
 .tessera .cat_bar h3.catbg,
@@ -1765,14 +1787,22 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 		--g-ink: light-dark(oklch(0.25 calc(var(--ts-gc) * 0.5) var(--g-h)), oklch(0.97 0.02 var(--g-h)));
 	}
 }
-.ts_go1 { --g-o: 50; }
-.ts_go2 { --g-o: 100; }
-.ts_go3 { --g-o: 160; }
-.ts_go4 { --g-o: 220; }
-.ts_go5 { --g-o: 290; }
-.ts_gr1 { --g-r: 45deg; }
-.ts_gr2 { --g-r: 90deg; }
-.ts_gr3 { --g-r: 135deg; }
+.ts_go1 { --g-o: 50;
+}
+.ts_go2 { --g-o: 100;
+}
+.ts_go3 { --g-o: 160;
+}
+.ts_go4 { --g-o: 220;
+}
+.ts_go5 { --g-o: 290;
+}
+.ts_gr1 { --g-r: 45deg;
+}
+.ts_gr2 { --g-r: 90deg;
+}
+.ts_gr3 { --g-r: 135deg;
+}
 
 /* Petals */
 .ts_g0 {
@@ -2042,7 +2072,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 .ts_newdot {
 	position: absolute;
 	top: 2px;
-	right: 14px;
+	inset-inline-end: 14px;
 	width: 14px;
 	height: 14px;
 	border-radius: 50%;
@@ -2094,7 +2124,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .tessera .ts_widget_head h3.catbg .toggle_up,
 .tessera .ts_widget_head h3.catbg .toggle_down {
-	margin: 0 0 0 6px;
+	margin-block: 0 0;
+	margin-inline: 6px 0;
 }
 .ts_count {
 	order: 2;
@@ -2179,10 +2210,14 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	border-radius: 2px;
 	border: 1.5px solid currentColor;
 }
-.ts_sg_s { width: 6px; }
-.ts_sg_m { width: 10px; }
-.ts_sg_l { width: 14px; }
+.ts_sg_s { width: 6px;
+}
+.ts_sg_m { width: 10px;
+}
+.ts_sg_l { width: 14px;
+}
 .ts_arrow {
+	/* physical */
 	width: 8px;
 	height: 8px;
 	border-top: 2px solid currentColor;
@@ -2269,7 +2304,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	content: "";
 	position: absolute;
 	top: 5px;
-	right: 5px;
+	inset-inline-end: 5px;
 	z-index: 2;
 	width: 12px;
 	height: 12px;
@@ -2304,7 +2339,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	display: inline-block;
 	width: 7px;
 	height: 7px;
-	margin: 0 0 2px 7px;
+	margin-block: 0 2px;
+	margin-inline: 7px 0;
 	border-radius: 50%;
 	background: var(--ts-accent);
 	vertical-align: middle;
@@ -2329,7 +2365,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	width: auto;
 	margin: 4px 0 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 }
 .ts_pills {
 	display: flex;
@@ -2427,7 +2463,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	margin: 0;
 }
 .tessera .ts_board .children strong[id^="child_list_"] {
-	margin-right: 2px;
+	margin-inline-end: 2px;
 	color: var(--ts-text-3);
 	font-size: 0.76rem;
 	font-weight: 700;
@@ -2459,7 +2495,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 .ts_pin {
 	position: absolute;
 	top: 8px;
-	right: 8px;
+	inset-inline-end: 8px;
 	z-index: 3;
 	display: inline-grid;
 	place-items: center;
@@ -2542,7 +2578,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .ts_size_s .ts_board.ts_unread .ts_art::after {
 	top: -3px;
-	right: -3px;
+	inset-inline-end: -3px;
 	width: 10px;
 	height: 10px;
 }
@@ -2586,8 +2622,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	overflow: hidden;
 }
 .tessera .ts_size_l .ts_board.up_contain > :not(.ts_art):not(.ts_pin) {
-	margin-left: 16px;
-	margin-right: 16px;
+	margin-inline-start: 16px;
+	margin-inline-end: 16px;
 }
 .ts_size_l .ts_board .ts_art {
 	width: 100%;
@@ -2601,8 +2637,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .ts_size_l .ts_board.ts_unread .ts_art::after {
 	top: 12px;
-	right: auto;
-	left: 14px;
+	inset-inline-end: auto;
+	inset-inline-start: 14px;
 }
 
 /* ------------------------------------------------------------------ 9. Info centre */
@@ -2712,11 +2748,11 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .ts_recent .recenttime {
 	flex: none;
-	max-width: 11ch;
+	max-width: 14ch;
 	color: var(--ts-text-3);
 	font-size: 0.8rem;
 	line-height: 1.3;
-	text-align: right;
+	text-align: end;
 }
 .ts_figures {
 	display: grid;
@@ -2840,8 +2876,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	content: "";
 	position: absolute;
 	top: 0;
-	left: 78px;
-	right: 14px;
+	inset-inline-start: 78px;
+	inset-inline-end: 14px;
 	border-top: 1px solid var(--ts-line);
 }
 .tessera #topic_container .ts_topic.windowbg:hover {
@@ -2854,8 +2890,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 .tessera #topic_container .ts_topic.sticky {
 	background: color-mix(in srgb, var(--ts-accent) 5%, transparent);
 }
-.tessera #topic_container .ts_topic.locked .message_index_title {
-	opacity: 0.75;
+.tessera #topic_container .ts_topic.locked .message_index_title a:not(.new_posts) {
+	color: var(--ts-text-2);
 }
 .tessera #topic_container .ts_topic .board_icon {
 	position: relative;
@@ -2872,7 +2908,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .ts_posted_in {
 	position: absolute;
-	right: -2px;
+	inset-inline-end: -2px;
 	bottom: -2px;
 	width: 14px;
 	height: 14px;
@@ -2928,7 +2964,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 .tessera #topic_container .ts_topic .icons {
 	display: flex;
 	gap: 4px;
-	margin: 0 0 0 8px;
+	margin-block: 0 0;
+	margin-inline: 8px 0;
 	opacity: 0.6;
 }
 .tessera #topic_container .ts_topic .topic_pages {
@@ -2977,7 +3014,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	width: auto;
 	margin: 0;
 	padding: 0;
-	text-align: right;
+	text-align: end;
 	line-height: 1.35;
 }
 .ts_when {
@@ -3118,7 +3155,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .ts_presence {
 	position: absolute;
-	right: 0;
+	inset-inline-end: 0;
 	bottom: 1px;
 	width: 12px;
 	height: 12px;
@@ -3144,7 +3181,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	background: var(--ts-surface);
 	color: var(--ts-text);
 	box-shadow: inset 0 0 0 1px var(--ts-line), var(--ts-shadow-3);
-	text-align: left;
+	text-align: start;
 	font-size: 0.92rem;
 }
 .ts_card:popover-open {
@@ -3158,11 +3195,11 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	.ts_card {
 		inset: auto;
 		margin: 8px;
-		position-area: bottom span-right;
+		position-area: block-end span-inline-end;
 		position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
 	}
 	.ts_mine .ts_card {
-		position-area: bottom span-left;
+		position-area: block-end span-inline-start;
 	}
 }
 .ts_card_top {
@@ -3287,7 +3324,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	align-items: center;
 	gap: 4px 8px;
 	min-width: 0;
-	margin-right: auto;
+	margin-inline-end: auto;
 }
 .tessera .ts_name a {
 	color: var(--ts-text);
@@ -3296,8 +3333,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .ts_mine .ts_byline {
 	order: 2;
-	margin-right: 0;
-	margin-left: auto;
+	margin-inline-end: 0;
+	margin-inline-start: auto;
 }
 .ts_op {
 	padding: 2px 7px;
@@ -3342,7 +3379,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .ts_mine .ts_bubble .postinfo {
 	order: 1;
-	margin-right: auto;
+	margin-inline-end: auto;
 }
 .tessera .ts_bubble .messageicon img {
 	width: 16px;
@@ -3386,7 +3423,7 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 .tessera .ts_msg.ts_cont .ts_bubble .keyinfo {
 	position: absolute;
 	top: 6px;
-	right: 14px;
+	inset-inline-end: 14px;
 	z-index: 2;
 	margin: 0;
 	padding: 2px 8px;
@@ -3396,8 +3433,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	transition: opacity var(--ts-fast) var(--ts-ease);
 }
 .tessera .ts_msg.ts_mine.ts_cont .ts_bubble .keyinfo {
-	right: auto;
-	left: 14px;
+	inset-inline-end: auto;
+	inset-inline-start: 14px;
 }
 .tessera .ts_msg.ts_cont:hover .ts_bubble .keyinfo,
 .tessera .ts_msg.ts_cont:focus-within .ts_bubble .keyinfo,
@@ -3449,7 +3486,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .tessera .ts_bubble .attachments .attached {
 	display: inline-block;
-	margin: 0 10px 10px 0;
+	margin-block: 0 10px;
+	margin-inline: 0 10px;
 	padding: 8px;
 	border-radius: var(--ts-r-m);
 	background: var(--ts-surface-2);
@@ -3512,7 +3550,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	gap: 6px;
 	float: none;
 	margin: 0;
-	padding: 0 0 0 8px;
+	padding-block: 0 0;
+	padding-inline: 8px 0;
 }
 .tessera .ts_bubble .smflikebutton a,
 .tessera .ts_bubble .like_count {
@@ -3541,7 +3580,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 2px;
-	margin: 0 0 0 auto;
+	margin-block: 0 0;
+	margin-inline: auto 0;
 	padding: 0;
 	float: none;
 	opacity: 0;
@@ -3573,8 +3613,8 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 	box-shadow: none;
 }
 .tessera .ts_bubble .quickbuttons li ul {
-	right: 0;
-	left: auto;
+	inset-inline-end: 0;
+	inset-inline-start: auto;
 	z-index: 40;
 }
 .tessera .ts_bubble .inline_mod_check {
@@ -3648,14 +3688,15 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 .ts_reply_pill {
 	position: fixed;
-	right: max(20px, calc((100vw - 1280px) / 2));
+	inset-inline-end: max(20px, calc((100vw - 1280px) / 2));
 	bottom: 22px;
-	z-index: 55;
+	z-index: 4;
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
 	height: 48px;
-	padding: 0 20px 0 16px;
+	padding-block: 0 0;
+	padding-inline: 16px 20px;
 	border-radius: var(--ts-r-pill);
 	background: var(--ts-accent);
 	color: var(--ts-on-accent) !important;
@@ -3749,20 +3790,22 @@ html.tessera.ts_scrolled #top_section.ts_bar {
 }
 
 /* ------------------------------------------------------------------ 14. Dark touches and fixes */
-/* SMF's icons are dark artwork on transparent; in dark mode they are lifted so they stay legible. */
-html.tessera[data-ts-mode="dark"] .main_icons::before,
+/* SMF's icons keep their colours in the dark; the black ones are turned over. */
+html.tessera[data-ts-mode="dark"] .main_icons::before {
+	filter: brightness(1.2);
+}
 html.tessera[data-ts-mode="dark"] .sceditor-button div,
-html.tessera[data-ts-mode="dark"] .toggle_up::before,
-html.tessera[data-ts-mode="dark"] .toggle_down::before,
-html.tessera[data-ts-mode="dark"] .messageicon img {
+html.tessera[data-ts-mode="dark"] .quickbuttons .quote::before,
+html.tessera[data-ts-mode="dark"] .menu_icon {
 	filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
 }
 @media (prefers-color-scheme: dark) {
-	html.tessera[data-ts-mode="auto"] .main_icons::before,
+	html.tessera[data-ts-mode="auto"] .main_icons::before {
+		filter: brightness(1.2);
+	}
 	html.tessera[data-ts-mode="auto"] .sceditor-button div,
-	html.tessera[data-ts-mode="auto"] .toggle_up::before,
-	html.tessera[data-ts-mode="auto"] .toggle_down::before,
-	html.tessera[data-ts-mode="auto"] .messageicon img {
+	html.tessera[data-ts-mode="auto"] .quickbuttons .quote::before,
+	html.tessera[data-ts-mode="auto"] .menu_icon {
 		filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
 	}
 }
@@ -3893,4 +3936,287 @@ html.tessera[data-ts-mode="dark"] #top_info .button_signup > a .main_icons::befo
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 	}
+}
+
+/* ------------------------------------------------------------------ 15. SMF's fixed colours and sizes
+   Pages without a layout of their own keep some of SMF's light colours; these follow the member's colour and mode. */
+html.tessera dl.settings, html.tessera #detailedinfo dl, html.tessera #tracking dl,
+html.tessera .pm_unread, html.tessera .alerts_unread, html.tessera .unread_notify,
+html.tessera #topic_icons .information, html.tessera #messageindex .information, html.tessera #helpmain, html.tessera #manage_boards li.windowbg,
+html.tessera .boardindex_table .board_stats p, html.tessera .up_contain .lastpost,
+html.tessera .bbc_alternate_quote, html.tessera #post_draft_options,
+html.tessera #post_draft_options .settings dd, html.tessera #post_draft_options .settings dt,
+html.tessera .errorfile_table td, html.tessera .perm_boards li, html.tessera .package_section,
+html.tessera #package_list li, html.tessera .search_results li, html.tessera ul.moderation_notes li,
+html.tessera .report_results th, html.tessera #personal_messages .capacity_bar,
+html.tessera .atwho-view ul li, html.tessera abbr {
+	border-color: var(--ts-line);
+}
+html.tessera #detailedinfo dt, html.tessera #tracking dt,
+html.tessera #basicinfo h4 span.position, html.tessera .table_caption,
+html.tessera legend {
+	color: var(--ts-text-2);
+}
+html.tessera .errorfile_table, html.tessera .errorfile_table td, html.tessera .errorfile_table .file_line,
+html.tessera .activity_stats li span, html.tessera #personal_messages .capacity_bar,
+html.tessera .perm_groups, html.tessera .perm_no_change, html.tessera #manage_boards li#recycle_board,
+html.tessera #manage_boards li.redirect_board, html.tessera .denyboards_layout .board:hover,
+html.tessera #post_draft_options, html.tessera .unread_pm {
+	background: var(--ts-surface-2);
+}
+
+/* SMF draws a white line inside these with a shadow */
+html.tessera .list_posts, html.tessera .signature, html.tessera .attachments, html.tessera .under_message,
+html.tessera .custom_fields_above_signature, html.tessera .custom_fields_below_signature,
+html.tessera #calendar .calendar_table tr, html.tessera #calendar .calendar_table tr th, html.tessera #calendar .calendar_table tr td {
+	box-shadow: none;
+}
+
+/* Calendar */
+html.tessera #calendar #main_grid .calendar_table tr td, html.tessera #calendar #month_grid .calendar_table tr td,
+html.tessera #calendar .calendar_table thead, html.tessera #calendar .calendar_table tbody,
+html.tessera #calendar .calendar_table thead tr th, html.tessera #calendar .calendar_table tr.days_wrapper {
+	border-color: var(--ts-line);
+}
+html.tessera #calendar .calendar_table, html.tessera #calendar .calendar_table th,
+html.tessera #calendar .calendar_table tr td.weeks {
+	background: var(--ts-surface-2);
+	border-color: var(--ts-line);
+}
+html.tessera #calendar .calendar_table tr, html.tessera #calendar .calendar_table tr td {
+	background: transparent;
+	border-color: var(--ts-line);
+}
+html.tessera #calendar .calendar_table tr td.disabled {
+	background: var(--ts-surface-2);
+}
+html.tessera #calendar .calendar_table td.disabled a, html.tessera #calendar .calendar_table td.disabled span {
+	color: var(--ts-text-3);
+}
+html.tessera #calendar .calendar_table tr td.calendar_today, html.tessera #calendar .calendar_table tr td.days:hover {
+	background: var(--ts-mine);
+}
+html.tessera #calendar .calendar_table tr td:not(.disabled, .weeks, .calendar_today, :hover) {
+	background: var(--ts-surface);
+}
+.tessera hr {
+	height: 0;
+	background: none;
+	box-shadow: none;
+}
+.tessera .list_posts,
+.tessera .auto_suggest_div,
+.tessera .popup_content,
+.tessera #manage_boards li.windowbg {
+	border-color: var(--ts-line);
+}
+.tessera .popup_content {
+	background: none;
+	box-shadow: none;
+}
+.tessera .auto_suggest_div {
+	background: var(--ts-surface);
+	color: var(--ts-text);
+}
+.tessera .auto_suggest_item_hover,
+.tessera .atwho-view .cur {
+	background: var(--ts-mine);
+	color: var(--ts-text);
+}
+.tessera #main_content_section :is(.table_grid, .report_results) :is(th, td) {
+	border-inline: 0;
+	border-color: var(--ts-line);
+}
+.tessera #main_content_section tr.title_bar {
+	background: none;
+	border: 0;
+}
+.tessera #main_content_section tr.windowbg {
+	box-shadow: none;
+}
+.tessera #main_content_section legend {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	color: var(--ts-text);
+}
+.tessera .windowbg label,
+.tessera .dropmenu li strong,
+.tessera .bbc_table td,
+.tessera .generic_bar,
+.tessera .generic_bar span,
+.tessera .progress_bar,
+.tessera .progress_bar span {
+	color: inherit;
+}
+.tessera .generic_bar .bar,
+.tessera .progress_bar .bar {
+	opacity: 0.42;
+}
+.tessera .page_number {
+	color: var(--ts-text-3);
+}
+.tessera #display_head p {
+	color: var(--ts-text-2);
+}
+.tessera .birthday,
+.tessera .event,
+.tessera .holiday > span {
+	color: var(--ts-link);
+}
+.tessera #pick_theme .windowbg.selected {
+	background: var(--ts-mine);
+	border-color: color-mix(in srgb, var(--ts-accent) 40%, transparent);
+}
+.tessera input[type="number"] {
+	min-width: 7em;
+}
+.tessera blockquote::before,
+.tessera blockquote cite::before {
+	content: none;
+}
+/* The theme settings headings keep room for their icon. */
+.tessera h3.config_hd {
+	padding-inline-start: 45px;
+}
+.tessera .quickbuttons > li {
+	background: none;
+	border: 0;
+}
+.tessera .title_bar h3.config_hd,
+.tessera .cat_bar h3.config_hd {
+	padding-inline-start: 45px;
+}
+.tessera strong,
+.tessera .strong {
+	color: inherit;
+}
+.tessera :is(.pagelinks, .buttonlist) {
+	z-index: 3; /* SMF lifts these above everything */
+}
+.tessera .pagelinks .current_page::after {
+	content: none; /* SMF closes the number with a bracket */
+}
+.tessera .sceditor-container textarea {
+	font-family: var(--ts-mono) !important;
+}
+.tessera :is(.sceditor-container, div.sceditor-toolbar, div.sceditor-group, div.sceditor-dropdown, div.sceditor-smileyPopup) {
+	border-color: var(--ts-line);
+}
+.tessera :is(.sceditor-container, div.sceditor-dropdown, div.sceditor-smileyPopup) {
+	background: var(--ts-surface);
+	color: var(--ts-text);
+}
+.tessera .codeoperation {
+	color: var(--ts-link);
+}
+.tessera .mobile_generic_menu_panel .text_menu,
+.tessera [class*="mobile_generic_menu"] .text_menu {
+	color: var(--ts-link);
+}
+.tessera :is(.generic_bar, .progress_bar) {
+	background: var(--ts-surface-2);
+	border-color: var(--ts-line);
+}
+.tessera fieldset {
+	border-color: var(--ts-line);
+}
+.tessera #ic_recentposts td {
+	border-color: var(--ts-line);
+	border-width: 0 0 1px;
+}
+/* Open and close arrows, drawn so they take the text colour. */
+.tessera .toggle_up::before,
+.tessera .toggle_down::before,
+.tessera .toggle_up:hover::before,
+.tessera .toggle_down:hover::before {
+	content: "";
+	display: inline-block;
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	border: 1px solid var(--ts-line-strong);
+	border-radius: 50%;
+	background:
+		linear-gradient(to bottom right, transparent 42%, var(--ts-text-2) 43% 60%, transparent 61%) 5px 7px / 5px 6px no-repeat,
+		linear-gradient(to bottom left, transparent 42%, var(--ts-text-2) 43% 60%, transparent 61%) 10px 7px / 5px 6px no-repeat,
+		var(--ts-surface);
+	box-sizing: border-box;
+	filter: none;
+	vertical-align: middle;
+}
+.tessera .toggle_down::before,
+.tessera .toggle_down:hover::before {
+	transform: scaleY(-1);
+}
+.tessera .roundframe :is(.toggle_up, .toggle_down)::before {
+	margin-inline-end: 6px;
+}
+
+@media (max-width: 720px) {
+	.tessera #main_content_section .table_grid :is(th, td) {
+		padding: 7px 4px;
+	}
+	.tessera #event_options #tz {
+		max-width: calc(100% - 95px);
+	}
+	.tessera .generic_list_wrapper {
+		overflow-x: auto;
+	}
+	.tessera img.theme_thumbnail {
+		max-width: 120px;
+	}
+	/* SMF moves these into the User actions and Moderation buttons */
+	.tessera .pagesection .buttonlist,
+	.tessera #moderationbuttons {
+		display: none;
+	}
+}
+.tessera .generic_bar .bar {
+	border-radius: 0;
+}
+.tessera input[type="time"] {
+	min-width: 8em;
+}
+.tessera .pagelinks {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+}
+.tessera .pagelinks .current_page::before {
+	content: none;
+}
+.tessera .sceditor-container div.sceditor-group {
+	background: var(--ts-surface);
+}
+.tessera h3.config_hd .main_icons::before {
+	margin: 0;
+}
+/* room for the tails of g and y */
+.tessera .ts_brand_name {
+	padding-block: 3px;
+}
+/* SMF puts a shadow inside every button element */
+.tessera :is(.ts_search_go, .ts_personal_btn, .ts_face, .ts_handle, .ts_widget_tools button) {
+	box-shadow: none;
+}
+
+/* Right to left */
+.tessera[dir="rtl"] .bbc_list {
+	padding: 0 2.2em 0 0;
+}
+.tessera[dir="rtl"] .ts_personal {
+	inset: calc(var(--ts-bar-h) + 6px) auto auto max(12px, calc((100vw - 1280px) / 2));
+}
+.tessera[dir="rtl"] .ts_msg .postarea.ts_bubble,
+.tessera[dir="rtl"] .ts_msg.ts_cont .postarea.ts_bubble {
+	border-radius: var(--ts-r-l) 6px var(--ts-r-l) var(--ts-r-l);
+}
+.tessera[dir="rtl"] .ts_msg.ts_mine .postarea.ts_bubble,
+.tessera[dir="rtl"] .ts_msg.ts_mine.ts_cont .postarea.ts_bubble {
+	border-radius: 6px var(--ts-r-l) var(--ts-r-l) var(--ts-r-l);
+}
+.tessera[dir="rtl"] :is(blockquote, .bbc_standard_quote, .bbc_alternate_quote) {
+	box-shadow: inset -3px 0 0 color-mix(in srgb, var(--ts-accent) 70%, transparent);
 }

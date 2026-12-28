@@ -4,7 +4,8 @@
  * Read by SMF's theme picker (Profile > Look and Layout > Current theme, and the theme admin).
  *
  * @package Tessera
- * @version 1.0.0
+ * @license ISC (see LICENSE.txt)
+ * @version 1.0.1
  */
 
 $txt['theme_thumbnail_href'] = '%1$s/thumbnail.png';

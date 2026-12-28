@@ -13,7 +13,7 @@
  * Tessera changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
  *
  * @package Tessera
- * @version 1.0.0
+ * @version 1.0.1
  *
  * A topic as a conversation: day dividers, your own posts on the right,
  * back-to-back posts grouped under one face, and a reply pill that follows you down.

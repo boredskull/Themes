@@ -18,7 +18,7 @@
  * palette is worked out from one hue each member picks.
  *
  * @package Tessera
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /**
@@ -28,26 +28,30 @@ function template_init()
 {
 	global $settings, $txt;
 
-	// The version this template/theme is for.
+	/* $context, $options and $txt may be available for use, but may not be fully populated yet. */
+
+	// The version this template/theme is for. This should probably be the version of SMF it was created for.
 	$settings['theme_version'] = '2.1';
 
+	// Set the following variable to true if this theme requires the optional theme strings file to be loaded.
 	// Tessera keeps all of its own text in languages/ThemeStrings.english.php.
 	$settings['require_theme_strings'] = true;
 
 	// Avatars on the board index and the message index (widgets and the topic inbox use them).
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last and the first post on the message index and recent pages.
 	$settings['avatars_on_indexes'] = true;
+
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last post on the board index.
 	$settings['avatars_on_boardIndex'] = true;
 
 	// Log in and sign up live in the bar, not the main menu.
+	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
 	$settings['login_main_menu'] = false;
 
 	// Tessera ships no icon images of its own: use the default theme's.
 	// (Our own images folder only holds the theme picker thumbnail.)
-	if (!empty($settings['default_images_url']))
-	{
-		$settings['images_url'] = $settings['default_images_url'];
-		$settings['actual_images_url'] = $settings['default_images_url'];
-	}
+	// Only images_url: the Theme Settings page saves actual_images_url back to the database.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// This defines the formatting for the page indexes used throughout the forum.
 	$settings['page_index'] = array(
@@ -247,11 +251,40 @@ function template_html_above()
 	$ts_mode = tessera_mode();
 
 	// The hue is a class (ts_h250, ts_hmono) so no inline style is needed; the stylesheet turns it into a palette.
+	// Show right to left, the language code, and the character set for ease of translating.
 	echo '<!DOCTYPE html>
-<html class="tessera ts_h', $ts_hue, $context['user']['is_guest'] ? ' ts_guest' : ' ts_member', '" data-ts-mode="', $ts_mode, '" data-ts-default-mode="', $ts_mode, '" data-ts-default-hue="', $ts_hue, '" data-ts-theme="', (int) $settings['theme_id'], '"', $context['right_to_left'] ? ' dir="rtl"' : '', !empty($txt['lang_locale']) ? ' lang="' . str_replace("_", "-", substr($txt['lang_locale'], 0, strcspn($txt['lang_locale'], "."))) . '"' : '', '>
+<html class="tessera ts_h', $ts_hue, $context['user']['is_guest'] ? ' ts_guest' : ' ts_member', '" data-ts-mode="', $ts_mode, '" data-ts-default-hue="', tessera_clean_hue(isset($settings['ts_default_hue']) ? (string) $settings['ts_default_hue'] : ''), '" data-ts-theme="', (int) $settings['theme_id'], '"', $context['right_to_left'] ? ' dir="rtl"' : '', !empty($txt['lang_locale']) ? ' lang="' . str_replace("_", "-", substr($txt['lang_locale'], 0, strcspn($txt['lang_locale'], "."))) . '"' : '', '>
 <head>
 	<meta charset="', $context['character_set'], '">';
 
+	/*
+		You don't need to manually load index.css, this will be set up for you.
+		Note that RTL will also be loaded for you.
+		To load other CSS and JS files you should use the functions
+		loadCSSFile() and loadJavaScriptFile() respectively.
+		This approach will let you take advantage of SMF's automatic CSS
+		minimization and other benefits. You can, of course, manually add any
+		other files you want after template_css() has been run.
+
+	*	Short example:
+			- CSS: loadCSSFile('filename.css', array('minimize' => true));
+			- JS:  loadJavaScriptFile('filename.js', array('minimize' => true));
+			You can also read more detailed usages of the parameters for these
+			functions on the SMF wiki.
+
+	*	Themes:
+			The most efficient way of writing multi themes is to use a master
+			index.css plus variant.css files. If you've set them up properly
+			(through $settings['theme_variants']), the variant files will be loaded
+			for you automatically.
+			Additionally, tweaking the CSS for the editor requires you to include
+			a custom 'jquery.sceditor.theme.css' file in the css folder if you need it.
+
+	*	MODs:
+			If you want to load CSS or JS files in here, the best way is to use the
+			'integrate_load_theme' hook for adding multiple files, or using
+			'integrate_pre_css_output', 'integrate_pre_javascript_output' for a single file.
+	*/
 	// load in any css from mods or themes so they can overwrite if wanted
 	template_css();
 
@@ -275,6 +308,8 @@ function template_html_above()
 		echo '>';
 	}
 
+	/*	What is your Lollipop's color?
+		Theme Authors, you can change the color here to make sure your theme's main color gets visible on tab */
 	echo '
 	<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">';
@@ -333,6 +368,8 @@ function template_body_above()
 {
 	global $context, $settings, $scripturl, $txt;
 
+	// Wrapper div now echoes permanently for better layout options. h1 a is now target for "Go up" links.
+	// Show the menu here, according to the menu sub template, followed by the navigation tree.
 	// The bar: the forum name, the main menu on one row, search, the member's chips and the personalise button.
 	echo '
 	<header id="top_section" class="ts_bar">
@@ -370,6 +407,7 @@ function template_body_above()
 	template_tessera_personal();
 
 	// A quiet news line, everywhere but the board index (which shows it in its welcome).
+	// Show a random news item? (or you could pick one from news_lines...)
 	if (!empty($settings['enable_news']) && !empty($context['random_news_line']))
 		echo '
 	<div class="ts_newsline">
@@ -384,6 +422,7 @@ function template_body_above()
 
 	theme_linktree();
 
+	// The main content should go here.
 	echo '
 			</div><!-- #inner_section -->
 		</div><!-- #upper_section -->
@@ -400,7 +439,7 @@ function template_tessera_personal()
 	global $context, $txt;
 
 	echo '
-	<div id="ts_personal" class="ts_personal" popover aria-labelledby="ts_personal_title" data-hue-names="', implode(',', $txt['tessera_hue_names']), '" data-hue-format="', $txt['tessera_hue_option'], '" data-mono="', $txt['tessera_mono'], '">
+	<div id="ts_personal" class="ts_personal" popover role="dialog" aria-labelledby="ts_personal_title" data-hue-names="', implode(',', $txt['tessera_hue_names']), '" data-hue-format="', $txt['tessera_hue_option'], '" data-mono="', $txt['tessera_mono'], '">
 		<div class="ts_personal_head">
 			<h2 id="ts_personal_title">', $txt['tessera_personal_title'], '</h2>
 			<p>', $context['user']['is_guest'] ? $txt['tessera_personal_guest'] : $txt['tessera_personal_member'], '</p>
@@ -411,7 +450,7 @@ function template_tessera_personal()
 			<span class="ts_preview_label">', $txt['tessera_preview_art'], '</span>
 			<span class="ts_preview_tiles"><span class="', tessera_gen(1), '"></span><span class="', tessera_gen(10), '"></span><span class="', tessera_gen(19), '"></span><span class="', tessera_gen(28), '"></span></span>
 		</div>
-		<label class="ts_field_label" for="ts_hue_range">', $txt['tessera_hue'], ' <output id="ts_hue_out" for="ts_hue_range"></output></label>
+		<div class="ts_field_label"><label for="ts_hue_range">', $txt['tessera_hue'], '</label> <output id="ts_hue_out" for="ts_hue_range"></output></div>
 		<input type="range" id="ts_hue_range" class="ts_hue_range" min="0" max="350" step="10" value="250" aria-describedby="ts_hue_out">
 		<div class="ts_row">
 			<button type="button" class="ts_chipbtn" id="ts_mono_btn" aria-pressed="false">', $txt['tessera_mono'], '</button>
@@ -434,11 +473,13 @@ function template_tessera_useractions()
 {
 	global $context, $settings, $scripturl, $txt, $maintenance;
 
+	// If the user is logged in, display some things that might be useful.
 	if ($context['user']['is_logged'])
 	{
 		echo '
 				<ul id="top_info" class="ts_chips">';
 
+		// Secondly, PMs if we're doing them
 		if ($context['allow_pm'])
 			echo '
 					<li>
@@ -450,6 +491,7 @@ function template_tessera_useractions()
 						<div id="pm_menu" class="top_menu scrollable"></div>
 					</li>';
 
+		// Thirdly, alerts
 		echo '
 					<li>
 						<a href="', $scripturl, '?action=profile;area=showalerts;u=', $context['user']['id'], '"', !empty($context['self_alerts']) ? ' class="active"' : '', ' id="alerts_menu_top" title="', $txt['alerts'], '">
@@ -467,6 +509,7 @@ function template_tessera_useractions()
 						<div id="profile_menu" class="top_menu"></div>
 					</li>';
 
+		// A logout button for people without JavaScript.
 		// A logout link for people without JavaScript (SMF's profile menu has one for everyone else).
 		if (empty($settings['login_main_menu']))
 			echo '
@@ -474,9 +517,11 @@ function template_tessera_useractions()
 						<a href="', $scripturl, '?action=logout;', $context['session_var'], '=', $context['session_id'], '">', $txt['logout'], '</a>
 					</li>';
 
+		// And now we're done.
 		echo '
 				</ul>';
 	}
+	// Otherwise they're a guest. Ask them to either register or login.
 	elseif (empty($maintenance))
 	{
 		echo '
@@ -573,6 +618,7 @@ function template_body_below()
 	</div><!-- #wrapper -->
 </div><!-- #footerfix -->';
 
+	// Show the footer with copyright, terms and help links.
 	echo '
 	<footer id="footer">
 		<div class="inner_wrap">
@@ -680,6 +726,7 @@ function template_menu()
 	echo '
 			<ul class="dropmenu menu_nav" id="ts_menu">';
 
+	// Note: Menu markup has been cleaned up to remove unnecessary spans and classes.
 	foreach (tessera_menu_buttons() as $act => $button)
 	{
 		echo '
