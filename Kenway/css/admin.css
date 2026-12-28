@@ -1,4 +1,4 @@
-/* Simple Machines Forum 2.1 (BSD, see SMF-LICENSE.txt). Kenway changes only the colours,
+/* Simple Machines Forum 2.1 (BSD, see SMF-LICENSE.txt). Kenway changes only the colours and where the icons are,
    so that every page follows the sky. Kenway's own design is in kenway.css. */
 /* Start with most common */
 .action_admin .generic_list {
@@ -152,7 +152,7 @@ fieldset.admin_group .inactive {
 	height: 32px;
 }
 .large_admin_menu_icon::before {
-	background: url(../images/icons/admin_sprite.png) no-repeat -5px -47px;
+	background: url(../../default/images/icons/admin_sprite.png) no-repeat -5px -47px;
 	margin: 0 auto;
 	display: block;
 	content: '';
@@ -561,7 +561,7 @@ ul.moderation_notes li {
 	margin: 5px 0 5px 0;
 }
 h3.config_hd {
-	background: url(../images/icons/config_hd.png) no-repeat 12px;
+	background: url(../../default/images/icons/config_hd.png) no-repeat 12px;
 	padding: 8px 0 8px 45px;
 }
 .full_width {

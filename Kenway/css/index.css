@@ -1,4 +1,4 @@
-/* Simple Machines Forum 2.1 (BSD, see SMF-LICENSE.txt). Kenway changes only the colours,
+/* Simple Machines Forum 2.1 (BSD, see SMF-LICENSE.txt). Kenway changes only the colours and where the icons are,
    so that every page follows the sky. Kenway's own design is in kenway.css. */
 /* You can find detailed information at https://wiki.simplemachines.org/smf/Curve2_CSS
 /* Index */
@@ -461,7 +461,7 @@ a img {
 	width: 17px;
 	height: 17px;
 	display: inline-block;
-	background: var(--kw-paper) url(../images/icons/toggle.png) no-repeat 0 0 / 17px;
+	background: var(--kw-paper) url(../../default/images/icons/toggle.png) no-repeat 0 0 / 17px;
 	overflow: hidden;
 	content: "";
 	vertical-align: middle;
@@ -1740,11 +1740,11 @@ tr.windowbg td, tr.bg td, .table_grid tr td {
 	width: 16px;
 	height: 16px;
 	display: inline-block;
-	background: url(../images/icons/main_icons_sprite.png) no-repeat -5px -5px / 260px auto;
+	background: url(../../default/images/icons/main_icons_sprite.png) no-repeat -5px -5px / 260px auto;
 	vertical-align: middle;
 }
 .main_icons.alerts::before {
-	background: url(../images/icons/bell.png);
+	background: url(../../default/images/icons/bell.png);
 	background-size: 16px;
 }
 /* Load better icons for higher resolution screens */
@@ -1752,10 +1752,10 @@ tr.windowbg td, tr.bg td, .table_grid tr td {
 	screen and (-webkit-min-device-pixel-ratio: 1.66),
 	screen and (min-resolution: 160dpi) {
 	.main_icons::before {
-		background-image: url(../images/icons/main_icons_sprite_hd.png);
+		background-image: url(../../default/images/icons/main_icons_sprite_hd.png);
 	}
 	.main_icons.alerts::before {
-		background-image: url(../images/icons/bell_hd.png);
+		background-image: url(../../default/images/icons/bell_hd.png);
 	}
 }
 
@@ -2108,7 +2108,7 @@ tr.windowbg td, tr.bg td, .table_grid tr td {
 .errorbox::before, .noticebox::before, .infobox::before {
 	width: 16px;
 	height: 16px;
-	background: url(../images/icons/main_icons_sprite.png) no-repeat -57px -83px;
+	background: url(../../default/images/icons/main_icons_sprite.png) no-repeat -57px -83px;
 	left: 10px;
 	content: "";
 	position: absolute;
@@ -2374,7 +2374,7 @@ dl {
 }
 
 .profile_pie {
-	background: url(../images/stats_pie.png);
+	background: url(../../default/images/stats_pie.png);
 	background-size: auto 20px;
 	float: left;
 	height: 20px;
@@ -2998,7 +2998,7 @@ h3 .collapse {
 	margin: 4px 4px 0 0;
 }
 .board_icon a {
-	background: url(../images/boardicons.png) no-repeat 0 0 / 90px;
+	background: url(../../default/images/boardicons.png) no-repeat 0 0 / 90px;
 	display: inline-block;
 	width: 45px;
 	height: 45px;
@@ -3918,16 +3918,16 @@ h3.profile_hd::before {
 h3.profile_hd::before,
 .main_icons.profile_hd::before {
 	content: "";
-	background: url(../images/icons/profile_hd.png) no-repeat;
+	background: url(../../default/images/icons/profile_hd.png) no-repeat;
 	height: 24px;
 	width: 24px;
 	display: inline-block;
 }
 .main_icons.profile_sm::before {
-	background: url(../images/icons/profile_sm.png) no-repeat;
+	background: url(../../default/images/icons/profile_sm.png) no-repeat;
 }
 .xx {
-	background: url(../images/post/xx.png) 2px no-repeat;
+	background: url(../../default/images/post/xx.png) 2px no-repeat;
 	padding: 25px 6px 25px 18px;
 }
 

@@ -18,7 +18,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 Kenway's templates (index, BoardIndex, MessageIndex, Display) and the
 stylesheets index, responsive, admin, attachments and calendar are based
 on the SMF 2.1 default theme, (c) Simple Machines, BSD licence:
-SMF-LICENSE.txt. The images folder is SMF's own, unchanged, except
-images/thumbnail.png and images/kenway/, which were drawn for Kenway.
+SMF-LICENSE.txt. The artwork in images/kenway was drawn for Kenway.
 Fonts: IM FELL DW Pica and Vollkorn, SIL Open Font License 1.1:
 fonts/OFL.txt.

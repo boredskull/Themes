@@ -51,6 +51,13 @@ function template_init()
 	// The version this template/theme is for. This should probably be the version of SMF it was created for.
 	$settings['theme_version'] = '2.1';
 
+	// SMF's own icons are used from the default theme, so they are not shipped, or downloaded, twice.
+	if (!empty($settings['default_images_url']))
+	{
+		$settings['images_url'] = $settings['default_images_url'];
+		$settings['actual_images_url'] = $settings['default_images_url'];
+	}
+
 	// Set the following variable to true if this theme requires the optional theme strings file to be loaded.
 	$settings['require_theme_strings'] = true;
 
