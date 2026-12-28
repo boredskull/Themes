@@ -17,7 +17,7 @@
  * as a radial wheel that opens from the orb in the capsule.
  *
  * @package Cirrus
- * @version 1.0.1
+ * @version 1.0.2
  */
 
 /**
@@ -27,9 +27,12 @@ function template_init()
 {
 	global $settings, $txt;
 
-	// The version this template/theme is for.
+	/* $context, $options and $txt may be available for use, but may not be fully populated yet. */
+
+	// The version this template/theme is for. This should probably be the version of SMF it was created for.
 	$settings['theme_version'] = '2.1';
 
+	// Set the following variable to true if this theme requires the optional theme strings file to be loaded.
 	// Cirrus keeps all of its own text in languages/ThemeStrings.english.php.
 	$settings['require_theme_strings'] = true;
 
@@ -38,19 +41,20 @@ function template_init()
 	$settings['theme_variants'] = array('daybreak', 'blossom', 'meadow', 'lilac');
 
 	// Avatars on the board index and the message index (the shelves and topic rows use them).
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last and the first post on the message index and recent pages.
 	$settings['avatars_on_indexes'] = true;
+
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last post on the board index.
 	$settings['avatars_on_boardIndex'] = true;
 
 	// Login and register live in the capsule, not the main menu.
+	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
 	$settings['login_main_menu'] = false;
 
 	// Cirrus ships no icon images of its own: use the default theme's.
 	// (Our own images folder only holds the theme picker thumbnails.)
-	if (!empty($settings['default_images_url']))
-	{
-		$settings['images_url'] = $settings['default_images_url'];
-		$settings['actual_images_url'] = $settings['default_images_url'];
-	}
+	// Only images_url: the Theme Settings page saves actual_images_url back to the database.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// This defines the formatting for the page indexes used throughout the forum.
 	$settings['page_index'] = array(
@@ -95,6 +99,34 @@ function template_html_above()
 <head>
 	<meta charset="', $context['character_set'], '">';
 
+	/*
+		You don't need to manually load index.css, this will be set up for you.
+		Note that RTL will also be loaded for you.
+		To load other CSS and JS files you should use the functions
+		loadCSSFile() and loadJavaScriptFile() respectively.
+		This approach will let you take advantage of SMF's automatic CSS
+		minimization and other benefits. You can, of course, manually add any
+		other files you want after template_css() has been run.
+
+	*	Short example:
+			- CSS: loadCSSFile('filename.css', array('minimize' => true));
+			- JS:  loadJavaScriptFile('filename.js', array('minimize' => true));
+			You can also read more detailed usages of the parameters for these
+			functions on the SMF wiki.
+
+	*	Themes:
+			The most efficient way of writing multi themes is to use a master
+			index.css plus variant.css files. If you've set them up properly
+			(through $settings['theme_variants']), the variant files will be loaded
+			for you automatically.
+			Additionally, tweaking the CSS for the editor requires you to include
+			a custom 'jquery.sceditor.theme.css' file in the css folder if you need it.
+
+	*	MODs:
+			If you want to load CSS or JS files in here, the best way is to use the
+			'integrate_load_theme' hook for adding multiple files, or using
+			'integrate_pre_css_output', 'integrate_pre_javascript_output' for a single file.
+	*/
 	// load in any css from mods or themes so they can overwrite if wanted
 	template_css();
 
@@ -119,6 +151,8 @@ function template_html_above()
 		echo '>';
 	}
 
+	/*	What is your Lollipop's color?
+		Theme Authors, you can change the color here to make sure your theme's main color gets visible on tab */
 	// The browser tab colour: the pale sky, matching the capsule.
 	echo '
 	<meta name="theme-color" content="#f4f8fc" media="(prefers-color-scheme: light)">
@@ -215,7 +249,7 @@ function cirrus_menu_buttons()
 }
 
 /**
- * The title of the menu item the visitor is in, for the orb.
+ * The title of the menu item the visitor is in, for the orb. Empty on pages outside the menu.
  *
  * @return string
  */
@@ -227,7 +261,7 @@ function cirrus_current_section()
 		if (!empty($button['active_button']))
 			return $button['title'];
 
-	return $txt['cirrus_menu'];
+	return '';
 }
 
 /**
@@ -287,6 +321,7 @@ function template_body_above()
 {
 	global $context, $settings, $scripturl, $txt;
 
+	// Wrapper div now echoes permanently for better layout options. h1 a is now target for "Go up" links.
 	// The capsule: the halo orb, the forum name, search, the member's chips and the mode switch.
 	echo '
 	<header id="top_section" class="c_capsule">
@@ -325,7 +360,8 @@ function template_body_above()
 		</div><!-- .inner_wrap -->
 	</header><!-- #top_section -->';
 
-	// SMF\'s own menu. With JavaScript it feeds the halo and stays out of sight;
+	// Show the menu here, according to the menu sub template, followed by the navigation tree.
+	// SMF's own menu. With JavaScript it feeds the halo and stays out of sight;
 	// without it, it shows as a plain row of links under the capsule.
 	echo '
 	<nav id="main_menu" class="c_fallback_menu" aria-label="', $txt['cirrus_menu'], '">
@@ -349,6 +385,7 @@ function template_body_above()
 
 	theme_linktree();
 
+	// The main content should go here.
 	echo '
 			</div><!-- #inner_section -->
 		</div><!-- #upper_section -->
@@ -441,11 +478,13 @@ function template_cirrus_useractions()
 {
 	global $context, $settings, $scripturl, $txt, $maintenance;
 
+	// If the user is logged in, display some things that might be useful.
 	if ($context['user']['is_logged'])
 	{
 		echo '
 				<ul id="top_info" class="c_chips">';
 
+		// Secondly, PMs if we're doing them
 		if ($context['allow_pm'])
 			echo '
 					<li>
@@ -457,6 +496,7 @@ function template_cirrus_useractions()
 						<div id="pm_menu" class="top_menu scrollable"></div>
 					</li>';
 
+		// Thirdly, alerts
 		echo '
 					<li>
 						<a href="', $scripturl, '?action=profile;area=showalerts;u=', $context['user']['id'], '"', !empty($context['self_alerts']) ? ' class="active"' : '', ' id="alerts_menu_top" title="', $txt['alerts'], '">
@@ -482,9 +522,11 @@ function template_cirrus_useractions()
 						<script>document.getElementById("nojs_logout").style.display = "none";</script>
 					</li>';
 
+		// And now we're done.
 		echo '
 				</ul>';
 	}
+	// Otherwise they're a guest. Ask them to either register or login.
 	elseif (empty($maintenance))
 	{
 		echo '
@@ -581,6 +623,7 @@ function template_body_below()
 	</div><!-- #wrapper -->
 </div><!-- #footerfix -->';
 
+	// Show the footer with copyright, terms and help links.
 	// The footer: brand and links on one side, the sky picker on the other.
 	echo '
 	<footer id="footer">
@@ -722,6 +765,7 @@ function template_menu()
 	echo '
 		<ul class="dropmenu menu_nav">';
 
+	// Note: Menu markup has been cleaned up to remove unnecessary spans and classes.
 	foreach (cirrus_menu_buttons() as $act => $button)
 	{
 		echo '

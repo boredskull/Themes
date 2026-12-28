@@ -166,7 +166,10 @@ function template_options()
  */
 function template_settings()
 {
-	global $context, $txt;
+	global $context, $settings, $txt;
+
+	// This page previews Cirrus's settings, and its thumbnails live in our own images folder.
+	$settings['images_url'] = $settings['theme_url'] . '/images';
 
 	$context['theme_settings'] = array(
 		// Cirrus options.

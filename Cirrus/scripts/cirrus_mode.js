@@ -1,5 +1,5 @@
 /*
- * Cirrus 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
+ * Cirrus 1.0.2 by BoredSkull (https://boredskull.net), ISC licence.
  * Runs in the page head, before the first paint:
  * - marks the page as scripted, so the halo replaces the plain menu row;
  * - applies the saved light, dark or auto mode, so there is no flash;

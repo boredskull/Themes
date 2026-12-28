@@ -1,5 +1,5 @@
 /*
- * Cirrus 1.0.1 — airy and light.
+ * Cirrus 1.0.2 — airy and light.
  * An SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see LICENSE.txt.
  * Fraunces and Manrope are bundled under the SIL Open Font License 1.1 (fonts/OFL-*.txt).
  *
@@ -18,26 +18,27 @@
  * 12. Footer and the sky picker
  * 13. Glide (view transitions) and scroll-driven motion
  * 14. Dark-mode touches that colour functions cannot reach
+ * 15. SMF's fixed colours and sizes
  */
 
 /* ------------------------------------------------------------------ 1. Fonts and tokens */
 @font-face {
 	font-family: "Cirrus Display";
-	src: url(../fonts/Fraunces-Variable.woff) format("woff");
-	font-weight: 100 900;
+	src: url(../fonts/Fraunces-Variable.woff2) format("woff2");
+	font-weight: 200 600;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Cirrus Display";
-	src: url(../fonts/Fraunces-Italic-Variable.woff) format("woff");
-	font-weight: 100 900;
+	src: url(../fonts/Fraunces-Italic-Variable.woff2) format("woff2");
+	font-weight: 200 600;
 	font-style: italic;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Cirrus Sans";
-	src: url(../fonts/Manrope-Variable.woff) format("woff");
+	src: url(../fonts/Manrope-Variable.woff2) format("woff2");
 	font-weight: 200 800;
 	font-style: normal;
 	font-display: swap;
@@ -51,6 +52,8 @@
 	--c-cloud-2: #ffe4d8;
 	--c-cloud-3: #e6defd;
 	--c-on-accent: #fff;
+	--c-fill: color-mix(in oklab, var(--c-accent) 84%, #000);
+	--c-fill-2: color-mix(in oklab, var(--c-accent-2) 74%, #000);
 	--c-link: #2a6ea8;
 
 	--c-bg: #f6f9fc;
@@ -63,7 +66,7 @@
 	--c-line-strong: rgba(38, 62, 102, 0.15);
 	--c-text: #1b2433;
 	--c-text-2: #566176;
-	--c-text-3: #8c96a8;
+	--c-text-3: #636c80;
 	--c-shade: rgba(42, 72, 120, 0.06);
 	--c-shade-strong: rgba(42, 72, 120, 0.13);
 	--c-glass: rgba(255, 255, 255, 0.62);
@@ -75,7 +78,6 @@
 	--c-font: "Cirrus Sans", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	--c-display: "Cirrus Display", "Fraunces", Georgia, "Times New Roman", serif;
 	--c-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-	--c-soft: "SOFT" 100, "WONK" 0;
 
 	--c-r-xl: 30px;
 	--c-r-l: 22px;
@@ -119,7 +121,7 @@
 		--c-line-strong: light-dark(rgba(38, 62, 102, 0.15), rgba(200, 220, 255, 0.15));
 		--c-text: light-dark(#1b2433, #e8eef7);
 		--c-text-2: light-dark(#566176, #a9b4c6);
-		--c-text-3: light-dark(#8c96a8, #75819a);
+		--c-text-3: light-dark(#636c80, #8a96ad);
 		--c-shade: light-dark(rgba(42, 72, 120, 0.06), rgba(0, 0, 0, 0.3));
 		--c-shade-strong: light-dark(rgba(42, 72, 120, 0.13), rgba(0, 0, 0, 0.5));
 		--c-glass: light-dark(rgba(255, 255, 255, 0.62), rgba(24, 31, 44, 0.6));
@@ -128,6 +130,8 @@
 		--c-warn: light-dark(#c88a19, #f3c160);
 		--c-bad: light-dark(#d24c58, #ff8a93);
 		--c-on-accent: light-dark(#fff, #0d1420);
+		--c-fill: light-dark(color-mix(in oklab, var(--c-accent) 84%, #000), var(--c-accent));
+		--c-fill-2: light-dark(color-mix(in oklab, var(--c-accent-2) 74%, #000), var(--c-accent-2));
 		--c-wash: color-mix(in srgb, var(--c-accent) light-dark(7%, 12%), transparent);
 	}
 }
@@ -236,27 +240,28 @@ html.cirrus.c_wheel_open {
 	will-change: transform;
 }
 .c_sky span:nth-child(1) {
+	/* physical */
 	top: -18vmax;
 	left: -12vmax;
 	background: var(--c-cloud-1);
 }
 .c_sky span:nth-child(2) {
 	top: -10vmax;
-	right: -16vmax;
+	inset-inline-end: -16vmax;
 	background: var(--c-cloud-2);
 	animation-duration: 74s;
 	animation-delay: -20s;
 }
 .c_sky span:nth-child(3) {
 	bottom: -22vmax;
-	left: 18vw;
+	inset-inline-start: 18vw;
 	background: var(--c-cloud-3);
 	animation-duration: 82s;
 	animation-delay: -40s;
 }
 .c_sky span:nth-child(4) {
 	top: 34vh;
-	left: -20vmax;
+	inset-inline-start: -20vmax;
 	width: 30vmax;
 	background: color-mix(in srgb, var(--c-accent) 16%, var(--c-cloud-1));
 	opacity: 0.45;
@@ -308,7 +313,7 @@ html.c_still .c_sky span {
 .cirrus #top_section.c_capsule {
 	position: sticky;
 	top: 14px;
-	z-index: 80;
+	z-index: 5; /* under SMF's pop-ups, which are at 6 */
 	background: none;
 	border: 0;
 	box-shadow: none;
@@ -326,7 +331,8 @@ html.c_still .c_sky span {
 	max-width: 1240px;
 	height: var(--c-capsule-h);
 	margin: 0 auto;
-	padding: 0 10px 0 8px;
+	padding-block: 0 0;
+	padding-inline: 8px 10px;
 	border-radius: var(--c-r-pill);
 	background: var(--c-glass);
 	-webkit-backdrop-filter: blur(22px) saturate(1.6);
@@ -354,10 +360,12 @@ html.c_scrolled .c_capsule .inner_wrap {
 	gap: 10px;
 	flex: none;
 	height: 48px;
-	padding: 0 16px 0 4px;
+	padding-block: 0 0;
+	padding-inline: 4px 16px;
 	border: 0;
 	border-radius: var(--c-r-pill);
 	background: transparent;
+	box-shadow: none;
 	color: var(--c-text);
 	font: inherit;
 	cursor: pointer;
@@ -421,7 +429,6 @@ html.c_scrolled .c_capsule .inner_wrap {
 	white-space: nowrap;
 	color: var(--c-text);
 	font: italic 420 1.06rem/1.25 var(--c-display);
-	font-variation-settings: var(--c-soft);
 }
 
 /* The forum name */
@@ -431,15 +438,15 @@ html.c_scrolled .c_capsule .inner_wrap {
 	width: auto;
 	max-width: none;
 	margin: 0;
-	padding: 0 0 0 12px;
+	padding-block: 0 0;
+	padding-inline: 12px 0;
 	min-width: 0;
-	border-left: 1px solid var(--c-line);
+	border-inline-start: 1px solid var(--c-line);
 }
 .cirrus .c_capsule h1.forumtitle {
 	padding: 0;
 	margin: 0;
 	font: 400 1.2rem/1 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	letter-spacing: -0.01em;
 	min-width: 0;
 }
@@ -480,7 +487,7 @@ html.c_scrolled .c_capsule .inner_wrap {
 	display: flex;
 	align-items: center;
 	gap: 6px;
-	margin-left: auto;
+	margin-inline-start: auto;
 	min-width: 0;
 }
 .cirrus #search_form.c_search {
@@ -492,7 +499,7 @@ html.c_scrolled .c_capsule .inner_wrap {
 }
 .cirrus .c_search > .main_icons {
 	position: absolute;
-	left: 13px;
+	inset-inline-start: 13px;
 	top: 50%;
 	transform: translateY(-50%);
 	opacity: 0.55;
@@ -501,7 +508,8 @@ html.c_scrolled .c_capsule .inner_wrap {
 .cirrus .c_search input[type="search"] {
 	width: 170px;
 	height: 40px;
-	padding: 0 16px 0 38px;
+	padding-block: 0 0;
+	padding-inline: 38px 16px;
 	border: 0;
 	border-radius: var(--c-r-pill);
 	background: color-mix(in srgb, var(--c-surface-solid) 70%, transparent);
@@ -590,20 +598,17 @@ html.c_scrolled .c_capsule .inner_wrap {
 .cirrus #alerts_menu_top .main_icons {
 	display: inline-block;
 }
-.cirrus #top_info.c_chips .main_icons {
-	margin: 0;
-}
 .cirrus #top_info.c_chips .amt,
 .cirrus #top_info.c_chips li .active .amt {
 	position: absolute;
 	top: 3px;
-	right: 2px;
+	inset-inline-end: 2px;
 	min-width: 17px;
 	height: 17px;
 	padding: 0 4px;
 	border-radius: var(--c-r-pill);
-	background: linear-gradient(140deg, var(--c-accent), var(--c-accent-2));
-	color: #fff;
+	background: linear-gradient(140deg, var(--c-fill), var(--c-fill-2));
+	color: var(--c-on-accent);
 	font: 700 0.64rem/17px var(--c-font);
 	box-shadow: 0 0 0 2px var(--c-surface-solid);
 	text-align: center;
@@ -614,8 +619,8 @@ html.c_scrolled .c_capsule .inner_wrap {
 	font-size: 0.8rem;
 }
 .cirrus #top_info.c_chips .button_signup > a {
-	background: linear-gradient(140deg, var(--c-accent), var(--c-accent-2));
-	color: #fff;
+	background: linear-gradient(140deg, var(--c-fill), var(--c-fill-2));
+	color: var(--c-on-accent);
 }
 .cirrus #top_info.c_chips .button_signup > a .main_icons::before {
 	filter: brightness(0) invert(1);
@@ -632,8 +637,8 @@ html.c_scrolled .c_capsule .inner_wrap {
 .cirrus #alerts_menu,
 .cirrus #profile_menu {
 	top: calc(100% + 12px);
-	right: 0;
-	left: auto;
+	inset-inline-end: 0;
+	inset-inline-start: auto;
 	padding: 0;
 }
 
@@ -648,6 +653,7 @@ html.c_scrolled .c_capsule .inner_wrap {
 	border: 0;
 	border-radius: 50%;
 	background: none;
+	box-shadow: none;
 	color: var(--c-text-2);
 	cursor: pointer;
 	transition: background-color var(--c-fast) var(--c-ease);
@@ -846,7 +852,7 @@ html.c_js #main_menu.c_fallback_menu {
 .c_wheel_key {
 	position: absolute;
 	top: 6px;
-	right: 12px;
+	inset-inline-end: 12px;
 	width: 16px;
 	height: 16px;
 	border-radius: 5px;
@@ -859,13 +865,13 @@ html.c_js #main_menu.c_fallback_menu {
 .c_wheel_item .amt {
 	position: absolute;
 	top: 4px;
-	left: 16px;
+	inset-inline-start: 16px;
 	min-width: 17px;
 	height: 17px;
 	padding: 0 4px;
 	border-radius: var(--c-r-pill);
-	background: linear-gradient(140deg, var(--c-accent), var(--c-accent-2));
-	color: #fff;
+	background: linear-gradient(140deg, var(--c-fill), var(--c-fill-2));
+	color: var(--c-on-accent);
 	font: 700 0.62rem/17px var(--c-font);
 }
 .cirrus .c_wheel a.c_wheel_item.c_wheel_sel,
@@ -889,6 +895,7 @@ html.c_js #main_menu.c_fallback_menu {
 	left: 50%;
 	width: 7px;
 	height: 7px;
+	/* physical */
 	margin-left: -3.5px;
 	border-radius: 50%;
 	background: var(--c-accent);
@@ -928,7 +935,6 @@ html.c_js #main_menu.c_fallback_menu {
 	max-width: 100%;
 	color: var(--c-text);
 	font: 380 clamp(1.25rem, 0.9rem + 1.6vw, 1.85rem)/1.1 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	letter-spacing: -0.015em;
 	overflow-wrap: anywhere;
 }
@@ -975,7 +981,7 @@ html.c_js #main_menu.c_fallback_menu {
 .c_wheel_close {
 	position: absolute;
 	top: 22px;
-	right: 22px;
+	inset-inline-end: 22px;
 	width: 46px;
 	height: 46px;
 	border: 0;
@@ -993,6 +999,7 @@ html.c_js #main_menu.c_fallback_menu {
 	top: 50%;
 	width: 16px;
 	height: 1.5px;
+	/* physical */
 	margin: -0.75px 0 0 -8px;
 	border-radius: 2px;
 	background: var(--c-text-2);
@@ -1042,7 +1049,7 @@ html.c_js #main_menu.c_fallback_menu {
 	backdrop-filter: blur(14px);
 	color: var(--c-text);
 	font: inherit;
-	text-align: left;
+	text-align: start;
 }
 .c_tile::before {
 	content: "";
@@ -1090,7 +1097,6 @@ html.c_js #main_menu.c_fallback_menu {
 	margin: 18px 0 4px;
 	color: var(--c-text);
 	font: 300 clamp(2.2rem, 1.4rem + 3vw, 3.6rem)/1.02 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	letter-spacing: -0.03em;
 	text-wrap: balance;
 }
@@ -1098,7 +1104,6 @@ html.c_js #main_menu.c_fallback_menu {
 	max-width: 46ch;
 	color: var(--c-text-2);
 	font: italic 360 1.08rem/1.45 var(--c-display);
-	font-variation-settings: var(--c-soft);
 }
 .c_hero_actions {
 	display: flex;
@@ -1153,7 +1158,6 @@ html.c_js #main_menu.c_fallback_menu {
 }
 .c_tile_halo_text strong {
 	font: 400 1.4rem/1.15 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	letter-spacing: -0.01em;
 }
 .c_tile_halo_text span {
@@ -1175,7 +1179,6 @@ html.c_js #main_menu.c_fallback_menu {
 .c_stat_num {
 	color: var(--c-text);
 	font: 300 2.2rem/1 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	font-variant-numeric: lining-nums;
 	letter-spacing: -0.02em;
 }
@@ -1219,7 +1222,8 @@ html.c_js #main_menu.c_fallback_menu {
 	width: fit-content;
 	max-width: calc(100% - 40px);
 	margin: 14px auto 0;
-	padding: 8px 18px 8px 8px;
+	padding-block: 8px 8px;
+	padding-inline: 8px 18px;
 	border-radius: var(--c-r-pill);
 	background: var(--c-glass);
 	box-shadow: inset 0 0 0 1px var(--c-glass-edge);
@@ -1286,11 +1290,11 @@ html.c_js #main_menu.c_fallback_menu {
 	margin: 0 4px;
 	padding: 0;
 	border-top: 1.5px solid var(--c-text-3);
-	border-right: 1.5px solid var(--c-text-3);
+	border-inline-end: 1.5px solid var(--c-text-3);
 	transform: rotate(45deg);
 	opacity: 0.6;
 }
-[dir="rtl"] .cirrus .navigate_section ul li .dividers {
+.cirrus[dir="rtl"] .navigate_section ul li .dividers {
 	transform: rotate(-135deg);
 }
 .cirrus .navigate_section ul li .board_moderators {
@@ -1378,7 +1382,7 @@ html.c_js #main_menu.c_fallback_menu {
 	font-size: 0.86rem;
 	margin: 0 4px 4px;
 }
-.cirrus .title_bar {
+.cirrus .title_bar:not(tr) {
 	display: flow-root;
 	background: none;
 	border: 0;
@@ -1419,28 +1423,6 @@ html.c_js #main_menu.c_fallback_menu {
 	margin-top: 0;
 	border-radius: var(--c-r-l);
 }
-.cirrus .main_icons.toggle_up::before,
-.cirrus .toggle_up::before,
-.cirrus .toggle_down::before {
-	width: 28px;
-	height: 28px;
-	margin: 0;
-	border: 0;
-	border-radius: 50%;
-	background: var(--c-surface-2) url(../images/icons/toggle.png) no-repeat 50% 5px / 17px;
-	box-shadow: inset 0 0 0 1px var(--c-line);
-	transition: transform var(--c-mid) var(--c-spring), background-color var(--c-fast) var(--c-ease);
-}
-.cirrus .toggle_down::before {
-	background-position: 50% -12px;
-}
-.cirrus .toggle_up:hover::before,
-.cirrus .toggle_down:hover::before {
-	background-color: var(--c-surface-3);
-	box-shadow: inset 0 0 0 1px var(--c-line-strong);
-	transform: scale(1.08);
-}
-
 /* Buttons */
 .cirrus .button,
 .cirrus .quickbuttons > li > a,
@@ -1476,7 +1458,7 @@ html.c_js #main_menu.c_fallback_menu {
 	transform: translateY(0) scale(0.98);
 }
 .cirrus .button .main_icons::before {
-	margin-right: 0;
+	margin-inline-end: 0;
 }
 .cirrus .button.active,
 .cirrus .button_strip_new_topic,
@@ -1484,7 +1466,7 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .button_strip_post_poll,
 .cirrus input.button[type="submit"]:not([name="search2"]):not(.qaction),
 .cirrus button.button[type="submit"] {
-	background: linear-gradient(140deg, var(--c-accent), color-mix(in oklab, var(--c-accent) 55%, var(--c-accent-2)));
+	background: linear-gradient(140deg, var(--c-fill), color-mix(in oklab, var(--c-fill) 55%, var(--c-fill-2)));
 	border-color: transparent;
 	color: var(--c-on-accent);
 	font-weight: 650;
@@ -1498,7 +1480,7 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .button_strip_post_poll:hover,
 .cirrus input.button[type="submit"]:not([name="search2"]):not(.qaction):hover,
 .cirrus button.button[type="submit"]:hover {
-	background: linear-gradient(140deg, color-mix(in oklab, var(--c-accent) 90%, #fff), var(--c-accent-2));
+	background: linear-gradient(140deg, color-mix(in oklab, var(--c-fill) 92%, #000), var(--c-fill-2));
 	color: var(--c-on-accent);
 	border-color: transparent;
 	box-shadow: 0 10px 22px -10px var(--c-accent);
@@ -1525,7 +1507,8 @@ html.c_js #main_menu.c_fallback_menu {
 	margin: 0;
 }
 .cirrus .buttonrow .button {
-	margin: 0 -1px 0 0;
+	margin-block: 0 0;
+	margin-inline: 0 -1px;
 	border-radius: 0;
 }
 .cirrus .buttonrow .button:first-child {
@@ -1563,14 +1546,15 @@ html.c_js #main_menu.c_fallback_menu {
 }
 .cirrus .pagesection .buttonlist {
 	float: none;
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 .cirrus .pagelinks .button {
 	min-height: 30px;
 	padding: 0 12px;
 }
 .cirrus .pages {
-	margin: 0 4px 0 8px;
+	margin-block: 0 0;
+	margin-inline: 8px 4px;
 	color: var(--c-text-3);
 	font-size: 0.78rem;
 	font-weight: 600;
@@ -1625,7 +1609,7 @@ html.c_js #main_menu.c_fallback_menu {
 	height: 18px;
 	padding: 0 7px;
 	border-radius: var(--c-r-pill);
-	background: linear-gradient(140deg, var(--c-accent), var(--c-accent-2));
+	background: linear-gradient(140deg, var(--c-fill), var(--c-fill-2));
 	color: var(--c-on-accent);
 	font: 700 0.66rem/1 var(--c-font);
 	letter-spacing: 0.04em;
@@ -1636,7 +1620,7 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .amt {
 	padding: 0 6px;
 	border-radius: var(--c-r-pill);
-	background: var(--c-accent);
+	background: var(--c-fill);
 	color: var(--c-on-accent);
 	font-weight: 700;
 }
@@ -1844,7 +1828,8 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .infobox {
 	border: 0;
 	border-radius: var(--c-r-m);
-	padding: 12px 16px 12px 44px;
+	padding-block: 12px 12px;
+	padding-inline: 44px 16px;
 	color: var(--c-text);
 	box-shadow: inset 4px 0 0 var(--c-c, var(--c-accent));
 	background-color: color-mix(in srgb, var(--c-c, var(--c-accent)) 10%, var(--c-surface-solid));
@@ -1861,7 +1846,8 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .errorbox::before,
 .cirrus .noticebox::before,
 .cirrus .infobox::before {
-	margin: 2px 0 0 -30px;
+	margin: 2px 0 0;
+	margin-inline-start: -30px;
 }
 .cirrus .errorbox h3 {
 	color: var(--c-bad);
@@ -1949,7 +1935,7 @@ html.c_js #main_menu.c_fallback_menu {
 	width: 9px;
 	height: 9px;
 	border: 0;
-	margin-right: 4px;
+	margin-inline-end: 4px;
 }
 .cirrus .on {
 	background: var(--c-ok);
@@ -2090,7 +2076,6 @@ html.c_js #main_menu.c_fallback_menu {
 .c_shelf_no {
 	color: transparent;
 	font: italic 200 3.4rem/0.9 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	letter-spacing: -0.04em;
 	background: linear-gradient(160deg, var(--c-accent), var(--c-accent-2));
 	-webkit-background-clip: text;
@@ -2100,13 +2085,13 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .c_shelf_head h3.catbg {
 	padding: 0;
 	font: 380 1.55rem/1.15 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	letter-spacing: -0.015em;
 	text-wrap: balance;
 }
 .cirrus .c_shelf_head h3.catbg .toggle_up,
 .cirrus .c_shelf_head h3.catbg .toggle_down {
-	margin: 0 0 0 8px;
+	margin-block: 0 0;
+	margin-inline: 8px 0;
 }
 .c_shelf_count {
 	color: var(--c-text-3);
@@ -2167,7 +2152,7 @@ html.c_js #main_menu.c_fallback_menu {
 	position: absolute;
 	z-index: -1;
 	top: -40%;
-	right: -30%;
+	inset-inline-end: -30%;
 	width: 80%;
 	aspect-ratio: 1;
 	border-radius: 50%;
@@ -2187,12 +2172,18 @@ html.c_js #main_menu.c_fallback_menu {
 	transition: opacity var(--c-mid) var(--c-ease);
 	pointer-events: none;
 }
-.c_hue_0 { --c-hue: var(--c-cloud-1); }
-.c_hue_1 { --c-hue: var(--c-cloud-2); }
-.c_hue_2 { --c-hue: var(--c-cloud-3); }
-.c_hue_3 { --c-hue: color-mix(in srgb, var(--c-cloud-1) 60%, var(--c-cloud-3)); }
-.c_hue_4 { --c-hue: color-mix(in srgb, var(--c-cloud-2) 60%, var(--c-cloud-3)); }
-.c_hue_5 { --c-hue: color-mix(in srgb, var(--c-accent) 22%, var(--c-cloud-1)); }
+.c_hue_0 { --c-hue: var(--c-cloud-1);
+}
+.c_hue_1 { --c-hue: var(--c-cloud-2);
+}
+.c_hue_2 { --c-hue: var(--c-cloud-3);
+}
+.c_hue_3 { --c-hue: color-mix(in srgb, var(--c-cloud-1) 60%, var(--c-cloud-3));
+}
+.c_hue_4 { --c-hue: color-mix(in srgb, var(--c-cloud-2) 60%, var(--c-cloud-3));
+}
+.c_hue_5 { --c-hue: color-mix(in srgb, var(--c-accent) 22%, var(--c-cloud-1));
+}
 .cirrus .c_card.up_contain:hover {
 	transform: translateY(-3px);
 	box-shadow: inset 0 0 0 1px var(--c-glass-edge), var(--c-shadow-2);
@@ -2209,7 +2200,7 @@ html.c_js #main_menu.c_fallback_menu {
 	margin: 0;
 	padding: 0;
 	align-self: start;
-	text-align: left;
+	text-align: start;
 }
 .cirrus .c_card > .board_icon {
 	grid-area: icon;
@@ -2282,7 +2273,7 @@ html.c_js #main_menu.c_fallback_menu {
 	border-radius: 0;
 	background: none;
 	border-top: 2px solid var(--c-text-3);
-	border-right: 2px solid var(--c-text-3);
+	border-inline-end: 2px solid var(--c-text-3);
 	transform: rotate(45deg);
 }
 .cirrus .c_card:hover .board_icon a {
@@ -2298,7 +2289,6 @@ html.c_js #main_menu.c_fallback_menu {
 	display: block;
 	color: var(--c-text);
 	font: 420 1.2rem/1.2 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	letter-spacing: -0.01em;
 }
 .cirrus .c_card .info .subject:hover {
@@ -2320,8 +2310,8 @@ html.c_js #main_menu.c_fallback_menu {
 	font-size: 0.76rem;
 }
 .cirrus .c_card .moderation_link {
-	float: right;
-	margin-left: 6px;
+	float: inline-end;
+	margin-inline-start: 6px;
 }
 
 /* Sub-boards as chips */
@@ -2339,7 +2329,7 @@ html.c_js #main_menu.c_fallback_menu {
 	font-size: 0.78rem;
 }
 .cirrus .c_card .children p > strong {
-	margin-right: 2px;
+	margin-inline-end: 2px;
 	color: var(--c-text-3);
 	font-size: 0.66rem;
 	font-weight: 750;
@@ -2390,9 +2380,10 @@ html.c_js #main_menu.c_fallback_menu {
 		align-self: stretch;
 		display: flex;
 		align-items: center;
-		padding: 0 0 0 18px;
+		padding-block: 0 0;
+		padding-inline: 18px 0;
 		border-top: 0;
-		border-left: 1px dashed var(--c-line-strong);
+		border-inline-start: 1px dashed var(--c-line-strong);
 	}
 	.cirrus .c_card.c_feature .board_icon,
 	.cirrus .c_card.c_feature .board_icon a {
@@ -2425,7 +2416,6 @@ html.c_js #main_menu.c_fallback_menu {
 }
 .cirrus .c_childgrid > .cat_bar h3.catbg {
 	font: 380 1.3rem/1.2 var(--c-display);
-	font-variation-settings: var(--c-soft);
 }
 .cirrus .c_childgrid .c_card.up_contain {
 	display: grid;
@@ -2453,7 +2443,6 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus #info_center .title_bar h3.titlebg {
 	padding: 0;
 	font: 360 1.7rem/1.2 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	letter-spacing: -0.015em;
 }
 .cirrus #info_center .title_bar h3.titlebg a {
@@ -2521,17 +2510,19 @@ html.c_js #main_menu.c_fallback_menu {
 	box-shadow: none;
 }
 .cirrus #ic_recentposts th {
-	padding: 0 10px 8px 0;
+	padding-block: 0 8px;
+	padding-inline: 0 10px;
 	border-bottom: 1px solid var(--c-line);
 	color: var(--c-text-3);
 	font-size: 0.68rem;
 	font-weight: 750;
 	letter-spacing: 0.12em;
-	text-align: left;
+	text-align: start;
 	text-transform: uppercase;
 }
 .cirrus #ic_recentposts td {
-	padding: 9px 10px 9px 0;
+	padding-block: 9px 9px;
+	padding-inline: 0 10px;
 	border-bottom: 1px solid var(--c-line);
 	background: none;
 	color: var(--c-text-2);
@@ -2553,17 +2544,12 @@ html.c_js #main_menu.c_fallback_menu {
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
-	margin: 6px 0 18px;
-	padding: 26px 30px 24px;
-	border-radius: var(--c-r-xl);
-	background: var(--c-surface);
-	box-shadow: var(--c-shadow-1);
 }
 .cirrus .c_head::before {
 	content: "";
 	position: absolute;
 	z-index: -1;
-	right: -10%;
+	inset-inline-end: -10%;
 	top: -60%;
 	width: 60%;
 	aspect-ratio: 1;
@@ -2580,19 +2566,13 @@ html.c_js #main_menu.c_fallback_menu {
 	display: block;
 	width: fit-content;
 	max-width: 100%;
-	color: var(--c-text);
-	font: 720 clamp(1.5rem, 1.1rem + 1.4vw, 2.15rem)/1.15 var(--c-font);
-	letter-spacing: -0.025em;
-	margin: 0 0 6px;
 	text-wrap: balance;
 }
 .cirrus .c_head .display_title .main_icons {
-	margin-left: 8px;
+	margin-inline-start: 8px;
 	opacity: 0.7;
 }
 .cirrus .c_head p {
-	color: var(--c-text-2);
-	font-size: 0.92rem;
 	margin: 2px 0 0;
 	max-width: 70ch;
 }
@@ -2602,8 +2582,6 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .c_head .nextlinks {
 	float: none;
 	position: absolute;
-	top: 22px;
-	right: 24px;
 	display: inline-flex;
 	gap: 4px;
 	font-size: 0.8rem;
@@ -2611,7 +2589,6 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .c_head .nextlinks a {
 	padding: 4px 10px;
 	border-radius: var(--c-r-pill);
-	background: var(--c-surface-2);
 	color: var(--c-text-2);
 	font-weight: 600;
 }
@@ -2637,7 +2614,6 @@ html.c_js #main_menu.c_fallback_menu {
 }
 .cirrus #topic_header.title_bar {
 	margin: 6px 0 8px;
-	padding: 0 18px;
 	color: var(--c-text-3);
 	font-size: 0.72rem;
 	font-weight: 700;
@@ -2647,7 +2623,7 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus #topic_header > div {
 	width: auto;
 	padding: 4px 0;
-	text-align: left;
+	text-align: start;
 }
 .cirrus #topic_header a {
 	color: var(--c-text-3);
@@ -2671,19 +2647,13 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus #topic_container {
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
 }
 .cirrus #topic_container .c_topic {
+	display: grid; /* SMF lays rows out as a flex line, which broke the columns */
 	position: relative;
 	isolation: isolate;
 	margin: 0;
-	padding: 14px 18px;
 	overflow: visible;
-	background: var(--c-surface);
-	border: 1px solid var(--c-line);
-	border-radius: var(--c-r-l);
-	box-shadow: var(--c-shadow-1);
-	transition: transform var(--c-slow) var(--c-spring), box-shadow var(--c-mid) var(--c-ease), border-color var(--c-mid) var(--c-ease);
 }
 @supports (corner-shape: squircle) {
 	.cirrus #topic_container .c_topic {
@@ -2691,16 +2661,9 @@ html.c_js #main_menu.c_fallback_menu {
 	}
 }
 .cirrus #topic_container .c_topic:hover {
-	transform: translateX(3px);
-	box-shadow: var(--c-shadow-2);
 	border-color: color-mix(in srgb, var(--c-accent) 26%, var(--c-line));
 }
-.cirrus #topic_container .c_topic.sticky {
-	background:
-		linear-gradient(90deg, var(--c-wash), transparent 70%),
-		var(--c-surface);
-}
-.cirrus #topic_container .c_topic.locked .message_index_title a {
+.cirrus #topic_container .c_topic.locked .message_index_title a:not(.new_posts) {
 	color: var(--c-text-2);
 }
 .cirrus #topic_container .c_topic > div {
@@ -2708,7 +2671,7 @@ html.c_js #main_menu.c_fallback_menu {
 	margin: 0;
 	padding: 0;
 	align-self: center;
-	text-align: left;
+	text-align: start;
 }
 
 .cirrus .c_topic .board_icon {
@@ -2724,7 +2687,7 @@ html.c_js #main_menu.c_fallback_menu {
 }
 .cirrus .c_topic .board_icon .c_topicicon {
 	position: absolute;
-	right: -6px;
+	inset-inline-end: -6px;
 	bottom: -4px;
 	width: 22px;
 	height: 22px;
@@ -2737,7 +2700,7 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .c_topic .board_icon .profile_sm {
 	position: absolute;
 	top: -4px;
-	left: -4px;
+	inset-inline-start: -4px;
 	width: 12px;
 	height: 12px;
 	border-radius: 50%;
@@ -2775,7 +2738,6 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .c_topic .message_index_title a {
 	color: var(--c-text);
 	font-size: 1rem;
-	font-weight: 640;
 	letter-spacing: -0.008em;
 }
 .cirrus .c_topic .message_index_title .bold_text a {
@@ -2805,7 +2767,7 @@ html.c_js #main_menu.c_fallback_menu {
 	order: 4;
 	display: inline-flex;
 	gap: 4px;
-	margin-left: auto;
+	margin-inline-start: auto;
 	opacity: 0.75;
 }
 
@@ -2837,16 +2799,26 @@ html.c_js #main_menu.c_fallback_menu {
 	background: linear-gradient(90deg, var(--c-accent), var(--c-accent-2));
 	transform-origin: 0 50%;
 }
-.c_flow_1 .c_meter span { width: 10%; }
-.c_flow_2 .c_meter span { width: 20%; }
-.c_flow_3 .c_meter span { width: 30%; }
-.c_flow_4 .c_meter span { width: 40%; }
-.c_flow_5 .c_meter span { width: 50%; }
-.c_flow_6 .c_meter span { width: 60%; }
-.c_flow_7 .c_meter span { width: 70%; }
-.c_flow_8 .c_meter span { width: 80%; }
-.c_flow_9 .c_meter span { width: 90%; }
-.c_flow_10 .c_meter span { width: 100%; }
+.c_flow_1 .c_meter span { width: 10%;
+}
+.c_flow_2 .c_meter span { width: 20%;
+}
+.c_flow_3 .c_meter span { width: 30%;
+}
+.c_flow_4 .c_meter span { width: 40%;
+}
+.c_flow_5 .c_meter span { width: 50%;
+}
+.c_flow_6 .c_meter span { width: 60%;
+}
+.c_flow_7 .c_meter span { width: 70%;
+}
+.c_flow_8 .c_meter span { width: 80%;
+}
+.c_flow_9 .c_meter span { width: 90%;
+}
+.c_flow_10 .c_meter span { width: 100%;
+}
 
 .cirrus .c_topic .lastpost {
 	font-size: 0.86rem;
@@ -2917,18 +2889,17 @@ html.c_js #main_menu.c_fallback_menu {
 	position: relative;
 	container-type: inline-size;
 	container-name: post;
-	margin: 0 0 14px;
-	padding: 22px 24px 18px;
 	border-radius: var(--c-r-xl);
-	background: var(--c-surface);
-	border: 1px solid var(--c-line);
-	box-shadow: var(--c-shadow-1);
 	overflow: visible;
 }
 @supports (corner-shape: squircle) {
 	.cirrus #forumposts .c_post {
 		border-radius: 46px;
 	}
+}
+/* The post being used comes forward, so its More menu opens over the next post. */
+.cirrus #forumposts .c_post:is(:hover, :focus-within) {
+	z-index: 4;
 }
 .cirrus #forumposts .c_post:target {
 	box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-accent) 50%, transparent), var(--c-shadow-2);
@@ -2991,7 +2962,6 @@ html.c_js #main_menu.c_fallback_menu {
 	align-items: center;
 	justify-content: center;
 	gap: 4px 6px;
-	font-size: 1rem;
 	line-height: 1.3;
 }
 .cirrus .poster h4,
@@ -3061,7 +3031,7 @@ html.c_js #main_menu.c_fallback_menu {
 	height: 18px;
 	padding: 0 7px;
 	border-radius: var(--c-r-pill);
-	background: linear-gradient(140deg, var(--c-accent), var(--c-accent-2));
+	background: linear-gradient(140deg, var(--c-fill), var(--c-fill-2));
 	color: var(--c-on-accent);
 	font-size: 0.64rem;
 	font-weight: 750;
@@ -3097,7 +3067,7 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .keyinfo .page_number {
 	float: none;
 	order: 3;
-	margin-left: auto;
+	margin-inline-start: auto;
 	padding: 2px 9px;
 	border-radius: var(--c-r-pill);
 	background: var(--c-surface-2);
@@ -3126,7 +3096,7 @@ html.c_js #main_menu.c_fallback_menu {
 	display: none;
 }
 .cirrus .keyinfo .postinfo .modified {
-	margin-left: auto;
+	margin-inline-start: auto;
 	color: var(--c-text-3);
 	font-size: 0.76rem;
 	padding: 0;
@@ -3147,8 +3117,6 @@ html.c_js #main_menu.c_fallback_menu {
 	padding: 0 0 4px;
 	border: 0;
 	color: var(--c-text);
-	font-size: 0.98rem;
-	line-height: 1.72;
 	overflow-wrap: anywhere;
 }
 .cirrus .post .inner p,
@@ -3182,7 +3150,8 @@ html.c_js #main_menu.c_fallback_menu {
 	border-radius: var(--c-r-m);
 	padding: 8px;
 	background: var(--c-surface-2);
-	margin: 4px 6px 4px 0;
+	margin-block: 4px 4px;
+	margin-inline: 0 6px;
 }
 .cirrus .moderatorbar {
 	margin: 0;
@@ -3192,8 +3161,9 @@ html.c_js #main_menu.c_fallback_menu {
 	flex-wrap: wrap;
 	gap: 4px;
 	float: none;
-	margin: 0 0 0 auto;
-	text-align: left;
+	margin-block: 0 0;
+	margin-inline: auto 0;
+	text-align: start;
 }
 .cirrus .quickbuttons > li {
 	float: none;
@@ -3218,18 +3188,12 @@ html.c_js #main_menu.c_fallback_menu {
 	font-size: 0.8rem;
 	line-height: 1;
 }
-.cirrus .quickbuttons > li {
-	background: none;
-}
 .cirrus .quickbuttons > li:hover {
 	background: none;
 }
 .cirrus .quickbuttons > li:hover > a,
 .cirrus .quickbuttons > li > a:focus {
-	background: var(--c-surface-2);
-	border-color: transparent;
 	color: var(--c-text);
-	box-shadow: none;
 }
 .cirrus .quickbuttons li ul {
 	padding: 6px;
@@ -3322,9 +3286,9 @@ html.c_js #main_menu.c_fallback_menu {
 	display: block;
 	position: fixed;
 	top: 0;
-	left: 0;
-	right: 0;
-	z-index: 90;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
+	z-index: 5;
 	height: 3px;
 	background: linear-gradient(90deg, var(--c-accent), var(--c-accent-2));
 	transform-origin: 0 50%;
@@ -3341,13 +3305,11 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .cat_bar h3.catbg,
 .cirrus h3.catbg {
 	font: 400 1.35rem/1.25 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	letter-spacing: -0.012em;
 }
 .cirrus .title_bar h3.titlebg,
 .cirrus .title_bar h4.titlebg {
 	font: 420 1.12rem/1.3 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	letter-spacing: -0.005em;
 }
 .cirrus .windowbg,
@@ -3384,10 +3346,9 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .c_head .display_title {
 	color: var(--c-text);
 	font: 330 clamp(1.75rem, 1.2rem + 2vw, 2.7rem)/1.08 var(--c-display);
-	font-variation-settings: var(--c-soft);
 	letter-spacing: -0.025em;
 	margin: 0 0 10px;
-	padding-right: 120px;
+	padding-inline-end: 120px;
 }
 .cirrus .c_head p {
 	color: var(--c-text-2);
@@ -3395,7 +3356,7 @@ html.c_js #main_menu.c_fallback_menu {
 }
 .cirrus .c_head .nextlinks {
 	top: 26px;
-	right: 28px;
+	inset-inline-end: 28px;
 }
 .cirrus .c_head .nextlinks a {
 	background: var(--c-glass);
@@ -3469,7 +3430,6 @@ html.c_js #main_menu.c_fallback_menu {
 .cirrus .poster h4,
 .cirrus .poster h4 a {
 	font-family: var(--c-display);
-	font-variation-settings: var(--c-soft);
 	font-weight: 450;
 	letter-spacing: -0.005em;
 }
@@ -3512,17 +3472,15 @@ html.c_js #main_menu.c_fallback_menu {
 	background-color: color-mix(in srgb, var(--c-surface-solid) 86%, transparent);
 }
 
-/* Popups and dropdowns get the frosted look of the capsule. */
+/* Popups and dropdowns */
 .cirrus .top_menu,
 .cirrus .popup_window,
 .cirrus .dropmenu li ul,
 .cirrus .quickbuttons li ul,
 .cirrus .post_options ul,
 .cirrus .notify_dropdown {
-	background: color-mix(in srgb, var(--c-surface-solid) 88%, transparent);
-	-webkit-backdrop-filter: blur(20px) saturate(1.4);
-	backdrop-filter: blur(20px) saturate(1.4);
-	box-shadow: inset 0 0 0 1px var(--c-glass-edge), var(--c-shadow-3);
+	background: var(--c-surface-solid); /* solid: the page would show through the words */
+	box-shadow: 0 0 0 1px var(--c-line), var(--c-shadow-3);
 	border: 0;
 }
 
@@ -3556,7 +3514,6 @@ html.c_js #main_menu.c_fallback_menu {
 .c_foot_name {
 	color: var(--c-text);
 	font: 400 1.15rem/1.2 var(--c-display);
-	font-variation-settings: var(--c-soft);
 }
 .cirrus .c_foot_links {
 	display: flex;
@@ -3578,7 +3535,7 @@ html.c_js #main_menu.c_fallback_menu {
 	gap: 8px;
 }
 .c_skies_label {
-	margin-right: 4px;
+	margin-inline-end: 4px;
 	color: var(--c-text-3);
 	font-size: 0.68rem;
 	font-weight: 750;
@@ -3605,10 +3562,14 @@ html.c_js #main_menu.c_fallback_menu {
 	border-radius: 50%;
 	box-shadow: 0 0 0 1.5px var(--c-text-2);
 }
-.c_swatch_daybreak { --c-sw-1: #bfe1ff; --c-sw-2: #3a86c8; }
-.c_swatch_blossom { --c-sw-1: #ffd3e0; --c-sw-2: #d0587e; }
-.c_swatch_meadow { --c-sw-1: #c9f0de; --c-sw-2: #2b9575; }
-.c_swatch_lilac { --c-sw-1: #e1d8ff; --c-sw-2: #7a62d6; }
+.c_swatch_daybreak { --c-sw-1: #bfe1ff; --c-sw-2: #3a86c8;
+}
+.c_swatch_blossom { --c-sw-1: #ffd3e0; --c-sw-2: #d0587e;
+}
+.c_swatch_meadow { --c-sw-1: #c9f0de; --c-sw-2: #2b9575;
+}
+.c_swatch_lilac { --c-sw-1: #e1d8ff; --c-sw-2: #7a62d6;
+}
 .c_foot_small {
 	grid-column: 1 / -1;
 	display: flex;
@@ -3688,9 +3649,9 @@ html.c_js #main_menu.c_fallback_menu {
 #c_progress {
 	position: fixed;
 	top: 0;
-	left: 0;
-	right: 0;
-	z-index: 90;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
+	z-index: 5;
 	height: 3px;
 	background: linear-gradient(90deg, var(--c-cloud-1), var(--c-accent), var(--c-accent-2));
 	transform: scaleX(0);
@@ -3756,13 +3717,13 @@ html.c_js #main_menu.c_fallback_menu {
 }
 
 /* ------------------------------------------------------------------ 14. Dark-mode touches */
-/* SMF's icons are dark artwork on transparent; in dark mode they are lifted so they stay legible. */
-html.cirrus[data-c-mode="dark"] .main_icons::before,
+/* SMF's icons keep their colours in the dark; the black ones are turned over. */
+html.cirrus[data-c-mode="dark"] .main_icons::before {
+	filter: brightness(1.2);
+}
 html.cirrus[data-c-mode="dark"] .sceditor-button div,
-html.cirrus[data-c-mode="dark"] .toggle_up::before,
-html.cirrus[data-c-mode="dark"] .toggle_down::before,
-html.cirrus[data-c-mode="dark"] .messageicon img,
-html.cirrus[data-c-mode="dark"] .c_topicicon {
+html.cirrus[data-c-mode="dark"] .quickbuttons .quote::before,
+html.cirrus[data-c-mode="dark"] .menu_icon {
 	filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
 }
 html.cirrus[data-c-mode="dark"] .c_sky span {
@@ -3774,12 +3735,12 @@ html.cirrus[data-c-mode="dark"] .c_sky {
 		linear-gradient(180deg, var(--c-bg) 0%, var(--c-bg-2) 100%);
 }
 @media (prefers-color-scheme: dark) {
-	html.cirrus[data-c-mode="auto"] .main_icons::before,
+	html.cirrus[data-c-mode="auto"] .main_icons::before {
+		filter: brightness(1.2);
+	}
 	html.cirrus[data-c-mode="auto"] .sceditor-button div,
-	html.cirrus[data-c-mode="auto"] .toggle_up::before,
-	html.cirrus[data-c-mode="auto"] .toggle_down::before,
-	html.cirrus[data-c-mode="auto"] .messageicon img,
-	html.cirrus[data-c-mode="auto"] .c_topicicon {
+	html.cirrus[data-c-mode="auto"] .quickbuttons .quote::before,
+	html.cirrus[data-c-mode="auto"] .menu_icon {
 		filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
 	}
 	html.cirrus[data-c-mode="auto"] .c_sky span {
@@ -3858,13 +3819,18 @@ html.cirrus[data-c-mode="dark"] {
 
 /* Specific fixes for SMF's own rules that reach into the capsule. */
 .cirrus #search_form.c_search input[type="search"] {
-	padding: 0 16px 0 38px;
+	padding-block: 0 0;
+	padding-inline: 38px 16px;
 	margin: 0;
+	border: 0;
+	border-radius: var(--c-r-pill);
+	min-height: 40px;
 }
 .cirrus #profile_menu_top::after {
 	display: none;
 }
 .c_tile_halo {
+	height: 100%;
 	min-height: 120px;
 }
 .cirrus .c_wheel_name {
@@ -3901,7 +3867,6 @@ html.cirrus[data-c-mode="dark"] {
 .cirrus #quickreply.skc-docked .skc-dock-title {
 	color: var(--c-text);
 	font: 420 1.02rem/1.2 var(--c-display);
-	font-variation-settings: var(--c-soft);
 }
 .cirrus #quickreply.skc-docked .skc-dock-snippet {
 	font-family: var(--c-font);
@@ -3951,12 +3916,7 @@ html.cirrus[data-c-mode="dark"] {
 	}
 }
 
-/* ------------------------------------------------------------------
-   1.0.1 fixes
-   SMF's index.css paints every focused button white (button:focus { background: #fff }),
-   so the halo tile, the orb, the mode switch and the wheel's close button turned white
-   after a tap or click. Keep Cirrus's own looks; hover and open states still win.
-   ------------------------------------------------------------------ */
+/* SMF paints every focused button white; Cirrus keeps its own looks, and hover and open states still win. */
 .cirrus .c_tile_halo:focus:not(:hover) {
 	background: var(--c-surface);
 }
@@ -3999,9 +3959,281 @@ html.cirrus[data-c-mode="dark"] {
 .cirrus #top_info.c_chips > li.button_signup > a,
 .cirrus #top_info.c_chips > li.button_signup > a.open,
 .cirrus #top_info.c_chips > li.button_signup:hover > a {
-	background: linear-gradient(140deg, var(--c-accent), var(--c-accent-2));
-	color: #fff;
+	background: linear-gradient(140deg, var(--c-fill), var(--c-fill-2));
+	color: var(--c-on-accent);
 }
 .cirrus #top_info.c_chips > li.button_signup:hover > a {
 	filter: brightness(1.06);
+}
+
+/* ------------------------------------------------------------------ 15. SMF's fixed colours and sizes
+   Pages without a layout of their own keep some of SMF's light colours; these follow the sky and mode. */
+html.cirrus dl.settings, html.cirrus #detailedinfo dl, html.cirrus #tracking dl,
+html.cirrus .pm_unread, html.cirrus .alerts_unread, html.cirrus .unread_notify,
+html.cirrus #topic_icons .information, html.cirrus #messageindex .information, html.cirrus #helpmain, html.cirrus #manage_boards li.windowbg,
+html.cirrus .boardindex_table .board_stats p, html.cirrus .up_contain .lastpost,
+html.cirrus .bbc_alternate_quote, html.cirrus #post_draft_options,
+html.cirrus #post_draft_options .settings dd, html.cirrus #post_draft_options .settings dt,
+html.cirrus .errorfile_table td, html.cirrus .perm_boards li, html.cirrus .package_section,
+html.cirrus #package_list li, html.cirrus .search_results li, html.cirrus ul.moderation_notes li,
+html.cirrus .report_results th, html.cirrus #personal_messages .capacity_bar,
+html.cirrus .atwho-view ul li, html.cirrus abbr {
+	border-color: var(--c-line);
+}
+html.cirrus #detailedinfo dt, html.cirrus #tracking dt,
+html.cirrus #basicinfo h4 span.position, html.cirrus .table_caption,
+html.cirrus legend {
+	color: var(--c-text-2);
+}
+html.cirrus .errorfile_table, html.cirrus .errorfile_table td, html.cirrus .errorfile_table .file_line,
+html.cirrus .activity_stats li span, html.cirrus #personal_messages .capacity_bar,
+html.cirrus .perm_groups, html.cirrus .perm_no_change, html.cirrus #manage_boards li#recycle_board,
+html.cirrus #manage_boards li.redirect_board, html.cirrus .denyboards_layout .board:hover,
+html.cirrus #post_draft_options, html.cirrus .unread_pm {
+	background: var(--c-surface-2);
+}
+
+/* SMF draws a white line inside these with a shadow */
+html.cirrus .list_posts, html.cirrus .signature, html.cirrus .attachments, html.cirrus .under_message,
+html.cirrus .custom_fields_above_signature, html.cirrus .custom_fields_below_signature,
+html.cirrus #calendar .calendar_table tr, html.cirrus #calendar .calendar_table tr th, html.cirrus #calendar .calendar_table tr td {
+	box-shadow: none;
+}
+
+/* Calendar */
+html.cirrus #calendar #main_grid .calendar_table tr td, html.cirrus #calendar #month_grid .calendar_table tr td,
+html.cirrus #calendar .calendar_table thead, html.cirrus #calendar .calendar_table tbody,
+html.cirrus #calendar .calendar_table thead tr th, html.cirrus #calendar .calendar_table tr.days_wrapper {
+	border-color: var(--c-line);
+}
+html.cirrus #calendar .calendar_table, html.cirrus #calendar .calendar_table th,
+html.cirrus #calendar .calendar_table tr td.weeks {
+	background: var(--c-surface-2);
+	border-color: var(--c-line);
+}
+html.cirrus #calendar .calendar_table tr, html.cirrus #calendar .calendar_table tr td {
+	background: transparent;
+	border-color: var(--c-line);
+}
+html.cirrus #calendar .calendar_table tr td.disabled {
+	background: var(--c-surface-2);
+}
+html.cirrus #calendar .calendar_table td.disabled a, html.cirrus #calendar .calendar_table td.disabled span {
+	color: var(--c-text-3);
+}
+html.cirrus #calendar .calendar_table tr td.calendar_today, html.cirrus #calendar .calendar_table tr td.days:hover {
+	background: var(--c-tint);
+}
+html.cirrus #calendar .calendar_table tr td:not(.disabled, .weeks, .calendar_today, :hover) {
+	background: var(--c-surface-solid);
+}
+.cirrus hr {
+	height: 0;
+	background: none;
+	box-shadow: none;
+}
+.cirrus .list_posts,
+.cirrus .auto_suggest_div,
+.cirrus .popup_content,
+.cirrus #manage_boards li.windowbg {
+	border-color: var(--c-line);
+}
+.cirrus .popup_content {
+	background: none;
+	box-shadow: none;
+}
+.cirrus .auto_suggest_div {
+	background: var(--c-surface-solid);
+	color: var(--c-text);
+}
+.cirrus .auto_suggest_item_hover,
+.cirrus .atwho-view .cur {
+	background: var(--c-tint);
+	color: var(--c-text);
+}
+.cirrus #main_content_section :is(.table_grid, .report_results) :is(th, td) {
+	border-inline: 0;
+	border-color: var(--c-line);
+}
+.cirrus #main_content_section tr.title_bar {
+	background: none;
+	border: 0;
+}
+.cirrus #main_content_section tr.windowbg {
+	box-shadow: none;
+}
+.cirrus #main_content_section legend {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	color: var(--c-text);
+}
+.cirrus .windowbg label,
+.cirrus .dropmenu li strong,
+.cirrus .bbc_table td,
+.cirrus .generic_bar,
+.cirrus .generic_bar span,
+.cirrus .progress_bar,
+.cirrus .progress_bar span {
+	color: inherit;
+}
+.cirrus .generic_bar .bar,
+.cirrus .progress_bar .bar {
+	opacity: 0.42;
+}
+.cirrus .page_number {
+	color: var(--c-text-3);
+}
+.cirrus #display_head p {
+	color: var(--c-text-2);
+}
+.cirrus .birthday,
+.cirrus .event,
+.cirrus .holiday > span {
+	color: var(--c-link);
+}
+.cirrus #pick_theme .windowbg.selected {
+	background: var(--c-tint);
+	border-color: color-mix(in srgb, var(--c-accent) 40%, transparent);
+}
+.cirrus input[type="number"] {
+	min-width: 7em;
+}
+.cirrus blockquote::before,
+.cirrus blockquote cite::before {
+	content: none;
+}
+/* The theme settings headings keep room for their icon. */
+.cirrus h3.config_hd {
+	padding-inline-start: 45px;
+}
+.cirrus .quickbuttons > li {
+	background: none;
+	border: 0;
+}
+.cirrus .title_bar h3.config_hd,
+.cirrus .cat_bar h3.config_hd {
+	padding-inline-start: 45px;
+}
+.cirrus strong,
+.cirrus .strong {
+	color: inherit;
+}
+.cirrus :is(.pagelinks, .buttonlist) {
+	z-index: 3; /* SMF lifts these above everything */
+}
+.cirrus .pagelinks .current_page::after {
+	content: none; /* SMF closes the number with a bracket */
+}
+.cirrus .sceditor-container textarea {
+	font-family: var(--c-mono) !important;
+}
+.cirrus :is(.sceditor-container, div.sceditor-toolbar, div.sceditor-group, div.sceditor-dropdown, div.sceditor-smileyPopup) {
+	border-color: var(--c-line);
+}
+.cirrus :is(.sceditor-container, div.sceditor-dropdown, div.sceditor-smileyPopup) {
+	background: var(--c-surface-solid);
+	color: var(--c-text);
+}
+.cirrus .codeoperation {
+	color: var(--c-link);
+}
+.cirrus .mobile_generic_menu_panel .text_menu,
+.cirrus [class*="mobile_generic_menu"] .text_menu {
+	color: var(--c-link);
+}
+.cirrus :is(.generic_bar, .progress_bar) {
+	background: var(--c-surface-2);
+	border-color: var(--c-line);
+}
+.cirrus fieldset {
+	border-color: var(--c-line);
+}
+.cirrus #ic_recentposts td {
+	border-color: var(--c-line);
+	border-width: 0 0 1px;
+}
+/* Open and close arrows, drawn so they take the text colour. */
+.cirrus .toggle_up::before,
+.cirrus .toggle_down::before,
+.cirrus .toggle_up:hover::before,
+.cirrus .toggle_down:hover::before {
+	content: "";
+	display: inline-block;
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	border: 1px solid var(--c-line-strong);
+	border-radius: 50%;
+	background:
+		linear-gradient(to bottom right, transparent 42%, var(--c-text-2) 43% 60%, transparent 61%) 5px 7px / 5px 6px no-repeat,
+		linear-gradient(to bottom left, transparent 42%, var(--c-text-2) 43% 60%, transparent 61%) 10px 7px / 5px 6px no-repeat,
+		var(--c-surface-solid);
+	box-sizing: border-box;
+	filter: none;
+	vertical-align: middle;
+}
+.cirrus .toggle_down::before,
+.cirrus .toggle_down:hover::before {
+	transform: scaleY(-1);
+}
+.cirrus .roundframe :is(.toggle_up, .toggle_down)::before {
+	margin-inline-end: 6px;
+}
+
+@media (max-width: 720px) {
+	.cirrus #main_content_section .table_grid :is(th, td) {
+		padding: 7px 4px;
+	}
+	.cirrus #event_options #tz {
+		max-width: calc(100% - 95px);
+	}
+	.cirrus .generic_list_wrapper {
+		overflow-x: auto;
+	}
+	.cirrus img.theme_thumbnail {
+		max-width: 120px;
+	}
+	/* SMF moves these into the User actions and Moderation buttons */
+	.cirrus .pagesection .buttonlist,
+	.cirrus #moderationbuttons {
+		display: none;
+	}
+}
+.cirrus #ic_recentposts tr:last-child td {
+	border: 0;
+}
+.cirrus .generic_bar .bar {
+	border-radius: 0;
+}
+.cirrus input[type="time"] {
+	min-width: 8em;
+}
+.cirrus .pagelinks {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+}
+.cirrus .c_search_go {
+	box-shadow: none;
+}
+.cirrus .pagelinks .current_page::before {
+	content: none;
+}
+.cirrus[dir="rtl"] :is(blockquote, .bbc_standard_quote, .bbc_alternate_quote) {
+	box-shadow: inset -3px 0 0 color-mix(in srgb, var(--c-accent) 70%, transparent);
+}
+.c_orb_now:empty {
+	display: none;
+}
+.cirrus .admin_group legend,
+.cirrus #quick_tasks legend {
+	font-weight: 650;
+}
+.cirrus h3.config_hd .main_icons::before {
+	margin: 0;
+}
+.cirrus[dir="rtl"] .c_meter span {
+	transform-origin: 100% 50%;
 }

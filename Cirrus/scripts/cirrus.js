@@ -1,5 +1,5 @@
 /*
- * Cirrus 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
+ * Cirrus 1.0.2 by BoredSkull (https://boredskull.net), ISC licence.
  *
  * - The halo: SMF's main menu as a radial wheel. Open it from the orb in the
  *   capsule, the halo tile on the board index, or the M key. Turn it with the
@@ -256,8 +256,6 @@
 			var dist = Math.sqrt(dx * dx + dy * dy);
 			if (dist < box.width * 0.25 || dist > box.width * 0.75)
 				return;
-			if (root.getAttribute('dir') === 'rtl')
-				dx = -dx;
 			var angle = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
 			var i = Math.round(angle / (360 / items.length)) % items.length;
 			if (i !== selected) {

@@ -13,7 +13,7 @@
  * Cirrus changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
  *
  * @package Cirrus
- * @version 1.0.1
+ * @version 1.0.2
  */
 
 /**

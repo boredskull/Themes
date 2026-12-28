@@ -10,7 +10,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.1
+ * @version 1.0.2
  */
 
 // The four skies, as shown in Profile > Look and Layout and in the theme admin.
