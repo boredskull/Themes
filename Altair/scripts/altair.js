@@ -1,6 +1,6 @@
 /**
  * Altaïr — an SMF 2.1 theme by BoredSkull (https://boredskull.net)
- * Copyright (c) 2026 BoredSkull. ISC licence, see license.txt.
+ * Copyright (c) 2026 BoredSkull. ISC licence, see LICENSE.txt.
  *
  * - Eagle Vision: dims the world and lights up everything new. Remembered in this browser.
  * - Synchronisation: on the board index the header ring shows how many boards are read;

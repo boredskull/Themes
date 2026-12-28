@@ -11,7 +11,7 @@
  *
  * Altaïr, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Altaïr's own changes: ISC licence, see license.txt.
+ * Altaïr's own changes: ISC licence, see LICENSE.txt.
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -62,6 +62,9 @@ function template_init()
 
 	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
 	$settings['login_main_menu'] = false;
+
+	// Altaïr ships only its own artwork, so the icons come from SMF's default theme.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// This defines the formatting for the page indexes used throughout the forum.
 	$settings['page_index'] = array(
@@ -431,8 +434,10 @@ function template_body_above()
 			<a id="top" href="', $scripturl, '">', empty($context['header_logo_url_html_safe']) ? $context['forum_name_html_safe'] : '<img src="' . $context['header_logo_url_html_safe'] . '" alt="' . $context['forum_name_html_safe'] . '">', '</a>
 		</h1>';
 
-	echo '
-		', empty($settings['site_slogan']) ? '<img id="smflogo" src="' . $settings['images_url'] . '/smflogo.svg" alt="Simple Machines Forum" title="Simple Machines Forum">' : '<div id="siteslogan">' . $settings['site_slogan'] . '</div>', '';
+	// The slogan, if there is one.
+	if (!empty($settings['site_slogan']))
+		echo '
+		<div id="siteslogan">', $settings['site_slogan'], '</div>';
 
 	echo '
 		<div id="alt_sync" class="alt_sync" hidden data-label-boards="', $txt['altair_sync_boards'], '" data-label-topic="', $txt['altair_sync_topic'], '">

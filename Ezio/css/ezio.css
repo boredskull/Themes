@@ -1,6 +1,6 @@
 /**
  * Ezio — an SMF 2.1 theme by BoredSkull (https://boredskull.net)
- * Copyright (c) 2026 BoredSkull. ISC licence, see license.txt.
+ * Copyright (c) 2026 BoredSkull. ISC licence, see LICENSE.txt.
  *
  * In honour of Ezio Auditore da Firenze: a stone façade over a pen
  * drawing of Florence, an arcade of arches for the menu, pietra serena
@@ -20,6 +20,7 @@
  *  8. Containers                18. Back to the rooftops, confetti
  *  9. Buttons, inputs, pages    19. Carnevale
  * 10. The codex (board index)   20. Smaller screens, motion, print
+ *                               21. SMF's fixed colours and sizes
  */
 
 /* ==========================================================
@@ -27,35 +28,35 @@
    ========================================================== */
 @font-face {
 	font-family: "Ezio Cormorant";
-	src: url("../fonts/cormorant.woff") format("woff");
-	font-weight: 300 700;
+	src: url("../fonts/cormorant.woff2") format("woff2");
+	font-weight: 400 700;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Ezio Cormorant";
-	src: url("../fonts/cormorant-italic.woff") format("woff");
-	font-weight: 300 700;
+	src: url("../fonts/cormorant-italic.woff2") format("woff2");
+	font-weight: 400 700;
 	font-style: italic;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Ezio Garamond";
-	src: url("../fonts/ebgaramond.woff") format("woff");
-	font-weight: 400 800;
+	src: url("../fonts/ebgaramond.woff2") format("woff2");
+	font-weight: 400 700;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Ezio Garamond";
-	src: url("../fonts/ebgaramond-italic.woff") format("woff");
-	font-weight: 400 800;
+	src: url("../fonts/ebgaramond-italic.woff2") format("woff2");
+	font-weight: 400 700;
 	font-style: italic;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Ezio Italianno";
-	src: url("../fonts/italianno.woff") format("woff");
+	src: url("../fonts/italianno.woff2") format("woff2");
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
@@ -73,11 +74,14 @@
 	--ez-text: #2f2218;
 	--ez-strong: #2a1a10;
 	--ez-soft: #5e4936;
-	--ez-mute: #8a735b;
+	--ez-mute: #715c46;
 	--ez-line: #ddcaa6;
 	--ez-line-dk: #c2a87d;
 	--ez-crimson: #8e1b1b;
 	--ez-crimson-dk: #5c1412;
+	--ez-crimson-ink: #8e1b1b;
+	--ez-tint: #f3dfc9;
+	--ez-side: 90deg;
 	--ez-crimson-lt: #f2d8d0;
 	--ez-gold: #b8892f;
 	--ez-gold-lt: #ecd9a3;
@@ -167,9 +171,9 @@ body.ezio::before {
 	clip: rect(0 0 0 0);
 	white-space: nowrap;
 }
-.ezio .ez_skip {
+.ezio a.ez_skip:is(:link, :visited) {
 	position: absolute;
-	left: 12px;
+	inset-inline-start: 12px;
 	top: -60px;
 	z-index: 200;
 	padding: 8px 14px;
@@ -179,7 +183,7 @@ body.ezio::before {
 	font-weight: 700;
 	transition: top .2s var(--ez-ease);
 }
-.ezio .ez_skip:focus {
+.ezio a.ez_skip:is(:link, :visited):focus {
 	top: 12px;
 	color: #fff;
 }
@@ -217,8 +221,12 @@ body.ezio::before {
 	opacity: .55;
 	pointer-events: none;
 }
-.ezio #wrapper::before { left: 0; }
-.ezio #wrapper::after { right: 0; }
+.ezio #wrapper::before {
+	inset-inline-start: 0;
+}
+.ezio #wrapper::after {
+	inset-inline-end: 0;
+}
 .ezio #content_section {
 	background: none;
 	border: 0;
@@ -235,7 +243,7 @@ body.ezio::before {
    ========================================================== */
 .ezio #top_section {
 	position: relative;
-	z-index: 20;
+	z-index: 5; /* under SMF's pop-ups, which are at 6 */
 	padding: 0;
 	background:
 		repeating-linear-gradient(90deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 7px),
@@ -267,7 +275,8 @@ body.ezio::before {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 2px;
-	margin: 0 auto 0 0;
+	margin-block: 0 0;
+	margin-inline: 0 auto;
 }
 .ezio #top_info > li {
 	margin: 0;
@@ -299,9 +308,8 @@ body.ezio::before {
 	text-shadow: none;
 	text-decoration: none;
 }
-.ezio #top_info .main_icons::before {
-	filter: grayscale(1) brightness(2.2) sepia(1);
-	opacity: .85;
+.ezio #top_info > li > a .main_icons::before {
+	filter: grayscale(1) sepia(.7) brightness(1.15);
 }
 .ezio #top_info .avatar {
 	width: 22px;
@@ -375,7 +383,7 @@ body.ezio::before {
 	max-width: none;
 	min-height: 400px;
 	margin: 0;
-	padding: 30px 24px 0;
+	padding: 30px 24px 176px;
 	box-sizing: border-box;
 	overflow: hidden;
 	background:
@@ -390,8 +398,8 @@ body.ezio::before {
 	/* the entablature: a double moulding under the façade */
 	content: "";
 	position: absolute;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	bottom: 0;
 	height: 8px;
 	background:
@@ -413,19 +421,21 @@ body.ezio::before {
 	bottom: 70px;
 	width: 300px;
 	height: 300px;
+	/* physical */
 	margin-left: -150px;
 	border-radius: 50%;
 	background: radial-gradient(circle, rgba(255, 220, 150, .55), rgba(255, 220, 150, 0) 65%);
 }
 .ezio .ez_florence {
-	left: -80px;
-	right: -80px;
+	inset-inline-start: -80px;
+	inset-inline-end: -80px;
 	bottom: 0;
 	height: 205px;
 	background: url("../images/ezio/florence.svg") center bottom / auto 100% repeat-x;
 	opacity: .95;
 }
 .ezio .ez_machine {
+	/* physical: it always flies the same way */
 	left: 0;
 	top: 30px;
 	width: 120px;
@@ -452,13 +462,13 @@ body.ezio::before {
 	display: flex;
 	align-items: center;
 	gap: 14px;
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	font-family: var(--ez-display);
 	font-size: .82rem;
 	font-weight: 700;
 	letter-spacing: .5em;
 	text-transform: uppercase;
-	padding-left: .5em;
+	padding-inline-start: .5em;
 }
 .ezio .ez_eyebrow::before,
 .ezio .ez_eyebrow::after {
@@ -490,7 +500,7 @@ body.ezio::before {
 	text-decoration: none;
 }
 .ezio h1.forumtitle a:hover {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	text-decoration: none;
 }
 .ezio h1.forumtitle img {
@@ -509,6 +519,7 @@ body.ezio::before {
 	text-shadow: 0 0 14px rgba(251, 245, 232, .95);
 }
 .ezio .ez_mirror {
+	/* physical */
 	/* Leonardo wrote from right to left; hover to read it the usual way round */
 	display: inline-block;
 	transform: scaleX(-1);
@@ -519,28 +530,20 @@ body.ezio::before {
 .ezio .ez_mirror:focus {
 	transform: scaleX(1);
 }
-.ezio img#smflogo {
-	float: none;
-	height: 30px;
-	width: auto;
-	margin: 12px 0 0;
-	filter: sepia(1) saturate(.6) brightness(.7);
-	opacity: .6;
-}
-
 /* the feathers: how many boards have been read */
 .ezio .ez_feathers {
 	position: absolute;
-	right: calc(var(--ez-pilaster) + 34px);
+	inset-inline-end: calc(var(--ez-pilaster) + 34px);
 	top: 22px;
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	padding: 8px 14px 8px 10px;
+	padding-block: 8px 8px;
+	padding-inline: 10px 14px;
 	background: rgba(251, 245, 232, .9);
 	border: 1px solid var(--ez-line-dk);
 	box-shadow: 0 8px 18px -12px rgba(74, 47, 26, .5);
-	text-align: left;
+	text-align: start;
 }
 .ezio .ez_feathers[hidden] {
 	display: none;
@@ -588,7 +591,7 @@ body.ezio::before {
    ========================================================== */
 .ezio .ez_loggia {
 	position: relative;
-	z-index: 15;
+	z-index: 4;
 	background:
 		linear-gradient(180deg, var(--ez-pietra-lt) 0 3px, #e9dfcc 3px calc(100% - 4px), var(--ez-pietra) calc(100% - 4px) calc(100% - 3px), #e9dfcc calc(100% - 3px));
 	border-bottom: 1px solid var(--ez-line-dk);
@@ -669,7 +672,7 @@ body.ezio::before {
 	background: none;
 	border: 0;
 	box-shadow: none;
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	text-decoration: none;
 	text-shadow: none;
 }
@@ -707,7 +710,8 @@ body.ezio::before {
 	content: "";
 	width: 5px;
 	height: 5px;
-	margin: -3px 0 0 2px;
+	/* physical: the arrow points down either way */
+	margin: -3px 2px 0;
 	border-right: 1px solid currentColor;
 	border-bottom: 1px solid currentColor;
 	transform: rotate(45deg);
@@ -830,7 +834,7 @@ body.ezio::before {
 .ezio #inner_wrap .news h2 {
 	flex: 0 0 auto;
 	margin: 0;
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	font-family: var(--ez-script);
 	font-size: 1.9rem;
 	font-weight: 400;
@@ -871,7 +875,7 @@ body.ezio::before {
 	color: var(--ez-soft);
 }
 .ezio .navigate_section ul li a:hover span {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	text-decoration: underline;
 }
 .ezio .navigate_section ul li.last,
@@ -891,7 +895,7 @@ body.ezio::before {
 	opacity: .65;
 }
 .ezio .navigate_section ul li .board_moderators {
-	margin-left: 8px;
+	margin-inline-start: 8px;
 	color: var(--ez-mute);
 }
 
@@ -912,13 +916,13 @@ body.ezio::before {
 	/* gilded moulding */
 	content: "";
 	position: absolute;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	bottom: 0;
 	height: 3px;
 	background: linear-gradient(90deg, var(--ez-gold), var(--ez-gold-lt) 50%, var(--ez-gold));
 }
-.ezio .title_bar {
+.ezio .title_bar:not(tr) {
 	background: var(--ez-vellum);
 	border-bottom: 1px solid var(--ez-line-dk);
 }
@@ -959,7 +963,7 @@ body.ezio::before {
 	text-decoration: none;
 }
 .ezio h3.titlebg a:hover, .ezio h4.titlebg a:hover {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	text-decoration: none;
 }
 .ezio .cat_bar .main_icons::before {
@@ -977,7 +981,7 @@ body.ezio::before {
 	padding: 8px 0 6px;
 	background: none;
 	border-bottom: 1px solid var(--ez-line);
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	font-family: var(--ez-display);
 	font-size: 1.05rem;
 	font-weight: 700;
@@ -986,7 +990,7 @@ body.ezio::before {
 }
 .ezio h3.subbg a, .ezio h4.subbg a,
 .ezio h3.subbg a:visited, .ezio h4.subbg a:visited {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 }
 .ezio .windowbg,
 .ezio .windowbg:nth-of-type(even),
@@ -1010,7 +1014,7 @@ body.ezio::before {
 .ezio .descbox {
 	background: var(--ez-vellum);
 	border: 1px solid var(--ez-line);
-	border-left: 3px double var(--ez-crimson);
+	border-inline-start: 3px double var(--ez-crimson);
 	border-radius: 0;
 	box-shadow: none;
 	color: var(--ez-text);
@@ -1018,14 +1022,14 @@ body.ezio::before {
 .ezio .noticebox, .ezio .infobox, .ezio .errorbox, .ezio .successbox {
 	background-image: none;
 	border: 1px solid var(--ez-line-dk);
-	border-left: 4px solid var(--ez-gold);
+	border-inline-start: 4px solid var(--ez-gold);
 	border-radius: 0;
 	box-shadow: none;
 	color: var(--ez-text);
 }
 .ezio .noticebox { background-color: #fbefd3; }
-.ezio .infobox, .ezio .successbox { background-color: #eef0e0; border-left-color: #5b7448; }
-.ezio .errorbox { background-color: var(--ez-crimson-lt); border-left-color: var(--ez-crimson); }
+.ezio .infobox, .ezio .successbox { background-color: #eef0e0; border-inline-start-color: #5b7448; }
+.ezio .errorbox { background-color: var(--ez-crimson-lt); border-inline-start-color: var(--ez-crimson); }
 .ezio .windowbg:target {
 	box-shadow: 0 0 0 2px var(--ez-gold), 0 0 22px var(--ez-glow);
 }
@@ -1124,7 +1128,7 @@ body.ezio::before {
 	gap: 3px;
 }
 .ezio .pagelinks .pages {
-	margin-right: 6px;
+	margin-inline-end: 6px;
 	color: var(--ez-mute);
 	font-family: var(--ez-script);
 	font-size: 1.6rem;
@@ -1147,7 +1151,7 @@ body.ezio::before {
 	font-size: 1.05rem;
 }
 .ezio .pagelinks a.nav_page:hover {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	text-decoration: underline;
 }
 .ezio .pagelinks .current_page {
@@ -1213,11 +1217,10 @@ body.ezio::before {
 	align-self: center;
 	float: none;
 	margin: 0;
-	opacity: .5;
 }
 .ezio .ez_folio_no {
 	grid-area: no;
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	font-family: var(--ez-display);
 	font-size: .78rem;
 	font-weight: 700;
@@ -1235,8 +1238,9 @@ body.ezio::before {
 }
 .ezio .ez_cat_name::first-letter {
 	/* the illuminated initial, in gold leaf */
-	float: left;
-	margin: 2px 10px 0 0;
+	float: inline-start;
+	margin-block: 2px 0;
+	margin-inline: 0 10px;
 	padding: 6px 8px 4px;
 	background:
 		radial-gradient(circle at 30% 25%, #fff2c4, var(--ez-gold-lt) 40%, var(--ez-gold) 100%);
@@ -1250,7 +1254,7 @@ body.ezio::before {
 	color: var(--ez-strong);
 }
 .ezio .ez_codex .cat_bar h3.catbg .ez_cat_name a:hover {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 }
 .ezio .ez_cat_count {
 	grid-area: count;
@@ -1264,7 +1268,7 @@ body.ezio::before {
 	padding-bottom: 4px;
 }
 .ezio .ez_cat_new {
-	margin-left: 8px;
+	margin-inline-start: 8px;
 	padding: 0 9px;
 	background: var(--ez-crimson);
 	border-radius: 999px;
@@ -1329,6 +1333,7 @@ body.ezio::before {
 	bottom: -4px;
 	width: 7px;
 	height: 7px;
+	/* physical */
 	margin-left: -3.5px;
 	background: var(--ez-sheet);
 	border: 1px solid var(--ez-line-dk);
@@ -1342,7 +1347,7 @@ body.ezio::before {
 	align-self: start;
 	margin: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 	border: 0;
 }
 .ezio .ez_entry .board_icon { grid-area: icon; align-self: stretch; }
@@ -1406,7 +1411,7 @@ body.ezio::before {
 	letter-spacing: .01em;
 }
 .ezio .ez_entry .info a.subject:hover {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	text-decoration: none;
 }
 .ezio .ez_entry .info .board_description {
@@ -1424,7 +1429,7 @@ body.ezio::before {
 }
 .ezio .ez_entry .info .moderation_link {
 	position: absolute;
-	right: 0;
+	inset-inline-end: 0;
 	top: 18px;
 }
 .ezio .ez_entry .board_stats {
@@ -1445,7 +1450,7 @@ body.ezio::before {
 	line-height: 1.1;
 }
 .ezio .ez_stat strong {
-	margin-right: 5px;
+	margin-inline-end: 5px;
 	color: var(--ez-sepia);
 	font-family: var(--ez-serif);
 	font-size: 1rem;
@@ -1461,7 +1466,7 @@ body.ezio::before {
 	gap: 10px;
 	padding: 8px 10px;
 	background: rgba(242, 230, 205, .55);
-	border-left: 2px solid var(--ez-gold);
+	border-inline-start: 2px solid var(--ez-gold);
 }
 .ezio .ez_note_avatar img,
 .ezio .ez_note_avatar .avatar {
@@ -1481,7 +1486,7 @@ body.ezio::before {
 	line-height: 1.35;
 }
 .ezio .ez_note_label {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	font-family: var(--ez-display);
 	font-size: .72rem;
 	font-weight: 700;
@@ -1504,7 +1509,8 @@ body.ezio::before {
 	font-style: italic;
 }
 .ezio .ez_entry .children {
-	margin: 12px 0 0 60px;
+	margin-block: 12px 0;
+	margin-inline: 60px 0;
 	padding: 0;
 	border: 0;
 }
@@ -1535,12 +1541,13 @@ body.ezio::before {
 	display: inline-block;
 	width: 4px;
 	height: 4px;
-	margin: 0 0 3px 12px;
+	margin-block: 0 3px;
+	margin-inline: 12px 0;
 	background: var(--ez-line-dk);
 	transform: rotate(45deg);
 }
 .ezio .ez_entry .children span.strong a.board_new_posts {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	font-style: normal;
 	font-weight: 700;
 }
@@ -1591,7 +1598,7 @@ body.ezio::before {
 	margin: 10px 0 0;
 	padding: 0 0 6px;
 	background:
-		linear-gradient(90deg, transparent 52px, rgba(142, 27, 27, .45) 52px 53px, transparent 53px 57px, rgba(142, 27, 27, .45) 57px 58px, transparent 58px),
+		linear-gradient(var(--ez-side), transparent 52px, rgba(142, 27, 27, .45) 52px 53px, transparent 53px 57px, rgba(142, 27, 27, .45) 57px 58px, transparent 58px),
 		repeating-linear-gradient(180deg, transparent 0 31px, rgba(86, 110, 140, .18) 31px 32px),
 		var(--ez-sheet);
 	border: 1px solid var(--ez-line-dk);
@@ -1608,7 +1615,8 @@ body.ezio::before {
 	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 0 14px;
-	padding: 18px 24px 14px 76px;
+	padding-block: 18px 14px;
+	padding-inline: 76px 24px;
 	color: var(--ez-strong);
 	font-size: 1.5rem;
 }
@@ -1619,15 +1627,14 @@ body.ezio::before {
 .ezio #info_center .title_bar h3.titlebg .toggle_up,
 .ezio #info_center .title_bar h3.titlebg .toggle_down {
 	order: 5;
-	margin-left: auto;
-	opacity: .5;
+	margin-inline-start: auto;
 }
 .ezio .ez_eyebrow.ez_eyebrow,
 .ezio #info_center .ez_eyebrow {
 	flex-basis: 100%;
 	gap: 0;
 	padding: 0;
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	font-family: var(--ez-script);
 	font-size: 1.9rem;
 	font-weight: 400;
@@ -1646,16 +1653,17 @@ body.ezio::before {
 .ezio .ez_ic {
 	flex: 1 1 300px;
 	min-width: 0;
-	padding: 14px 26px 18px 76px;
+	padding-block: 14px 18px;
+	padding-inline: 76px 26px;
 }
 .ezio .ez_ic_recent {
 	flex-basis: 100%;
 }
 .ezio .ez_ic + .ez_ic:not(.ez_ic_recent) {
-	border-left: 1px dashed var(--ez-line-dk);
+	border-inline-start: 1px dashed var(--ez-line-dk);
 }
 .ezio .ez_ic_stats {
-	border-left: 0;
+	border-inline-start: 0;
 }
 .ezio #info_center .sub_bar h4.subbg {
 	display: flex;
@@ -1692,7 +1700,7 @@ body.ezio::before {
 	font-size: .8rem;
 	font-weight: 700;
 	letter-spacing: .14em;
-	text-align: left;
+	text-align: start;
 	text-transform: uppercase;
 }
 .ezio #ic_recentposts td {
@@ -1800,7 +1808,7 @@ body.ezio::before {
 	/* an unopened letter: a red wax seal */
 	content: "";
 	position: absolute;
-	right: 6px;
+	inset-inline-end: 6px;
 	bottom: 10px;
 	width: 12px;
 	height: 12px;
@@ -1815,7 +1823,7 @@ body.ezio::before {
 	/* a gilded ribbon bookmark */
 	content: "";
 	position: absolute;
-	right: 24px;
+	inset-inline-end: 24px;
 	top: -1px;
 	width: 14px;
 	height: 28px;
@@ -1825,7 +1833,7 @@ body.ezio::before {
 .ezio #topic_container .windowbg.locked {
 	background: repeating-linear-gradient(-45deg, rgba(138, 115, 91, .06) 0 2px, transparent 2px 9px);
 }
-.ezio #topic_container .windowbg.locked .message_index_title a {
+.ezio #topic_container .windowbg.locked .message_index_title a:not(.new_posts) {
 	color: var(--ez-mute);
 	font-style: italic;
 }
@@ -1853,12 +1861,12 @@ body.ezio::before {
 	font-weight: 700;
 }
 .ezio #topic_container .message_index_title a:hover {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	text-decoration: none;
 }
 .ezio #topic_container .message_index_title a.new_posts,
 .ezio #topic_container .message_index_title a.new_posts:visited {
-	margin-right: 6px;
+	margin-inline-end: 6px;
 	color: #fff;
 	font-size: .66rem;
 }
@@ -1924,7 +1932,7 @@ body.ezio::before {
 	overflow: visible;
 }
 .ezio #forumposts .approvebg {
-	border-left: 4px solid var(--ez-gold);
+	border-inline-start: 4px solid var(--ez-gold);
 }
 .ezio #forumposts .post_wrapper {
 	display: grid;
@@ -1947,7 +1955,7 @@ body.ezio::before {
 	margin: 0;
 	padding: 26px 18px 22px;
 	background: var(--ez-vellum);
-	border-right: 1px solid var(--ez-line-dk);
+	border-inline-end: 1px solid var(--ez-line-dk);
 	box-sizing: border-box;
 	text-align: center;
 }
@@ -1972,7 +1980,7 @@ body.ezio::before {
 	color: var(--ez-crimson-dk);
 }
 .ezio #forumposts .poster h4 a:hover {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	text-decoration: none;
 }
 .ezio #forumposts .poster h4 .main_icons::before {
@@ -1992,7 +2000,8 @@ body.ezio::before {
 	display: block;
 	width: 98px;
 	height: 120px;
-	max-width: none;
+	max-width: none !important; /* SMF caps avatars by its own setting, which squashed the portraits */
+	max-height: none !important;
 	margin: 0 auto;
 	object-fit: cover;
 	border-radius: 50%;
@@ -2006,7 +2015,7 @@ body.ezio::before {
 }
 .ezio #forumposts .poster li.membergroup {
 	margin: 6px 0 2px;
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	font-family: var(--ez-display);
 	font-size: .78rem;
 	font-weight: 700;
@@ -2068,7 +2077,7 @@ body.ezio::before {
 	/* the wax seal that closes every letter */
 	content: "";
 	position: absolute;
-	right: 22px;
+	inset-inline-end: 22px;
 	bottom: -14px;
 	width: 34px;
 	height: 34px;
@@ -2100,7 +2109,7 @@ body.ezio::before {
 	font-size: 1.2rem;
 }
 .ezio #forumposts .keyinfo .page_number {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	font-family: var(--ez-script);
 	font-size: 1.7rem;
 	font-weight: 400;
@@ -2127,8 +2136,9 @@ body.ezio::before {
 }
 .ezio #forumposts .windowbg:first-of-type .inner::first-letter {
 	/* the illuminated initial on the opening letter */
-	float: left;
-	margin: 6px 12px 0 0;
+	float: inline-start;
+	margin-block: 6px 0;
+	margin-inline: 0 12px;
 	padding: 8px 10px 6px;
 	background: radial-gradient(circle at 30% 25%, #fff2c4, var(--ez-gold-lt) 40%, var(--ez-gold) 100%);
 	box-shadow: inset 0 0 0 1px rgba(92, 20, 18, .35), inset 0 0 0 3px rgba(255, 255, 255, .35);
@@ -2196,7 +2206,7 @@ body.ezio::before {
 }
 .ezio .quickbuttons li ul li a:hover {
 	background: var(--ez-vellum);
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 }
 .ezio .smflikebutton a {
 	color: var(--ez-mute);
@@ -2208,7 +2218,8 @@ body.ezio::before {
 .ezio #forumposts .signature {
 	position: relative;
 	margin: 6px 0 0;
-	padding: 18px 60px 0 0;
+	padding-block: 18px 0;
+	padding-inline: 0 60px;
 	border-top: 0;
 	color: var(--ez-soft);
 	font-size: 1.05rem;
@@ -2217,7 +2228,7 @@ body.ezio::before {
 .ezio #forumposts .signature::before {
 	content: "";
 	position: absolute;
-	left: 0;
+	inset-inline-start: 0;
 	top: 6px;
 	width: 120px;
 	height: 7px;
@@ -2241,19 +2252,18 @@ body.ezio::before {
 .ezio .ez_ink_line {
 	/* reading progress: a line of ink across the top */
 	position: fixed;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	top: 0;
-	z-index: 40;
+	z-index: 5;
 	height: 3px;
 	background: linear-gradient(90deg, var(--ez-crimson-dk), var(--ez-crimson), var(--ez-gold));
 	transform: scaleX(var(--ez-read, 0));
 	transform-origin: left;
 	pointer-events: none;
 }
-.ezio #poll .windowbg,
-.ezio #poll_options {
-	border-left: 3px double var(--ez-gold);
+.ezio #poll .windowbg {
+	border-inline-start: 3px double var(--ez-gold);
 }
 .ezio .bar,
 .ezio #poll_options .bar {
@@ -2269,10 +2279,11 @@ body.ezio::before {
 .ezio blockquote.bbc_alternate_quote {
 	position: relative;
 	margin: 16px 0;
-	padding: 14px 22px 14px 56px;
+	padding-block: 14px 14px;
+	padding-inline: 56px 22px;
 	background: var(--ez-vellum);
 	border: 0;
-	border-left: 2px solid var(--ez-gold);
+	border-inline-start: 2px solid var(--ez-gold);
 	border-radius: 0;
 	box-shadow: none;
 	color: var(--ez-soft);
@@ -2287,12 +2298,12 @@ body.ezio::before {
 	content: "\201C";
 	display: block;
 	position: absolute;
-	left: 14px;
+	inset-inline-start: 14px;
 	top: 2px;
 	width: auto;
 	height: auto;
 	background: none;
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	font-family: var(--ez-display);
 	font-size: 3.6rem;
 	font-style: normal;
@@ -2303,7 +2314,7 @@ body.ezio::before {
 	margin: 0 0 4px;
 	padding: 0;
 	border: 0;
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	font-family: var(--ez-display);
 	font-size: .82rem;
 	font-style: normal;
@@ -2315,7 +2326,7 @@ body.ezio::before {
 	display: none;
 }
 .ezio blockquote cite a, .ezio blockquote cite a:visited {
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 }
 .ezio .codeheader, .ezio .quoteheader {
 	color: var(--ez-mute);
@@ -2333,7 +2344,7 @@ body.ezio::before {
 	padding: 14px 16px;
 	background: #2a1a10;
 	border: 0;
-	border-left: 3px solid var(--ez-gold);
+	border-inline-start: 3px solid var(--ez-gold);
 	border-radius: 0;
 	color: #f0e2c2;
 	font-family: var(--ez-mono);
@@ -2472,7 +2483,7 @@ body.ezio::before {
 .ezio .dropmenu li li a:focus,
 .ezio .dropmenu li li a:hover {
 	background: var(--ez-vellum);
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	text-decoration: none;
 }
 .ezio .dropmenu li li:hover {
@@ -2516,7 +2527,7 @@ body.ezio::before {
 	background: var(--ez-vellum);
 	border: 0;
 	box-shadow: none;
-	color: var(--ez-crimson);
+	color: var(--ez-crimson-ink);
 	text-shadow: none;
 }
 .ezio #basicinfo .avatar {
@@ -2550,7 +2561,7 @@ body.ezio::before {
 	display: block;
 }
 .ezio .ez_moon {
-	right: 18%;
+	inset-inline-end: 18%;
 	top: 22px;
 	width: 46px;
 	height: 46px;
@@ -2559,8 +2570,8 @@ body.ezio::before {
 	box-shadow: 0 0 40px 10px rgba(255, 240, 200, .25);
 }
 .ezio .ez_night_city {
-	left: -60px;
-	right: -60px;
+	inset-inline-start: -60px;
+	inset-inline-end: -60px;
 	bottom: 34px;
 	height: 110px;
 	background: #070b13;
@@ -2568,8 +2579,8 @@ body.ezio::before {
 	mask: url("../images/ezio/florence.svg") center bottom / auto 100% repeat-x;
 }
 .ezio .ez_river {
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	bottom: 0;
 	height: 36px;
 	background:
@@ -2584,6 +2595,7 @@ body.ezio::before {
 	to { background-position: 64px 12px, 0 0; }
 }
 .ezio .ez_footer_machine {
+	/* physical */
 	left: 0;
 	top: 18px;
 	width: 90px;
@@ -2634,7 +2646,7 @@ body.ezio::before {
 	gap: 4px;
 	margin: 0;
 	padding: 0;
-	text-align: right;
+	text-align: end;
 }
 .ezio #footer li,
 .ezio #footer li.floatright,
@@ -2674,9 +2686,9 @@ body.ezio::before {
    ========================================================== */
 .ezio .ez_up {
 	position: fixed;
-	right: 26px;
+	inset-inline-end: 26px;
 	bottom: 26px;
-	z-index: 50;
+	z-index: 5;
 	width: 48px;
 	height: 48px;
 	border-radius: 50%;
@@ -2695,6 +2707,7 @@ body.ezio::before {
 	width: 12px;
 	height: 12px;
 	margin: -6px 0 0 -6px;
+	/* physical: the arrow points up either way */
 	border-left: 2px solid var(--ez-gold-lt);
 	border-top: 2px solid var(--ez-gold-lt);
 	transform: translateY(1px) rotate(45deg);
@@ -2741,7 +2754,10 @@ body.ezio::before {
 	--ez-text: #d9d1c1;
 	--ez-strong: #f4ead6;
 	--ez-soft: #b7ab92;
-	--ez-mute: #8c8573;
+	--ez-mute: #a39c88;
+	--ez-crimson-ink: #f0917f;
+	--ez-tint: #25304a;
+	color-scheme: dark;
 	--ez-line: #283247;
 	--ez-line-dk: #3a4762;
 	--ez-crimson: #c43b2f;
@@ -2782,8 +2798,8 @@ body.ezio::before {
 .ez_night .ezio .ez_sun {
 	width: 120px;
 	height: 120px;
-	margin-left: -60px;
-	left: 72%;
+	margin-inline-start: -60px;
+	inset-inline-start: 72%;
 	bottom: 170px;
 	background: radial-gradient(circle at 40% 40%, #fffbea, #f0e2b8 52%, rgba(240, 226, 184, 0) 70%);
 	box-shadow: 0 0 60px 20px rgba(255, 240, 200, .12);
@@ -2888,7 +2904,7 @@ body.ezio::before {
 }
 .ez_night .ezio #info_center.ez_ledger {
 	background:
-		linear-gradient(90deg, transparent 52px, rgba(196, 59, 47, .5) 52px 53px, transparent 53px 57px, rgba(196, 59, 47, .5) 57px 58px, transparent 58px),
+		linear-gradient(var(--ez-side), transparent 52px, rgba(196, 59, 47, .5) 52px 53px, transparent 53px 57px, rgba(196, 59, 47, .5) 57px 58px, transparent 58px),
 		repeating-linear-gradient(180deg, transparent 0 31px, rgba(140, 170, 220, .08) 31px 32px),
 		var(--ez-sheet);
 }
@@ -2923,9 +2939,7 @@ body.ezio::before {
 .ez_night .ezio .windowbg:nth-of-type(even) {
 	background: #182133;
 }
-.ez_night .ezio input[type="text"], .ez_night .ezio input[type="email"], .ez_night .ezio input[type="password"],
-.ez_night .ezio input[type="number"], .ez_night .ezio input[type="search"], .ez_night .ezio input[type="url"],
-.ez_night .ezio input.input_text, .ez_night .ezio select, .ez_night .ezio textarea {
+.ez_night .ezio :is(input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"]), select, textarea) {
 	background: #0e1420;
 	color: var(--ez-text);
 }
@@ -2945,7 +2959,8 @@ body.ezio::before {
 	background: linear-gradient(180deg, #8e1b1b, #5c1412);
 	color: var(--ez-gold-lt);
 }
-.ez_night .ezio .main_icons::before,
+.ez_night .ezio .main_icons:not(.toggle_up, .toggle_down)::before,
+.ez_night .ezio .sceditor-button div,
 .ez_night .ezio .board_icon img,
 .ez_night .ezio .messageicon img {
 	filter: grayscale(1) invert(.82) sepia(.4) !important;
@@ -2993,11 +3008,18 @@ body.ezio::before {
 	.ezio #top_section .inner_wrap,
 	.ezio .ez_loggia_inner,
 	.ezio #footer .inner_wrap {
-		padding-left: calc(var(--ez-pilaster) + 20px);
-		padding-right: calc(var(--ez-pilaster) + 20px);
+		padding-inline-start: calc(var(--ez-pilaster) + 20px);
+		padding-inline-end: calc(var(--ez-pilaster) + 20px);
+	}
+	.ezio #header {
+		padding-top: 92px;
 	}
 	.ezio .ez_feathers {
-		right: calc(var(--ez-pilaster) + 20px);
+		/* physical: centred above the name, which needs the full width */
+		top: 14px;
+		left: auto;
+		right: 50%;
+		transform: translateX(50%);
 	}
 	.ezio .ez_entries {
 		column-gap: 60px;
@@ -3010,10 +3032,13 @@ body.ezio::before {
 @media (max-width: 900px) {
 	.ezio #header {
 		min-height: 290px;
-		padding-top: 74px;
+		padding-top: 92px;
+		padding-bottom: 150px;
 	}
 	.ezio .ez_feathers {
+		/* physical: centred */
 		top: 14px;
+		left: auto;
 		right: 50%;
 		transform: translateX(50%);
 	}
@@ -3057,12 +3082,12 @@ body.ezio::before {
 	.ezio #top_section .inner_wrap,
 	.ezio .ez_loggia_inner,
 	.ezio #footer .inner_wrap {
-		padding-left: 14px;
-		padding-right: 14px;
+		padding-inline-start: 14px;
+		padding-inline-end: 14px;
 	}
 	.ezio #header {
 		min-height: 250px;
-		padding: 70px 14px 0;
+		padding: 70px 14px 112px;
 	}
 	.ezio .ez_florence {
 		height: 140px;
@@ -3071,9 +3096,6 @@ body.ezio::before {
 		font-size: 1.8rem;
 	}
 	.ezio .ez_feathers_detail {
-		display: none;
-	}
-	.ezio img#smflogo {
 		display: none;
 	}
 	.ezio #inner_wrap .news {
@@ -3112,14 +3134,14 @@ body.ezio::before {
 		width: auto;
 	}
 	.ezio .ez_entry .children {
-		margin-left: 46px;
+		margin-inline-start: 46px;
 	}
 	.ezio .ez_ic {
-		padding-left: 70px;
-		padding-right: 14px;
+		padding-inline-start: 70px;
+		padding-inline-end: 14px;
 	}
 	.ezio .ez_ic + .ez_ic:not(.ez_ic_recent) {
-		border-left: 0;
+		border-inline-start: 0;
 	}
 	.ezio #forumposts .post_wrapper {
 		grid-template-columns: minmax(0, 1fr);
@@ -3135,9 +3157,9 @@ body.ezio::before {
 		justify-content: flex-start;
 		gap: 4px 12px;
 		padding: 14px 16px;
-		border-right: 0;
+		border-inline-end: 0;
 		border-bottom: 1px solid var(--ez-line-dk);
-		text-align: left;
+		text-align: start;
 	}
 	.ezio #forumposts .poster h4 {
 		margin: 0;
@@ -3152,8 +3174,8 @@ body.ezio::before {
 	}
 	.ezio #forumposts .postarea,
 	.ezio #forumposts .moderatorbar {
-		padding-left: 16px;
-		padding-right: 16px;
+		padding-inline-start: 16px;
+		padding-inline-end: 16px;
 	}
 	.ezio #forumposts .inner {
 		font-size: 1.06rem;
@@ -3168,7 +3190,7 @@ body.ezio::before {
 		text-align: center;
 	}
 	.ezio .ez_up {
-		right: 14px;
+		inset-inline-end: 14px;
 		bottom: 14px;
 		width: 42px;
 		height: 42px;
@@ -3209,6 +3231,17 @@ body.ezio::before {
 		padding: 12px 16px !important;
 		text-indent: 0;
 	}
+	.ezio #main_menu .dropmenu > li.subsections > a::after {
+		content: "" !important;
+		position: static;
+		width: 7px;
+		height: 7px;
+		flex: none;
+		margin: 0;
+		margin-inline-start: auto;
+		padding: 0;
+		background: none;
+	}
 	.ezio #main_menu .dropmenu > li > a::before {
 		border-radius: 0;
 		border: 0;
@@ -3217,12 +3250,16 @@ body.ezio::before {
 	.ezio #main_menu .dropmenu li ul {
 		position: relative;
 		top: 0;
-		left: 0;
+		inset-inline-start: 0;
 		border: 0;
 		box-shadow: none;
 	}
 	.ezio .ez_night_label {
-		display: none;
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
 	}
 	.ezio .ez_night_toggle {
 		order: 3;
@@ -3269,7 +3306,6 @@ body.ezio::before {
 	}
 }
 
-/* Final touches */
 @media (min-width: 561px) {
 	/* the arcade reads better as words alone */
 	.ezio #main_menu .dropmenu > li > a > .main_icons {
@@ -3284,12 +3320,12 @@ body.ezio::before {
 	box-shadow: 0 3px 0 -2px var(--ez-sepia-2);
 }
 .ez_night .ezio .ez_sun {
-	left: auto;
-	right: 12%;
+	inset-inline-start: auto;
+	inset-inline-end: 12%;
 	bottom: 150px;
 	width: 90px;
 	height: 90px;
-	margin-left: 0;
+	margin-inline-start: 0;
 }
 .ez_night .ezio .pagelinks .current_page,
 .ez_night .ezio .ez_up {
@@ -3327,14 +3363,14 @@ body.ezio::before {
 		flex: 0 0 auto;
 	}
 	.ezio #main_menu .dropmenu > li > a {
-		padding-left: clamp(9px, 1.05vw, 15px);
-		padding-right: clamp(9px, 1.05vw, 15px);
+		padding-inline-start: clamp(9px, 1.05vw, 15px);
+		padding-inline-end: clamp(9px, 1.05vw, 15px);
 		letter-spacing: .05em;
 		white-space: nowrap;
 	}
 	.ezio .ez_more > ul {
-		left: auto;
-		right: 0;
+		inset-inline-start: auto;
+		inset-inline-end: 0;
 	}
 	.ezio .ez_more li {
 		position: relative;
@@ -3342,15 +3378,15 @@ body.ezio::before {
 	.ezio .ez_more li > ul,
 	.ezio .ez_more li li > ul {
 		top: -4px;
-		left: auto;
-		right: 100%;
+		inset-inline-start: auto;
+		inset-inline-end: 100%;
 		margin: 0;
 	}
 	.ezio .ez_more li .main_icons {
-		margin-right: 6px;
+		margin-inline-end: 6px;
 	}
 	.ezio .ez_more li .amt {
-		margin-left: 6px;
+		margin-inline-start: 6px;
 	}
 }
 @media (min-width: 561px) {
@@ -3367,8 +3403,318 @@ body.ezio::before {
 	.ezio #main_menu .ez_more li > ul,
 	.ezio #main_menu .ez_more li:hover > ul {
 		top: -4px;
-		left: auto;
-		right: 100%;
+		inset-inline-start: auto;
+		inset-inline-end: 100%;
 		margin: 0;
 	}
+}
+
+/* ==========================================================
+   21. SMF's fixed colours and sizes
+   Pages without a layout of their own keep some of SMF's light
+   colours; these follow Florence and Carnevale.
+   ========================================================== */
+body.ezio dl.settings, body.ezio #detailedinfo dl, body.ezio #tracking dl,
+body.ezio .pm_unread, body.ezio .alerts_unread, body.ezio .unread_notify,
+body.ezio #topic_icons .information, body.ezio #messageindex .information, body.ezio #helpmain, body.ezio #manage_boards li.windowbg,
+body.ezio .boardindex_table .board_stats p, body.ezio .up_contain .lastpost,
+body.ezio .bbc_alternate_quote, body.ezio #post_draft_options,
+body.ezio #post_draft_options .settings dd, body.ezio #post_draft_options .settings dt,
+body.ezio .errorfile_table td, body.ezio .perm_boards li, body.ezio .package_section,
+body.ezio #package_list li, body.ezio .search_results li, body.ezio ul.moderation_notes li,
+body.ezio .report_results th, body.ezio #personal_messages .capacity_bar,
+body.ezio .atwho-view ul li, body.ezio abbr {
+	border-color: var(--ez-line);
+}
+body.ezio #detailedinfo dt, body.ezio #tracking dt,
+body.ezio #basicinfo h4 span.position, body.ezio .table_caption,
+body.ezio legend {
+	color: var(--ez-soft);
+}
+body.ezio .errorfile_table, body.ezio .errorfile_table td, body.ezio .errorfile_table .file_line,
+body.ezio .activity_stats li span, body.ezio #personal_messages .capacity_bar,
+body.ezio .perm_groups, body.ezio .perm_no_change, body.ezio #manage_boards li#recycle_board,
+body.ezio #manage_boards li.redirect_board, body.ezio .denyboards_layout .board:hover,
+body.ezio #post_draft_options, body.ezio .unread_pm {
+	background: var(--ez-vellum);
+}
+
+/* SMF draws a white line inside these with a shadow */
+body.ezio .list_posts, body.ezio .signature, body.ezio .attachments, body.ezio .under_message,
+body.ezio .custom_fields_above_signature, body.ezio .custom_fields_below_signature,
+body.ezio #calendar .calendar_table tr, body.ezio #calendar .calendar_table tr th, body.ezio #calendar .calendar_table tr td {
+	box-shadow: none;
+}
+
+/* Calendar */
+body.ezio #calendar #main_grid .calendar_table tr td, body.ezio #calendar #month_grid .calendar_table tr td,
+body.ezio #calendar .calendar_table thead, body.ezio #calendar .calendar_table tbody,
+body.ezio #calendar .calendar_table thead tr th, body.ezio #calendar .calendar_table tr.days_wrapper {
+	border-color: var(--ez-line);
+}
+body.ezio #calendar .calendar_table, body.ezio #calendar .calendar_table th,
+body.ezio #calendar .calendar_table tr td.weeks {
+	background: var(--ez-vellum);
+	border-color: var(--ez-line);
+}
+body.ezio #calendar .calendar_table tr, body.ezio #calendar .calendar_table tr td {
+	background: transparent;
+	border-color: var(--ez-line);
+}
+body.ezio #calendar .calendar_table tr td.disabled {
+	background: var(--ez-vellum);
+}
+body.ezio #calendar .calendar_table td.disabled a, body.ezio #calendar .calendar_table td.disabled span {
+	color: var(--ez-mute);
+}
+body.ezio #calendar .calendar_table tr td.calendar_today, body.ezio #calendar .calendar_table tr td.days:hover {
+	background: var(--ez-tint);
+}
+body.ezio #calendar .calendar_table tr td:not(.disabled, .weeks, .calendar_today, :hover) {
+	background: var(--ez-sheet);
+}
+.ezio hr {
+	height: 0;
+	background: none;
+	box-shadow: none;
+}
+.ezio .list_posts,
+.ezio .auto_suggest_div,
+.ezio .popup_content,
+.ezio #manage_boards li.windowbg {
+	border-color: var(--ez-line);
+}
+.ezio .popup_content {
+	background: none;
+	box-shadow: none;
+}
+.ezio .auto_suggest_div {
+	background: var(--ez-sheet);
+	color: var(--ez-text);
+}
+.ezio .auto_suggest_item_hover,
+.ezio .atwho-view .cur {
+	background: var(--ez-tint);
+	color: var(--ez-text);
+}
+.ezio #main_content_section :is(.table_grid, .report_results) :is(th, td) {
+	border-inline: 0;
+	border-color: var(--ez-line);
+}
+.ezio #main_content_section tr.title_bar {
+	background: none;
+	border: 0;
+}
+.ezio #main_content_section tr.windowbg {
+	box-shadow: none;
+}
+.ezio #main_content_section legend {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	color: var(--ez-text);
+}
+.ezio .windowbg label,
+.ezio .dropmenu li strong,
+.ezio .bbc_table td,
+.ezio .generic_bar,
+.ezio .generic_bar span,
+.ezio .progress_bar,
+.ezio .progress_bar span {
+	color: inherit;
+}
+.ezio .generic_bar .bar,
+.ezio .progress_bar .bar {
+	opacity: 0.42;
+}
+.ezio .page_number {
+	color: var(--ez-mute);
+}
+.ezio #display_head p {
+	color: var(--ez-soft);
+}
+.ezio .birthday,
+.ezio .event,
+.ezio .holiday > span {
+	color: var(--ez-link);
+}
+.ezio #pick_theme .windowbg.selected {
+	background: var(--ez-tint);
+	border-color: color-mix(in srgb, var(--ez-crimson) 40%, transparent);
+}
+.ezio input[type="number"] {
+	min-width: 7em;
+}
+.ezio #footer :is(li, a) {
+	font-family: var(--ez-serif);
+}
+.ezio blockquote::before,
+.ezio blockquote cite::before {
+	content: none;
+}
+/* The theme settings headings keep room for their icon. */
+.ezio h3.config_hd {
+	padding-inline-start: 45px;
+}
+.ezio .quickbuttons > li {
+	background: none;
+	border: 0;
+}
+.ezio .title_bar h3.config_hd,
+.ezio .cat_bar h3.config_hd {
+	padding-inline-start: 45px;
+}
+.ezio strong,
+.ezio .strong {
+	color: inherit;
+}
+.ezio :is(.pagelinks, .buttonlist) {
+	z-index: 3; /* SMF lifts these above everything */
+}
+.ezio .pagelinks .current_page::after {
+	content: none; /* SMF closes the number with a bracket */
+}
+.ezio .main_icons.login {
+	width: auto; /* SMF's .login box width is not meant for the icon of the same name */
+}
+.ezio :is(input, select, textarea, button) {
+	font-family: var(--ez-serif) !important;
+}
+.ezio :is(input[type="submit"], input[type="button"], button) {
+	font-family: var(--ez-display) !important;
+}
+.ezio .sceditor-container textarea {
+	font-family: var(--ez-mono) !important;
+}
+.ezio :is(.sceditor-container, div.sceditor-toolbar, div.sceditor-group, div.sceditor-dropdown, div.sceditor-smileyPopup) {
+	border-color: var(--ez-line);
+}
+.ezio :is(.sceditor-container, div.sceditor-dropdown, div.sceditor-smileyPopup) {
+	background: var(--ez-sheet);
+	color: var(--ez-text);
+}
+.ezio .codeoperation {
+	color: var(--ez-link);
+}
+.ezio .mobile_generic_menu_panel .text_menu,
+.ezio [class*="mobile_generic_menu"] .text_menu {
+	color: var(--ez-link);
+}
+/* the pop-ups in the dark top bar are light, or follow Carnevale */
+.ezio #top_section .top_menu :is(a, a:visited) {
+	color: var(--ez-text);
+}
+.ezio #top_section .top_menu a:hover {
+	color: var(--ez-crimson-ink);
+}
+.ezio :is(.generic_bar, .progress_bar) {
+	background: var(--ez-vellum);
+	border-color: var(--ez-line);
+}
+.ezio fieldset {
+	border-color: var(--ez-line);
+}
+.ezio #ic_recentposts td {
+	border-color: var(--ez-line);
+	border-width: 0 0 1px;
+}
+/* the pinned ribbon leaves the tick box free */
+.ezio #topic_container .windowbg.sticky:has(.moderation)::after {
+	inset-inline-end: 52px;
+}
+/* Open and close arrows, drawn so they take the text colour. */
+.ezio .toggle_up::before,
+.ezio .toggle_down::before,
+.ezio .toggle_up:hover::before,
+.ezio .toggle_down:hover::before {
+	content: "";
+	display: inline-block;
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	border: 1px solid var(--ez-line-dk);
+	background:
+		linear-gradient(to bottom right, transparent 42%, var(--ez-soft) 43% 60%, transparent 61%) 5px 7px / 5px 6px no-repeat,
+		linear-gradient(to bottom left, transparent 42%, var(--ez-soft) 43% 60%, transparent 61%) 10px 7px / 5px 6px no-repeat,
+		var(--ez-sheet);
+	box-sizing: border-box;
+	filter: none;
+	vertical-align: middle;
+}
+.ezio .toggle_down::before,
+.ezio .toggle_down:hover::before {
+	transform: scaleY(-1);
+}
+.ezio .roundframe :is(.toggle_up, .toggle_down)::before {
+	margin-inline-end: 6px;
+}
+
+@media (max-width: 720px) {
+	.ezio #main_content_section .table_grid :is(th, td) {
+		padding: 7px 4px;
+	}
+	.ezio #event_options #tz {
+		max-width: calc(100% - 95px);
+	}
+	.ezio .generic_list_wrapper {
+		overflow-x: auto;
+	}
+	.ezio img.theme_thumbnail {
+		max-width: 120px;
+	}
+	/* SMF moves these into the User actions and Moderation buttons */
+	.ezio .pagesection .buttonlist,
+	.ezio #moderationbuttons {
+		display: none;
+	}
+	.ezio #topic_container .windowbg.sticky::after {
+		content: none; /* the pin icon says it already */
+	}
+	/* The profile, message and alert pop-ups stay inside the screen. */
+	.ezio #top_info,
+	.ezio #top_info > li {
+		position: static;
+	}
+	.ezio #top_info .top_menu {
+		inset-inline: 8px;
+		width: auto;
+		max-width: none;
+	}
+}
+.ezio #ic_recentposts td {
+	border: 0;
+}
+.ezio input[type="time"] {
+	min-width: 7.5em;
+}
+.ez_night .ezio #topic_container .windowbg:nth-of-type(even):not(.sticky, .locked, :hover) {
+	background: rgba(120, 150, 210, .06);
+}
+.ez_night .ezio .menu_icon {
+	filter: invert(.8);
+}
+/* smaller screens: the moon keeps clear of the forum's name */
+@media (max-width: 1100px) {
+	.ez_night .ezio .ez_sun {
+		top: 16px;
+		bottom: auto;
+		left: 7%;
+		right: auto;
+		width: 54px;
+		height: 54px;
+	}
+}
+
+/* Right to left */
+[dir="rtl"] {
+	--ez-side: 270deg;
+}
+[dir="rtl"] .ezio .ez_ink_line {
+	transform-origin: right;
+}
+[dir="rtl"] .ezio #topic_container .windowbg:is(.approvetopic, .approvepost) {
+	box-shadow: inset -4px 0 0 var(--ez-gold);
+}
+.ez_night[dir="rtl"] .ezio #topic_container .windowbg:has(.new_posts) {
+	box-shadow: inset -3px 0 0 var(--ez-gold), 0 0 26px -12px var(--ez-glow);
 }

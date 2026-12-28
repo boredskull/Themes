@@ -1,6 +1,17 @@
 <?php
 // Version: 2.1; ThemeStrings (Saor Alba)
 
+/**
+ * Saor Alba - the theme's own words (English)
+ *
+ * @package Saor Alba
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license BSD 3-Clause (see LICENSE.txt)
+ *
+ * @version 1.1.2
+ */
+
 // Header and greeting.
 $txt['sa_skip'] = 'Skip to content';
 $txt['sa_tagline'] = 'Where the glens gather';

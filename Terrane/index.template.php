@@ -11,7 +11,11 @@
  * Terrane changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
  *
  * @package Terrane
- * @version 1.0.0
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -50,6 +54,9 @@ function template_init()
 
 	// The version this template/theme is for. This should probably be the version of SMF it was created for.
 	$settings['theme_version'] = '2.1';
+
+	// Icons come from the default theme; Terrane's own images folder only holds its thumbnail.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// Terrane keeps all of its own text in languages/ThemeStrings.english.php.
 	$settings['require_theme_strings'] = true;
@@ -408,8 +415,8 @@ function template_body_above()
 				<a id="top" href="', $scripturl, '">', empty($context['header_logo_url_html_safe']) ? $context['forum_name_html_safe'] : '<img src="' . $context['header_logo_url_html_safe'] . '" alt="' . $context['forum_name_html_safe'] . '">', '</a>
 			</h1>';
 
-	echo '
-			', empty($settings['site_slogan']) ? '<img id="smflogo" src="' . $settings['images_url'] . '/smflogo.svg" alt="Simple Machines Forum" title="Simple Machines Forum">' : '<div id="siteslogan">' . $settings['site_slogan'] . '</div>', '
+	echo empty($settings['site_slogan']) ? '' : '
+			<div id="siteslogan">' . $settings['site_slogan'] . '</div>', '
 		</div>
 		<div class="t_scale" aria-hidden="true">
 			<span class="t_scale_bar"><span></span><span></span><span></span><span></span></span>

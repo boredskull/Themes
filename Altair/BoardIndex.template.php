@@ -11,7 +11,7 @@
  *
  * Altaïr, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Altaïr's own changes: ISC licence, see license.txt.
+ * Altaïr's own changes: ISC licence, see LICENSE.txt.
  *
  * The board index is drawn as a map: each category is a district and
  * each board is a viewpoint, synchronised once its posts are read.
@@ -258,7 +258,7 @@ function template_bi_board_lastpost($board)
 					<span class="alt_note_label">', $txt['last_post'], '</span>
 					<span class="alt_note_topic">', $board['last_post']['link'], '</span>
 					<span class="alt_note_by">', $txt['by'], ' ', $board['last_post']['member']['link'], '</span>
-					<span class="alt_note_time">', $board['last_post']['time'] > 0 ? timeformat($board['last_post']['time']) : $txt['not_applicable'], '</span>
+					<span class="alt_note_time">', !empty($board['last_post']['timestamp']) ? timeformat($board['last_post']['timestamp']) : $txt['not_applicable'], '</span>
 				</p>
 			</div>';
 }

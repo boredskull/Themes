@@ -1,10 +1,15 @@
 <?php
+// Version: 2.1; Settings (Loomis)
+
 /**
- * Loomis, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
- * Read by SMF's theme picker (Profile > Look and Layout > Current theme, and the theme admin).
+ * Loomis for SMF 2.1 - description and accent names (English)
  *
  * @package Loomis
- * @version 1.0.0
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
  */
 
 $txt['theme_thumbnail_href'] = '%1$s/thumbnail.png';

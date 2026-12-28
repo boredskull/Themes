@@ -1,14 +1,14 @@
 <?php
 /**
  * Saor Alba - theme options and settings.
- * Based on the SMF 2.1 default Settings template (BSD, Simple Machines).
+ * Based on the SMF 2.1 default Settings template (BSD, Simple Machines, see SMF-LICENSE.txt).
  *
  * @package Saor Alba
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
- * @license BSD 3-Clause (see license.txt)
+ * @license BSD 3-Clause (see LICENSE.txt)
  *
- * @version 1.1.1
+ * @version 1.1.2
  */
 
 /**
@@ -230,7 +230,10 @@ function template_options()
  */
 function template_settings()
 {
-	global $context, $txt;
+	global $context, $settings, $txt;
+
+	// This page previews the theme's settings, and its thumbnails live in our own images folder.
+	$settings['images_url'] = $settings['theme_url'] . '/images';
 
 	$context['theme_settings'] = array(
 		$txt['sa_set_heading'],

@@ -32,8 +32,9 @@ POSSIBILITY OF SUCH DAMAGE.
 Third-party parts
 -------------------------------------------------------------------------
 
-Display.template.php, Settings.template.php and the images folder are based
-on the SMF 2.1 default theme, (c) Simple Machines, BSD 3-Clause licence.
+The templates are based on the SMF 2.1 default theme, (c) Simple Machines and
+individual contributors, BSD 3-Clause licence. See SMF-LICENSE.txt.
+Icons are not included; they come from the forum's own default theme.
 
 Fonts (in /fonts), SIL Open Font License 1.1, licence files included:
   - Alegreya Sans, (c) Juan Pablo del Peral, Huerta Tipografica

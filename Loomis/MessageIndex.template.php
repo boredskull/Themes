@@ -13,7 +13,7 @@
  * Loomis changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
  *
  * @package Loomis
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /**
@@ -194,7 +194,7 @@ function template_main()
 			$loomis_now = $topic['is_sticky'] ? 'pinned' : 'latest';
 			if ($loomis_now != $loomis_section && ($loomis_now == 'pinned' || $loomis_section == 'pinned'))
 				echo '
-				<h4 class="l_divider l_divider_', $loomis_now, '">', $txt['loomis_' . $loomis_now], '</h4>';
+				<h3 class="l_divider l_divider_', $loomis_now, '">', $txt['loomis_' . $loomis_now], '</h3>';
 			$loomis_section = $loomis_now;
 
 			echo '
@@ -508,7 +508,7 @@ function template_bi_board_lastpost($board)
 					', loomis_avatar($board['last_post']['member']), '
 					<div class="l_last_text">
 						<span class="l_last_topic">', $board['last_post']['link'], '</span>
-						<span class="l_last_meta">', $txt['by'], ' ', $board['last_post']['member']['link'], ' <span class="l_dot" aria-hidden="true"></span> ', $board['last_post']['time'], '</span>
+						<span class="l_last_meta">', $txt['by'], ' ', $board['last_post']['member']['link'], ' <span class="l_dot" aria-hidden="true"></span> ', !empty($board['last_post']['timestamp']) ? timeformat($board['last_post']['timestamp']) : $board['last_post']['time'], '</span>
 					</div>
 				</div>';
 }

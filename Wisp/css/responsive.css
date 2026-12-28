@@ -1,4 +1,4 @@
-/* Wisp 1.0.0 - responsive rules. ISC licence. */
+/* Wisp 1.0.1 - responsive rules. ISC licence. */
 
 @media (max-width: 1024px) {
 	.lastpost { width: 24%; }
@@ -57,6 +57,10 @@
 	img.icon, #forumposts .catbg img { display: none; }
 
 	/* Pages */
+	body .admin_search { float: none; }
+	.cat_bar:has(> .admin_search) > h3, .cat_bar > h3:has(> .admin_search) { overflow: visible; }
+	body .table_grid th, body .table_grid td { padding: 7px 5px; }
+	.generic_list_wrapper, #permissions .roundframe { overflow-x: auto; }
 	#basicinfo, #detailedinfo { width: 100%; }
 	#basicinfo { margin: 0 0 5px; }
 	#creator dt { width: 33%; }
@@ -112,7 +116,14 @@
 	#wisp_scheme { padding: 2px; }
 	#wisp_scheme a { width: 22px; height: 22px; }
 	#top_info > li > a { padding: 6px 8px; }
-	#pm_menu, #alerts_menu, #profile_menu { width: calc(100vw - 28px); min-width: 0; }
+	/* room for the whole forum name: the switcher and member links take a second row */
+	#top_section .inner_wrap { flex-wrap: wrap; padding-top: 10px; padding-bottom: 8px; }
+	h1.forumtitle { flex: 1 1 100%; }
+	#top_section .inner_wrap > #wisp_scheme { margin-left: 0; margin-right: auto; }
+	#pm_menu, #alerts_menu, #profile_menu { width: calc(100vw - 42px); min-width: 0; }
+	/* the admin home's news and support boxes */
+	#admin_main_section > div { float: none; width: 100%; padding: 0; }
+	#event_options #tz { max-width: calc(100% - 95px); }
 	.board_moderators { display: none; }
 	#footer ul { flex-direction: column; align-items: flex-start; }
 	.display_title { font-size: 1.55rem; }

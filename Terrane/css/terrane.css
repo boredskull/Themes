@@ -34,42 +34,42 @@
 
 @font-face {
 	font-family: "Terrane Display";
-	src: url(../fonts/Fraunces-Variable.woff) format("woff");
-	font-weight: 300 900;
+	src: url(../fonts/Fraunces-Variable.woff2) format("woff2");
+	font-weight: 400 700;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Terrane Display";
-	src: url(../fonts/Fraunces-Italic-Variable.woff) format("woff");
-	font-weight: 300 900;
+	src: url(../fonts/Fraunces-Italic-Variable.woff2) format("woff2");
+	font-weight: 400 700;
 	font-style: italic;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Terrane Text";
-	src: url(../fonts/PublicSans-Variable.woff) format("woff");
-	font-weight: 100 900;
+	src: url(../fonts/PublicSans-Variable.woff2) format("woff2");
+	font-weight: 400 700;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Terrane Text";
-	src: url(../fonts/PublicSans-Italic-Variable.woff) format("woff");
-	font-weight: 100 900;
+	src: url(../fonts/PublicSans-Italic-Variable.woff2) format("woff2");
+	font-weight: 400 700;
 	font-style: italic;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Terrane Mono";
-	src: url(../fonts/SpaceMono-Regular.woff) format("woff");
+	src: url(../fonts/SpaceMono-Regular.woff2) format("woff2");
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Terrane Mono";
-	src: url(../fonts/SpaceMono-Bold.woff) format("woff");
+	src: url(../fonts/SpaceMono-Bold.woff2) format("woff2");
 	font-weight: 700;
 	font-style: normal;
 	font-display: swap;
@@ -78,18 +78,6 @@
 /* ------------------------------------------------------------------ */
 /* 2. Survey tokens                                                    */
 /* ------------------------------------------------------------------ */
-
-/* Animatable tokens, so contours and beacons can be tweened smoothly. */
-@property --t-drift {
-	syntax: "<angle>";
-	inherits: false;
-	initial-value: 0deg;
-}
-@property --t-pulse {
-	syntax: "<number>";
-	inherits: false;
-	initial-value: 0;
-}
 
 :root {
 	/* Type */
@@ -104,20 +92,19 @@
 	--t-sheet-2: #f5f0e4;
 	--t-ink: #26302c;
 	--t-ink-2: #5d6159;
-	--t-ink-3: #8b8a7c;
+	--t-ink-3: #6c6b5d;
 	--t-line: #d3c8ad;
 	--t-line-2: #b9ab8a;
 	--t-contour: rgba(122, 98, 52, 0.16);
 	--t-contour-strong: rgba(122, 98, 52, 0.3);
 	--t-grid: rgba(122, 98, 52, 0.07);
-	--t-water: #d5e3e2;
 	--t-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 10px 28px -14px rgba(60, 44, 14, 0.45);
 	--t-lift: 0 26px 40px -18px rgba(60, 44, 14, 0.5);
 	--t-strata: rgba(122, 98, 52, 0.12);
 	--t-cold-filter: sepia(0.5) saturate(0.6);
 
 	/* Accent fallback (the variant sheets override these) */
-	--t-accent: #c7772b;
+	--t-accent: #ad5f17;
 	--t-accent-ink: #8f4c12;
 	--t-accent-soft: rgba(199, 119, 43, 0.16);
 	--t-accent-glow: rgba(199, 119, 43, 0.55);
@@ -140,13 +127,12 @@ html.terrane[data-mode="dark"] {
 	--t-sheet-2: #1a2d34;
 	--t-ink: #e8e3d5;
 	--t-ink-2: #a8b5b1;
-	--t-ink-3: #6f817f;
+	--t-ink-3: #8fa09d;
 	--t-line: #29434a;
 	--t-line-2: #3a5c64;
 	--t-contour: rgba(140, 214, 222, 0.1);
 	--t-contour-strong: rgba(140, 214, 222, 0.2);
 	--t-grid: rgba(140, 214, 222, 0.05);
-	--t-water: #12303a;
 	--t-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 14px 30px -14px rgba(0, 0, 0, 0.8);
 	--t-lift: 0 30px 46px -18px rgba(0, 0, 0, 0.85);
 	--t-strata: rgba(140, 214, 222, 0.08);
@@ -161,13 +147,12 @@ html.terrane[data-mode="dark"] {
 		--t-sheet-2: #1a2d34;
 		--t-ink: #e8e3d5;
 		--t-ink-2: #a8b5b1;
-		--t-ink-3: #6f817f;
+		--t-ink-3: #8fa09d;
 		--t-line: #29434a;
 		--t-line-2: #3a5c64;
 		--t-contour: rgba(140, 214, 222, 0.1);
 		--t-contour-strong: rgba(140, 214, 222, 0.2);
 		--t-grid: rgba(140, 214, 222, 0.05);
-		--t-water: #12303a;
 		--t-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 14px 30px -14px rgba(0, 0, 0, 0.8);
 		--t-lift: 0 30px 46px -18px rgba(0, 0, 0, 0.85);
 		--t-strata: rgba(140, 214, 222, 0.08);
@@ -227,7 +212,11 @@ html.terrane :focus-visible {
 	outline-offset: 2px;
 }
 html.terrane hr {
-	border-color: var(--t-line);
+	height: 0;
+	background: none;
+	border: 0;
+	border-top: 1px solid var(--t-line);
+	box-shadow: none;
 }
 
 /* The frame keeps the map's width; the old white box is gone. */
@@ -255,7 +244,7 @@ html.terrane #main_content_section {
 html.terrane #top_section {
 	position: sticky;
 	top: 0;
-	z-index: 20;
+	z-index: 5; /* under SMF's pop-ups, which are at 6 */
 	background: color-mix(in srgb, var(--t-paper) 82%, transparent);
 	background-image: none;
 	-webkit-backdrop-filter: blur(10px) saturate(1.2);
@@ -290,14 +279,32 @@ html.terrane #top_info > li > a {
 	border-radius: 999px;
 	text-decoration: none;
 }
-html.terrane #top_info > li > a:hover,
+html.terrane #top_info > li {
+	flex: none;
+	width: auto;
+}
+html.terrane #top_info > li:hover > a,
+html.terrane #top_info > li > a:focus,
+html.terrane #top_info > li > a.open,
 html.terrane #top_info > li > a.active {
 	background: var(--t-accent-soft);
+	border-color: transparent;
+	box-shadow: none;
 	color: var(--t-accent-ink);
+	text-shadow: none;
+}
+html.terrane #top_info .main_icons.login {
+	width: auto; /* SMF sizes its login panel by the same class */
+}
+html.terrane #top_info > li.button_signup > a {
+	background: var(--t-accent);
+	color: var(--t-on-accent);
 }
 html.terrane #profile_menu_top > img.avatar {
-	width: 22px;
+	width: auto;
 	height: 22px;
+	aspect-ratio: 1;
+	object-fit: cover;
 	margin: 0;
 	border-radius: 50%;
 	box-shadow: 0 0 0 2px var(--t-sheet), 0 0 0 3px var(--t-accent);
@@ -444,11 +451,11 @@ html.terrane .t_compass::before {
 }
 html.terrane .t_compass_needle {
 	position: absolute;
-	left: 50%;
+	inset-inline-start: 50%;
 	top: 8px;
 	bottom: 8px;
 	width: 12px;
-	margin-left: -6px;
+	margin-inline-start: -6px;
 	transform: rotate(var(--t-heading));
 	transition: transform 0.9s var(--t-ease);
 	background:
@@ -459,8 +466,8 @@ html.terrane .t_compass_needle {
 html.terrane .t_compass_n {
 	position: absolute;
 	top: -18px;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	text-align: center;
 	font: 700 0.72em/1 var(--t-mono);
 	color: var(--t-accent-ink);
@@ -489,7 +496,7 @@ html.terrane h1.forumtitle {
 	font-family: var(--t-display);
 	font-size: clamp(1.9em, 4.2vw, 3.1em);
 	font-weight: 700;
-	font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 144;
+	font-variation-settings: "WONK" 1, "opsz" 144;
 	line-height: 1.02;
 	letter-spacing: -0.01em;
 }
@@ -506,20 +513,6 @@ html.terrane #siteslogan {
 	font: italic 400 1.1em/1.4 var(--t-display);
 	color: var(--t-ink-2);
 }
-html.terrane img#smflogo {
-	margin: 8px 0 0;
-	height: 26px;
-	opacity: 0.55;
-}
-html.terrane[data-mode="dark"] img#smflogo {
-	filter: invert(1) hue-rotate(180deg);
-}
-@media (prefers-color-scheme: dark) {
-	html.terrane:not([data-mode="light"]) img#smflogo {
-		filter: invert(1) hue-rotate(180deg);
-	}
-}
-
 /* Scale bar */
 html.terrane .t_scale {
 	display: grid;
@@ -584,7 +577,8 @@ html.terrane .dropmenu,
 html.terrane #main_menu {
 	margin: 0;
 }
-html.terrane .dropmenu {
+/* ul only: SMF's "Alerts or Emails" drop-down has the dropmenu class too, and has to stay closed. */
+html.terrane ul.dropmenu {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 4px;
@@ -617,8 +611,47 @@ html.terrane .dropmenu > li > a.active {
 	color: var(--t-on-accent);
 	font-weight: 700;
 }
-html.terrane .dropmenu > li > a.active .main_icons {
-	filter: brightness(0) invert(1);
+/* One row, however many items mods add: they close up and shorten rather than wrap. */
+@media (min-width: 561px) {
+	html.terrane #main_menu ul.dropmenu {
+		flex-wrap: nowrap;
+	}
+	html.terrane #main_menu .dropmenu > li {
+		flex: 0 1 auto;
+		min-width: 0;
+		margin: 0;
+	}
+	html.terrane #main_menu .dropmenu > li > a {
+		box-sizing: border-box;
+		max-width: 100%;
+	}
+	html.terrane #main_menu .dropmenu > li > a .textmenu {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	html.terrane #main_menu ul.dropmenu:has(> li:nth-child(10)) {
+		gap: 0;
+	}
+	html.terrane #main_menu .dropmenu:has(> li:nth-child(10)) > li > a {
+		padding-inline: clamp(4px, 1vw, 12px);
+	}
+	html.terrane #main_menu .dropmenu:has(> li:nth-child(10)) > li > a > .main_icons {
+		display: none;
+	}
+	/* the pop-up's blurred backdrop is for phones only */
+	html.terrane #main_menu .popup_container,
+	html.terrane #genericmenu .popup_container,
+	html.terrane #adm_submenus .popup_container {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+}
+html.terrane .dropmenu li a,
+html.terrane .dropmenu li a.active,
+html.terrane .button {
+	text-shadow: none;
+	box-shadow: none;
 }
 html.terrane .dropmenu li ul,
 html.terrane .top_menu,
@@ -729,6 +762,10 @@ html.terrane h4.titlebg {
 	font-weight: 700;
 	line-height: 1.25;
 	min-height: 0;
+}
+/* the line runs on under the admin search box beside it */
+html.terrane .cat_bar:has(> .admin_search) h3.catbg {
+	overflow: visible;
 }
 html.terrane .title_bar .titlebg {
 	border-bottom-width: 1px;
@@ -849,6 +886,11 @@ html.terrane .quickbuttons {
 	display: flex;
 	flex-wrap: wrap;
 }
+html.terrane .quickbuttons > li > a,
+html.terrane .quickbuttons > li:hover > a {
+	border: 0;
+	box-shadow: none;
+}
 html.terrane .quickbuttons > li > a {
 	color: var(--t-ink-2);
 	border-radius: 999px;
@@ -867,6 +909,19 @@ html.terrane .pagesection {
 	justify-content: space-between;
 	gap: 8px;
 	margin: 12px 0;
+	overflow: visible;
+}
+html.terrane .pagesection > .buttonlist,
+html.terrane .pagesection > .mobile_buttons {
+	order: 2;
+	margin-inline-start: auto;
+}
+/* SMF puts these at 100, over the top bar */
+html.terrane .pagelinks {
+	z-index: auto;
+}
+html.terrane .buttonlist {
+	z-index: 3;
 }
 html.terrane .pagelinks {
 	display: inline-flex;
@@ -937,7 +992,9 @@ html.terrane input[type="radio"] {
 
 html.terrane .new_posts,
 html.terrane a.new_posts,
-html.terrane a.new_posts:visited {
+html.terrane a.new_posts:visited,
+html.terrane #topic_container .info .message_index_title a.new_posts {
+	opacity: 1;
 	background: var(--t-accent);
 	color: var(--t-on-accent);
 	border-radius: 999px;
@@ -957,7 +1014,7 @@ html.terrane .t_pop {
 	border: 0 !important;
 	color: var(--t-ink-3);
 	font-size: 0.82em;
-	text-align: left;
+	text-align: start;
 }
 html.terrane .t_pop strong {
 	font: 700 1.15em/1 var(--t-mono);
@@ -971,7 +1028,7 @@ html.terrane .t_pop .t_pop_main strong {
 html.terrane .t_age {
 	display: inline-block;
 	min-width: 34px;
-	margin-right: 4px;
+	margin-inline-end: 4px;
 	padding: 1px 6px;
 	border-radius: 3px;
 	background: var(--t-paper-2);
@@ -1012,8 +1069,8 @@ html.terrane .t_legend_title {
 	letter-spacing: 0.2em;
 	text-transform: uppercase;
 	color: var(--t-ink);
-	padding-right: 18px;
-	border-right: 1px solid var(--t-line);
+	padding-inline-end: 18px;
+	border-inline-end: 1px solid var(--t-line);
 }
 html.terrane .t_legend_keys {
 	display: flex;
@@ -1095,7 +1152,7 @@ html.terrane .t_region_head h3.catbg {
 	font-style: italic;
 	font-size: 1.6em;
 	font-weight: 600;
-	font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 96;
+	font-variation-settings: "WONK" 1, "opsz" 96;
 	letter-spacing: 0.01em;
 }
 html.terrane .t_region_head h3.catbg a {
@@ -1123,7 +1180,7 @@ html.terrane .t_region_meta {
 	font: 400 0.75em/1.4 var(--t-mono);
 	color: var(--t-ink-3);
 	letter-spacing: 0.04em;
-	text-align: right;
+	text-align: end;
 }
 html.terrane .t_region_head .desc {
 	grid-column: 1 / -1;
@@ -1133,7 +1190,7 @@ html.terrane .t_region_head .desc {
 html.terrane .t_region_head .toggle_up,
 html.terrane .t_region_head .toggle_down {
 	order: 9;
-	margin-left: auto;
+	margin-inline-start: auto;
 	align-self: center;
 }
 html.terrane .cat_bar.collapsed {
@@ -1278,7 +1335,7 @@ html.terrane .t_site .lastpost {
 	width: auto;
 	margin: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 	align-self: start;
 }
 html.terrane .t_site .board_icon {
@@ -1349,10 +1406,7 @@ html.terrane .t_rings span {
 	pointer-events: none;
 }
 html.terrane .t_rings span {
-	inset: 50%;
-	width: var(--t-size);
-	height: var(--t-size);
-	margin: calc(var(--t-size) / -2) 0 0 calc(var(--t-size) / -2);
+	inset: calc(50% - var(--t-size) / 2);
 	border: 1px solid var(--t-accent);
 	opacity: 0;
 }
@@ -1387,13 +1441,13 @@ html.terrane .t_heat_cool .t_rings span:nth-child(1) {
 	border-style: dashed;
 	border-color: var(--t-ink-3);
 }
-html.terrane .t_site.t_heat_cold {
+html.terrane .t_site.t_heat_cold:not(.t_beacon) {
 	filter: var(--t-cold-filter);
-	opacity: 0.74;
+	opacity: 0.84;
 	border-style: dashed;
 }
-html.terrane .t_site.t_heat_cold:hover,
-html.terrane .t_site.t_heat_cold:focus-within {
+html.terrane .t_site.t_heat_cold:not(.t_beacon):hover,
+html.terrane .t_site.t_heat_cold:not(.t_beacon):focus-within {
 	filter: none;
 	opacity: 1;
 }
@@ -1413,7 +1467,7 @@ html.terrane .t_beacon .t_marker::after {
 	content: "";
 	position: absolute;
 	top: 0;
-	right: 0;
+	inset-inline-end: 0;
 	z-index: 2;
 	width: 9px;
 	height: 9px;
@@ -1455,7 +1509,7 @@ html.terrane .info a.subject {
 	font-family: var(--t-display);
 	font-size: var(--t-name);
 	font-weight: 700;
-	font-variation-settings: "SOFT" 50, "opsz" 48;
+	font-variation-settings: "opsz" 48;
 	line-height: 1.2;
 	text-decoration: none;
 }
@@ -1494,7 +1548,7 @@ html.terrane .children p {
 	gap: 5px;
 }
 html.terrane .children p > strong {
-	margin-right: 4px;
+	margin-inline-end: 4px;
 	font: 700 0.75em/1 var(--t-mono);
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
@@ -1591,7 +1645,7 @@ html.terrane #ic_recentposts tr.windowbg {
 	border: 0;
 }
 html.terrane #ic_recentposts th {
-	text-align: left;
+	text-align: start;
 	font: 700 0.75em/1 var(--t-mono);
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
@@ -1633,7 +1687,7 @@ html.terrane .display_title {
 	font-family: var(--t-display);
 	font-size: clamp(1.6em, 3vw, 2.3em);
 	font-weight: 700;
-	font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 120;
+	font-variation-settings: "WONK" 1, "opsz" 120;
 	color: var(--t-ink);
 	line-height: 1.1;
 }
@@ -1704,7 +1758,7 @@ html.terrane .t_route_mark .profile_sm {
 /* The route line runs along the foot of the row, as long as its replies. */
 html.terrane .t_route_line {
 	position: absolute;
-	left: 36px;
+	inset-inline-start: 36px;
 	bottom: 6px;
 	height: 6px;
 	width: calc((100% - 60px) * 0.12);
@@ -1788,11 +1842,11 @@ html.terrane .t_route.t_heat_warm .t_route_mark > img {
 html.terrane .t_route.t_heat_live .t_route_mark > img {
 	box-shadow: 0 0 0 4px var(--t-accent-soft), 0 0 18px var(--t-accent-glow);
 }
-html.terrane #topic_container .t_route.t_heat_cold {
+html.terrane #topic_container .t_route.t_heat_cold:not(.t_beacon) {
 	filter: var(--t-cold-filter);
-	opacity: 0.78;
+	opacity: 0.86;
 }
-html.terrane #topic_container .t_route.t_heat_cold:hover {
+html.terrane #topic_container .t_route.t_heat_cold:not(.t_beacon):hover {
 	filter: none;
 	opacity: 1;
 }
@@ -1800,7 +1854,7 @@ html.terrane #topic_container .t_route.t_heat_cold:hover {
 html.terrane .t_route.t_beacon .t_route_mark::after {
 	content: "";
 	position: absolute;
-	left: 44px;
+	inset-inline-start: 44px;
 	top: 10px;
 	width: 9px;
 	height: 9px;
@@ -1809,7 +1863,7 @@ html.terrane .t_route.t_beacon .t_route_mark::after {
 	animation: t-beacon-dot 2.4s var(--t-ease) infinite;
 }
 html.terrane .t_route.t_beacon {
-	border-left: 4px solid var(--t-accent);
+	border-inline-start: 4px solid var(--t-accent);
 }
 /* Landmarks (pinned), closed roads (locked) and survey points (polls). */
 html.terrane #topic_container .t_route.t_landmark {
@@ -1846,7 +1900,7 @@ html.terrane .message_index_title {
 	font-family: var(--t-display);
 	font-size: 1.12em;
 	font-weight: 650;
-	font-variation-settings: "SOFT" 40, "opsz" 36;
+	font-variation-settings: "opsz" 36;
 	line-height: 1.3;
 }
 html.terrane .message_index_title a {
@@ -1892,6 +1946,7 @@ html.terrane #topic_icons.t_key_panel .information {
 /* Child boards in a board: outposts on their own small plane. */
 html.terrane #messageindex + .t_region,
 html.terrane .t_region.t_map {
+	gap: 0;
 	margin-bottom: 26px;
 }
 
@@ -1910,13 +1965,13 @@ html.terrane .t_trailhead .nextlinks {
 
 html.terrane #forumposts.t_trail {
 	position: relative;
-	padding-left: 62px;
+	padding-inline-start: 62px;
 }
 /* The trail line itself. */
 html.terrane #forumposts.t_trail::before {
 	content: "";
 	position: absolute;
-	left: 23px;
+	inset-inline-start: 23px;
 	top: 18px;
 	bottom: 18px;
 	width: 2px;
@@ -1927,7 +1982,7 @@ html.terrane #forumposts.t_trail::before {
 	html.terrane #forumposts.t_trail::after {
 		content: "";
 		position: absolute;
-		left: 23px;
+		inset-inline-start: 23px;
 		top: 18px;
 		bottom: 18px;
 		width: 2px;
@@ -1962,6 +2017,10 @@ html.terrane .t_waypoint.windowbg {
 html.terrane .t_waypoint.windowbg:nth-of-type(even) {
 	background: var(--t-sheet);
 }
+/* An open "More..." menu sits above the next post. */
+html.terrane .t_waypoint:is(:hover, :focus-within) {
+	z-index: 2;
+}
 html.terrane .t_waypoint:target,
 html.terrane .t_waypoint.t_wp_focus {
 	border-color: var(--t-accent);
@@ -1970,7 +2029,7 @@ html.terrane .t_waypoint.t_wp_focus {
 /* The waypoint marker on the trail line. */
 html.terrane .t_wp_marker {
 	position: absolute;
-	left: -56px;
+	inset-inline-start: -56px;
 	top: 16px;
 	z-index: 1;
 	display: grid;
@@ -1996,7 +2055,7 @@ html.terrane .t_waypoint:target .t_wp_marker {
 html.terrane .t_wp_marker::after {
 	content: "";
 	position: absolute;
-	left: 100%;
+	inset-inline-start: 100%;
 	top: 50%;
 	width: 18px;
 	height: 0;
@@ -2005,7 +2064,7 @@ html.terrane .t_wp_marker::after {
 html.terrane .t_is_trailhead .t_wp_marker {
 	width: 44px;
 	height: 44px;
-	left: -60px;
+	inset-inline-start: -60px;
 	top: 12px;
 	border-radius: 6px 50% 50% 50%;
 	background: var(--t-accent);
@@ -2038,7 +2097,7 @@ html.terrane .t_waypoint .poster {
 	align-self: stretch;
 	padding: 18px 16px;
 	background: var(--t-sheet-2);
-	border-right: 1px dashed var(--t-line);
+	border-inline-end: 1px dashed var(--t-line);
 	border-radius: var(--t-r) 0 0 var(--t-r);
 	font-size: 0.85em;
 	color: var(--t-ink-2);
@@ -2063,8 +2122,10 @@ html.terrane .poster li.avatar {
 	margin: 0 0 10px;
 }
 html.terrane .poster img.avatar {
-	width: 78px;
+	/* the width follows the height, so a lower limit set in SMF still gives a circle */
+	width: auto;
 	height: 78px;
+	aspect-ratio: 1;
 	object-fit: cover;
 	border-radius: 50%;
 	box-shadow: 0 0 0 3px var(--t-sheet-2), 0 0 0 4px var(--t-line-2);
@@ -2178,7 +2239,7 @@ html.terrane .bbc_alternate_quote {
 	padding: 12px 16px 12px 20px;
 	background: var(--t-sheet-2);
 	border: 1px solid var(--t-line);
-	border-left: 3px solid var(--t-ink-3);
+	border-inline-start: 3px solid var(--t-ink-3);
 	border-radius: 0 var(--t-r-sm) var(--t-r-sm) 0;
 	box-shadow: none;
 	color: var(--t-ink-2);
@@ -2219,10 +2280,20 @@ html.terrane #poll .windowbg {
 	border-radius: 0 0 var(--t-r) var(--t-r);
 }
 html.terrane .statsbar .bar,
-html.terrane .generic_bar .bar {
-	background: var(--t-accent);
+html.terrane .generic_bar .bar,
+html.terrane .progress_bar .bar {
+	background: color-mix(in srgb, var(--t-accent) 45%, var(--t-sheet));
+	border: 0;
+	box-shadow: none;
 }
-html.terrane .generic_bar {
+html.terrane .generic_bar, html.terrane .progress_bar,
+html.terrane .generic_bar span, html.terrane .progress_bar span {
+	color: var(--t-ink);
+	text-shadow: none;
+}
+html.terrane .generic_bar,
+html.terrane .progress_bar {
+	border-color: var(--t-line);
 	background: var(--t-paper-2);
 	border-radius: 999px;
 	overflow: hidden;
@@ -2247,9 +2318,9 @@ html.terrane .t_minimap {
 @media (min-width: 1500px) {
 	html.terrane .t_minimap.t_ready {
 		position: fixed;
-		right: max(14px, calc((100vw - 1320px) / 2 - 120px));
+		inset-inline-end: max(14px, calc((100vw - 1320px) / 2 - 120px));
 		top: 50%;
-		z-index: 15;
+		z-index: 3;
 		display: grid;
 		justify-items: center;
 		gap: 8px;
@@ -2284,10 +2355,10 @@ html.terrane .t_minimap_list {
 html.terrane .t_minimap_list::before {
 	content: "";
 	position: absolute;
-	left: 50%;
+	inset-inline-start: 50%;
 	top: 6px;
 	bottom: 6px;
-	border-left: 1px dashed var(--t-line-2);
+	border-inline-start: 1px dashed var(--t-line-2);
 }
 html.terrane .t_minimap_list a {
 	position: relative;
@@ -2320,7 +2391,7 @@ html.terrane .t_minimap_list a.t_mm_here {
 }
 html.terrane .t_minimap_list a .t_mm_tip {
 	position: absolute;
-	right: calc(100% + 12px);
+	inset-inline-end: calc(100% + 12px);
 	top: 50%;
 	transform: translateY(-50%);
 	white-space: nowrap;
@@ -2340,16 +2411,16 @@ html.terrane .t_minimap_list a:focus-visible .t_mm_tip {
 
 /* Tethered quotes: a quote from a waypoint on this page is tied back to it. */
 html.terrane blockquote.t_tethered {
-	border-left-color: var(--t-accent);
-	border-left-style: dashed;
+	border-inline-start-color: var(--t-accent);
+	border-inline-start-style: dashed;
 }
 html.terrane blockquote.t_tethered::before {
 	content: "";
 	position: absolute;
-	left: -3px;
+	inset-inline-start: -3px;
 	top: -14px;
 	height: 14px;
-	border-left: 3px dashed var(--t-accent);
+	border-inline-start: 3px dashed var(--t-accent);
 }
 html.terrane .t_tether_tag {
 	display: inline-flex;
@@ -2440,9 +2511,9 @@ html.terrane #t_progress {
 		display: block;
 		position: fixed;
 		top: 0;
-		left: 0;
-		right: 0;
-		z-index: 30;
+		inset-inline-start: 0;
+		inset-inline-end: 0;
+		z-index: 6;
 		height: 3px;
 		background: linear-gradient(90deg, var(--t-accent-ink), var(--t-accent));
 		transform-origin: left;
@@ -2585,18 +2656,153 @@ html.terrane .sceditor-toolbar {
 	background: var(--t-paper-2) !important;
 	border-color: var(--t-line) !important;
 }
+/* the editor's icons are black, so what is behind them stays pale at night */
 html.terrane div.sceditor-group {
-	background: var(--t-sheet) !important;
+	background: light-dark(#fbf8f1, #b7c3c0) !important;
 	border-color: var(--t-line) !important;
 }
 
-/* Calendar */
-html.terrane .calendar_table td,
-html.terrane .calendar_table th {
+html.terrane dl.settings, html.terrane #detailedinfo dl, html.terrane #tracking dl,
+html.terrane .pm_unread, html.terrane .alerts_unread, html.terrane .unread_notify,
+html.terrane #topic_icons .information, html.terrane #messageindex .information, html.terrane #helpmain, html.terrane #manage_boards li.windowbg,
+html.terrane .boardindex_table .board_stats p, html.terrane .up_contain .lastpost,
+html.terrane fieldset, html.terrane .bbc_alternate_quote, html.terrane #post_draft_options,
+html.terrane #post_draft_options .settings dd, html.terrane #post_draft_options .settings dt,
+html.terrane .errorfile_table td, html.terrane .perm_boards li, html.terrane .package_section,
+html.terrane #package_list li, html.terrane .search_results li, html.terrane ul.moderation_notes li,
+html.terrane .report_results th, html.terrane #personal_messages .capacity_bar,
+html.terrane .atwho-view ul li, html.terrane abbr {
 	border-color: var(--t-line);
 }
-html.terrane .calendar_today {
-	background: var(--t-accent-soft) !important;
+html.terrane #detailedinfo dt, html.terrane #tracking dt,
+html.terrane #basicinfo h4 span.position, html.terrane .table_caption,
+html.terrane legend {
+	color: var(--t-ink-2);
+}
+html.terrane .errorfile_table, html.terrane .errorfile_table td, html.terrane .errorfile_table .file_line,
+html.terrane .activity_stats li span, html.terrane #personal_messages .capacity_bar,
+html.terrane .perm_groups, html.terrane .perm_no_change, html.terrane #manage_boards li#recycle_board,
+html.terrane #manage_boards li.redirect_board, html.terrane .denyboards_layout .board:hover,
+html.terrane #post_draft_options, html.terrane .unread_pm {
+	background: var(--t-paper-2);
+}
+
+/* SMF draws a white line inside these with a shadow */
+html.terrane .list_posts, html.terrane .signature, html.terrane .attachments, html.terrane .under_message,
+html.terrane .custom_fields_above_signature, html.terrane .custom_fields_below_signature,
+html.terrane #calendar .calendar_table tr, html.terrane #calendar .calendar_table tr th, html.terrane #calendar .calendar_table tr td {
+	box-shadow: none;
+}
+
+/* Calendar */
+html.terrane #calendar #main_grid .calendar_table tr td, html.terrane #calendar #month_grid .calendar_table tr td,
+html.terrane #calendar .calendar_table thead, html.terrane #calendar .calendar_table tbody,
+html.terrane #calendar .calendar_table thead tr th, html.terrane #calendar .calendar_table tr.days_wrapper {
+	border-color: var(--t-line);
+}
+html.terrane #calendar .calendar_table, html.terrane #calendar .calendar_table th,
+html.terrane #calendar .calendar_table tr td.weeks {
+	background: var(--t-paper-2);
+	border-color: var(--t-line);
+}
+html.terrane #calendar .calendar_table tr, html.terrane #calendar .calendar_table tr td {
+	background: transparent;
+	border-color: var(--t-line);
+}
+html.terrane #calendar .calendar_table tr td.disabled {
+	background: var(--t-paper-2);
+}
+html.terrane #calendar .calendar_table td.disabled a, html.terrane #calendar .calendar_table td.disabled span {
+	color: var(--t-ink-3);
+}
+html.terrane #calendar .calendar_table tr td.calendar_today, html.terrane #calendar .calendar_table tr td.days:hover {
+	background: var(--t-accent-soft);
+}
+
+html.terrane #calendar .calendar_table tr td.days:not(.disabled, .calendar_today, :hover) {
+	background: var(--t-sheet);
+}
+html.terrane #calendar #month_grid .calendar_table :is(th, td) {
+	padding-inline: 0;
+}
+
+/* SMF's fixed greys, blues and whites */
+html.terrane :is(h1, h2, h3, h4, h5, h6, .smalltext, .middletext, .settings_title, .postarea_header),
+html.terrane .bbc_table td, html.terrane #basicinfo :is(.username, .position), html.terrane .dropmenu li strong,
+html.terrane .windowbg label {
+	color: inherit;
+}
+html.terrane h2.display_title, html.terrane h3.catbg, html.terrane h3.titlebg, html.terrane h4.titlebg, html.terrane h4.subbg {
+	color: var(--t-ink);
+}
+html.terrane #main_content_section legend {
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+html.terrane .birthday, html.terrane .event, html.terrane .holiday > span {
+	color: var(--t-accent-ink);
+}
+html.terrane #pick_theme .selected {
+	background: var(--t-accent-soft);
+	border-color: var(--t-accent);
+}
+html.terrane .table_grid tr td, html.terrane .sub_bar, html.terrane .help_item,
+html.terrane #manage_boards li, html.terrane .auto_suggest_div, html.terrane .popup_content {
+	border-color: var(--t-line);
+}
+html.terrane #manage_boards li.windowbg, html.terrane .auto_suggest_div, html.terrane .atwho-view {
+	background: var(--t-sheet);
+	color: var(--t-ink);
+}
+html.terrane .auto_suggest_item_hover, html.terrane .atwho-view .cur {
+	background: var(--t-accent-soft);
+	color: var(--t-ink);
+}
+html.terrane input:disabled, html.terrane select:disabled {
+	background: var(--t-paper-2);
+	color: var(--t-ink-3);
+}
+html.terrane input[type="number"] {
+	min-width: 5em;
+}
+
+/* The menu symbol and the open and close arrows, drawn so they take the ink in day and night. */
+html.terrane body .menu_icon {
+	display: inline-block;
+	position: relative;
+	box-sizing: border-box;
+	width: 16px;
+	height: 12px;
+	margin-inline-end: 6px;
+	background: none;
+	border-block: 2px solid currentColor;
+}
+html.terrane body .menu_icon::before {
+	content: "";
+	position: absolute;
+	inset: 3px 0 auto;
+	height: 2px;
+	background: currentColor;
+}
+html.terrane :is(.toggle_up, .toggle_down)::before,
+html.terrane :is(.toggle_up, .toggle_down):hover::before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	margin: 0 5px;
+	background: none;
+	border: solid var(--t-ink-2);
+	border-width: 2px 2px 0 0;
+	box-shadow: none;
+	transform: translateY(2px) rotate(-45deg);
+}
+html.terrane .toggle_down::before,
+html.terrane .toggle_down:hover::before {
+	transform: translateY(-3px) rotate(135deg);
+}
+html.terrane :is(.toggle_up, .toggle_down):hover::before {
+	border-color: var(--t-accent);
 }
 
 /* Login and register panels */
@@ -2608,10 +2814,9 @@ html.terrane .roundframe.login {
 	box-shadow: var(--t-shadow);
 }
 
-/* Night survey: a few of SMF's fixed light colours. */
-html.terrane[data-mode="dark"] .main_icons::before,
-html.terrane[data-mode="dark"] .board_icon a:not(.board_on):not(.board_on2):not(.board_off):not(.board_redirect) {
-	filter: invert(0.85) hue-rotate(180deg);
+/* Night survey: a few of SMF's fixed light colours. Its quote icon is black; the rest are in colour. */
+html.terrane[data-mode="dark"] .main_icons.quote::before {
+	filter: invert(1);
 }
 html.terrane[data-mode="dark"] .descbox,
 html.terrane[data-mode="dark"] .stripes,
@@ -2621,8 +2826,8 @@ html.terrane[data-mode="dark"] .alternative2 {
 	color: var(--t-ink);
 }
 @media (prefers-color-scheme: dark) {
-	html.terrane:not([data-mode="light"]) .main_icons::before {
-		filter: invert(0.85) hue-rotate(180deg);
+	html.terrane:not([data-mode="light"]) .main_icons.quote::before {
+		filter: invert(1);
 	}
 	html.terrane:not([data-mode="light"]) .descbox,
 	html.terrane:not([data-mode="light"]) .stripes,
@@ -2631,6 +2836,59 @@ html.terrane[data-mode="dark"] .alternative2 {
 		background: var(--t-sheet-2);
 		color: var(--t-ink);
 	}
+}
+
+html.terrane hr.post_separator {
+	display: none;
+}
+
+html.terrane .pagelinks .current_page::before,
+html.terrane .pagelinks .current_page::after {
+	content: none;
+}
+html.terrane .children p > span::after,
+html.terrane .children p > span:not(:last-child)::after {
+	content: none;
+}
+html.terrane #ic_recentposts {
+	margin: 4px 0 0;
+}
+html.terrane .mark_read {
+	clear: both;
+	display: flow-root;
+	position: relative;
+	z-index: 2;
+}
+html.terrane blockquote .t_tether_tag {
+	display: flex;
+	width: fit-content;
+	margin: 0 0 8px;
+}
+html.terrane .under_message .quickbuttons {
+	margin-inline-start: auto;
+}
+html.terrane strong,
+html.terrane .strong {
+	color: inherit;
+}
+html.terrane .inner,
+html.terrane .signature,
+html.terrane .attachments,
+html.terrane .under_message,
+html.terrane .custom_fields_above_signature,
+html.terrane .custom_fields_below_signature {
+	box-shadow: none;
+}
+html.terrane .post .inner {
+	border-top: 0;
+	min-height: 0;
+}
+html.terrane .signature {
+	width: auto;
+}
+html.terrane .custom_fields_above_signature,
+html.terrane .custom_fields_below_signature {
+	border-top-color: var(--t-line);
 }
 
 /* ------------------------------------------------------------------ */
@@ -2662,57 +2920,4 @@ html.terrane[data-mode="dark"] .alternative2 {
 	::view-transition-new(*) {
 		animation: none !important;
 	}
-}
-html.terrane hr.post_separator {
-	display: none;
-}
-
-/* Fixes found in the previews */
-html.terrane .pagelinks .current_page::before,
-html.terrane .pagelinks .current_page::after {
-	content: none;
-}
-html.terrane .children p > span::after,
-html.terrane .children p > span:not(:last-child)::after {
-	content: none;
-}
-html.terrane #ic_recentposts {
-	margin: 4px 0 0;
-}
-html.terrane .mark_read {
-	clear: both;
-	display: flow-root;
-	position: relative;
-	z-index: 2;
-}
-html.terrane blockquote .t_tether_tag {
-	display: flex;
-	width: fit-content;
-	margin: 0 0 8px;
-}
-html.terrane .under_message .quickbuttons {
-	margin-left: auto;
-}
-html.terrane strong,
-html.terrane .strong {
-	color: inherit;
-}
-html.terrane .inner,
-html.terrane .signature,
-html.terrane .attachments,
-html.terrane .under_message,
-html.terrane .custom_fields_above_signature,
-html.terrane .custom_fields_below_signature {
-	box-shadow: none;
-}
-html.terrane .post .inner {
-	border-top: 0;
-	min-height: 0;
-}
-html.terrane .signature {
-	width: auto;
-}
-html.terrane .custom_fields_above_signature,
-html.terrane .custom_fields_below_signature {
-	border-top-color: var(--t-line);
 }

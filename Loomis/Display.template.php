@@ -13,7 +13,7 @@
  * Loomis changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
  *
  * @package Loomis
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /**

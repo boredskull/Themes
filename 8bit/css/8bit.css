@@ -1,5 +1,5 @@
 /*
- * 8bit 1.1.0 — a pixel-art observatory for SMF 2.1.
+ * 8bit 1.1.1 — a pixel-art observatory for SMF 2.1.
  * By BoredSkull (https://boredskull.net). ISC licence, see LICENSE.txt.
  * Silkscreen: SIL Open Font License 1.1 (fonts/OFL.txt). Open Sans: Apache 2.0 (fonts/OpenSans-license.txt).
  *
@@ -14,26 +14,27 @@
  *  8. Board register (message index) and health bars
  *  9. Transmissions (topics): posts, quotes, the code terminal
  * 10. XP bar, footer
- * 11. Small screens
- * 12. Motion preferences
+ * 11. SMF's fixed colours
+ * 12. Small screens
+ * 13. Motion preferences
  */
 
 /* ------------------------------------------------------------------ 1. Fonts and tokens */
 @font-face {
 	font-family: "Open Sans";
-	src: url(../fonts/OpenSans-Regular.woff) format("woff");
+	src: url(../fonts/OpenSans-Regular.woff2) format("woff2");
 	font-weight: 400;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Open Sans";
-	src: url(../fonts/OpenSans-Bold.woff) format("woff");
+	src: url(../fonts/OpenSans-Bold.woff2) format("woff2");
 	font-weight: 700;
 	font-display: swap;
 }
 @font-face {
 	font-family: Silkscreen;
-	src: url(../fonts/Silkscreen-Regular.woff) format("woff");
+	src: url(../fonts/Silkscreen-Regular.woff2) format("woff2");
 	font-weight: 400;
 	font-display: swap;
 }
@@ -185,7 +186,7 @@ html.eightbit {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 2px;
-	margin-right: auto;
+	margin-inline-end: auto;
 	padding: 0;
 }
 .eightbit #top_info > li {
@@ -225,7 +226,7 @@ html.eightbit {
 	border: 4px solid transparent;
 	border-top: 5px solid currentColor;
 	border-bottom: 0;
-	margin-left: 2px;
+	margin-inline-start: 2px;
 }
 .eightbit #top_info .amt,
 .eightbit .amt {
@@ -556,6 +557,7 @@ html.eightbit {
 	text-shadow: none;
 }
 .eightbit div.cat_bar {
+	display: flow-root; /* holds the admin search box, so the text below keeps its full width */
 	height: auto;
 	min-height: 35px;
 	background: var(--bit-head);
@@ -803,6 +805,7 @@ html.eightbit {
 }
 .eightbit .popup_content {
 	color: var(--bit-text);
+	background: none;
 	border: 2px solid var(--bit-line);
 	border-radius: 0;
 	box-shadow: none;
@@ -827,7 +830,7 @@ html.eightbit {
 }
 .eightbit .pagesection .buttonlist {
 	float: none;
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 .eightbit .pages {
 	font: 400 0.76rem/1 var(--bit-pixel);
@@ -889,11 +892,11 @@ html.eightbit {
 /* Notices */
 .eightbit :is(.errorbox, .noticebox, .infobox) {
 	border: 2px solid var(--bit-outline);
-	border-left-width: 8px;
+	border-inline-start-width: 8px;
 	border-radius: 0;
 	color: var(--bit-text);
 	background-color: color-mix(in srgb, var(--bit-c, var(--bit-a1)) 22%, var(--bit-paper));
-	border-left-color: var(--bit-c, var(--bit-a1));
+	border-inline-start-color: var(--bit-c, var(--bit-a1));
 }
 .eightbit .errorbox {
 	--bit-c: var(--bit-bad);
@@ -986,7 +989,8 @@ html.eightbit {
 }
 /* The category description sits under its title instead of over it. */
 .eightbit .bit-sector > .cat_bar .desc {
-	margin: 4px 0 0 26px;
+	margin: 4px 0 0;
+	margin-inline-start: 26px;
 	color: var(--bit-muted);
 	opacity: 1;
 	font-size: 0.86rem;
@@ -1041,7 +1045,7 @@ html.eightbit {
 	content: "";
 	position: absolute;
 	top: 12px;
-	right: 12px;
+	inset-inline-end: 12px;
 	width: 8px;
 	height: 8px;
 	background: var(--bit-hot);
@@ -1119,7 +1123,7 @@ html.eightbit {
 .eightbit .bit-cartridge .children strong[id^="child_list_"] {
 	font: 400 0.72rem/1 var(--bit-pixel);
 	text-transform: uppercase;
-	margin-right: 2px;
+	margin-inline-end: 2px;
 }
 .eightbit .bit-cartridge .children span::after,
 .eightbit .bit-cartridge .children span:last-of-type::after {
@@ -1290,12 +1294,12 @@ html.eightbit {
 .eightbit #topic_container .bit-entry:has(.new_posts) {
 	border-inline-start-color: var(--bit-a1);
 }
-.eightbit .bit-register .message_index_title a {
+.eightbit .bit-register .message_index_title a:not(.new_posts) {
 	color: var(--bit-text);
 	font-size: 1.06rem;
 	font-weight: 700;
 }
-.eightbit .bit-register .message_index_title a:hover {
+.eightbit .bit-register .message_index_title a:not(.new_posts):hover {
 	color: var(--bit-link-hover);
 }
 .eightbit .bit-register .info p.floatleft,
@@ -1369,7 +1373,7 @@ html.eightbit {
 .eightbit .poster li:hover h4 a,
 .eightbit .bit-author h4 a:hover {
 	color: var(--bit-text);
-	font: 400 1rem/1.4 var(--bit-pixel);
+	font: 400 0.86rem/1.5 var(--bit-pixel);
 }
 .eightbit .bit-author h4 a:hover {
 	color: var(--bit-link-hover);
@@ -1388,7 +1392,7 @@ html.eightbit {
 }
 .bit-op {
 	display: inline-block;
-	margin-left: 4px;
+	margin-inline-start: 4px;
 	padding: 0 4px;
 	background: var(--bit-a2);
 	color: var(--bit-on-accent);
@@ -1443,7 +1447,7 @@ html.eightbit {
 	background: var(--bit-soft);
 	color: var(--bit-text);
 	border: 2px solid var(--bit-outline);
-	border-left: 6px solid var(--bit-a3);
+	border-inline-start: 6px solid var(--bit-a3);
 	box-shadow: 2px 2px var(--bit-shadow);
 }
 .eightbit .bbc_alternate_quote {
@@ -1481,7 +1485,7 @@ html.eightbit {
 	display: inline-block;
 	width: 0.55em;
 	height: 1.05em;
-	margin-left: 2px;
+	margin-inline-start: 2px;
 	vertical-align: text-bottom;
 	background: var(--bit-term-text);
 	animation: bit-led 1.1s steps(1, end) infinite;
@@ -1490,7 +1494,7 @@ html.eightbit {
 	content: "";
 	position: absolute;
 	top: -10px;
-	left: 6px;
+	inset-inline-start: 6px;
 	width: 6px;
 	height: 6px;
 	background: var(--bit-a2);
@@ -1550,15 +1554,13 @@ html.eightbit {
 		content: "";
 		position: absolute;
 		top: 22px;
-		left: -12px;
+		inset-inline-start: -12px;
 		width: 10px;
 		height: 14px;
 		background: var(--bit-author);
 		clip-path: polygon(100% 0, 100% 100%, 60% 100%, 60% 72%, 30% 72%, 30% 43%, 0 43%, 0 29%, 60% 29%, 60% 0);
 	}
 	.eightbit[dir="rtl"] .bit-transcript .bit-author::before {
-		left: auto;
-		right: -12px;
 		transform: scaleX(-1);
 	}
 	.eightbit .bit-transcript :is(.postarea, .moderatorbar) {
@@ -1582,8 +1584,8 @@ html.eightbit {
 	display: block;
 	position: fixed;
 	top: 0;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	z-index: 90;
 	height: 6px;
 	background: repeating-linear-gradient(90deg, var(--bit-a2) 0 10px, transparent 10px 12px);
@@ -1628,7 +1630,244 @@ html.eightbit {
 	font: 400 0.9em/1 var(--bit-pixel);
 }
 
-/* ------------------------------------------------------------------ 11. Small screens */
+/* ------------------------------------------------------------------ 11. SMF's fixed colours */
+/* Pages without a layout of their own keep some of SMF's light colours; these follow the palette. */
+html.eightbit dl.settings, html.eightbit #detailedinfo dl, html.eightbit #tracking dl,
+html.eightbit .pm_unread, html.eightbit .alerts_unread, html.eightbit .unread_notify,
+html.eightbit #topic_icons .information, html.eightbit #messageindex .information, html.eightbit #helpmain, html.eightbit #manage_boards li.windowbg,
+html.eightbit .boardindex_table .board_stats p, html.eightbit .up_contain .lastpost,
+html.eightbit .bbc_alternate_quote, html.eightbit #post_draft_options,
+html.eightbit #post_draft_options .settings dd, html.eightbit #post_draft_options .settings dt,
+html.eightbit .errorfile_table td, html.eightbit .perm_boards li, html.eightbit .package_section,
+html.eightbit #package_list li, html.eightbit .search_results li, html.eightbit ul.moderation_notes li,
+html.eightbit .report_results th, html.eightbit #personal_messages .capacity_bar,
+html.eightbit .atwho-view ul li, html.eightbit abbr {
+	border-color: var(--bit-line);
+}
+html.eightbit #detailedinfo dt, html.eightbit #tracking dt,
+html.eightbit #basicinfo h4 span.position, html.eightbit .table_caption,
+html.eightbit legend {
+	color: var(--bit-muted);
+}
+html.eightbit .errorfile_table, html.eightbit .errorfile_table td, html.eightbit .errorfile_table .file_line,
+html.eightbit .activity_stats li span, html.eightbit #personal_messages .capacity_bar,
+html.eightbit .perm_groups, html.eightbit .perm_no_change, html.eightbit #manage_boards li#recycle_board,
+html.eightbit #manage_boards li.redirect_board, html.eightbit .denyboards_layout .board:hover,
+html.eightbit #post_draft_options, html.eightbit .unread_pm {
+	background: var(--bit-soft);
+}
+
+/* SMF draws a white line inside these with a shadow */
+html.eightbit .list_posts, html.eightbit .signature, html.eightbit .attachments, html.eightbit .under_message,
+html.eightbit .custom_fields_above_signature, html.eightbit .custom_fields_below_signature,
+html.eightbit #calendar .calendar_table tr, html.eightbit #calendar .calendar_table tr th, html.eightbit #calendar .calendar_table tr td {
+	box-shadow: none;
+}
+
+/* Calendar */
+html.eightbit #calendar #main_grid .calendar_table tr td, html.eightbit #calendar #month_grid .calendar_table tr td,
+html.eightbit #calendar .calendar_table thead, html.eightbit #calendar .calendar_table tbody,
+html.eightbit #calendar .calendar_table thead tr th, html.eightbit #calendar .calendar_table tr.days_wrapper {
+	border-color: var(--bit-line);
+}
+html.eightbit #calendar .calendar_table, html.eightbit #calendar .calendar_table th,
+html.eightbit #calendar .calendar_table tr td.weeks {
+	background: var(--bit-soft);
+	border-color: var(--bit-line);
+}
+html.eightbit #calendar .calendar_table tr, html.eightbit #calendar .calendar_table tr td {
+	background: transparent;
+	border-color: var(--bit-line);
+}
+html.eightbit #calendar .calendar_table tr td.disabled {
+	background: var(--bit-shell);
+}
+html.eightbit #calendar .calendar_table td.disabled a, html.eightbit #calendar .calendar_table td.disabled span {
+	color: var(--bit-muted);
+}
+html.eightbit #calendar .calendar_table tr td.calendar_today, html.eightbit #calendar .calendar_table tr td.days:hover {
+	background: var(--bit-soft-2);
+}
+html.eightbit #calendar .calendar_table tr td:not(.disabled, .weeks, .calendar_today, :hover) {
+	background: var(--bit-paper);
+}
+.eightbit .list_posts {
+	border-color: var(--bit-line);
+}
+.eightbit blockquote::before,
+.eightbit blockquote cite::before {
+	content: none;
+}
+/* Right to left: the artwork turns round, so the forum name keeps its clear sky. */
+.eightbit[dir="rtl"] #header.bit-sky {
+	direction: ltr;
+	transform: scaleX(-1);
+}
+.eightbit[dir="rtl"] .bit-station {
+	direction: rtl;
+	transform: scaleX(-1);
+}
+.eightbit #calendar .calendar_table tr td {
+	border-inline-start-color: var(--bit-line);
+}
+.eightbit #calendar .calendar_table tr td.calendar_today {
+	outline: 2px solid var(--bit-hot);
+	outline-offset: -3px;
+}
+.eightbit hr {
+	height: 0;
+	background: none;
+	border: 0;
+	border-top: 1px dashed var(--bit-line);
+	box-shadow: none;
+}
+.eightbit .windowbg label,
+.eightbit .dropmenu li strong,
+.eightbit .bbc_table td,
+.eightbit .generic_bar,
+.eightbit .generic_bar span,
+.eightbit .progress_bar,
+.eightbit .progress_bar span {
+	color: inherit;
+}
+.eightbit .generic_bar .bar,
+.eightbit .progress_bar .bar {
+	background: color-mix(in srgb, var(--bit-a1) 45%, var(--bit-soft));
+}
+.eightbit .page_number {
+	color: var(--bit-muted);
+}
+.eightbit #main_content_section legend {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	color: var(--bit-text);
+	font: 400 0.86rem/1.4 var(--bit-pixel);
+}
+.eightbit .birthday,
+.eightbit .event,
+.eightbit .holiday > span {
+	color: var(--bit-link);
+}
+.eightbit #pick_theme .windowbg.selected {
+	background: color-mix(in srgb, var(--bit-a1) 22%, var(--bit-paper));
+}
+.eightbit .table_grid tr td,
+.eightbit .sub_bar,
+.eightbit #manage_boards li.windowbg,
+.eightbit .auto_suggest_div {
+	border-color: var(--bit-line);
+}
+.eightbit .action_admin .table_grid tr td {
+	border-inline: 0;
+	border-bottom-color: var(--bit-line);
+}
+.eightbit .auto_suggest_div {
+	background: var(--bit-paper);
+	color: var(--bit-text);
+}
+.eightbit .auto_suggest_item_hover,
+.eightbit .atwho-view .cur {
+	background: var(--bit-a1);
+	color: var(--bit-on-accent);
+}
+.eightbit input:disabled,
+.eightbit select:disabled {
+	background: var(--bit-soft);
+	color: var(--bit-muted);
+}
+.eightbit input[type="number"] {
+	min-width: 5em;
+}
+.eightbit #footer {
+	font-family: var(--bit-body);
+}
+.eightbit :is(input, button).button[type] {
+	font-family: var(--bit-pixel) !important;
+}
+
+/* The Log in key is as wide as its words; SMF's own rule is meant for the login form. */
+.eightbit .main_icons.login {
+	width: auto;
+}
+
+/* SMF's quote mark and editor icons are black. */
+.eightbit div.sceditor-group {
+	background: light-dark(var(--bit-paper), #b9c0d6);
+}
+html.eightbit[data-bit-mode="dark"] .main_icons.quote::before {
+	filter: invert(1);
+}
+@media (prefers-color-scheme: dark) {
+	html.eightbit:not([data-bit-mode="light"]) .main_icons.quote::before {
+		filter: invert(1);
+	}
+}
+
+/* The menu symbol and the open and close arrows, drawn so they take the text colour. */
+.eightbit .menu_icon {
+	display: inline-block;
+	position: relative;
+	box-sizing: border-box;
+	width: 16px;
+	height: 12px;
+	margin-inline-end: 6px;
+	vertical-align: middle;
+	background: none;
+	border-block: 2px solid currentColor;
+}
+.eightbit .menu_icon::before {
+	content: "";
+	position: absolute;
+	inset: 3px 0 auto;
+	height: 2px;
+	background: currentColor;
+}
+.eightbit :is(.toggle_up, .toggle_down)::before,
+.eightbit :is(.toggle_up, .toggle_down):hover::before {
+	content: "";
+	width: 14px;
+	height: 8px;
+	margin: 0 5px;
+	background: currentColor;
+	border: 0;
+	box-shadow: none;
+	transform: none;
+	clip-path: polygon(0 100%, 0 75%, 14% 75%, 14% 50%, 29% 50%, 29% 25%, 43% 25%, 43% 0, 57% 0, 57% 25%, 71% 25%, 71% 50%, 86% 50%, 86% 75%, 100% 75%, 100% 100%);
+}
+.eightbit .toggle_down::before,
+.eightbit .toggle_down:hover::before {
+	transform: scaleY(-1);
+}
+
+/* The main menu keeps to one row; tabs shorten when mods add more. */
+@media (min-width: 561px) {
+	.eightbit #main_menu ul.menu_nav {
+		display: flex;
+		flex-wrap: nowrap;
+	}
+	.eightbit #main_menu .menu_nav > li {
+		float: none;
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+	.eightbit #main_menu .menu_nav > li > a {
+		display: flex;
+		align-items: center;
+		height: auto;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+	.eightbit #main_menu .menu_nav > li > a > .main_icons {
+		flex: none;
+	}
+	.eightbit #main_menu .menu_nav > li > a > .textmenu {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}
+
+/* ------------------------------------------------------------------ 12. Small screens */
 /* SMF hides board stats between 721px and 855px; cartridges keep them. */
 @media (max-width: 855px) {
 	.eightbit .bit-cartridge > .board_stats {
@@ -1694,11 +1933,11 @@ html.eightbit {
 		content: none;
 	}
 	.eightbit .bit-author li.membergroup {
-		margin-left: 6px;
+		margin-inline-start: 6px;
 	}
-	/* Phone menu */
+	/* Phone menu, which SMF starts at 560px */
 	.eightbit a.mobile_user_menu {
-		display: inline-flex;
+		width: fit-content;
 		gap: 8px;
 		padding: 4px 10px;
 		border: 2px solid var(--bit-outline);
@@ -1710,6 +1949,34 @@ html.eightbit {
 	}
 	.eightbit #mobile_user_menu .dropmenu li a {
 		border-bottom: 1px dashed var(--bit-line);
+	}
+}
+@media (max-width: 720px) {
+	/* SMF swaps these strips for its "User actions" button. */
+	.eightbit .pagesection .buttonlist,
+	.eightbit #moderationbuttons {
+		display: none;
+	}
+	/* The forum name stays readable over the planet. */
+	.bit-sky::before {
+		background: linear-gradient(90deg, #171c38e8, #171c38b8 62%, transparent);
+	}
+	.eightbit .table_grid th,
+	.eightbit .table_grid td {
+		padding: 6px 3px;
+		letter-spacing: 0;
+	}
+	.eightbit #stats th,
+	.eightbit #stats td {
+		padding: 4px 1px;
+		font-size: 0.68rem;
+		word-spacing: -0.2em;
+	}
+	.eightbit #event_options #tz {
+		max-width: calc(100% - 95px);
+	}
+	.eightbit img.theme_thumbnail {
+		max-width: 120px;
 	}
 }
 @media (max-width: 480px) {
@@ -1727,7 +1994,7 @@ html.eightbit {
 	}
 }
 
-/* ------------------------------------------------------------------ 12. Motion */
+/* ------------------------------------------------------------------ 13. Motion */
 @media (prefers-reduced-motion: reduce) {
 	.bit-stars span,
 	.eightbit .bit-cartridge.bit-new::after,

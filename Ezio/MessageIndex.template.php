@@ -11,7 +11,7 @@
  *
  * Ezio, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Ezio's own changes: ISC licence, see license.txt.
+ * Ezio's own changes: ISC licence, see LICENSE.txt.
  *
  * Ezio changes only the child boards here, so they match the entries
  * in the codex on the board index. The topic list keeps SMF's markup and is styled in CSS.
@@ -482,7 +482,7 @@ function template_bi_board_lastpost($board)
 					<span class="ez_note_label">', $txt['last_post'], '</span>
 					<span class="ez_note_topic">', $board['last_post']['link'], '</span>
 					<span class="ez_note_by">', $txt['by'], ' ', $board['last_post']['member']['link'], '</span>
-					<span class="ez_note_time">', $board['last_post']['time'] > 0 ? timeformat($board['last_post']['time']) : $txt['not_applicable'], '</span>
+					<span class="ez_note_time">', !empty($board['last_post']['timestamp']) ? timeformat($board['last_post']['timestamp']) : $txt['not_applicable'], '</span>
 				</p>
 			</div>';
 }

@@ -4,8 +4,8 @@
  * Read by SMF's theme picker.
  *
  * @package Ezio
- * @version 1.0.0
- * @license ISC
+ * @version 1.0.1
+ * @license ISC (see LICENSE.txt)
  */
 
 $txt['theme_thumbnail_href'] = '%1$s/thumbnail.png';

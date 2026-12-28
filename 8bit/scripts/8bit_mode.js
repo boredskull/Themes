@@ -1,5 +1,5 @@
 /*
- * 8bit 1.1.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * 8bit 1.1.1 by BoredSkull (https://boredskull.net), ISC licence.
  * Applies the saved day / night / auto mode before the page paints, so there is no flash.
  */
 (function () {

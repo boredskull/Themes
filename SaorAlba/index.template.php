@@ -1,17 +1,17 @@
 <?php
 /**
  * Saor Alba - a Scottish theme for SMF 2.1
+ * Based on the SMF 2.1 default theme (BSD, Simple Machines, see SMF-LICENSE.txt).
  *
  * @package Saor Alba
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
- * @license BSD 3-Clause (see license.txt)
+ * @license BSD 3-Clause (see LICENSE.txt)
  *
  * Inspired by the Alba an Aigh design. The header is the legend of
  * Athelstaneford: a white saltire of cloud across a blue sky.
- * Every board, member and category is woven its own tartan sett.
  *
- * @version 1.1.1
+ * @version 1.1.2
  */
 
 /**
@@ -19,28 +19,38 @@
  */
 function template_init()
 {
-	global $settings, $txt;
+	global $options, $settings, $txt;
 
+	/* $context, $options and $txt may be available for use, but may not be fully populated yet. */
+
+	// The version this template/theme is for. This should probably be the version of SMF it was created for.
 	$settings['theme_version'] = '2.1';
 
+	// Set the following variable to true if this theme requires the optional theme strings file to be loaded.
 	// Our own strings live in ThemeStrings.
 	$settings['require_theme_strings'] = true;
 
-	// Avatars show in the last post columns and on topic rows.
+	// The lists stay plain: no avatars in the last post columns or on topic rows.
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last and the first post on the message index and recent pages.
 	$settings['avatars_on_indexes'] = false;
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last post on the board index.
 	$settings['avatars_on_boardIndex'] = false;
 
+	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
 	$settings['login_main_menu'] = false;
+
+	// Saor Alba ships only its own thumbnails, so the icons come from SMF's default theme.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// Four colourways. Members pick one in the theme picker or in Look and Layout.
 	$settings['theme_variants'] = array('saltire', 'stewart', 'blackwatch', 'heather');
 
 	// A colourway chosen in Look and Layout wins over the picker's stored choice.
 	// SMF picks the variant straight after this function runs.
-	global $options;
 	if (!empty($options['sa_colourway']) && in_array($options['sa_colourway'], $settings['theme_variants']))
 		$options['theme_variant'] = $options['sa_colourway'];
 
+	// This defines the formatting for the page indexes used throughout the forum.
 	$settings['page_index'] = array(
 		'extra_before' => '<span class="pages">' . $txt['pages'] . '</span>',
 		'previous_page' => '<span class="main_icons previous_page"></span>',
@@ -51,6 +61,8 @@ function template_init()
 		'extra_after' => '',
 	);
 
+	// Allow css/js files to be disabled for this specific theme.
+	// Add the identifier as an array key. IE array('smf_script'); Some external files might not add identifiers, on those cases SMF uses its filename as reference.
 	if (!isset($settings['disable_files']))
 		$settings['disable_files'] = array();
 
@@ -99,20 +111,24 @@ function template_html_above()
 {
 	global $context, $options, $scripturl, $txt, $modSettings;
 
+	// Show right to left, the language code, and the character set for ease of translating.
 	echo '<!DOCTYPE html>
 <html', $context['right_to_left'] ? ' dir="rtl"' : '', !empty($txt['lang_locale']) ? ' lang="' . str_replace("_", "-", substr($txt['lang_locale'], 0, strcspn($txt['lang_locale'], "."))) . '"' : '', ' class="sa_v', $context['theme_variant'], !empty($options['sa_text']) && in_array($options['sa_text'], array('large', 'larger')) ? ' sa_text_' . $options['sa_text'] : '', '">
 <head>
 	<meta charset="', $context['character_set'], '">
 	<script>document.documentElement.classList.add("sa_js");</script>';
 
+	// load in any css from mods or themes so they can overwrite if wanted
 	template_css();
 
+	// load in any javascript files from mods and themes
 	template_javascript();
 
 	echo '
 	<title>', $context['page_title_html_safe'], '</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">';
 
+	// Content related meta tags, like description, keywords, Open Graph stuff, etc...
 	foreach ($context['meta_tags'] as $meta_tag)
 	{
 		echo '
@@ -124,27 +140,34 @@ function template_html_above()
 		echo '>';
 	}
 
+	/*	What is your Lollipop's color?
+		Theme Authors, you can change the color here to make sure your theme's main color gets visible on tab */
 	echo '
 	<meta name="theme-color" content="', $txt['sa_theme_colour' . $context['theme_variant']], '">';
 
+	// Please don't index these Mr Robot.
 	if (!empty($context['robot_no_index']))
 		echo '
 	<meta name="robots" content="noindex">';
 
+	// Present a canonical url for search engines to prevent duplicate content in their indices.
 	if (!empty($context['canonical_url']))
 		echo '
 	<link rel="canonical" href="', $context['canonical_url'], '">';
 
+	// Show all the relative links, such as help, search, contents, and the like.
 	echo '
 	<link rel="help" href="', $scripturl, '?action=help">
 	<link rel="contents" href="', $scripturl, '">', ($context['allow_search'] ? '
 	<link rel="search" href="' . $scripturl . '?action=search">' : '');
 
+	// If RSS feeds are enabled, advertise the presence of one.
 	if (!empty($modSettings['xmlnews_enable']) && (!empty($modSettings['allow_guestAccess']) || $context['user']['is_logged']))
 		echo '
 	<link rel="alternate" type="application/rss+xml" title="', $context['forum_name_html_safe'], ' - ', $txt['rss'], '" href="', $scripturl, '?action=.xml;type=rss2', !empty($context['current_board']) ? ';board=' . $context['current_board'] : '', '">
 	<link rel="alternate" type="application/atom+xml" title="', $context['forum_name_html_safe'], ' - ', $txt['atom'], '" href="', $scripturl, '?action=.xml;type=atom', !empty($context['current_board']) ? ';board=' . $context['current_board'] : '', '">';
 
+	// If we're viewing a topic, these should be the previous and next topics, respectively.
 	if (!empty($context['links']['next']))
 		echo '
 	<link rel="next" href="', $context['links']['next'], '">';
@@ -153,10 +176,12 @@ function template_html_above()
 		echo '
 	<link rel="prev" href="', $context['links']['prev'], '">';
 
+	// If we're in a board, or a topic for that matter, the index will be the board's index.
 	if (!empty($context['current_board']))
 		echo '
 	<link rel="index" href="', $scripturl, '?board=', $context['current_board'], '.0">';
 
+	// Output any remaining HTML headers. (from mods, maybe?)
 	echo $context['html_headers'];
 
 	echo '
@@ -174,13 +199,16 @@ function template_body_above()
 {
 	global $context, $settings, $options, $scripturl, $txt, $modSettings, $maintenance;
 
+	// Wrapper div now echoes permanently for better layout options. h1 a is now target for "Go up" links.
 	// The strip along the very top: account links and search.
 	echo '
 	<div id="top_section" class="sa_topbar">
 		<div class="inner_wrap">';
 
+	// If the user is logged in, display some things that might be useful.
 	if ($context['user']['is_logged'])
 	{
+		// Firstly, the user's menu
 		echo '
 			<ul class="floatleft" id="top_info">
 				<li>
@@ -193,6 +221,7 @@ function template_body_above()
 					<div id="profile_menu" class="top_menu"></div>
 				</li>';
 
+		// Secondly, PMs if we're doing them
 		if ($context['allow_pm'])
 			echo '
 				<li>
@@ -204,6 +233,7 @@ function template_body_above()
 					<div id="pm_menu" class="top_menu scrollable"></div>
 				</li>';
 
+		// Thirdly, alerts
 		echo '
 				<li>
 					<a href="', $scripturl, '?action=profile;area=showalerts;u=', $context['user']['id'], '"', !empty($context['self_alerts']) ? ' class="active"' : '', ' id="alerts_menu_top">
@@ -214,15 +244,18 @@ function template_body_above()
 					<div id="alerts_menu" class="top_menu scrollable"></div>
 				</li>';
 
+		// A logout button for people without JavaScript.
 		if (empty($settings['login_main_menu']))
 			echo '
 				<li id="nojs_logout" class="sa_nojs">
 					<a href="', $scripturl, '?action=logout;', $context['session_var'], '=', $context['session_id'], '">', $txt['logout'], '</a>
 				</li>';
 
+		// And now we're done.
 		echo '
 			</ul>';
 	}
+	// Otherwise they're a guest. Ask them to either register or login.
 	elseif (empty($maintenance))
 	{
 		echo '
@@ -250,6 +283,7 @@ function template_body_above()
 			</ul>';
 	}
 	else
+		// In maintenance mode, only login is allowed and don't show OverlayDiv
 		echo '
 			<ul class="floatleft welcome">
 				<li>', sprintf($txt['welcome_guest'], $context['forum_name_html_safe'], $scripturl . '?action=login', 'return true;'), '</li>
@@ -279,20 +313,24 @@ function template_body_above()
 			<form id="search_form" class="floatright" action="', $scripturl, '?action=search2" method="post" accept-charset="', $context['character_set'], '">
 				<input type="search" name="search" value="" placeholder="', $txt['sa_search_placeholder'], '" aria-label="', $txt['search'], '">';
 
+		// Using the quick search dropdown?
 		$selected = !empty($context['current_topic']) ? 'current_topic' : (!empty($context['current_board']) ? 'current_board' : 'all');
 
 		echo '
 				<select name="search_selection" aria-label="', $txt['search'], '">
 					<option value="all"', ($selected == 'all' ? ' selected' : ''), '>', $txt['search_entireforum'], ' </option>';
 
+		// Can't limit it to a specific topic if we are not in one
 		if (!empty($context['current_topic']))
 			echo '
 					<option value="topic"', ($selected == 'current_topic' ? ' selected' : ''), '>', $txt['search_thistopic'], '</option>';
 
+		// Can't limit it to a specific board if we are not in one
 		if (!empty($context['current_board']))
 			echo '
 					<option value="board"', ($selected == 'current_board' ? ' selected' : ''), '>', $txt['search_thisboard'], '</option>';
 
+		// Can't search for members if we can't see the memberlist
 		if (!empty($context['allow_memberlist']))
 			echo '
 					<option value="members"', ($selected == 'members' ? ' selected' : ''), '>', $txt['search_members'], ' </option>';
@@ -300,10 +338,12 @@ function template_body_above()
 		echo '
 				</select>';
 
+		// Search within current topic?
 		if (!empty($context['current_topic']))
 			echo '
 				<input type="hidden" name="sd_topic" value="', $context['current_topic'], '">';
 
+		// If we're on a certain board, limit it to this board ;).
 		elseif (!empty($context['current_board']))
 			echo '
 				<input type="hidden" name="sd_brd" value="', $context['current_board'], '">';
@@ -363,6 +403,7 @@ function template_body_above()
 	echo '
 					</div>';
 
+	// Show a random news item? (or you could pick one from news_lines...)
 	if (!empty($settings['enable_news']) && !empty($context['random_news_line']))
 		echo '
 					<div class="news">
@@ -373,7 +414,8 @@ function template_body_above()
 	echo '
 				</div>';
 
-	// The woven ribbon menu. Same ids as default so SMF's mobile scripts keep working.
+	// Show the menu here, according to the menu sub template, followed by the navigation tree.
+	// Same ids as default so SMF's mobile scripts keep working.
 	echo '
 				<a class="mobile_user_menu">
 					<span class="menu_icon"></span>
@@ -396,6 +438,7 @@ function template_body_above()
 			</div><!-- #inner_section -->
 		</div><!-- #upper_section -->';
 
+	// The main content should go here.
 	echo '
 		<div id="content_section">
 			<div id="main_content_section">';
@@ -414,6 +457,7 @@ function template_body_below()
 	</div><!-- #wrapper -->
 </div><!-- #footerfix -->';
 
+	// Show the footer with copyright, terms and help links.
 	echo '
 	<div id="footer" class="sa_footer">
 		<div class="sa_footer_hills" aria-hidden="true"></div>
@@ -433,6 +477,7 @@ function template_body_below()
 				<li class="sa_credit">', sprintf($txt['sa_credit'], '<a href="https://boredskull.net" target="_blank" rel="noopener">BoredSkull</a>'), '</li>
 			</ul>';
 
+	// Show the load time?
 	if ($context['show_load_time'])
 		echo '
 			<p class="sa_loadtime">', sprintf($txt['page_created_full'], $context['load_time'], $context['load_queries']), '</p>';
@@ -447,6 +492,7 @@ function template_body_below()
  */
 function template_html_below()
 {
+	// Load in any javascipt that could be deferred to the end of the page
 	template_javascript(true);
 
 	echo '
@@ -463,6 +509,7 @@ function theme_linktree($force_show = false)
 {
 	global $context, $shown_linktree;
 
+	// If linktree is empty, just return - also allow an override.
 	if (empty($context['linktree']) || (!empty($context['dont_default_linktree']) && !$force_show))
 		return;
 
@@ -470,18 +517,24 @@ function theme_linktree($force_show = false)
 				<div class="navigate_section">
 					<ul>';
 
+	// Each tree item has a URL and name. Some may have extra_before and extra_after.
 	foreach ($context['linktree'] as $link_num => $tree)
 	{
 		echo '
 						<li', ($link_num == count($context['linktree']) - 1) ? ' class="last"' : '', '>';
 
+		// Don't show a separator for the first one.
+		// Better here. Always points to the next level when the linktree breaks to a second line.
+		// Picked a better looking HTML entity, and added support for RTL plus a span for styling.
 		if ($link_num != 0)
 			echo '
 							<span class="dividers" aria-hidden="true"></span>';
 
+		// Show something before the link?
 		if (isset($tree['extra_before']))
 			echo $tree['extra_before'], ' ';
 
+		// Show the link, including a URL if it should have one.
 		if (isset($tree['url']))
 			echo '
 							<a href="' . $tree['url'] . '"><span>' . $tree['name'] . '</span></a>';
@@ -489,6 +542,7 @@ function theme_linktree($force_show = false)
 			echo '
 							<span>' . $tree['name'] . '</span>';
 
+		// Show something after the link...?
 		if (isset($tree['extra_after']))
 			echo ' ', $tree['extra_after'];
 
@@ -513,6 +567,7 @@ function template_menu()
 	echo '
 					<ul class="dropmenu menu_nav">';
 
+	// Note: Menu markup has been cleaned up to remove unnecessary spans and classes.
 	foreach ($context['menu_buttons'] as $act => $button)
 	{
 		echo '
@@ -521,6 +576,7 @@ function template_menu()
 								', $button['icon'], '<span class="textmenu">', $button['title'], !empty($button['amt']) ? ' <span class="amt">' . $button['amt'] . '</span>' : '', '</span>
 							</a>';
 
+		// 2nd level menus
 		if (!empty($button['sub_buttons']))
 		{
 			echo '
@@ -534,6 +590,7 @@ function template_menu()
 										', $childbutton['title'], !empty($childbutton['amt']) ? ' <span class="amt">' . $childbutton['amt'] . '</span>' : '', '
 									</a>';
 
+				// 3rd level menus :)
 				if (!empty($childbutton['sub_buttons']))
 				{
 					echo '
@@ -579,9 +636,11 @@ function template_button_strip($button_strip, $direction = '', $strip_options = 
 	if (!is_array($strip_options))
 		$strip_options = array();
 
+	// Create the buttons...
 	$buttons = array();
 	foreach ($button_strip as $key => $value)
 	{
+		// As of 2.1, the 'test' for each button happens while the array is being generated. The extra 'test' check here is deprecated but kept for backward compatibility (update your mods, folks!)
 		if (!isset($value['test']) || !empty($context[$value['test']]))
 		{
 			if (!isset($value['id']))
@@ -617,6 +676,7 @@ function template_button_strip($button_strip, $direction = '', $strip_options = 
 		}
 	}
 
+	// No buttons? No button strip either.
 	if (empty($buttons))
 		return;
 
@@ -638,11 +698,14 @@ function template_quickbuttons($list_items, $list_class = null, $output_method =
 {
 	global $txt;
 
+	// Enable manipulation with hooks
 	if (!empty($list_class))
 		call_integration_hook('integrate_' . $list_class . '_quickbuttons', array(&$list_items));
 
+	// Make sure the list has at least one shown item
 	foreach ($list_items as $key => $li)
 	{
+		// Is there a sublist, and does it have any shown items
 		if ($key == 'more')
 		{
 			foreach ($li as $subkey => $subli)
@@ -652,16 +715,20 @@ function template_quickbuttons($list_items, $list_class = null, $output_method =
 			if (empty($list_items[$key]))
 				unset($list_items[$key]);
 		}
+		// A normal list item
 		elseif (isset($li['show']) && !$li['show'])
 			unset($list_items[$key]);
 	}
 
+	// Now check if there are any items left
 	if (empty($list_items))
 		return;
 
+	// Print the quickbuttons
 	$output = '
 		<ul class="quickbuttons' . (!empty($list_class) ? ' quickbuttons_' . $list_class : '') . '">';
 
+	// This is used for a list item or a sublist item
 	$list_item_format = function($li)
 	{
 		$html = '
@@ -683,6 +750,7 @@ function template_quickbuttons($list_items, $list_class = null, $output_method =
 
 	foreach ($list_items as $key => $li)
 	{
+		// Handle the sublist
 		if ($key == 'more')
 		{
 			$output .= '
@@ -704,6 +772,7 @@ function template_quickbuttons($list_items, $list_class = null, $output_method =
 	$output .= '
 		</ul><!-- .quickbuttons -->';
 
+	// There are a few spots where the result needs to be returned
 	if ($output_method == 'echo')
 		echo $output;
 	else

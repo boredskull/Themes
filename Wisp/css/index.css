@@ -1,4 +1,4 @@
-/* Wisp 1.0.0 - a lightweight theme for SMF 2.1 by BoredSkull (boredskull.net). ISC licence.
+/* Wisp 1.0.1 - a lightweight theme for SMF 2.1 by BoredSkull (boredskull.net). ISC licence.
    One small stylesheet in place of the default's 4,000 lines. Colours live in the variables below;
    the light, dark and auto variants only change these. */
 
@@ -12,7 +12,7 @@
 	--line2: #d6d2ca;
 	--text: #24262b;
 	--muted: #686b72;
-	--faint: #9b9da3;
+	--faint: #74777d;
 	--accent: #3f5a96;
 	--accent-ink: #fff;
 	--accent-soft: #edf0f8;
@@ -23,7 +23,8 @@
 	--bad: #b3261e;
 	--bad-soft: #fcecea;
 	--shadow: 0 1px 2px rgba(20, 22, 26, .04), 0 10px 30px rgba(20, 22, 26, .08);
-	--icon-filter: none;
+	--mono-filter: none;
+	--event: #8e3fb5;
 	--r: 10px;
 	--r-sm: 6px;
 	--sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
@@ -52,8 +53,8 @@ em, .em { font-style: italic; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
 summary { margin: 5px 0; cursor: pointer; }
 dl { overflow: auto; }
-.skip_link { position: absolute; left: -999px; top: 8px; z-index: 200; padding: 6px 12px; background: var(--accent); color: var(--accent-ink) !important; border-radius: var(--r-sm); }
-.skip_link:focus { left: 8px; }
+.skip_link { position: absolute; left: 8px; top: -60px; z-index: 200; padding: 6px 12px; background: var(--accent); color: var(--accent-ink) !important; border-radius: var(--r-sm); }
+.skip_link:focus { top: 8px; }
 
 /* ---------- Forms ---------- */
 input, button, select, textarea { font: inherit; font-size: 0.875rem; color: var(--text); background: var(--surface); border: 1px solid var(--line2); border-radius: var(--r-sm); vertical-align: middle; padding: 0 0.6em; }
@@ -109,7 +110,7 @@ h3.largetext { font-size: large; }
 .blue { color: var(--accent); }
 .green, .warn_watch, .success { color: var(--ok); }
 .warn_moderate { color: var(--warn); }
-.birthday { color: #8e3fb5; }
+.birthday { color: var(--event); }
 .event { color: var(--ok); }
 .holiday > span { color: var(--accent); }
 .sel_event { font-weight: 600; }
@@ -126,11 +127,11 @@ h3.largetext { font-size: large; }
 
 /* ---------- Icons (SMF sprite) ---------- */
 .main_icons { --ix: 0; --iy: 0; }
-.main_icons::before { content: ""; display: inline-block; width: 16px; height: 16px; vertical-align: middle; background: url(../images/icons/main_icons_sprite.png) no-repeat calc(-5px - var(--ix) * 26px) calc(-5px - var(--iy) * 26px) / 260px auto; filter: var(--icon-filter); }
-.main_icons.alerts::before { background: url(../images/icons/bell.png) 0 0 / 16px; }
+.main_icons::before { content: ""; display: inline-block; width: 16px; height: 16px; vertical-align: middle; background: url(../../default/images/icons/main_icons_sprite.png) no-repeat calc(-5px - var(--ix) * 26px) calc(-5px - var(--iy) * 26px) / 260px auto; }
+.main_icons.alerts::before { background: url(../../default/images/icons/bell.png) 0 0 / 16px; }
 @media (-webkit-min-device-pixel-ratio: 1.66), (min-resolution: 160dpi) {
-	.main_icons::before { background-image: url(../images/icons/main_icons_sprite_hd.png); }
-	.main_icons.alerts::before { background-image: url(../images/icons/bell_hd.png); }
+	.main_icons::before { background-image: url(../../default/images/icons/main_icons_sprite_hd.png); }
+	.main_icons.alerts::before { background-image: url(../../default/images/icons/bell_hd.png); }
 }
 .quickbuttons .main_icons::before, .button .main_icons::before { margin: -2px 4px 0 0; }
 .dropmenu .main_icons::before, #profile_menu .main_icons::before, .dropmenu img { margin: -3px 8px 0 0; vertical-align: middle; }
@@ -238,10 +239,10 @@ h3.largetext { font-size: large; }
 .quote, .quote_selected { --ix: 8; --iy: 9; }
 .notify_button { --ix: 9; --iy: 9; }
 .main_icons.filter::before { margin: 0 5px 0 0; }
-h3.profile_hd::before, .main_icons.profile_hd::before { content: ""; display: inline-block; width: 24px; height: 24px; vertical-align: middle; background: url(../images/icons/profile_hd.png) no-repeat; filter: var(--icon-filter); }
-.main_icons.profile_sm::before { background: url(../images/icons/profile_sm.png) no-repeat; }
-.xx { background: url(../images/post/xx.png) 2px no-repeat; padding: 25px 6px 25px 18px; }
-.profile_pie { float: left; width: 20px; height: 20px; margin: 0 12px 0 0; text-indent: -1000em; background: url(../images/stats_pie.png) 0 0 / auto 20px; }
+h3.profile_hd::before, .main_icons.profile_hd::before { content: ""; display: inline-block; width: 24px; height: 24px; vertical-align: middle; background: url(../../default/images/icons/profile_hd.png) no-repeat; }
+.main_icons.profile_sm::before { background: url(../../default/images/icons/profile_sm.png) no-repeat; }
+.xx { background: url(../../default/images/post/xx.png) 2px no-repeat; padding: 25px 6px 25px 18px; }
+.profile_pie { float: left; width: 20px; height: 20px; margin: 0 12px 0 0; text-indent: -1000em; background: url(../../default/images/stats_pie.png) 0 0 / auto 20px; }
 
 /* Collapse chevrons, drawn in CSS rather than an image. */
 .toggle_up, .toggle_down { cursor: pointer; }
@@ -405,7 +406,7 @@ a.mobile_user_menu, a[class^="mobile_generic_menu_"] { display: none; }
 .new_posts, a.new_posts { display: inline-block; position: relative; top: -1px; padding: 0 6px; font-size: 0.68rem; line-height: 1.6; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); border-radius: 999px; }
 a.new_posts:visited { color: var(--accent-ink); }
 .new_posts:hover { text-decoration: none; opacity: .85; }
-a.moderation_link, a.moderation_link:visited { padding: 0 7px; font-weight: 600; color: #fff; background: #d9822b; border-radius: 999px; }
+a.moderation_link, a.moderation_link:visited { padding: 0 7px; font-weight: 600; color: #fff; background: #a8560f; border-radius: 999px; }
 
 /* Quick buttons on posts */
 .quickbuttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; float: right; clear: right; margin: 0 0 5px; }
@@ -480,7 +481,7 @@ h3.titlebg, h4.titlebg, .titlebg, h3.subbg, h4.subbg, .subbg { padding: 9px 16px
 
 /* ---------- Notices ---------- */
 .errorbox, .noticebox, .infobox { position: relative; margin: 0 0 14px; padding: 10px 14px 10px 40px; border: 1px solid; border-radius: var(--r); }
-.errorbox::before, .noticebox::before, .infobox::before { content: ""; position: absolute; left: 14px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: url(../images/icons/main_icons_sprite.png) no-repeat -57px -83px / 260px auto; }
+.errorbox::before, .noticebox::before, .infobox::before { content: ""; position: absolute; left: 14px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: url(../../default/images/icons/main_icons_sprite.png) no-repeat -57px -83px / 260px auto; }
 .errorbox { background: var(--bad-soft); border-color: rgba(179, 38, 30, .35); }
 .noticebox { background: var(--warn-soft); border-color: rgba(143, 100, 0, .3); }
 .noticebox::before { background-position: -83px -83px; }
@@ -562,7 +563,7 @@ h3 .collapse { float: right; margin: 4px 4px 0 0; }
 [id$="_boards"] > .up_contain:first-child { border-top: 0; }
 .up_contain:hover { background: var(--sunk); }
 .board_icon { flex-shrink: 0; width: 52px; text-align: left; }
-.board_icon a { display: inline-block; width: 36px; height: 36px; vertical-align: middle; background: url(../images/boardicons.png) no-repeat 0 0 / 72px; }
+.board_icon a { display: inline-block; width: 36px; height: 36px; vertical-align: middle; background: url(../../default/images/boardicons.png) no-repeat 0 0 / 72px; }
 .board_icon a.board_on2 { background-position: -36px 0; }
 .board_icon a.board_off { background-position: 0 -36px; opacity: .7; }
 .board_icon a.board_redirect { background-position: -36px -36px; }
@@ -786,3 +787,38 @@ body#help_popup { padding: 12px; }
 #wisp_scheme .scheme_light::before { background: #fff; }
 #wisp_scheme .scheme_dark::before { background: #24262b; }
 #wisp_scheme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Editor, calendar and admin: SMF gives these fixed light colours ---------- */
+.sceditor-container, .sceditor-toolbar, .sceditor-group, div.sceditor-dropdown, .sceditor-container iframe, .sceditor-container textarea { background: var(--surface) !important; color: var(--text); border-color: var(--line2) !important; }
+.sceditor-button:hover, .sceditor-button.active { background: var(--hover) !important; }
+.calendar_table td, #calendar th, #calendar td, .calendar_week tr, #month_grid td, #main_grid td { background: var(--surface) !important; border-color: var(--line) !important; color: var(--text); }
+#calendar .disabled, #month_grid td.disabled, #main_grid td.disabled, #main_grid td.weeks, #main_grid .weekdays { background: var(--sunk) !important; }
+#main_grid td.calendar_today, #month_grid td.calendar_today, .calendar_today { background: var(--accent-soft) !important; }
+#admin_main_section .windowbg, #live_news, #support_info, #quick_tasks, .admin_search, .admincenter .information, #admin_form_wrapper, #smfAnnouncements, #versions { background: var(--surface); color: var(--text); }
+.admin_search input, .tborder { border-color: var(--line2); }
+.custom-scrollbar .scrollbar .thumb { background: var(--line2); }
+.sceditor-button div, .main_icons.quote::before, .main_icons.quote_selected::before { filter: var(--mono-filter); }
+#main_content_section :is(#main_grid, #month_grid) table { background: var(--surface); border-color: var(--line); }
+#main_content_section :is(#main_grid, #month_grid) :is(tr, th) { border-color: var(--line); }
+#main_content_section :is(#main_grid, #month_grid) th { background: var(--sunk); color: var(--muted); }
+#main_content_section #manage_boards li.windowbg { border-color: var(--line); }
+body legend { color: var(--text); }
+body fieldset.admin_group legend { background: var(--sunk); border-color: var(--line); }
+#main_content_section :is(.table_grid, .report_results) :is(th, td) { border-color: var(--line); border-left: 0; border-right: 0; }
+body .search_results li { border-bottom: 1px solid var(--line); }
+body .search_results li a strong, body #smfAnnouncements dt a { color: var(--accent); }
+body #smfAnnouncements dt, body #smfAnnouncements dd { border-top: 1px solid var(--line); }
+#admin_main_section .windowbg { padding: 6px 14px; }
+
+/* SMF's .login box width is not meant for the icon of the same name */
+.main_icons.login { width: auto; }
+
+/* The menu keeps to one row: tabs shorten before they reach the search box, and a long menu gets its own row. */
+@media (min-width: 561px) {
+	#main_menu .dropmenu > li { flex: 0 1 auto; min-width: 0; }
+	#main_menu .dropmenu > li > a { overflow: hidden; }
+	#main_menu .dropmenu > li > a > .textmenu { overflow: hidden; text-overflow: ellipsis; }
+	#inner_section:has(.menu_nav > li:nth-child(10)) { flex-wrap: wrap; row-gap: 0; }
+	#inner_section:has(.menu_nav > li:nth-child(10)) #main_menu { flex: 1 1 100%; }
+	#inner_section:has(.menu_nav > li:nth-child(10)) #search_form { margin-left: auto; }
+}

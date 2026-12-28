@@ -1,13 +1,14 @@
 <?php
 /**
  * Saor Alba - message index.
+ * Based on the SMF 2.1 default MessageIndex template (BSD, Simple Machines, see SMF-LICENSE.txt).
  *
  * @package Saor Alba
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
- * @license BSD 3-Clause (see license.txt)
+ * @license BSD 3-Clause (see LICENSE.txt)
  *
- * @version 1.1.1
+ * @version 1.1.2
  */
 
 /**

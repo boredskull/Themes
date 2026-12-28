@@ -1,6 +1,6 @@
 /**
  * Ezio — an SMF 2.1 theme by BoredSkull (https://boredskull.net)
- * Copyright (c) 2026 BoredSkull. ISC licence, see license.txt.
+ * Copyright (c) 2026 BoredSkull. ISC licence, see LICENSE.txt.
  *
  * - Carnevale: Venice by night, with everything new lit by lanterns. Remembered in this browser,
  *   and greeted with a little confetti.

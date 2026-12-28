@@ -13,17 +13,15 @@
 	--sa-hill-mid: #1f3a2b;
 
 	--sa-page: #f8f5f1;
-	--sa-page-thread: rgba(143, 22, 33, 0.035);
 	--sa-surface: #fffdfa;
 	--sa-surface-2: #f4efe8;
 	--sa-surface-3: #efe8de;
-	--sa-sunk: #e6ddd0;
 	--sa-line: #e0d6c8;
 	--sa-line-strong: #c9baa6;
 
 	--sa-ink: #241a16;
 	--sa-ink-soft: #57483f;
-	--sa-ink-faint: #8a7a6e;
+	--sa-ink-faint: #716257;
 	--sa-link: #9a1b25;
 	--sa-link-hover: #c4302b;
 	--sa-heading: #5e0f17;
@@ -39,9 +37,6 @@
 	--sa-footer-2: #3d0c13;
 	--sa-footer-ink: #e6cfc8;
 
-	--sa-quote-bg: #f7f0e8;
-	--sa-sticky: #fbefe6;
-	--sa-locked: #f0ece6;
 }
 
 #top_section.sa_topbar::before {

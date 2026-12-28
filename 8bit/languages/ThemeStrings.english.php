@@ -1,10 +1,15 @@
 <?php
+// Version: 2.1; ThemeStrings (8bit)
+
 /**
- * 8bit, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
- * English strings. ISC licence, see LICENSE.txt.
+ * 8bit for SMF 2.1 - the theme's own words (English)
  *
  * @package 8bit
- * @version 1.1.0
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.1.1
  */
 
 // Footer credit.

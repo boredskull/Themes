@@ -1,4 +1,4 @@
-/* Wisp 1.0.0 - styles for action pages (profile, PMs, admin, posting, search, stats...). Not loaded on the board index, message index or topic view. ISC licence. */
+/* Wisp 1.0.1 - styles for action pages (profile, PMs, admin, posting, search, stats...). Not loaded on the board index, message index or topic view. ISC licence. */
 
 #post_event .roundframe { padding: 12px 12%; overflow: auto; }
 #post_event fieldset { padding: 6px; clear: both; }

@@ -1,5 +1,5 @@
 /*
- * 8bit 1.1.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * 8bit 1.1.1 by BoredSkull (https://boredskull.net), ISC licence.
  *
  * - The day / night / auto switch, remembered in this browser.
  * - The XP bar: reading progress along the top of a topic, for browsers

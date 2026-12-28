@@ -1,4 +1,4 @@
-// Wisp 1.0.0 - theme script. Same behaviour as the SMF 2.1 default theme.js, minus the browser workarounds it no longer needs.
+// Wisp 1.0.1 - theme script. Same behaviour as the SMF 2.1 default theme.js, minus the browser workarounds it no longer needs. Parts from SMF: BSD licence, see SMF-LICENSE.txt.
 $(function() {
 	$('ul.dropmenu, ul.quickbuttons').superfish({delay : 250, speed: 100, sensitivity : 8, interval : 50, timeout : 1});
 

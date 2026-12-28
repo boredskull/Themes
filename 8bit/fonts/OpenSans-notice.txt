@@ -1,3 +1,5 @@
+Changed for 8bit: converted to WOFF2 and hinting removed. The letters are unchanged.
+
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Open Sans
 Source: https://www.opensans.com/

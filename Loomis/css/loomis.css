@@ -1,5 +1,5 @@
 /*
- * Loomis 1.0.0 — smooth and modern.
+ * Loomis 1.0.1 — smooth and modern.
  * An SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see LICENSE.txt.
  * DM Sans is bundled under the SIL Open Font License 1.1 (fonts/OFL.txt).
  *
@@ -17,20 +17,21 @@
  * 11. Footer
  * 12. Glide (view transitions) and scroll-driven motion
  * 13. Dark-mode touches that colour functions cannot reach
+ * 14. SMF's fixed colours and sizes
  */
 
 /* ------------------------------------------------------------------ 1. Font and tokens */
 @font-face {
 	font-family: "Loomis Sans";
-	src: url(../fonts/DMSans-Variable.woff) format("woff");
-	font-weight: 100 1000;
+	src: url(../fonts/DMSans-Variable.woff2) format("woff2");
+	font-weight: 400 800;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Loomis Sans";
-	src: url(../fonts/DMSans-Italic-Variable.woff) format("woff");
-	font-weight: 100 1000;
+	src: url(../fonts/DMSans-Italic-Variable.woff2) format("woff2");
+	font-weight: 400 800;
 	font-style: italic;
 	font-display: swap;
 }
@@ -51,7 +52,7 @@
 	--l-line-strong: rgba(17, 24, 39, 0.15);
 	--l-text: #161b26;
 	--l-text-2: #556070;
-	--l-text-3: #8a93a3;
+	--l-text-3: #626c7e;
 	--l-shade: rgba(16, 24, 40, 0.08);
 	--l-shade-strong: rgba(16, 24, 40, 0.16);
 	--l-glass: rgba(255, 255, 255, 0.7);
@@ -103,7 +104,7 @@
 		--l-line-strong: light-dark(rgba(17, 24, 39, 0.15), rgba(255, 255, 255, 0.14));
 		--l-text: light-dark(#161b26, #e8ebf1);
 		--l-text-2: light-dark(#556070, #a4acba);
-		--l-text-3: light-dark(#8a93a3, #737c8c);
+		--l-text-3: light-dark(#626c7e, #8f98a8);
 		--l-shade: light-dark(rgba(16, 24, 40, 0.08), rgba(0, 0, 0, 0.35));
 		--l-shade-strong: light-dark(rgba(16, 24, 40, 0.16), rgba(0, 0, 0, 0.55));
 		--l-glass: light-dark(rgba(255, 255, 255, 0.7), rgba(22, 26, 34, 0.66));
@@ -204,18 +205,18 @@ html.loomis.l_mode_shift * {
 }
 .l_ambient span:nth-child(1) {
 	top: -24vmax;
-	left: -14vmax;
+	inset-inline-start: -14vmax;
 }
 .l_ambient span:nth-child(2) {
 	top: 8vh;
-	right: -22vmax;
+	inset-inline-end: -22vmax;
 	background: radial-gradient(closest-side, color-mix(in srgb, var(--l-accent-2) 22%, transparent), transparent);
 	animation-duration: 54s;
 	animation-delay: -12s;
 }
 .l_ambient span:nth-child(3) {
 	bottom: -30vmax;
-	left: 24vw;
+	inset-inline-start: 24vw;
 	background: radial-gradient(closest-side, color-mix(in srgb, var(--l-accent) 14%, color-mix(in srgb, var(--l-accent-2) 14%, transparent)), transparent);
 	animation-duration: 60s;
 	animation-delay: -30s;
@@ -259,7 +260,7 @@ html.loomis.l_mode_shift * {
 .loomis #top_section.l_capsule {
 	position: sticky;
 	top: 0;
-	z-index: 70;
+	z-index: 5; /* under SMF's pop-ups, which are at 6 */
 	background: none;
 	border: 0;
 	box-shadow: none;
@@ -407,7 +408,7 @@ html.loomis.l_mode_shift * {
 	font-weight: 550;
 }
 .loomis #profile_menu_top {
-	padding-left: 5px;
+	padding-inline-start: 5px;
 }
 .loomis #profile_menu_top > img.avatar {
 	width: 30px;
@@ -425,7 +426,7 @@ html.loomis.l_mode_shift * {
 	border: solid var(--l-text-3);
 	border-width: 0 1.5px 1.5px 0;
 	transform: translateY(-2px) rotate(45deg);
-	margin-left: 2px;
+	margin-inline-start: 2px;
 }
 .loomis #pm_menu_top .main_icons,
 .loomis #alerts_menu_top .main_icons {
@@ -766,7 +767,7 @@ html.loomis.l_mode_shift * {
 		position: fixed;
 		left: 50%;
 		bottom: 16px;
-		z-index: 80;
+		z-index: 5;
 		margin: 0;
 		transform: translateX(-50%);
 		max-width: calc(100vw - 24px);
@@ -907,7 +908,7 @@ html.loomis.l_mode_shift * {
 		box-shadow: 0 8px 18px -8px var(--l-accent), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 	}
 	.l_dock .dropmenu > li > a.active > .main_icons::before {
-		filter: brightness(0) invert(1);
+		filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px rgba(255, 255, 255, 0.7));
 	}
 	.l_dock .dropmenu > li > a.active::after {
 		content: "";
@@ -949,8 +950,8 @@ html.loomis.l_mode_shift * {
 	.l_dock .dropmenu li ul::before {
 		content: "";
 		position: absolute;
-		left: 0;
-		right: 0;
+		inset-inline-start: 0;
+		inset-inline-end: 0;
 		bottom: -16px;
 		height: 16px;
 	}
@@ -993,7 +994,7 @@ html.loomis.l_mode_shift * {
 	.l_dock .dropmenu li li ul,
 	.l_dock .dropmenu li li:hover ul {
 		margin: 0;
-		left: calc(100% + 6px);
+		inset-inline-start: calc(100% + 6px);
 		bottom: auto;
 		top: -7px;
 		transform: translateX(-6px);
@@ -1009,7 +1010,7 @@ html.loomis.l_mode_shift * {
 	.l_dock .dropmenu li li.subsections > a::after {
 		content: "";
 		top: 50%;
-		right: 12px;
+		inset-inline-end: 12px;
 		width: 6px;
 		height: 6px;
 		padding: 0;
@@ -1104,7 +1105,7 @@ html.loomis.l_mode_shift * {
 	font-size: 0.86rem;
 	margin: 0 4px 4px;
 }
-.loomis .title_bar {
+.loomis .title_bar:not(tr) {
 	display: flow-root;
 	background: none;
 	border: 0;
@@ -1145,26 +1146,29 @@ html.loomis.l_mode_shift * {
 	margin-top: 0;
 	border-radius: var(--l-r-l);
 }
-.loomis .main_icons.toggle_up::before,
+/* Open and close arrows, drawn so they take the text colour. */
 .loomis .toggle_up::before,
-.loomis .toggle_down::before {
+.loomis .toggle_down::before,
+.loomis .toggle_up:hover::before,
+.loomis .toggle_down:hover::before {
+	content: "";
+	display: inline-block;
 	width: 28px;
 	height: 28px;
 	margin: 0;
 	border: 0;
 	border-radius: 50%;
-	background: var(--l-surface-2) url(../images/icons/toggle.png) no-repeat 50% 5px / 17px;
+	background:
+		linear-gradient(to bottom right, transparent 42%, var(--l-text-2) 43% 60%, transparent 61%) 8px 10px / 6px 7px no-repeat,
+		linear-gradient(to bottom left, transparent 42%, var(--l-text-2) 43% 60%, transparent 61%) 14px 10px / 6px 7px no-repeat,
+		var(--l-surface-2);
 	box-shadow: inset 0 0 0 1px var(--l-line);
-	transition: transform var(--l-mid) var(--l-spring), background-color var(--l-fast) var(--l-ease);
+	vertical-align: middle;
+	transform: none;
 }
-.loomis .toggle_down::before {
-	background-position: 50% -12px;
-}
-.loomis .toggle_up:hover::before,
+.loomis .toggle_down::before,
 .loomis .toggle_down:hover::before {
-	background-color: var(--l-surface-3);
-	box-shadow: inset 0 0 0 1px var(--l-line-strong);
-	transform: scale(1.08);
+	transform: scaleY(-1);
 }
 
 /* Buttons */
@@ -1202,7 +1206,7 @@ html.loomis.l_mode_shift * {
 	transform: translateY(0) scale(0.98);
 }
 .loomis .button .main_icons::before {
-	margin-right: 0;
+	margin-inline-end: 0;
 }
 .loomis .button.active,
 .loomis .button_strip_new_topic,
@@ -1289,7 +1293,7 @@ html.loomis.l_mode_shift * {
 }
 .loomis .pagesection .buttonlist {
 	float: none;
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 .loomis .pagelinks .button {
 	min-height: 30px;
@@ -1675,7 +1679,7 @@ html.loomis.l_mode_shift * {
 	width: 9px;
 	height: 9px;
 	border: 0;
-	margin-right: 4px;
+	margin-inline-end: 4px;
 }
 .loomis .on {
 	background: var(--l-ok);
@@ -1708,7 +1712,7 @@ html.loomis.l_mode_shift * {
 	order: 1;
 }
 .l_shelf > .cat_bar h3.catbg > span[id$="_upshrink"] {
-	margin-left: auto;
+	margin-inline-start: auto;
 	order: -1;
 	float: none;
 }
@@ -1760,7 +1764,7 @@ html.loomis.l_mode_shift * {
 	content: "";
 	position: absolute;
 	z-index: -1;
-	left: 10px;
+	inset-inline-start: 10px;
 	top: var(--l-spot-y, 10px);
 	width: calc((100% - 40px) * 5 / 12);
 	height: var(--l-spot-h, 72px);
@@ -1798,7 +1802,7 @@ html.loomis.l_mode_shift * {
 .loomis .l_row .board_icon {
 	width: auto;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 }
 .loomis .l_row .board_icon a {
 	width: 40px;
@@ -1887,7 +1891,7 @@ html.loomis.l_mode_shift * {
 	position: absolute;
 	z-index: 1;
 	top: 10px;
-	right: 10px;
+	inset-inline-end: 10px;
 	bottom: 10px;
 	width: calc((100% - 40px) * 7 / 12);
 	display: flex;
@@ -1933,7 +1937,7 @@ html.loomis.l_mode_shift * {
 	content: attr(data-initial);
 	position: absolute;
 	z-index: -1;
-	right: 0.08em;
+	inset-inline-end: 0.08em;
 	bottom: -0.1em;
 	font: 800 230px/1 var(--l-font);
 	letter-spacing: -0.06em;
@@ -2020,7 +2024,7 @@ html.loomis.l_mode_shift * {
 	width: auto;
 	margin: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 }
 .loomis .boardindex_table .l_stage .board_stats p {
 	border: 0;
@@ -2165,7 +2169,7 @@ html.loomis.l_mode_shift * {
 	grid-area: icon;
 	width: auto;
 	padding: 2px 0 0;
-	text-align: left;
+	text-align: start;
 	align-self: start;
 }
 .loomis .l_card .info {
@@ -2180,7 +2184,7 @@ html.loomis.l_mode_shift * {
 	width: auto;
 	margin: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 }
 .loomis .boardindex_table .l_card .board_stats p,
 .loomis .l_card .board_stats p {
@@ -2318,7 +2322,7 @@ html.loomis.l_mode_shift * {
 	font-weight: 500;
 }
 .loomis .l_card .moderation_link {
-	margin-left: 6px;
+	margin-inline-start: 6px;
 }
 
 /* Pills */
@@ -2441,7 +2445,7 @@ html.loomis.l_mode_shift * {
 	font-weight: 700;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
-	margin-right: 2px;
+	margin-inline-end: 2px;
 }
 .loomis strong[id^="child_list_"]::after {
 	content: "";
@@ -2554,7 +2558,7 @@ html.loomis.l_mode_shift * {
 	margin: 0;
 }
 .loomis #ic_recentposts th {
-	text-align: left;
+	text-align: start;
 	color: var(--l-text-3);
 	font-size: 0.72rem;
 	font-weight: 700;
@@ -2605,7 +2609,7 @@ html.loomis.l_mode_shift * {
 	content: "";
 	position: absolute;
 	z-index: -1;
-	right: -10%;
+	inset-inline-end: -10%;
 	top: -60%;
 	width: 60%;
 	aspect-ratio: 1;
@@ -2629,7 +2633,7 @@ html.loomis.l_mode_shift * {
 	text-wrap: balance;
 }
 .loomis .l_hero .display_title .main_icons {
-	margin-left: 8px;
+	margin-inline-start: 8px;
 	opacity: 0.7;
 }
 .loomis .l_hero p {
@@ -2645,7 +2649,7 @@ html.loomis.l_mode_shift * {
 	float: none;
 	position: absolute;
 	top: 22px;
-	right: 24px;
+	inset-inline-end: 24px;
 	display: inline-flex;
 	gap: 4px;
 	font-size: 0.8rem;
@@ -2689,7 +2693,7 @@ html.loomis.l_mode_shift * {
 .loomis #topic_header > div {
 	width: auto;
 	padding: 4px 0;
-	text-align: left;
+	text-align: start;
 }
 .loomis #topic_header a {
 	color: var(--l-text-3);
@@ -2742,7 +2746,7 @@ html.loomis.l_mode_shift * {
 		linear-gradient(90deg, var(--l-wash), transparent 70%),
 		var(--l-surface);
 }
-.loomis #topic_container .l_topic.locked .message_index_title a {
+.loomis #topic_container .l_topic.locked .message_index_title a:not(.new_posts) {
 	color: var(--l-text-2);
 }
 .loomis #topic_container .l_topic > div {
@@ -2750,7 +2754,7 @@ html.loomis.l_mode_shift * {
 	margin: 0;
 	padding: 0;
 	align-self: center;
-	text-align: left;
+	text-align: start;
 }
 
 .loomis .l_topic .board_icon {
@@ -2766,7 +2770,7 @@ html.loomis.l_mode_shift * {
 }
 .loomis .l_topic .board_icon .l_topicicon {
 	position: absolute;
-	right: -6px;
+	inset-inline-end: -6px;
 	bottom: -4px;
 	width: 22px;
 	height: 22px;
@@ -2779,7 +2783,7 @@ html.loomis.l_mode_shift * {
 .loomis .l_topic .board_icon .profile_sm {
 	position: absolute;
 	top: -4px;
-	left: -4px;
+	inset-inline-start: -4px;
 	width: 12px;
 	height: 12px;
 	border-radius: 50%;
@@ -2847,7 +2851,7 @@ html.loomis.l_mode_shift * {
 	order: 4;
 	display: inline-flex;
 	gap: 4px;
-	margin-left: auto;
+	margin-inline-start: auto;
 	opacity: 0.75;
 }
 
@@ -3139,7 +3143,7 @@ html.loomis.l_mode_shift * {
 .loomis .keyinfo .page_number {
 	float: none;
 	order: 3;
-	margin-left: auto;
+	margin-inline-start: auto;
 	padding: 2px 9px;
 	border-radius: var(--l-r-pill);
 	background: var(--l-surface-2);
@@ -3168,7 +3172,7 @@ html.loomis.l_mode_shift * {
 	display: none;
 }
 .loomis .keyinfo .postinfo .modified {
-	margin-left: auto;
+	margin-inline-start: auto;
 	color: var(--l-text-3);
 	font-size: 0.76rem;
 	padding: 0;
@@ -3235,7 +3239,7 @@ html.loomis.l_mode_shift * {
 	gap: 4px;
 	float: none;
 	margin: 0 0 0 auto;
-	text-align: left;
+	text-align: start;
 }
 .loomis .quickbuttons > li {
 	float: none;
@@ -3364,8 +3368,8 @@ html.loomis.l_mode_shift * {
 	display: block;
 	position: fixed;
 	top: 0;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	z-index: 90;
 	height: 3px;
 	background: linear-gradient(90deg, var(--l-accent), var(--l-accent-2));
@@ -3410,7 +3414,7 @@ html.loomis.l_mode_shift * {
 	float: none;
 	display: flex;
 	gap: 6px;
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 .loomis #footer p {
 	margin-top: 6px;
@@ -3528,33 +3532,24 @@ html.loomis.l_mode_shift * {
 }
 
 /* ------------------------------------------------------------------ 13. Dark-mode touches */
-/* SMF's icons are dark artwork on transparent; in dark mode they are lifted so they stay legible. */
-html.loomis[data-l-mode="dark"] .main_icons::before,
-html.loomis[data-l-mode="dark"] .sceditor-button div,
-html.loomis[data-l-mode="dark"] .toggle_up::before,
-html.loomis[data-l-mode="dark"] .toggle_down::before,
-html.loomis[data-l-mode="dark"] .messageicon img,
-html.loomis[data-l-mode="dark"] .l_topicicon {
+/* SMF's quote mark and editor icons are black, so they are lifted in dark mode; the rest keep their colours. */
+html.loomis[data-l-mode="dark"] .main_icons.quote::before,
+html.loomis[data-l-mode="dark"] .sceditor-button div {
 	filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
 }
 html.loomis[data-l-mode="dark"] .l_ambient span {
 	opacity: 0.4;
 }
 @media (prefers-color-scheme: dark) {
-	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .main_icons::before,
-	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .sceditor-button div,
-	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .toggle_up::before,
-	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .toggle_down::before,
-	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .messageicon img,
-	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .l_topicicon {
+	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .main_icons.quote::before,
+	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .sceditor-button div {
 		filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
 	}
 	html.loomis:not([data-l-mode="light"]):not([data-l-mode="dark"]) .l_ambient span {
 		opacity: 0.4;
 	}
 }
-/* Icons on accent tiles stay white in either mode. */
-.loomis .l_dock .dropmenu > li > a.active > .main_icons::before,
+/* Icons on accent buttons stay white in either mode. */
 .loomis .button.active .main_icons::before,
 .loomis .button_strip_new_topic .main_icons::before,
 .loomis .button_strip_reply .main_icons::before,
@@ -3613,4 +3608,252 @@ html.loomis[data-l-mode="dark"] .l_ambient span {
 .loomis .roundframe + .cat_bar,
 .loomis .windowbg + .title_bar {
 	margin-top: 22px;
+}
+
+/* ------------------------------------------------------------------ 14. SMF's fixed colours and sizes */
+/* Pages without a layout of their own keep some of SMF's light colours; these follow the mode and accent. */
+html.loomis dl.settings, html.loomis #detailedinfo dl, html.loomis #tracking dl,
+html.loomis .pm_unread, html.loomis .alerts_unread, html.loomis .unread_notify,
+html.loomis #topic_icons .information, html.loomis #messageindex .information, html.loomis #helpmain, html.loomis #manage_boards li.windowbg,
+html.loomis .boardindex_table .board_stats p, html.loomis .up_contain .lastpost,
+html.loomis .bbc_alternate_quote, html.loomis #post_draft_options,
+html.loomis #post_draft_options .settings dd, html.loomis #post_draft_options .settings dt,
+html.loomis .errorfile_table td, html.loomis .perm_boards li, html.loomis .package_section,
+html.loomis #package_list li, html.loomis .search_results li, html.loomis ul.moderation_notes li,
+html.loomis .report_results th, html.loomis #personal_messages .capacity_bar,
+html.loomis .atwho-view ul li, html.loomis abbr {
+	border-color: var(--l-line);
+}
+html.loomis #detailedinfo dt, html.loomis #tracking dt,
+html.loomis #basicinfo h4 span.position, html.loomis .table_caption,
+html.loomis legend {
+	color: var(--l-text-2);
+}
+html.loomis .errorfile_table, html.loomis .errorfile_table td, html.loomis .errorfile_table .file_line,
+html.loomis .activity_stats li span, html.loomis #personal_messages .capacity_bar,
+html.loomis .perm_groups, html.loomis .perm_no_change, html.loomis #manage_boards li#recycle_board,
+html.loomis #manage_boards li.redirect_board, html.loomis .denyboards_layout .board:hover,
+html.loomis #post_draft_options, html.loomis .unread_pm {
+	background: var(--l-surface-2);
+}
+
+/* SMF draws a white line inside these with a shadow */
+html.loomis .list_posts, html.loomis .signature, html.loomis .attachments, html.loomis .under_message,
+html.loomis .custom_fields_above_signature, html.loomis .custom_fields_below_signature,
+html.loomis #calendar .calendar_table tr, html.loomis #calendar .calendar_table tr th, html.loomis #calendar .calendar_table tr td {
+	box-shadow: none;
+}
+
+/* Calendar */
+html.loomis #calendar #main_grid .calendar_table tr td, html.loomis #calendar #month_grid .calendar_table tr td,
+html.loomis #calendar .calendar_table thead, html.loomis #calendar .calendar_table tbody,
+html.loomis #calendar .calendar_table thead tr th, html.loomis #calendar .calendar_table tr.days_wrapper {
+	border-color: var(--l-line);
+}
+html.loomis #calendar .calendar_table, html.loomis #calendar .calendar_table th,
+html.loomis #calendar .calendar_table tr td.weeks {
+	background: var(--l-surface-2);
+	border-color: var(--l-line);
+}
+html.loomis #calendar .calendar_table tr, html.loomis #calendar .calendar_table tr td {
+	background: transparent;
+	border-color: var(--l-line);
+}
+html.loomis #calendar .calendar_table tr td.disabled {
+	background: var(--l-surface-2);
+}
+html.loomis #calendar .calendar_table td.disabled a, html.loomis #calendar .calendar_table td.disabled span {
+	color: var(--l-text-3);
+}
+html.loomis #calendar .calendar_table tr td.calendar_today, html.loomis #calendar .calendar_table tr td.days:hover {
+	background: var(--l-tint);
+}
+html.loomis #calendar .calendar_table tr td:not(.disabled, .weeks, .calendar_today, :hover) {
+	background: var(--l-surface);
+}
+.loomis hr {
+	height: 0;
+	background: none;
+	box-shadow: none;
+}
+.loomis .list_posts,
+.loomis .auto_suggest_div,
+.loomis .popup_content,
+.loomis #manage_boards li.windowbg {
+	border-color: var(--l-line);
+}
+.loomis .popup_content {
+	background: none;
+	box-shadow: none;
+}
+.loomis .auto_suggest_div {
+	background: var(--l-surface-solid);
+	color: var(--l-text);
+}
+.loomis .auto_suggest_item_hover,
+.loomis .atwho-view .cur {
+	background: var(--l-tint);
+	color: var(--l-text);
+}
+.loomis #main_content_section :is(.table_grid, .report_results) :is(th, td) {
+	border-inline: 0;
+	border-color: var(--l-line);
+}
+.loomis #main_content_section tr.title_bar {
+	background: none;
+	border: 0;
+}
+.loomis #main_content_section tr.windowbg {
+	box-shadow: none;
+}
+.loomis #main_content_section legend {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	color: var(--l-text);
+}
+.loomis .windowbg label,
+.loomis .dropmenu li strong,
+.loomis .bbc_table td,
+.loomis .generic_bar,
+.loomis .generic_bar span,
+.loomis .progress_bar,
+.loomis .progress_bar span {
+	color: inherit;
+}
+.loomis .generic_bar .bar,
+.loomis .progress_bar .bar {
+	opacity: 0.42;
+}
+.loomis .page_number {
+	color: var(--l-text-3);
+}
+.loomis #display_head p {
+	color: var(--l-text-2);
+}
+.loomis .birthday,
+.loomis .event,
+.loomis .holiday > span {
+	color: var(--l-link);
+}
+.loomis #pick_theme .windowbg.selected {
+	background: var(--l-tint);
+	border-color: color-mix(in srgb, var(--l-accent) 40%, transparent);
+}
+.loomis input[type="number"] {
+	min-width: 7em;
+}
+.loomis #footer :is(li, p, a) {
+	font-family: var(--l-font);
+}
+.loomis blockquote::before,
+.loomis blockquote cite::before {
+	content: none;
+}
+/* The theme settings headings keep room for their icon. */
+.loomis h3.config_hd {
+	padding-inline-start: 45px;
+}
+/* SMF lifts these strips above everything; here they pass under the capsule and the dock. */
+.loomis .pagelinks,
+.loomis .buttonlist {
+	z-index: 3;
+}
+.loomis #forumposts .l_post:is(:hover, :focus-within) {
+	z-index: 2;
+}
+/* SMF's .login box width is not meant for the icon of the same name. */
+.loomis .main_icons.login {
+	width: auto;
+}
+
+/* The capsule keeps to one row */
+.loomis #top_info > li > a,
+.loomis #top_info > li > a .textmenu {
+	white-space: nowrap;
+}
+.loomis #top_info > li > a:is(#pm_menu_top, #alerts_menu_top, .open, .active) .main_icons {
+	flex: none;
+}
+.loomis #top_info .welcome:not(:only-child) {
+	display: none; /* the forum's name is already beside it */
+}
+.loomis .l_mode,
+.loomis .l_mode:hover {
+	box-shadow: none;
+}
+.loomis .l_capsule #header {
+	flex: 1 1 auto;
+}
+.loomis .l_capsule h1.forumtitle {
+	flex: 0 1 auto;
+}
+.loomis .l_capsule #siteslogan {
+	flex: 0 100 auto; /* gives way before the forum's name does */
+	min-width: 0;
+}
+.loomis #top_info > .button_signup > a.open,
+.loomis #top_info > .button_signup:hover > a.open {
+	background: linear-gradient(140deg, var(--l-accent), var(--l-accent-2));
+	color: var(--l-on-accent);
+}
+.loomis .l_capsule :is(#top_info, #search_form, .l_accents, .l_mode) {
+	flex: none;
+}
+@media (min-width: 1401px) {
+	.loomis .l_capsule h1.forumtitle {
+		flex: none;
+		max-width: 420px;
+	}
+}
+@media (max-width: 1400px) {
+	.loomis #siteslogan {
+		display: none;
+	}
+}
+@media (max-width: 1100px) {
+	.loomis .l_mode_label,
+	.loomis :is(#pm_menu_top, #alerts_menu_top) .textmenu {
+		display: none;
+	}
+}
+
+/* A dock with many items (from mods) closes up instead of running off the screen. */
+@media (min-width: 561px) {
+	.l_dock .dropmenu > li {
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+	.l_dock .dropmenu > li > a .textmenu {
+		max-width: 100%;
+	}
+	.l_dock .dropmenu:has(> li:nth-child(9)) {
+		max-width: calc(100vw - 24px);
+		box-sizing: border-box;
+	}
+	.l_dock .dropmenu:has(> li:nth-child(9)) > li {
+		flex: 0 1 64px;
+	}
+	.l_dock .dropmenu:has(> li:nth-child(9)) > li > a,
+	.l_dock .dropmenu:has(> li:nth-child(9)) > li:is(:hover, :focus-within) > a {
+		min-width: 0;
+		padding-inline: 1px;
+	}
+	.l_dock .dropmenu:has(> li:nth-child(9)) > li > a > .main_icons,
+	.l_dock .dropmenu:has(> li:nth-child(9)) > li:is(:hover, :focus-within) > a > .main_icons {
+		width: min(40px, 100%);
+		height: 40px;
+	}
+}
+
+/* Right to left: accent edges sit on the reading side. */
+.loomis[dir="rtl"] :is(blockquote, .bbc_standard_quote, .bbc_alternate_quote) {
+	box-shadow: inset -3px 0 0 color-mix(in srgb, var(--l-accent) 70%, transparent);
+}
+.loomis[dir="rtl"] :is(.errorbox, .noticebox, .infobox) {
+	box-shadow: inset -4px 0 0 var(--l-c, var(--l-accent));
+}
+.loomis[dir="rtl"] .l_spot_live::before,
+.loomis[dir="rtl"] .l_spot:not(.l_spot_live) > .l_row.l_on {
+	box-shadow: inset -3px 0 0 var(--l-accent), var(--l-shadow-2);
 }

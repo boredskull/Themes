@@ -25,7 +25,8 @@ function template_main()
 {
 	global $context, $settings, $options, $scripturl, $modSettings, $txt;
 
-		echo '<div id="display_head" class="information t_route_sheet">
+	echo '
+		<div id="display_head" class="information t_route_sheet">
 			<span class="t_sheet_label">', $txt['terrane_route_sheet'], '</span>
 			<h2 class="display_title">', $context['name'], '</h2>';
 
@@ -101,7 +102,7 @@ function template_main()
 		</div><!-- #board_[id] -->';
 		}
 
-				echo '
+		echo '
 			</div></div>
 	</div><!-- #board_[current_board]_childboards -->';
 	}
@@ -189,7 +190,7 @@ function template_main()
 		foreach ($context['topics'] as $topic)
 		{
 			echo '
-								<div class="', $topic['css_class'], ' t_route ', terrane_route_classes($topic), '">
+				<div class="', $topic['css_class'], ' t_route ', terrane_route_classes($topic), '">
 					<div class="board_icon t_route_mark">
 						<span class="t_route_line" aria-hidden="true"><span class="t_wp"></span><span class="t_wp"></span><span class="t_wp"></span><span class="t_wp"></span></span>
 						<img src="', $topic['first_post']['icon_url'], '" alt="">
@@ -238,7 +239,7 @@ function template_main()
 							', !empty($topic['pages']) ? '<span id="pages' . $topic['first_post']['id'] . '" class="topic_pages">' . $topic['pages'] . '</span>' : '', '
 						</div><!-- #topic_[first_post][id] -->
 					</div><!-- .info -->
-										<div class="board_stats centertext">
+					<div class="board_stats centertext">
 						<p class="t_pop">
 							<span class="t_pop_main"><strong>', $topic['replies'], '</strong> ', $txt['replies'], '</span>
 							<span><strong>', $topic['views'], '</strong> ', $txt['views'], '</span>

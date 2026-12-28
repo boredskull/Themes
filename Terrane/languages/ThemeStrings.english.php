@@ -7,18 +7,10 @@
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 global $txt;
-
-// Theme details, shown in the admin theme list.
-$txt['theme_description'] = 'Terrane by BoredSkull. The forum as a living, layered map: categories are regions on tilted layers, boards are settlements sized and lit by their activity, topics are routes and posts are waypoints along a trail. Light, dark and auto, with three accents.';
-
-// The three accents (theme variants).
-$txt['variant_ochre'] = 'Ochre';
-$txt['variant_glacier'] = 'Glacier';
-$txt['variant_moss'] = 'Moss';
 
 // Survey mode switch.
 $txt['terrane_mode_title'] = 'Switch between light, dark and your device setting';
@@ -41,8 +33,8 @@ $txt['terrane_key_size'] = 'Size: how much has been posted';
 $txt['terrane_key_heat'] = 'Glow: posted in recently';
 $txt['terrane_key_beacon'] = 'Beacon: unread posts';
 $txt['terrane_key_faded'] = 'Faded: quiet for a week or more';
-$txt['terrane_map_totals'] = '%1$s regions, %2$s boards';
-$txt['terrane_region_meta'] = '%1$s boards, %2$s posts';
+$txt['terrane_map_totals'] = 'Regions: %1$s, boards: %2$s';
+$txt['terrane_region_meta'] = 'Boards: %1$s, posts: %2$s';
 $txt['terrane_outposts'] = 'Child boards';
 $txt['terrane_last_seen'] = 'Time since the last post';
 
@@ -60,3 +52,5 @@ $txt['terrane_trailhead_short'] = 'TH';
 $txt['terrane_waypoint'] = 'Waypoint';
 $txt['terrane_minimap'] = 'Trail map';
 $txt['terrane_tether'] = 'From waypoint';
+
+?>

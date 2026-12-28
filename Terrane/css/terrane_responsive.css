@@ -30,8 +30,13 @@
 	html.terrane #footer .inner_wrap {
 		width: calc(100% - 24px);
 	}
+	/* not fixed to the top here, but still above the header, so its menus open over it */
 	html.terrane #top_section {
-		position: static;
+		position: relative;
+		z-index: 3;
+	}
+	html.terrane body {
+		background-attachment: scroll;
 	}
 	html.terrane #search_form input[type="search"],
 	html.terrane #search_form input[type="search"]:focus {
@@ -63,23 +68,6 @@
 	}
 	html.terrane h1.forumtitle {
 		font-size: 1.7em;
-	}
-
-	html.terrane a.mobile_user_menu {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		padding: 8px 14px;
-		border: 1px solid var(--t-line-2);
-		border-radius: 999px;
-		background: var(--t-sheet);
-		color: var(--t-ink);
-		font-weight: 600;
-	}
-	html.terrane #main_menu .dropmenu {
-		border-radius: var(--t-r);
-		flex-direction: column;
-		box-shadow: none;
 	}
 
 	/* The map lies flat on a phone: no tilt, one settlement per row. */
@@ -121,7 +109,7 @@
 		grid-template-columns: 1fr;
 	}
 	html.terrane .t_region_meta {
-		text-align: left;
+		text-align: start;
 	}
 	html.terrane .t_region_head h3.catbg {
 		font-size: 1.35em;
@@ -155,7 +143,7 @@
 		display: block !important;
 		width: auto;
 		flex: 1 1 auto;
-		margin-left: 56px;
+		margin-inline-start: 56px;
 	}
 	html.terrane #topic_header {
 		display: none;
@@ -163,20 +151,20 @@
 
 	/* Trail: a slimmer line, and the poster tag moves above the post. */
 	html.terrane #forumposts.t_trail {
-		padding-left: 34px;
+		padding-inline-start: 34px;
 	}
 	html.terrane #forumposts.t_trail::before,
 	html.terrane #forumposts.t_trail::after {
-		left: 11px;
+		inset-inline-start: 11px;
 	}
 	html.terrane .t_wp_marker {
-		left: -34px;
+		inset-inline-start: -34px;
 		width: 24px;
 		height: 24px;
 		font-size: 0.62em;
 	}
 	html.terrane .t_is_trailhead .t_wp_marker {
-		left: -36px;
+		inset-inline-start: -36px;
 		width: 28px;
 		height: 28px;
 	}
@@ -197,7 +185,7 @@
 		align-items: center;
 		gap: 4px 12px;
 		padding: 12px 14px;
-		border-right: 0;
+		border-inline-end: 0;
 		border-bottom: 1px dashed var(--t-line);
 		border-radius: var(--t-r) var(--t-r) 0 0;
 	}
@@ -207,12 +195,15 @@
 		align-items: center;
 		gap: 4px 10px;
 	}
+	html.terrane .t_waypoint .poster .user_info li::before {
+		content: none;
+	}
 	html.terrane .t_waypoint .poster li.avatar {
+		display: block;
 		order: -1;
 		margin: 0;
 	}
 	html.terrane .poster img.avatar {
-		width: 40px;
 		height: 40px;
 	}
 	html.terrane .poster li.membergroup {
@@ -230,6 +221,60 @@
 	html.terrane #display_head {
 		padding: 16px;
 		outline-offset: 3px;
+	}
+}
+
+@media (max-width: 720px) {
+	/* SMF swaps these strips for its "User actions" button. */
+	html.terrane .pagesection .buttonlist,
+	html.terrane #moderationbuttons {
+		display: none;
+	}
+	/* Wide admin tables have to fit the screen. */
+	html.terrane .table_grid th,
+	html.terrane .table_grid td {
+		padding: 6px 4px;
+		letter-spacing: 0;
+	}
+	html.terrane #event_options #tz {
+		max-width: calc(100% - 95px);
+	}
+	/* Message, alert and profile menus span the screen, inside its edges. */
+	html.terrane #top_info,
+	html.terrane #top_info > li {
+		position: static;
+	}
+	html.terrane #pm_menu,
+	html.terrane #alerts_menu,
+	html.terrane #profile_menu {
+		inset-inline: 0;
+		top: 100%;
+		width: auto;
+		min-width: 0;
+		max-width: none;
+	}
+	html.terrane #top_section .inner_wrap {
+		position: relative;
+	}
+}
+
+/* Small phones: SMF's own menu popup takes over the bar. */
+@media (max-width: 560px) {
+	html.terrane a.mobile_user_menu {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 14px;
+		border: 1px solid var(--t-line-2);
+		border-radius: 999px;
+		background: var(--t-sheet);
+		color: var(--t-ink);
+		font-weight: 600;
+	}
+	html.terrane #main_menu ul.dropmenu {
+		border-radius: var(--t-r);
+		flex-direction: column;
+		box-shadow: none;
 	}
 }
 

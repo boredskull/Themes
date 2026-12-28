@@ -16,42 +16,43 @@
 /* ---------------------------------------------------------------- 1. Fonts */
 @font-face {
 	font-family: "Alegreya Sans";
-	src: url(../fonts/AlegreyaSans-Regular.woff) format("woff");
+	src: url(../fonts/AlegreyaSans-Regular.woff2) format("woff2");
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Alegreya Sans";
-	src: url(../fonts/AlegreyaSans-Italic.woff) format("woff");
+	src: url(../fonts/AlegreyaSans-Italic.woff2) format("woff2");
 	font-weight: 400;
 	font-style: italic;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Alegreya Sans";
-	src: url(../fonts/AlegreyaSans-Medium.woff) format("woff");
+	src: url(../fonts/AlegreyaSans-Medium.woff2) format("woff2");
 	font-weight: 500;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Alegreya Sans";
-	src: url(../fonts/AlegreyaSans-Bold.woff) format("woff");
+	src: url(../fonts/AlegreyaSans-Bold.woff2) format("woff2");
 	font-weight: 700;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Alegreya Sans";
-	src: url(../fonts/AlegreyaSans-Light.woff) format("woff");
+	src: url(../fonts/AlegreyaSans-Light.woff2) format("woff2");
 	font-weight: 300;
 	font-style: normal;
 	font-display: swap;
+	unicode-range: U+20-3F, U+A0, U+2019, U+202F; /* figures, for the forum totals */
 }
 @font-face {
 	font-family: "Uncial Antiqua";
-	src: url(../fonts/UncialAntiqua-Regular.woff) format("woff");
+	src: url(../fonts/UncialAntiqua-Regular.woff2) format("woff2");
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
@@ -76,24 +77,20 @@
 	--sa-hill-far: #5d7fb5;
 	--sa-hill-mid: #2e4f86;
 	--sa-sky-ink: #ffffff;
-	--sa-sky-ink-soft: rgba(255, 255, 255, 0.82);
 
 	/* page and surfaces */
 	--sa-page: #f6f7f9;
-	--sa-page-thread: rgba(11, 61, 145, 0.035);
 	--sa-surface: #ffffff;
 	--sa-surface-2: #f2f4f7;
 	--sa-surface-3: #ebeff4;
-	--sa-sunk: #e2e7ee;
 	--sa-line: #d5dce5;
 	--sa-line-strong: #b9c3d0;
 	--sa-shadow: 0 1px 2px rgba(10, 31, 68, 0.06), 0 6px 18px -8px rgba(10, 31, 68, 0.22);
-	--sa-shadow-lift: 0 2px 4px rgba(10, 31, 68, 0.08), 0 16px 32px -12px rgba(10, 31, 68, 0.35);
 
 	/* ink */
 	--sa-ink: #18212d;
 	--sa-ink-soft: #46515f;
-	--sa-ink-faint: #7a8494;
+	--sa-ink-faint: #616b7b;
 	--sa-link: #0b3d91;
 	--sa-link-hover: #1f62c6;
 	--sa-heading: #0a2a63;
@@ -103,13 +100,8 @@
 	--sa-accent-ink: #ffffff;
 	--sa-accent-soft: #dbe6f7;
 	--sa-ember: #e0952a;
-	--sa-ember-hot: #d4561c;
-	--sa-ember-glow: rgba(240, 160, 50, 0.65);
 	--sa-thistle: #7b4c9e;
-	--sa-thistle-soft: #efe6f5;
 	--sa-moss: #3f7a45;
-
-
 
 	/* bars */
 	--sa-topbar: #06173a;
@@ -120,13 +112,8 @@
 	--sa-footer-ink-strong: #ffffff;
 
 	/* code and quotes */
-	--sa-code-bg: #16202c;
-	--sa-code-ink: #dbe4ee;
-	--sa-quote-bg: #f2f5f9;
 
 	/* states */
-	--sa-sticky: #eef3fb;
-	--sa-locked: #eef0f2;
 	--sa-approve: #fbe9df;
 	--sa-target: #fff8de;
 	--sa-error: #a6192e;
@@ -144,7 +131,7 @@
 /* ------------------------------------------------------------ 5. Top bar */
 #top_section.sa_topbar {
 	position: relative;
-	z-index: 20;
+	z-index: 5; /* under SMF's pop-ups, which are at 6 */
 	background: var(--sa-topbar);
 	border: 0;
 	box-shadow: none;
@@ -154,8 +141,8 @@
 #top_section.sa_topbar::before {
 	content: "";
 	position: absolute;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	bottom: -4px;
 	height: 4px;
 	background-color: #0b3d91;
@@ -211,25 +198,11 @@
 	width: 22px;
 	height: 22px;
 	border-radius: 50%;
-	margin: -3px 7px 0 -6px;
+	margin-block: -3px 0;
+	margin-inline: -6px 7px;
 	object-fit: cover;
 	vertical-align: middle;
 	box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
-}
-
-#top_info .main_icons::before {
-	filter: brightness(0) invert(1);
-	opacity: 0.85;
-}
-
-#top_info .amt,
-.amt {
-	background: var(--sa-ember);
-	color: #1a1205;
-	font-weight: 700;
-	border-radius: 999px;
-	padding: 0 6px;
-	box-shadow: none;
 }
 
 #search_form {
@@ -255,7 +228,8 @@
 
 #search_form input[type="search"] {
 	width: 180px;
-	padding: 0 6px 0 12px;
+	padding: 0;
+	padding-inline: 12px 6px;
 }
 
 #search_form input[type="search"]::placeholder {
@@ -263,7 +237,7 @@
 }
 
 #search_form select {
-	border-left: 1px solid rgba(255, 255, 255, 0.15);
+	border-inline-start: 1px solid rgba(255, 255, 255, 0.15);
 	border-radius: 0;
 	max-width: 140px;
 }
@@ -341,7 +315,7 @@
 
 .sa_cloud {
 	position: absolute;
-	left: -15%;
+	inset-inline-start: -15%;
 	top: 50%;
 	width: 130%;
 	height: 62px;
@@ -367,8 +341,8 @@
 /* Drifting mist, low over the hills */
 .sa_mist {
 	position: absolute;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	bottom: 30px;
 	height: 140px;
 	z-index: 3;
@@ -387,12 +361,12 @@
 }
 
 .sa_mist span:nth-child(1) {
-	left: -20%;
+	inset-inline-start: -20%;
 	bottom: 20px;
 }
 
 .sa_mist span:nth-child(2) {
-	left: 25%;
+	inset-inline-start: 25%;
 	bottom: 0;
 	height: 60px;
 	animation-duration: 52s;
@@ -400,7 +374,7 @@
 }
 
 .sa_mist span:nth-child(3) {
-	left: 60%;
+	inset-inline-start: 60%;
 	bottom: 34px;
 	height: 50px;
 	animation-duration: 64s;
@@ -415,8 +389,8 @@
 /* The hills: three ridges; the nearest is the page itself. */
 .sa_hills {
 	position: absolute;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	bottom: -1px;
 	height: 130px;
 	z-index: 2;
@@ -425,8 +399,8 @@
 
 .sa_hills span {
 	position: absolute;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	bottom: 0;
 	-webkit-mask: var(--sa-ridge) bottom / 100% 100% no-repeat;
 	mask: var(--sa-ridge) bottom / 100% 100% no-repeat;
@@ -500,7 +474,8 @@ h1.forumtitle img {
 	font-weight: 500;
 	letter-spacing: 0.22em;
 	text-transform: uppercase;
-	color: var(--sa-sky-ink-soft);
+	color: var(--sa-sky-ink);
+	text-shadow: 0 0 2px var(--sa-sky-top), 0 1px 5px var(--sa-sky-top), 0 0 14px var(--sa-sky-top); /* readable where the clouds cross */
 }
 
 .sa_failte {
@@ -510,11 +485,11 @@ h1.forumtitle img {
 	gap: 10px;
 	padding: 6px 18px;
 	border-radius: 999px;
-	background: rgba(0, 0, 0, 0.16);
+	background: color-mix(in srgb, var(--sa-sky-top) 62%, transparent);
 	-webkit-backdrop-filter: blur(6px);
 	backdrop-filter: blur(6px);
 	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-	color: var(--sa-sky-ink-soft);
+	color: var(--sa-sky-ink);
 }
 
 .sa_failte_word {
@@ -571,8 +546,8 @@ hr {
 
 .sa_skip {
 	position: absolute;
-	left: -9999px;
-	top: 0;
+	inset-inline-start: 0;
+	top: -100px;
 	z-index: 200;
 	padding: 8px 14px;
 	background: var(--sa-accent);
@@ -581,7 +556,7 @@ hr {
 }
 
 .sa_skip:focus {
-	left: 0;
+	top: 0;
 }
 
 .sa_js .sa_nojs,
@@ -598,7 +573,7 @@ hr {
 /* ------------------------------------------- 7. Menu, user line, linktree */
 #wrapper {
 	position: relative;
-	z-index: 5;
+	z-index: 4;
 	max-width: var(--sa-width);
 	width: calc(100% - 32px);
 	margin: -86px auto 0;
@@ -630,7 +605,6 @@ hr {
 
 .dropmenu.menu_nav {
 	display: flex;
-	flex-wrap: wrap;
 	gap: 0 4px;
 }
 
@@ -681,7 +655,7 @@ hr {
 }
 
 .dropmenu li .amt {
-	margin-left: 4px;
+	margin-inline-start: 4px;
 }
 
 .dropmenu li ul,
@@ -961,7 +935,7 @@ h3.catbg a:hover {
 	border-radius: var(--sa-radius);
 }
 
-.title_bar {
+.title_bar:not(tr) {
 	background: none;
 	border: 0;
 	border-bottom: 1px solid var(--sa-line);
@@ -987,21 +961,37 @@ h4.subbg,
 	border: 0;
 }
 
-.toggle_up::before,
-.toggle_down::before {
-	opacity: 0.55;
+/* Open and close arrows, drawn so they take the text colour. */
+.saoralba .toggle_up::before,
+.saoralba .toggle_down::before,
+.saoralba .toggle_up:hover::before,
+.saoralba .toggle_down:hover::before {
+	content: "";
+	display: inline-block;
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	border: 1px solid var(--sa-line-strong);
+	border-radius: var(--sa-radius-s);
+	background:
+		linear-gradient(to bottom right, transparent 42%, var(--sa-ink-soft) 43% 60%, transparent 61%) 5px 7px / 5px 6px no-repeat,
+		linear-gradient(to bottom left, transparent 42%, var(--sa-ink-soft) 43% 60%, transparent 61%) 10px 7px / 5px 6px no-repeat,
+		var(--sa-surface);
+	box-sizing: border-box;
+	vertical-align: middle;
 }
 
-.toggle_up:hover::before,
-.toggle_down:hover::before {
-	opacity: 1;
+.saoralba .toggle_down::before,
+.saoralba .toggle_down:hover::before {
+	transform: scaleY(-1);
 }
 
 /* Boxes */
 .errorbox,
 .noticebox,
 .infobox {
-	border-width: 0 0 0 3px;
+	border-width: 0;
+	border-inline-start-width: 3px;
 	border-radius: var(--sa-radius-s);
 }
 
@@ -1213,7 +1203,7 @@ fieldset legend {
 }
 
 .pagelinks .pages {
-	margin-right: 6px;
+	margin-inline-end: 6px;
 	color: var(--sa-ink-faint);
 	font-size: 0.9em;
 }
@@ -1249,7 +1239,7 @@ fieldset legend {
 }
 
 .pagelinks .button {
-	margin-right: 8px;
+	margin-inline-end: 8px;
 }
 
 .buttonlist {
@@ -1267,7 +1257,7 @@ fieldset legend {
 a.new_posts,
 a.new_posts:visited {
 	background: none;
-	color: var(--sa-accent);
+	color: var(--sa-link);
 	font-weight: 700;
 	font-size: 0.72em;
 	letter-spacing: 0.08em;
@@ -1315,7 +1305,8 @@ a.new_posts:visited {
 .sa_boardlist .cat_bar h3.catbg .toggle_up,
 .sa_boardlist .cat_bar h3.catbg .toggle_down {
 	order: 2;
-	margin: 0 0 0 auto;
+	margin: 0;
+	margin-inline-start: auto;
 }
 
 .sa_boards {
@@ -1344,7 +1335,7 @@ a.new_posts:visited {
 	width: auto;
 	padding: 0;
 	align-self: start;
-	text-align: left;
+	text-align: start;
 }
 
 .sa_board .info {
@@ -1359,7 +1350,7 @@ a.new_posts:visited {
 	width: auto;
 	margin: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 }
 
 .sa_board .lastpost {
@@ -1404,8 +1395,9 @@ a.new_posts:visited {
 	border: 0;
 	border-radius: 0;
 	background: var(--sa-ink-faint);
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 7h8.5L7 3.5 8.4 2 14.4 8l-6 6L7 12.5 10.5 9H2z'/%3E%3C/svg%3E") center / contain no-repeat;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 7h8.5L7 3.5 8.4 2 14.4 8l-6 6L7 12.5 10.5 9H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+	--sa-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 7h8.5L7 3.5 8.4 2 14.4 8l-6 6L7 12.5 10.5 9H2z'/%3E%3C/svg%3E");
+	-webkit-mask: var(--sa-shape) center / contain no-repeat;
+	mask: var(--sa-shape) center / contain no-repeat;
 }
 
 .info .subject,
@@ -1489,7 +1481,7 @@ a.new_posts:visited {
 
 /* Child boards */
 .children > strong {
-	margin-right: 10px;
+	margin-inline-end: 10px;
 	color: var(--sa-ink-faint);
 	font-size: 0.85rem;
 	font-weight: 500;
@@ -1517,7 +1509,7 @@ a.new_posts:visited {
 	display: inline-block;
 	width: 6px;
 	height: 6px;
-	margin-right: 6px;
+	margin-inline-end: 6px;
 	border-radius: 50%;
 	background: var(--sa-accent);
 	vertical-align: 2px;
@@ -1564,7 +1556,8 @@ a.new_posts:visited {
 #info_center .title_bar .toggle_up,
 #info_center .title_bar .toggle_down {
 	order: 2;
-	margin: 0 0 0 auto;
+	margin: 0;
+	margin-inline-start: auto;
 }
 
 #upshrink_stats {
@@ -1604,7 +1597,7 @@ a.new_posts:visited {
 	display: inline-block;
 	width: 7px;
 	height: 7px;
-	margin-left: 8px;
+	margin-inline-start: 8px;
 	border-radius: 50%;
 	background: var(--sa-moss);
 	vertical-align: 6px;
@@ -1846,7 +1839,7 @@ a.new_posts:visited {
 	width: auto;
 	padding: 0;
 	margin: 0;
-	text-align: left;
+	text-align: start;
 }
 
 #messageindex #topic_header a {
@@ -1884,7 +1877,7 @@ a.new_posts:visited {
 	position: relative;
 	width: auto;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 	align-self: start;
 }
 
@@ -1918,7 +1911,7 @@ a.new_posts:visited {
 	line-height: 1.35;
 }
 
-.message_index_title a {
+.message_index_title a:not(.new_posts) {
 	color: var(--sa-heading);
 	font-weight: 500;
 }
@@ -1928,7 +1921,7 @@ a.new_posts:visited {
 }
 
 .message_index_title .new_posts {
-	margin-right: 8px;
+	margin-inline-end: 8px;
 }
 
 .sa_starter {
@@ -1944,24 +1937,25 @@ a.new_posts:visited {
 .topic_pages {
 	display: inline-flex;
 	gap: 4px;
-	margin: 2px 0 0 12px;
+	margin: 2px 0 0;
+	margin-inline-start: 12px;
 	font-size: 0.85rem;
 }
 
 #topic_container .sa_topic .icons {
 	display: flex;
 	gap: 2px;
-	margin-left: 10px;
+	margin-inline-start: 10px;
 	opacity: 0.55;
 }
 
-#topic_container .windowbg.sa_topic.locked .message_index_title a {
+#topic_container .windowbg.sa_topic.locked .message_index_title a:not(.new_posts) {
 	color: var(--sa-ink-soft);
 }
 
 #topic_container .sa_topic .board_stats {
 	padding: 0;
-	text-align: left;
+	text-align: start;
 }
 
 #topic_container .sa_topic .sa_figures {
@@ -2064,7 +2058,7 @@ a.new_posts:visited {
 	float: none;
 	width: auto;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 }
 
 .sa_post .poster h4 {
@@ -2084,7 +2078,7 @@ a.new_posts:visited {
 	display: inline-block;
 	width: 7px;
 	height: 7px;
-	margin-right: 6px;
+	margin-inline-end: 6px;
 	border-radius: 50%;
 	vertical-align: 2px;
 }
@@ -2100,7 +2094,7 @@ a.new_posts:visited {
 .sa_op_badge {
 	display: block;
 	margin: 2px 0 0;
-	color: var(--sa-accent);
+	color: var(--sa-link);
 	font-size: 0.8rem;
 	font-weight: 500;
 }
@@ -2308,11 +2302,12 @@ blockquote,
 .bbc_standard_quote,
 .bbc_alternate_quote {
 	margin: 14px 0;
-	padding: 2px 0 2px 18px;
+	padding: 2px 0;
+	padding-inline-start: 18px;
 	background: none;
 	color: var(--sa-ink-soft);
 	border: 0;
-	border-left: 2px solid var(--sa-line-strong);
+	border-inline-start: 2px solid var(--sa-line-strong);
 	border-radius: 0;
 	box-shadow: none;
 	font-size: 1em;
@@ -2419,13 +2414,14 @@ a.mobile_user_menu {
 
 .sa_footer_hills {
 	position: absolute;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	top: -78px;
 	height: 80px;
 	background: var(--sa-footer);
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L0 69 Q36 79 72 63 T144 56 Q180 57 216 46 T288 36 Q324 42 360 29 T432 22 Q468 20 504 27 T576 32 Q612 30 648 40 T720 48 Q756 60 792 58 T864 68 Q900 75 936 68 T1008 69 Q1044 75 1080 62 T1152 54 Q1188 44 1224 46 T1296 38 Q1332 32 1368 30 T1440 22 L1440 120 Z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L0 69 Q36 79 72 63 T144 56 Q180 57 216 46 T288 36 Q324 42 360 29 T432 22 Q468 20 504 27 T576 32 Q612 30 648 40 T720 48 Q756 60 792 58 T864 68 Q900 75 936 68 T1008 69 Q1044 75 1080 62 T1152 54 Q1188 44 1224 46 T1296 38 Q1332 32 1368 30 T1440 22 L1440 120 Z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+	--sa-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L0 69 Q36 79 72 63 T144 56 Q180 57 216 46 T288 36 Q324 42 360 29 T432 22 Q468 20 504 27 T576 32 Q612 30 648 40 T720 48 Q756 60 792 58 T864 68 Q900 75 936 68 T1008 69 Q1044 75 1080 62 T1152 54 Q1188 44 1224 46 T1296 38 Q1332 32 1368 30 T1440 22 L1440 120 Z'/%3E%3C/svg%3E");
+	-webkit-mask: var(--sa-shape) bottom / 100% 100% no-repeat;
+	mask: var(--sa-shape) bottom / 100% 100% no-repeat;
 }
 
 #footer .inner_wrap {
@@ -2455,14 +2451,16 @@ a.mobile_user_menu {
 
 .sa_thistle::before {
 	background: linear-gradient(180deg, #c99be6, var(--sa-thistle));
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 62'%3E%3Cpath d='M9 19 12 5l4 10 3-13 4 12 4-12 3 13 4-10 3 14z'/%3E%3Cellipse cx='23' cy='25' rx='11' ry='8.5'/%3E%3C/svg%3E") center / contain no-repeat;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 62'%3E%3Cpath d='M9 19 12 5l4 10 3-13 4 12 4-12 3 13 4-10 3 14z'/%3E%3Cellipse cx='23' cy='25' rx='11' ry='8.5'/%3E%3C/svg%3E") center / contain no-repeat;
+	--sa-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 62'%3E%3Cpath d='M9 19 12 5l4 10 3-13 4 12 4-12 3 13 4-10 3 14z'/%3E%3Cellipse cx='23' cy='25' rx='11' ry='8.5'/%3E%3C/svg%3E");
+	-webkit-mask: var(--sa-shape) center / contain no-repeat;
+	mask: var(--sa-shape) center / contain no-repeat;
 }
 
 .sa_thistle::after {
 	background: linear-gradient(180deg, #7fb36f, #3e6e3a);
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 62'%3E%3Cpath d='M14 31h18l-3 4H17z'/%3E%3Cpath d='M21.5 34h3v28h-3z'/%3E%3Cpath d='M23 47c-7-6-13-3-18-7 4 9 12 11 18 10zM23 43c7-6 13-3 18-7-4 9-12 11-18 10z'/%3E%3C/svg%3E") center / contain no-repeat;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 62'%3E%3Cpath d='M14 31h18l-3 4H17z'/%3E%3Cpath d='M21.5 34h3v28h-3z'/%3E%3Cpath d='M23 47c-7-6-13-3-18-7 4 9 12 11 18 10zM23 43c7-6 13-3 18-7-4 9-12 11-18 10z'/%3E%3C/svg%3E") center / contain no-repeat;
+	--sa-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 62'%3E%3Cpath d='M14 31h18l-3 4H17z'/%3E%3Cpath d='M21.5 34h3v28h-3z'/%3E%3Cpath d='M23 47c-7-6-13-3-18-7 4 9 12 11 18 10zM23 43c7-6 13-3 18-7-4 9-12 11-18 10z'/%3E%3C/svg%3E");
+	-webkit-mask: var(--sa-shape) center / contain no-repeat;
+	mask: var(--sa-shape) center / contain no-repeat;
 }
 
 .sa_motto {
@@ -2544,7 +2542,7 @@ a.mobile_user_menu {
 	.action_display #top_section::after {
 		content: "";
 		position: fixed;
-		left: 0;
+		inset-inline-start: 0;
 		top: 0;
 		z-index: 300;
 		height: 2px;
@@ -2561,32 +2559,7 @@ a.mobile_user_menu {
 	}
 }
 
-
 /* --------------------------------------------------------- 18. RTL */
-[dir="rtl"] .sa_post .poster,
-[dir="rtl"] .sa_board .board_icon,
-[dir="rtl"] .sa_board .board_stats,
-[dir="rtl"] #topic_container .sa_topic .board_icon,
-[dir="rtl"] #topic_container .sa_topic .board_stats,
-[dir="rtl"] #messageindex #topic_header > div {
-	text-align: right;
-}
-
-[dir="rtl"] blockquote,
-[dir="rtl"] .bbc_standard_quote,
-[dir="rtl"] .bbc_alternate_quote {
-	padding: 2px 18px 2px 0;
-	border-left: 0;
-	border-right: 2px solid var(--sa-line-strong);
-}
-
-[dir="rtl"] .sa_boardlist .cat_bar h3.catbg .toggle_up,
-[dir="rtl"] .sa_boardlist .cat_bar h3.catbg .toggle_down,
-[dir="rtl"] #info_center .title_bar .toggle_up,
-[dir="rtl"] #info_center .title_bar .toggle_down {
-	margin: 0 auto 0 0;
-}
-
 [dir="rtl"] .navigate_section ul li .dividers {
 	transform: rotate(-18deg);
 }
@@ -2669,4 +2642,215 @@ html.sa_text_larger {
 
 .sa_nototals .sa_totals {
 	display: none;
+}
+
+/* ------------------------------ 21. SMF's fixed colours and sizes */
+/* Pages without a layout of their own keep some of SMF's light colours; these follow the colourway. */
+body.saoralba dl.settings, body.saoralba #detailedinfo dl, body.saoralba #tracking dl,
+body.saoralba .pm_unread, body.saoralba .alerts_unread, body.saoralba .unread_notify,
+body.saoralba #topic_icons .information, body.saoralba #messageindex .information, body.saoralba #helpmain, body.saoralba #manage_boards li.windowbg,
+body.saoralba .boardindex_table .board_stats p, body.saoralba .up_contain .lastpost,
+body.saoralba .bbc_alternate_quote, body.saoralba #post_draft_options,
+body.saoralba #post_draft_options .settings dd, body.saoralba #post_draft_options .settings dt,
+body.saoralba .errorfile_table td, body.saoralba .perm_boards li, body.saoralba .package_section,
+body.saoralba #package_list li, body.saoralba .search_results li, body.saoralba ul.moderation_notes li,
+body.saoralba .report_results th, body.saoralba #personal_messages .capacity_bar,
+body.saoralba .atwho-view ul li, body.saoralba abbr {
+	border-color: var(--sa-line);
+}
+body.saoralba #detailedinfo dt, body.saoralba #tracking dt,
+body.saoralba #basicinfo h4 span.position, body.saoralba .table_caption,
+body.saoralba legend {
+	color: var(--sa-ink-soft);
+}
+body.saoralba .errorfile_table, body.saoralba .errorfile_table td, body.saoralba .errorfile_table .file_line,
+body.saoralba .activity_stats li span, body.saoralba #personal_messages .capacity_bar,
+body.saoralba .perm_groups, body.saoralba .perm_no_change, body.saoralba #manage_boards li#recycle_board,
+body.saoralba #manage_boards li.redirect_board, body.saoralba .denyboards_layout .board:hover,
+body.saoralba #post_draft_options, body.saoralba .unread_pm {
+	background: var(--sa-surface-2);
+}
+
+/* SMF draws a white line inside these with a shadow */
+body.saoralba .list_posts, body.saoralba .signature, body.saoralba .attachments, body.saoralba .under_message,
+body.saoralba .custom_fields_above_signature, body.saoralba .custom_fields_below_signature,
+body.saoralba #calendar .calendar_table tr, body.saoralba #calendar .calendar_table tr th, body.saoralba #calendar .calendar_table tr td {
+	box-shadow: none;
+}
+
+/* Calendar */
+body.saoralba #calendar #main_grid .calendar_table tr td, body.saoralba #calendar #month_grid .calendar_table tr td,
+body.saoralba #calendar .calendar_table thead, body.saoralba #calendar .calendar_table tbody,
+body.saoralba #calendar .calendar_table thead tr th, body.saoralba #calendar .calendar_table tr.days_wrapper {
+	border-color: var(--sa-line);
+}
+body.saoralba #calendar .calendar_table, body.saoralba #calendar .calendar_table th,
+body.saoralba #calendar .calendar_table tr td.weeks {
+	background: var(--sa-surface-2);
+	border-color: var(--sa-line);
+}
+body.saoralba #calendar .calendar_table tr, body.saoralba #calendar .calendar_table tr td {
+	background: transparent;
+	border-color: var(--sa-line);
+}
+body.saoralba #calendar .calendar_table tr td.disabled {
+	background: var(--sa-surface-2);
+}
+body.saoralba #calendar .calendar_table td.disabled a, body.saoralba #calendar .calendar_table td.disabled span {
+	color: var(--sa-ink-faint);
+}
+body.saoralba #calendar .calendar_table tr td.calendar_today, body.saoralba #calendar .calendar_table tr td.days:hover {
+	background: var(--sa-accent-soft);
+}
+body.saoralba #calendar .calendar_table tr td:not(.disabled, .weeks, .calendar_today, :hover) {
+	background: var(--sa-surface);
+}
+.saoralba hr {
+	height: 0;
+	background: none;
+	box-shadow: none;
+}
+.saoralba .list_posts,
+.saoralba .auto_suggest_div,
+.saoralba .popup_content,
+.saoralba #manage_boards li.windowbg {
+	border-color: var(--sa-line);
+}
+.saoralba .popup_content {
+	background: none;
+	box-shadow: none;
+}
+.saoralba .auto_suggest_div {
+	background: var(--sa-surface);
+	color: var(--sa-ink);
+}
+.saoralba .auto_suggest_item_hover,
+.saoralba .atwho-view .cur {
+	background: var(--sa-accent-soft);
+	color: var(--sa-ink);
+}
+.saoralba #main_content_section :is(.table_grid, .report_results) :is(th, td) {
+	border-inline: 0;
+	border-color: var(--sa-line);
+}
+.saoralba #main_content_section tr.title_bar {
+	background: none;
+	border: 0;
+}
+.saoralba #main_content_section tr.windowbg {
+	box-shadow: none;
+}
+.saoralba #main_content_section legend {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	color: var(--sa-ink);
+}
+.saoralba .windowbg label,
+.saoralba .dropmenu li strong,
+.saoralba .bbc_table td,
+.saoralba .generic_bar,
+.saoralba .generic_bar span,
+.saoralba .progress_bar,
+.saoralba .progress_bar span {
+	color: inherit;
+}
+.saoralba .generic_bar .bar,
+.saoralba .progress_bar .bar {
+	opacity: 0.42;
+}
+.saoralba .page_number {
+	color: var(--sa-ink-faint);
+}
+.saoralba #display_head p {
+	color: var(--sa-ink-soft);
+}
+.saoralba .birthday,
+.saoralba .event,
+.saoralba .holiday > span {
+	color: var(--sa-link);
+}
+.saoralba #pick_theme .windowbg.selected {
+	background: var(--sa-accent-soft);
+	border-color: color-mix(in srgb, var(--sa-accent) 40%, transparent);
+}
+.saoralba input[type="number"] {
+	min-width: 7em;
+}
+.saoralba #footer :is(li, a) {
+	font-family: var(--sa-font);
+}
+.saoralba blockquote::before,
+.saoralba blockquote cite::before {
+	content: none;
+}
+/* The theme settings headings keep room for their icon. */
+.saoralba h3.config_hd {
+	padding-inline-start: 45px;
+}
+.saoralba .quickbuttons > li {
+	background: none;
+	border: 0;
+}
+.saoralba .title_bar h3.config_hd,
+.saoralba .cat_bar h3.config_hd {
+	padding-inline-start: 45px;
+}
+/* SMF's quote mark and editor icons are black, so they are lifted on the dark colourways. */
+:is(.sa_v_blackwatch, .sa_v_heather) .main_icons.quote::before,
+:is(.sa_v_blackwatch, .sa_v_heather) .sceditor-button div {
+	filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
+}
+/* SMF turns the field being typed in white. */
+.saoralba :is(input:not([type="submit"], [type="button"]), textarea, select):focus {
+	background: var(--sa-surface);
+}
+.saoralba #search_form :is(input[type="search"], select):focus {
+	background: transparent;
+}
+/* The arrow beside Other options in the post form */
+.saoralba .roundframe .toggle_up::before,
+.saoralba .roundframe .toggle_down::before {
+	margin-inline-end: 6px;
+}
+/* Right to left, SMF puts the name and slogan side by side; they stay centred. */
+[dir="rtl"] h1.forumtitle,
+[dir="rtl"] #siteslogan {
+	float: none;
+}
+/* SMF lifts these strips above everything; here they pass under the menus. */
+.saoralba .pagelinks,
+.saoralba .buttonlist {
+	z-index: 3;
+}
+/* SMF's .login box width is not meant for the icon of the same name. */
+.saoralba .main_icons.login {
+	width: auto;
+}
+
+/* The menu keeps to one row, however many items mods add. */
+@media (min-width: 561px) {
+	#main_menu .menu_nav > li {
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+	#main_menu .menu_nav > li > a {
+		overflow: hidden;
+		white-space: nowrap;
+	}
+	#main_menu .menu_nav > li > a .textmenu {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	#main_menu .menu_nav:has(> li:nth-child(9)) {
+		gap: 0;
+	}
+	#main_menu .menu_nav:has(> li:nth-child(9)) > li > a {
+		padding-inline: clamp(3px, 0.8vw, 12px);
+	}
+}
+@media (min-width: 561px) and (max-width: 1100px) {
+	#main_menu .menu_nav:has(> li:nth-child(9)) > li > a {
+		font-size: 0.88em;
+	}
 }

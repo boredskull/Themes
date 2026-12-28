@@ -13,7 +13,7 @@
  * 8bit changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
  *
  * @package 8bit
- * @version 1.1.0
+ * @version 1.1.1
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -55,6 +55,9 @@ function template_init()
 
 	// Set the following variable to true if this theme requires the optional theme strings file to be loaded.
 	$settings['require_theme_strings'] = true;
+
+	// 8bit ships only its own artwork, so the icons come from SMF's default theme.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// 8bit's palettes. SMF loads css/index_{variant}.css for the chosen one.
 	$settings['theme_variants'] = array('observatory', 'handheld', 'arcade');

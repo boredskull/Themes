@@ -17,7 +17,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -----------------------------------------------------------------------
 Altaïr's templates (index, BoardIndex, MessageIndex) are based on the
 SMF 2.1 default theme, (c) Simple Machines, BSD licence: SMF-LICENSE.txt.
-css/index.css, css/responsive.css and the images folder are SMF's own,
-unchanged, except images/thumbnail.png and images/altair/.
+Icons are not included; they come from the forum's own default theme.
 Fonts: Cinzel, Crimson Pro and Amiri, SIL Open Font License 1.1:
 fonts/OFL.txt.

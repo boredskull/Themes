@@ -4,8 +4,8 @@
  * Every word Altaïr adds to the forum lives here, ready for translation.
  *
  * @package Altair
- * @version 1.0.0
- * @license ISC
+ * @version 1.0.1
+ * @license ISC (see LICENSE.txt)
  */
 
 // The banner rail.

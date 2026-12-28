@@ -1,10 +1,15 @@
 <?php
+// Version: 2.1; ThemeStrings (Loomis)
+
 /**
- * Loomis, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
- * English strings. ISC licence, see LICENSE.txt.
+ * Loomis for SMF 2.1 - the theme's own words (English)
  *
  * @package Loomis
- * @version 1.0.0
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
  */
 
 // The three accents, as shown in Profile > Look and Layout and in the theme admin.

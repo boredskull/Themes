@@ -13,7 +13,7 @@
  * Loomis changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
  *
  * @package Loomis
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -55,6 +55,9 @@ function template_init()
 
 	// Loomis keeps all of its own text in languages/ThemeStrings.english.php.
 	$settings['require_theme_strings'] = true;
+
+	// Loomis ships only its own thumbnails, so the icons come from SMF's default theme.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// The three accents. SMF loads css/index_{variant}.css for the chosen one.
 	$settings['theme_variants'] = array('lagoon', 'coral', 'iris');

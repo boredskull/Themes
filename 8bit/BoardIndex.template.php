@@ -13,7 +13,7 @@
  * 8bit changes: BoredSkull https://boredskull.net, ISC (see LICENSE.txt).
  *
  * @package 8bit
- * @version 1.1.0
+ * @version 1.1.1
  */
 
 /**

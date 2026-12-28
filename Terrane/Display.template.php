@@ -1,6 +1,6 @@
 <?php
 /**
-  * Terrane - a living, layered map theme for SMF 2.1
+ * Terrane - a living, layered map theme for SMF 2.1
  *
  * A topic as a trail: the opening post is the trailhead, every reply is a
  * numbered waypoint along a trail line, quotes are tethered back to the
@@ -41,12 +41,12 @@ function template_main()
 
 	// Show new topic info here?
 	echo '
-				<div id="display_head" class="information t_trailhead">
+		<div id="display_head" class="information t_trailhead">
 			<span class="t_sheet_label">', $txt['terrane_trail'], '</span>
 			<h2 class="display_title">
 				<span id="top_subject">', $context['subject'], '</span>', ($context['is_locked']) ? ' <span class="main_icons lock"></span>' : '', ($context['is_sticky']) ? ' <span class="main_icons sticky"></span>' : '', '
 			</h2>
-						<p>', $txt['started_by'], ' ', $context['topic_poster_name'], ', ', $context['topic_started_time'], '</p>
+			<p>', $txt['started_by'], ' ', $context['topic_poster_name'], ', ', $context['topic_started_time'], '</p>
 			<p class="t_pop t_trail_stats">
 				<span class="t_pop_main"><strong>', comma_format($context['real_num_replies']), '</strong> ', $txt['replies'], '</span>
 				<span><strong>', $context['num_views'], '</strong> ', $txt['views'], '</span>
@@ -259,7 +259,7 @@ function template_main()
 
 	// Show the topic information - icon, subject, etc.
 	echo '
-				<div id="forumposts" class="t_trail">
+		<div id="forumposts" class="t_trail">
 			<nav id="t_minimap" class="t_minimap" aria-label="', $txt['terrane_minimap'], '" data-trailhead="', $txt['terrane_trailhead'], '" data-waypoint="', $txt['terrane_waypoint'], '" data-from="', $txt['terrane_tether'], '">
 				<span class="t_minimap_title">', $txt['terrane_minimap'], '</span>
 				<ol class="t_minimap_list"></ol>
@@ -495,7 +495,7 @@ function template_single_post($message)
 
 	// Show the message anchor and a "new" anchor if this message is new.
 	echo '
-								<div class="', $message['css_class'], ' t_waypoint', $message['id'] == $context['topic_first_message'] ? ' t_is_trailhead' : '', '" id="msg' . $message['id'] . '" data-waypoint="', (int) $message['counter'], '" data-poster="', $message['member']['name'], '">
+				<div class="', $message['css_class'], ' t_waypoint', $message['id'] == $context['topic_first_message'] ? ' t_is_trailhead' : '', '" id="msg' . $message['id'] . '" data-waypoint="', (int) $message['counter'], '" data-poster="', $message['member']['name'], '">
 					<span class="t_wp_marker" aria-hidden="true">', $message['id'] == $context['topic_first_message'] ? $txt['terrane_trailhead_short'] : (int) $message['counter'], '</span>
 					', $message['id'] != $context['first_message'] ? '
 					' . ($message['first_new'] ? '<a id="new"></a>' : '') : '', '

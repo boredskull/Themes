@@ -11,7 +11,7 @@
  *
  * Ezio, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Ezio's own changes: ISC licence, see license.txt.
+ * Ezio's own changes: ISC licence, see LICENSE.txt.
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -62,6 +62,9 @@ function template_init()
 
 	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
 	$settings['login_main_menu'] = false;
+
+	// Ezio ships only its own artwork, so the icons come from SMF's default theme.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// This defines the formatting for the page indexes used throughout the forum.
 	$settings['page_index'] = array(
@@ -394,7 +397,7 @@ function template_body_above()
 			<h1 class="forumtitle">
 				<a id="top" href="', $scripturl, '">', empty($context['header_logo_url_html_safe']) ? $context['forum_name_html_safe'] : '<img src="' . $context['header_logo_url_html_safe'] . '" alt="' . $context['forum_name_html_safe'] . '">', '</a>
 			</h1>
-			', empty($settings['site_slogan']) ? '<img id="smflogo" src="' . $settings['images_url'] . '/smflogo.svg" alt="Simple Machines Forum" title="Simple Machines Forum">' : '<div id="siteslogan"><span class="ez_mirror" title="' . $txt['ezio_mirror'] . '">' . $settings['site_slogan'] . '</span></div>', '
+			', empty($settings['site_slogan']) ? '' : '<div id="siteslogan"><span class="ez_mirror" title="' . $txt['ezio_mirror'] . '">' . $settings['site_slogan'] . '</span></div>', '
 		</div>
 		<div id="ez_feathers" class="ez_feathers" hidden data-label-boards="', $txt['ezio_feathers_boards'], '" data-label-topic="', $txt['ezio_feathers_topic'], '">
 			<span class="ez_feathers_icon" aria-hidden="true"></span>

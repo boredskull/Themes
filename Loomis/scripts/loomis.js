@@ -1,5 +1,5 @@
 /*
- * Loomis 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Loomis 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
  *
  * - The mode switch (auto, light, dark), remembered in this browser.
  * - The accent picker: saves the variant to the member's profile, then reloads in it.

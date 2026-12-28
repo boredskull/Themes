@@ -47,6 +47,33 @@
 }
 
 @media (max-width: 720px) {
+	.saoralba #main_content_section .table_grid :is(th, td) {
+		padding: 7px 4px;
+	}
+
+	.saoralba #event_options #tz {
+		max-width: calc(100% - 95px);
+	}
+
+	.saoralba .generic_list_wrapper {
+		overflow-x: auto;
+	}
+
+	.saoralba img.theme_thumbnail {
+		max-width: 120px;
+	}
+
+	/* The profile, message and alert pop-ups stay inside the screen. */
+	#top_info > li {
+		position: static;
+	}
+
+	.saoralba #top_info .top_menu {
+		inset-inline: 0;
+		width: auto;
+		max-width: none;
+	}
+
 	#top_section .inner_wrap,
 	#wrapper,
 	#footer .inner_wrap {
@@ -109,8 +136,8 @@
 
 	#inner_wrap,
 	.navigate_section ul {
-		padding-left: 16px;
-		padding-right: 16px;
+		padding-inline-start: 16px;
+		padding-inline-end: 16px;
 	}
 
 	/* Boards: name first, last post beneath */

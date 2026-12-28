@@ -1,4 +1,4 @@
-/* Wisp 1.0.0 - right-to-left adjustments. ISC licence. */
+/* Wisp 1.0.1 - right-to-left adjustments. ISC licence. */
 body { direction: rtl; }
 .floatright { float: left; }
 .floatleft { float: right; }
@@ -52,4 +52,8 @@ dl.register_form dd, #post_header dd, dl.stats dd, #poll_options dl.options dd, 
 	.quickbuttons { float: none; }
 }
 #wisp_scheme { margin-left: 0; margin-right: auto; }
+#search_form { margin-left: 0; margin-right: auto; }
+@media (max-width: 480px) {
+	#top_section .inner_wrap > #wisp_scheme { margin-left: auto; margin-right: 0; }
+}
 #wisp_scheme + #top_info { margin-right: 0; }

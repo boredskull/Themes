@@ -1,5 +1,5 @@
 /*
- * Loomis 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * Loomis 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
  * Runs in the page head, before the first paint:
  * - applies the saved light/dark/auto mode, so there is no flash;
  * - on Back, morphs the heading we left back into its board card or topic row.

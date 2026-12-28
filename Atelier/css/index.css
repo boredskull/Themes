@@ -2,6 +2,7 @@
  * Atelier — a BoredSkull theme for SMF 2.1
  * https://boredskull.net
  * Copyright (c) 2026 BoredSkull. Released under the ISC licence (see license.txt).
+ * Version 1.0.1
  *
  * A CSS-only theme: every template comes from the Default theme
  * and this stylesheet is the whole design.
@@ -27,7 +28,7 @@
 	--a-ink: #1d2130;
 	--a-text: #2c2f3a;
 	--a-soft: #5d5f68;
-	--a-mute: #8b877f;
+	--a-mute: #706b62;
 	--a-rule: #ddd5c6;
 	--a-rule-dk: #c3b8a4;
 	--a-brass: #a5844a;
@@ -86,6 +87,9 @@ h1, h2, h3, h4, h5, h6 {
 	color: var(--a-ink);
 }
 hr {
+	height: 0;
+	background: none;
+	box-shadow: none;
 	border: 0;
 	border-top: 1px solid var(--a-rule);
 }
@@ -137,6 +141,19 @@ hr {
 	color: var(--a-brass-lt);
 	text-decoration: none;
 }
+#top_section strong {
+	color: inherit;
+}
+/* The message, alert and profile menus hang from the dark bar but are paper themselves. */
+#top_section .top_menu, #top_section .top_menu a, #top_section .top_menu a:visited {
+	color: var(--a-text);
+}
+#top_section .top_menu a:hover {
+	color: var(--a-brass-dk);
+}
+#top_section .top_menu a.button:hover {
+	color: var(--a-ivory);
+}
 #top_info > li > a {
 	border-radius: 0;
 	font-size: .72rem;
@@ -150,7 +167,10 @@ hr {
 	background: rgba(246, 242, 234, .08);
 	color: #fff;
 }
-#top_info .avatar {
+#top_info #profile_menu_top .avatar {
+	width: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
 	border-radius: 50%;
 	box-shadow: 0 0 0 1px var(--a-brass);
 }
@@ -166,7 +186,7 @@ hr {
 	min-width: 16px;
 	text-align: center;
 }
-#search_form .input_text,
+#search_form input[type="search"],
 #search_form select {
 	background: rgba(246, 242, 234, .07);
 	border: 0;
@@ -176,7 +196,7 @@ hr {
 	height: 28px;
 	box-shadow: none;
 }
-#search_form .input_text::placeholder {
+#search_form input[type="search"]::placeholder {
 	color: rgba(246, 242, 234, .5);
 	font-style: italic;
 }
@@ -233,11 +253,11 @@ hr {
 #header::before {
 	content: "";
 	position: absolute;
-	left: 50%;
+	inset-inline-start: 50%;
 	bottom: 33px;
 	width: 7px;
 	height: 7px;
-	margin-left: -4px;
+	margin-inline-start: -4px;
 	background: var(--a-brass);
 	transform: rotate(45deg);
 }
@@ -255,6 +275,7 @@ h1.forumtitle {
 	letter-spacing: -.01em;
 }
 h1.forumtitle a, h1.forumtitle a:visited {
+	text-shadow: none;
 	color: var(--a-ink);
 	text-decoration: none;
 }
@@ -278,25 +299,9 @@ h1.forumtitle img {
 	font-style: italic;
 	letter-spacing: .02em;
 }
+/* SMF's template prints its logo when there is no slogan; the masthead does without it. */
 img#smflogo {
-	position: absolute;
-	right: 0;
-	top: 22px;
-	display: block;
-	float: none;
-	width: 0;
-	height: 26px;
-	padding: 0 0 0 120px;
-	margin: 0;
-	box-sizing: border-box;
-	overflow: hidden;
-	background: url("../images/smflogo.svg") no-repeat right center / contain;
-	filter: grayscale(1);
-	opacity: .35;
-	transition: opacity .3s var(--a-ease);
-}
-img#smflogo:hover {
-	opacity: .8;
+	display: none;
 }
 
 /* ==========================================================
@@ -315,6 +320,7 @@ img#smflogo:hover {
 }
 #inner_wrap {
 	border: 0;
+	flex-wrap: wrap;
 	justify-content: center;
 	text-align: center;
 	color: var(--a-mute);
@@ -346,20 +352,28 @@ img#smflogo:hover {
 	padding: 0;
 	margin: 0;
 }
-@media (min-width: 721px) {
+@media (min-width: 561px) {
 	#main_menu .dropmenu {
 		display: flex;
 		justify-content: center;
-		flex-wrap: wrap;
-		gap: 4px 8px;
+		flex-wrap: nowrap;
+		gap: 4px clamp(0px, .7vw, 8px);
 		margin: 14px 0 0;
 		padding: 0 0 14px;
 		border-bottom: 1px solid var(--a-rule);
 		background: none;
 	}
+	/* one row, however many items mods add: they close up and shorten rather than wrap */
 	#main_menu .dropmenu > li {
 		float: none;
+		flex: 0 1 auto;
+		min-width: 0;
 		margin: 0;
+	}
+	#main_menu .dropmenu > li > a .textmenu {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 	#main_menu .dropmenu > li > a {
 		position: relative;
@@ -368,7 +382,7 @@ img#smflogo:hover {
 		gap: 6px;
 		height: auto;
 		line-height: 1;
-		padding: 9px 12px 11px;
+		padding: 9px clamp(4px, 1vw, 12px) 11px;
 		margin: 0;
 		border: 0;
 		border-radius: 0;
@@ -379,7 +393,11 @@ img#smflogo:hover {
 		font-size: .72rem;
 		font-weight: 500;
 		letter-spacing: .18em;
+		text-shadow: none;
 		text-transform: uppercase;
+	}
+	#main_menu .dropmenu:has(> li:nth-child(9)) > li > a {
+		letter-spacing: .06em;
 	}
 	#main_menu .dropmenu > li > a .main_icons {
 		display: none;
@@ -415,7 +433,7 @@ img#smflogo:hover {
 		width: calc(100% - 24px);
 	}
 	#main_menu .dropmenu > li > a .amt {
-		margin-left: 2px;
+		margin-inline-start: 2px;
 	}
 }
 .dropmenu li ul {
@@ -575,7 +593,7 @@ h3.subbg a, h4.subbg a, h3.subbg a:visited, h4.subbg a:visited {
 .information, .description, .descbox {
 	background: var(--a-vellum);
 	border-color: transparent;
-	border-left: 2px solid var(--a-brass);
+	border-inline-start: 2px solid var(--a-brass);
 	padding: 14px 18px;
 	font-family: var(--a-serif);
 	font-size: 1.02rem;
@@ -585,13 +603,13 @@ h3.subbg a, h4.subbg a, h3.subbg a:visited, h4.subbg a:visited {
 	background-image: none;
 	background-color: var(--a-paper);
 	border: 1px solid var(--a-rule);
-	border-left: 3px solid var(--a-brass);
+	border-inline-start: 3px solid var(--a-brass);
 	border-radius: 0;
 	box-shadow: none;
 	color: var(--a-text);
 }
-.infobox, .successbox { border-left-color: var(--a-sage); }
-.errorbox { border-left-color: var(--a-wine); color: var(--a-wine); }
+.infobox, .successbox { border-inline-start-color: var(--a-sage); }
+.errorbox { border-inline-start-color: var(--a-wine); color: var(--a-wine); }
 .noticebox::before, .infobox::before, .errorbox::before {
 	filter: grayscale(1) opacity(.6);
 }
@@ -756,7 +774,7 @@ input[type="checkbox"], input[type="radio"] {
 .boardindex_table .cat_bar h3.catbg .toggle_up,
 .boardindex_table .cat_bar h3.catbg .toggle_down {
 	order: 10;
-	margin-left: auto;
+	margin-inline-start: auto;
 	align-self: center;
 	opacity: .45;
 	transition: opacity .2s var(--a-ease);
@@ -805,7 +823,7 @@ input[type="checkbox"], input[type="radio"] {
 	/* brass marker that grows on hover */
 	content: "";
 	position: absolute;
-	left: 0;
+	inset-inline-start: 0;
 	top: 22px;
 	width: 2px;
 	height: 0;
@@ -823,7 +841,7 @@ input[type="checkbox"], input[type="radio"] {
 	margin: 0;
 	padding: 0;
 	border: 0;
-	text-align: left;
+	text-align: start;
 }
 .boardindex_table .up_contain .board_icon  { grid-area: icon; }
 .boardindex_table .up_contain .info        { grid-area: info; }
@@ -950,7 +968,8 @@ input[type="checkbox"], input[type="radio"] {
 }
 .boardindex_table .board_stats p {
 	margin: 0;
-	text-align: right;
+	border: 0;
+	text-align: end;
 	color: var(--a-soft);
 	font-family: var(--a-serif);
 	font-size: 1rem;
@@ -959,7 +978,7 @@ input[type="checkbox"], input[type="radio"] {
 }
 .boardindex_table .lastpost {
 	padding: 6px 0 0 18px;
-	border-left: 1px solid var(--a-rule);
+	border-inline-start: 1px solid var(--a-rule);
 }
 .boardindex_table .lastpost p {
 	margin: 0;
@@ -971,9 +990,10 @@ input[type="checkbox"], input[type="radio"] {
 	color: var(--a-text);
 }
 .boardindex_table .lastpost .avatar {
-	float: left;
-	width: 30px;
+	float: inline-start;
+	width: auto;
 	height: 30px;
+	aspect-ratio: 1;
 	margin: 2px 10px 0 0;
 	border-radius: 50%;
 	object-fit: cover;
@@ -989,7 +1009,7 @@ input[type="checkbox"], input[type="radio"] {
 	margin: 0;
 }
 .boardindex_table .children strong {
-	margin-right: 4px;
+	margin-inline-end: 4px;
 	color: var(--a-brass-dk);
 	font-size: .66rem;
 	font-weight: 600;
@@ -1021,6 +1041,16 @@ a.new_posts, span.new_posts {
 	line-height: 1.6;
 	text-transform: uppercase;
 	text-decoration: none;
+}
+#topic_container .info .message_index_title a.new_posts {
+	opacity: 1;
+	color: var(--a-brass-dk);
+	font-family: var(--a-sans);
+	font-size: .6rem;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1.6;
+	vertical-align: 2px;
 }
 
 /* ==========================================================
@@ -1160,7 +1190,7 @@ a.new_posts, span.new_posts {
 #topic_container .windowbg::before {
 	content: "";
 	position: absolute;
-	left: 0;
+	inset-inline-start: 0;
 	top: 0;
 	bottom: 0;
 	width: 2px;
@@ -1267,7 +1297,7 @@ a.new_posts, span.new_posts {
 	width: auto;
 	margin: 0;
 	padding: 28px 20px 24px;
-	border-right: 1px solid var(--a-rule);
+	border-inline-end: 1px solid var(--a-rule);
 	background: linear-gradient(180deg, var(--a-ivory), rgba(246, 242, 234, 0));
 	text-align: center;
 	box-sizing: border-box;
@@ -1323,8 +1353,10 @@ a.new_posts, span.new_posts {
 #forumposts .poster li.avatar img.avatar,
 #forumposts .poster li.avatar img {
 	display: block;
-	width: 84px;
+	/* the width follows the height, so a lower limit set in SMF still gives a circle */
+	width: auto;
 	height: 84px;
+	aspect-ratio: 1;
 	max-width: none;
 	margin: 0 auto;
 	object-fit: cover;
@@ -1428,8 +1460,8 @@ a.new_posts, span.new_posts {
 }
 #forumposts .keyinfo .page_number {
 	order: 5;
-	margin-left: auto;
-	color: var(--a-brass);
+	margin-inline-start: auto;
+	color: var(--a-brass-dk);
 	font-family: var(--a-serif);
 	font-size: 1.05rem;
 	font-variant-numeric: oldstyle-nums;
@@ -1527,7 +1559,7 @@ ul.quickbuttons li ul li a:hover {
 #forumposts .signature::before {
 	content: "";
 	position: absolute;
-	left: 0;
+	inset-inline-start: 0;
 	top: 0;
 	width: 64px;
 	height: 1px;
@@ -1544,7 +1576,7 @@ ul.quickbuttons li ul li a:hover {
 }
 #poll .windowbg,
 #poll_options {
-	border-left: 2px solid var(--a-brass);
+	border-inline-start: 2px solid var(--a-brass);
 }
 
 /* ==========================================================
@@ -1557,7 +1589,7 @@ blockquote.bbc_alternate_quote {
 	padding: 16px 22px 16px 54px;
 	background: var(--a-ivory);
 	border: 0;
-	border-left: 1px solid var(--a-brass);
+	border-inline-start: 1px solid var(--a-brass);
 	border-radius: 0;
 	box-shadow: none;
 	color: var(--a-soft);
@@ -1573,7 +1605,7 @@ blockquote.bbc_alternate_quote::before {
 	content: "\201C";
 	display: block;
 	position: absolute;
-	left: 14px;
+	inset-inline-start: 14px;
 	top: 6px;
 	width: auto;
 	height: auto;
@@ -1583,6 +1615,9 @@ blockquote.bbc_alternate_quote::before {
 	font-size: 3.4rem;
 	font-style: normal;
 	line-height: 1;
+}
+blockquote cite::before {
+	content: none;
 }
 blockquote cite {
 	display: block;
@@ -1686,6 +1721,7 @@ table.table_grid thead tr.title_bar th,
 	color: var(--a-soft);
 }
 table.table_grid td {
+	border: 0;
 	border-bottom: 1px solid var(--a-rule);
 }
 table.table_grid tr.windowbg {
@@ -1722,9 +1758,6 @@ table.table_grid tr.windowbg {
 	box-shadow: var(--a-lift);
 	color: var(--a-text);
 }
-.top_menu a, .top_menu a:visited {
-	color: var(--a-text);
-}
 .top_menu .profile_user_links li:hover,
 .top_menu .profile_user_links li a:hover {
 	background: var(--a-vellum);
@@ -1734,22 +1767,27 @@ table.table_grid tr.windowbg {
 .top_menu .unread {
 	background: var(--a-brass-lt);
 }
-.generic_menu .dropmenu > li > a,
-#admin_menu .dropmenu > li > a {
+#genericmenu .dropmenu > li > a,
+#adm_submenus .dropmenu > li > a {
+	font-family: var(--a-sans);
 	border-radius: 0;
 	font-size: .72rem;
 	font-weight: 500;
 	letter-spacing: .14em;
 	text-transform: uppercase;
 }
-.generic_menu .dropmenu > li > a.active,
-#admin_menu .dropmenu > li > a.active,
-#profile_menu .dropmenu > li > a.active {
+#genericmenu .dropmenu > li > a.active,
+#genericmenu .dropmenu > li:hover > a.active,
+#adm_submenus .dropmenu > li > a.active,
+#adm_submenus .dropmenu > li:hover > a.active {
 	background: var(--a-ink);
 	color: var(--a-ivory);
 	border-radius: 0;
 }
 #basicinfo .avatar {
+	width: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
 	border-radius: 50%;
 	box-shadow: 0 0 0 4px var(--a-paper), 0 0 0 5px var(--a-brass);
 }
@@ -1831,12 +1869,19 @@ table.table_grid tr.windowbg {
 	.boardindex_table .lastpost {
 		margin-top: 10px;
 		padding: 0;
-		border-left: 0;
+		border-inline-start: 0;
 	}
 }
 @media (max-width: 720px) {
-	#wrapper, #header, #top_section .inner_wrap, #footer .inner_wrap {
+	/* html body: SMF's own responsive.css loads after this file */
+	html body :is(#wrapper, #header, #top_section .inner_wrap, #footer .inner_wrap) {
 		width: calc(100% - 24px);
+		margin-inline: auto;
+	}
+	html body h1.forumtitle, html body h1.forumtitle a {
+		padding: 0;
+		max-width: none;
+		text-align: center;
 	}
 	#header {
 		padding: 34px 0 22px;
@@ -1846,9 +1891,6 @@ table.table_grid tr.windowbg {
 	}
 	#header::before {
 		bottom: 21px;
-	}
-	#smflogo {
-		display: none;
 	}
 	.mobile_user_menu {
 		background: none;
@@ -1863,15 +1905,11 @@ table.table_grid tr.windowbg {
 	#mobile_user_menu .dropmenu li a {
 		border-radius: 0;
 	}
-	#mobile_user_menu .dropmenu li a.active {
-		background: var(--a-ink);
-		color: var(--a-ivory);
-	}
 	.boardindex_table .cat_bar h3.catbg {
 		font-size: 1.5rem;
 	}
 	.boardindex_table .cat_bar .desc {
-		margin-left: 0;
+		margin-inline-start: 0;
 	}
 	.boardindex_table .up_contain {
 		grid-template-columns: 34px minmax(0, 1fr);
@@ -1886,12 +1924,13 @@ table.table_grid tr.windowbg {
 	.boardindex_table .up_contain .info::after {
 		display: none;
 	}
-	.boardindex_table .board_stats p {
-		text-align: left;
-		font-size: .92rem;
+	html body .boardindex_table .board_stats {
+		display: block;
+		padding: 2px 0 0;
 	}
-	.boardindex_table .board_stats p br {
-		display: none;
+	.boardindex_table .board_stats p {
+		text-align: start;
+		font-size: .92rem;
 	}
 	#info_center {
 		padding: 0 18px 18px;
@@ -1904,10 +1943,10 @@ table.table_grid tr.windowbg {
 			"mod";
 	}
 	#forumposts .poster {
-		border-right: 0;
+		border-inline-end: 0;
 		border-bottom: 1px solid var(--a-rule);
 		padding: 16px 18px;
-		text-align: left;
+		text-align: start;
 	}
 	#forumposts .poster {
 		align-items: flex-start;
@@ -1917,14 +1956,14 @@ table.table_grid tr.windowbg {
 	}
 	#forumposts .poster li.avatar img.avatar,
 	#forumposts .poster li.avatar img {
-		width: 52px;
+		width: auto;
 		height: 52px;
 		margin: 0;
 	}
 	#forumposts .postarea,
 	#forumposts .moderatorbar {
-		padding-left: 18px;
-		padding-right: 18px;
+		padding-inline-start: 18px;
+		padding-inline-end: 18px;
 	}
 	#forumposts .post .inner {
 		font-size: 1.06rem;
@@ -1958,7 +1997,213 @@ table.table_grid tr.windowbg {
 }
 
 /* ==========================================================
-   19. Motion and print
+   19. The Default theme's own greys, blues and orange
+   ========================================================== */
+body dl.settings, body #detailedinfo dl, body #tracking dl,
+body .pm_unread, body .alerts_unread, body .unread_notify,
+body #topic_icons .information, body #messageindex .information, body #helpmain, body #manage_boards li.windowbg,
+body .boardindex_table .board_stats p, body .up_contain .lastpost,
+body fieldset, body .bbc_alternate_quote, body #post_draft_options,
+body #post_draft_options .settings dd, body #post_draft_options .settings dt,
+body .errorfile_table td, body .perm_boards li, body .package_section,
+body #package_list li, body .search_results li, body ul.moderation_notes li,
+body .report_results th, body #personal_messages .capacity_bar,
+body .atwho-view ul li, body abbr {
+	border-color: var(--a-rule);
+}
+body #detailedinfo dt, body #tracking dt,
+body #basicinfo h4 span.position, body .table_caption,
+body legend {
+	color: var(--a-soft);
+}
+body .errorfile_table, body .errorfile_table td, body .errorfile_table .file_line,
+body .activity_stats li span, body #personal_messages .capacity_bar,
+body .perm_groups, body .perm_no_change, body #manage_boards li#recycle_board,
+body #manage_boards li.redirect_board, body .denyboards_layout .board:hover,
+body #post_draft_options, body .unread_pm {
+	background: var(--a-vellum);
+}
+
+/* SMF draws a white line inside these with a shadow */
+body .list_posts, body .signature, body .attachments, body .under_message,
+body .custom_fields_above_signature, body .custom_fields_below_signature,
+body #calendar .calendar_table tr, body #calendar .calendar_table tr th, body #calendar .calendar_table tr td {
+	box-shadow: none;
+}
+
+/* Calendar */
+body #calendar #main_grid .calendar_table tr td, body #calendar #month_grid .calendar_table tr td,
+body #calendar .calendar_table thead, body #calendar .calendar_table tbody,
+body #calendar .calendar_table thead tr th, body #calendar .calendar_table tr.days_wrapper {
+	border-color: var(--a-rule);
+}
+body #calendar .calendar_table, body #calendar .calendar_table th,
+body #calendar .calendar_table tr td.weeks {
+	background: var(--a-vellum);
+	border-color: var(--a-rule);
+}
+body #calendar .calendar_table tr, body #calendar .calendar_table tr td {
+	background: transparent;
+	border-color: var(--a-rule);
+}
+body #calendar .calendar_table tr td.disabled {
+	background: var(--a-vellum);
+}
+body #calendar .calendar_table td.disabled a, body #calendar .calendar_table td.disabled span {
+	color: var(--a-mute);
+}
+body #calendar .calendar_table tr td.calendar_today, body #calendar .calendar_table tr td.days:hover {
+	background: var(--a-brass-lt);
+}
+
+body #calendar .calendar_table tr td.days:not(.disabled, .calendar_today, :hover) {
+	background: var(--a-paper);
+}
+body #calendar #month_grid .calendar_table :is(th, td) {
+	padding-inline: 0;
+}
+.dropmenu > li:hover > a, .dropmenu > li > a:focus {
+	background: var(--a-vellum);
+	border-color: transparent;
+	box-shadow: none;
+	color: var(--a-ink);
+	text-shadow: none;
+}
+.dropmenu a.active, .dropmenu li a.active:hover, .dropmenu li:hover a.active, .button {
+	text-shadow: none;
+}
+.button:hover, .button:focus, .button.active:hover,
+#genericmenu .dropmenu > li > a, #genericmenu .dropmenu > li:hover > a,
+#adm_submenus .dropmenu > li > a, #adm_submenus .dropmenu > li:hover > a {
+	box-shadow: none;
+}
+body a.button:not(.active, :hover, :focus) {
+	color: var(--a-ink);
+}
+body .dropmenu li ul li a, body .dropmenu li ul li a:visited {
+	color: var(--a-text);
+	font-family: var(--a-sans);
+}
+.popup_content {
+	background: var(--a-paper);
+	border: 0;
+	border-radius: 0;
+	color: var(--a-text);
+}
+.popup_window.description {
+	font-family: var(--a-sans);
+}
+legend {
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+#main_content_section legend {
+	background: none;
+	border: 0;
+	font-family: var(--a-serif);
+	font-size: 1.1rem;
+}
+.birthday, .event, .holiday > span, .page_number {
+	color: var(--a-brass-dk);
+}
+.generic_bar, .progress_bar {
+	background: var(--a-vellum);
+	border: 1px solid var(--a-rule);
+	border-radius: 0;
+	color: var(--a-ink);
+}
+.generic_bar .bar, .progress_bar .bar {
+	background: #d9c49a;
+	border: 0;
+	box-shadow: none;
+}
+.generic_bar span, .progress_bar span {
+	color: var(--a-ink);
+	text-shadow: none;
+}
+#pick_theme .windowbg.selected {
+	background: var(--a-brass-lt);
+	border-color: var(--a-brass);
+}
+.table_grid tr td, .sub_bar, #manage_boards li, .auto_suggest_div, #topic_icons .information {
+	border-color: var(--a-rule);
+}
+#manage_boards li.windowbg, .auto_suggest_div {
+	background: var(--a-paper);
+}
+.auto_suggest_item_hover, .atwho-view .cur {
+	background: var(--a-vellum);
+	color: var(--a-ink);
+}
+body .sceditor-toolbar {
+	background: var(--a-ivory);
+}
+body div.sceditor-group {
+	background: var(--a-vellum);
+	border-color: var(--a-rule);
+	box-shadow: none;
+}
+a[class^="mobile_generic_menu_"], .codeoperation {
+	color: var(--a-brass-dk);
+}
+/* open and close arrows as fine chevrons */
+:is(.toggle_up, .toggle_down)::before, :is(.toggle_up, .toggle_down):hover::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	margin: 0 5px;
+	background: none;
+	border: solid var(--a-ink);
+	border-width: 1px 1px 0 0;
+	box-shadow: none;
+	transform: translateY(2px) rotate(-45deg);
+}
+.toggle_down::before, .toggle_down:hover::before {
+	transform: translateY(-3px) rotate(135deg);
+}
+#inner_wrap .news {
+	max-width: none;
+	margin: 0;
+}
+#inner_wrap .news p {
+	width: 100%;
+	max-width: none;
+}
+@media (max-width: 560px) {
+	#mobile_user_menu .dropmenu li a.active {
+		background: var(--a-ink);
+		color: var(--a-ivory);
+	}
+}
+@media (max-width: 720px) {
+	/* wide admin tables have to fit the screen */
+	body .table_grid th, body .table_grid td {
+		padding: 7px 4px;
+		letter-spacing: 0;
+	}
+	#event_options #tz {
+		max-width: calc(100% - 95px);
+	}
+	/* message, alert and profile menus span the screen, inside its edges */
+	#top_section .inner_wrap {
+		display: flow-root;
+		position: relative;
+	}
+	body #top_info, body #top_info > li {
+		position: static;
+	}
+	body :is(#pm_menu, #alerts_menu, #profile_menu) {
+		inset-inline: 0;
+		top: 100%;
+		width: auto;
+		min-width: 0;
+		max-width: none;
+	}
+}
+
+/* ==========================================================
+   20. Motion and print
    ========================================================== */
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after {
