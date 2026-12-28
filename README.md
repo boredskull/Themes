@@ -17,7 +17,7 @@ Versions below are taken from the individual theme manifests in this repository.
 | [Bloc](Bloc/) | 1.0.1 | [Preview](Bloc/images/thumbnail.png) | [Readme](Bloc/README.txt) |
 | [Canopy](Canopy/) | 1.0.2 | [Preview](Canopy/images/thumbnail.png) | [Readme](Canopy/README.txt) |
 | [Chromara](Chromara/) | 1.0.3 | [Preview](Chromara/images/thumbnail.png) | [Readme](Chromara/readme.txt) |
-| [Cirrus](Cirrus/) | 1.0.1 | [Preview](Cirrus/images/thumbnail.png) | [Readme](Cirrus/README.txt) |
+| [Cirrus](Cirrus/) | 1.0.2 | [Preview](Cirrus/images/thumbnail.png) | [Readme](Cirrus/README.txt) |
 | [Ezio](Ezio/) | 1.0.1 | [Preview](Ezio/images/thumbnail.png) | [Readme](Ezio/readme.txt) |
 | [Gossamer](Gossamer/) | 1.0.0 | [Preview](Gossamer/images/thumbnail.png) | [Readme](Gossamer/README.txt) |
 | [Halftone](Halftone/) | 1.0.3 | [Preview](Halftone/images/thumbnail.png) | [Readme](Halftone/README.txt) |
