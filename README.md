@@ -29,7 +29,7 @@ Versions below are taken from the individual theme manifests in this repository.
 | [Lattice](Lattice/) | 1.0.1 | [Preview](Lattice/images/thumbnail.png) | [Readme](Lattice/README.txt) |
 | [Loomis](Loomis/) | 1.0.1 | [Preview](Loomis/images/thumbnail.png) | [Readme](Loomis/README.txt) |
 | [Medjay](Medjay/) | 1.0.0 | [Preview](Medjay/images/thumbnail.png) | [Readme](Medjay/readme.txt) |
-| [Misthios](Misthios/) | 1.0.0 | [Preview](Misthios/images/thumbnail.png) | [Readme](Misthios/readme.txt) |
+| [Misthios](Misthios/) | 1.0.1 | [Preview](Misthios/images/thumbnail.png) | [Readme](Misthios/readme.txt) |
 | [Nelorvyn](Nelorvyn/) | 1.0.1 | [Preview](Nelorvyn/images/thumbnail.png) | [Readme](Nelorvyn/README.txt) |
 | [Prism](Prism/) | 1.1.0 | [Preview](Prism/images/thumbnail.png) | [Readme](Prism/README.txt) |
 | [Raytrace](Raytrace/) | 1.0.1 | [Preview](Raytrace/images/thumbnail.png) | [Readme](Raytrace/README.txt) |
