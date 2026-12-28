@@ -1,0 +1,1317 @@
+/*
+ * Kenway, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
+ * ISC licence, see license.txt. The view from the helm.
+ *
+ *  1. Fonts            6. Page frame        11. Forms and buttons
+ *  2. The five skies   7. Ports of call     12. The rest of SMF
+ *  3. Base             8. Ship's papers     13. Over the side
+ *  4. Top bar, bell    9. The log book      14. Smaller screens
+ *  5. Hero and rail   10. Log entries       15. Motion and print
+ */
+
+/* ==========================================================
+   1. Fonts
+   ========================================================== */
+@font-face { font-family: "Kenway Fell"; src: url(../fonts/fell.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Kenway Fell"; src: url(../fonts/fell-italic.woff) format("woff"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Kenway Fell SC"; src: url(../fonts/fell-sc.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Kenway Text"; src: url(../fonts/vollkorn.woff) format("woff"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Kenway Text"; src: url(../fonts/vollkorn-italic.woff) format("woff"); font-weight: 400 900; font-style: italic; font-display: swap; }
+
+/* ==========================================================
+   2. The five skies. Everything on every page is coloured from here.
+   ========================================================== */
+:root {
+	--kw-fell: "Kenway Fell", "IM FELL DW Pica", Georgia, serif;
+	--kw-sc: "Kenway Fell SC", "IM FELL DW Pica SC", Georgia, serif;
+	--kw-text: "Kenway Text", Vollkorn, Georgia, serif;
+	--kw-ease: cubic-bezier(.3, .7, .2, 1);
+
+	--kw-brass: #d9ad5b;
+	--kw-brass-lt: #f6dfa4;
+	--kw-wood: #6d422a;
+	--kw-wood-dk: #3b2218;
+	--kw-cream: #fdf6e6;
+
+	/* day, and the starting point for the others */
+	--kw-sky1: #3f9fcb;
+	--kw-sky2: #9ad4e6;
+	--kw-sky3: #f4ecd0;
+	--kw-sea1: #2ea6ac;
+	--kw-sea2: #14707f;
+	--kw-sea3: #0c4a60;
+	--kw-sun: #fffbe6;
+	--kw-halo: rgba(255, 246, 200, .75);
+	--kw-cloud: #ffffff;
+	--kw-title: #0f3446;
+	--kw-page: #f5f0e3;
+	--kw-paper: #fffdf7;
+	--kw-paper2: #f2ebda;
+	--kw-ink: #22313a;
+	--kw-soft: #5c6a70;
+	--kw-line: #dfd4ba;
+	--kw-rule: #c9534433;
+	--kw-link: #0c647a;
+	--kw-red: #a5322a;
+	--kw-green: #3c6f36;
+	--kw-warn: #fbeccb;
+	--kw-good: #e6f0d8;
+	--kw-shade: rgba(255, 255, 255, .5);
+	--kw-drop: rgba(48, 38, 20, .18);
+	--kw-land: none;
+	--kw-lamp: 0;
+	--kw-sun-x: 34%;
+	--kw-sun-y: 20%;
+}
+.kw_dawn {
+	--kw-sky1: #7388bd;
+	--kw-sky2: #efb3a6;
+	--kw-sky3: #ffe6b4;
+	--kw-sea1: #83a9ac;
+	--kw-sea2: #356f7f;
+	--kw-sea3: #1c4861;
+	--kw-sun: #fff0c4;
+	--kw-halo: rgba(255, 221, 160, .85);
+	--kw-cloud: #ffe3dc;
+	--kw-title: #2f2a52;
+	--kw-page: #f8efe8;
+	--kw-paper: #fffcf8;
+	--kw-paper2: #f6e9df;
+	--kw-line: #e6d2c4;
+	--kw-link: #22607a;
+	--kw-land: saturate(.75) brightness(.92) sepia(.18);
+	--kw-lamp: .7;
+	--kw-sun-x: 70%;
+	--kw-sun-y: 52%;
+}
+.kw_dusk {
+	--kw-sky1: #2f2a5c;
+	--kw-sky2: #c9566c;
+	--kw-sky3: #ffbd6b;
+	--kw-sea1: #b8725f;
+	--kw-sea2: #57426b;
+	--kw-sea3: #27264f;
+	--kw-sun: #ffe2a0;
+	--kw-halo: rgba(255, 170, 90, .8);
+	--kw-cloud: #f2a08c;
+	--kw-title: #fff1dc;
+	--kw-page: #f7eae0;
+	--kw-paper: #fffaf4;
+	--kw-paper2: #f4e3d6;
+	--kw-ink: #33262f;
+	--kw-soft: #72606a;
+	--kw-line: #e4ccbb;
+	--kw-link: #8a2f50;
+	--kw-land: brightness(.55) saturate(.8) sepia(.35) hue-rotate(-18deg);
+	--kw-lamp: 1;
+	--kw-sun-x: 33%;
+	--kw-sun-y: 50%;
+}
+.kw_night {
+	--kw-sky1: #050a1c;
+	--kw-sky2: #11264a;
+	--kw-sky3: #35587c;
+	--kw-sea1: #2b5b7a;
+	--kw-sea2: #14344f;
+	--kw-sea3: #0a1d30;
+	--kw-sun: #f4f0dc;
+	--kw-halo: rgba(190, 214, 240, .35);
+	--kw-cloud: #2c4668;
+	--kw-title: #fdf3da;
+	--kw-land: brightness(.36) saturate(.7) hue-rotate(12deg);
+	--kw-lamp: 1;
+	--kw-sun-x: 42%;
+	--kw-sun-y: 16%;
+}
+.kw_storm {
+	--kw-sky1: #171f24;
+	--kw-sky2: #3f4e54;
+	--kw-sky3: #7a8a8b;
+	--kw-sea1: #54727a;
+	--kw-sea2: #2a434b;
+	--kw-sea3: #142329;
+	--kw-sun: transparent;
+	--kw-halo: rgba(220, 230, 230, .16);
+	--kw-cloud: #2a363b;
+	--kw-title: #f3f1e4;
+	--kw-land: brightness(.5) saturate(.4);
+	--kw-lamp: 1;
+}
+/* the two dark skies share their paper */
+.kw_night, .kw_storm {
+	color-scheme: dark;
+	--kw-page: #0e1a29;
+	--kw-paper: #16273a;
+	--kw-paper2: #1d3147;
+	--kw-ink: #e4e7e4;
+	--kw-soft: #a5b4c0;
+	--kw-line: #31475e;
+	--kw-rule: #e0887a40;
+	--kw-link: #f0c879;
+	--kw-red: #f2a093;
+	--kw-green: #a5cf95;
+	--kw-warn: #44351f;
+	--kw-good: #22402f;
+	--kw-shade: transparent;
+	--kw-drop: rgba(0, 0, 0, .45);
+}
+.kw_storm {
+	--kw-page: #192226;
+	--kw-paper: #232f34;
+	--kw-paper2: #2c3a40;
+	--kw-line: #42535a;
+	--kw-link: #a9d8d6;
+}
+
+/* ==========================================================
+   3. Base
+   ========================================================== */
+.kenway {
+	background: var(--kw-page);
+	color: var(--kw-ink);
+	font-family: var(--kw-text);
+	font-size: 1rem;
+	line-height: 1.55;
+	font-variant-numeric: lining-nums;
+	text-shadow: none;
+}
+html { background: var(--kw-sea3); }
+.kenway *, .kenway *::before, .kenway *::after { text-shadow: none; font-variant-numeric: lining-nums !important; }
+.kenway a, .kenway a:visited { color: var(--kw-link); text-decoration: none; }
+.kenway a:hover { color: var(--kw-red); text-decoration: underline; text-underline-offset: .15em; }
+.kenway :focus-visible { outline: 3px solid var(--kw-brass); outline-offset: 2px; }
+.kenway h1, .kenway h2, .kenway h3, .kenway h4, .kenway h5, .kenway h6 {
+	font-family: var(--kw-fell);
+	font-weight: 400;
+}
+.kenway .smalltext, .kenway tr.smalltext th { font-size: .875rem; }
+.kenway .new_posts, .kenway .amt {
+	padding: 1px 8px 2px;
+	background: #a5322a;
+	border-radius: 2px;
+	color: #fff;
+	font-family: var(--kw-text);
+	font-size: .78rem;
+	font-weight: 600;
+	text-transform: none;
+	line-height: 1.5;
+}
+.kenway a.new_posts:hover { background: #7f221c; color: #fff; text-decoration: none; }
+.kw_skip {
+	position: absolute;
+	left: 12px;
+	top: -60px;
+	z-index: 200;
+	padding: 8px 16px;
+	background: var(--kw-brass);
+}
+.kenway a.kw_skip, .kenway a.kw_skip:visited { color: #22160c; }
+.kw_skip:focus { top: 8px; }
+
+/* signal flags: one strip of twenty-six */
+.kw_flag {
+	--n: 0;
+	display: inline-block;
+	width: 30px;
+	height: 24px;
+	background: url(../images/kenway/flags.svg) calc(var(--n) * -30px) 0 / 780px 24px no-repeat #fdfbf4;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+.kw_flag_none { background: linear-gradient(90deg, #c23329 50%, #fdfbf4 0); }
+.kw_flag_b { --n: 1; } .kw_flag_c { --n: 2; } .kw_flag_d { --n: 3; } .kw_flag_e { --n: 4; } .kw_flag_f { --n: 5; }
+.kw_flag_g { --n: 6; } .kw_flag_h { --n: 7; } .kw_flag_i { --n: 8; } .kw_flag_j { --n: 9; } .kw_flag_k { --n: 10; }
+.kw_flag_l { --n: 11; } .kw_flag_m { --n: 12; } .kw_flag_n { --n: 13; } .kw_flag_o { --n: 14; } .kw_flag_p { --n: 15; }
+.kw_flag_q { --n: 16; } .kw_flag_r { --n: 17; } .kw_flag_s { --n: 18; } .kw_flag_t { --n: 19; } .kw_flag_u { --n: 20; }
+.kw_flag_v { --n: 21; } .kw_flag_w { --n: 22; } .kw_flag_x { --n: 23; } .kw_flag_y { --n: 24; } .kw_flag_z { --n: 25; }
+.kw_hoist {
+	display: inline-flex;
+	gap: 16px;
+	padding-top: 3px;
+	border-top: 1.5px solid #6d5a44;
+}
+.kw_word { display: inline-flex; gap: 3px; }
+.kw_hoist .kw_flag { transform-origin: 50% 0; animation: kw-flutter 3.4s ease-in-out infinite alternate; }
+.kw_hoist .kw_flag:nth-child(2n) { animation-delay: -1.1s; }
+.kw_hoist .kw_flag:nth-child(3n) { animation-delay: -2.3s; }
+@keyframes kw-flutter {
+	from { transform: skewX(-3deg) skewY(1.5deg); }
+	to { transform: skewX(4deg) skewY(-2.5deg); }
+}
+
+/* ==========================================================
+   4. Top bar and the ship's bell
+   ========================================================== */
+.kenway #top_section {
+	position: relative;
+	z-index: 60;
+	margin: 0;
+	padding: 0;
+	min-height: 0;
+	background: var(--kw-wood-dk);
+	border: 0;
+	border-bottom: 2px solid var(--kw-brass);
+	box-shadow: none;
+	color: var(--kw-cream);
+}
+.kenway #top_section .inner_wrap {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	max-width: 1320px;
+	margin: 0 auto;
+	padding: 5px 20px;
+}
+.kenway #top_section .inner_wrap::after { content: none; }
+.kenway #top_info { display: flex; align-items: center; gap: 4px; margin: 0 auto 0 0; padding: 0; float: none; }
+.kenway #top_info > li { padding: 0; line-height: 1.5; }
+.kenway #top_info > li > a, .kenway #top_info > li > a:visited, .kenway #top_section li.welcome, .kenway #top_section ul.welcome {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 5px 11px;
+	border: 0;
+	border-radius: 3px;
+	background: none;
+	box-shadow: none;
+	color: var(--kw-cream);
+	font-size: .95rem;
+}
+.kenway #top_info > li > a:hover, .kenway #top_info > li > a.open, .kenway #top_info > li > a.active { background: rgba(255, 238, 200, .15); color: #fff; text-decoration: none; }
+.kenway #top_info .avatar { width: 24px; height: 24px; margin: 0; border-radius: 50%; object-fit: cover; }
+.kenway #top_section li.welcome { display: block; white-space: nowrap; }
+.kenway #top_section li.welcome, .kenway #top_section li.welcome a, .kenway #top_section li.welcome strong { color: var(--kw-cream); }
+.kenway #top_info > li { flex: none; white-space: nowrap; }
+.kenway #top_info .main_icons { flex: none; width: 16px; min-width: 0; margin: 0; padding: 0; }
+.kenway #top_info .main_icons { filter: brightness(0) invert(1) sepia(.4); }
+.kenway #top_info .top_menu .main_icons { filter: none; }
+.kenway .top_menu { background: var(--kw-paper); border: 1px solid var(--kw-line); border-radius: 0 0 4px 4px; box-shadow: 0 18px 34px -12px var(--kw-drop); color: var(--kw-ink); }
+.kenway .profile_user_links li a:hover, .kenway .unread_notify:hover { background: var(--kw-paper2); }
+.kenway #search_form { display: flex; gap: 5px; margin: 0; padding: 0; float: none; }
+.kenway #search_form input[type="search"], .kenway #search_form select, .kenway #language_select {
+	height: 32px;
+	margin: 0;
+	padding: 2px 10px;
+	background: rgba(255, 246, 225, .12);
+	border: 1px solid rgba(246, 223, 164, .4);
+	border-radius: 3px;
+	box-shadow: none;
+	color: var(--kw-cream);
+	font: 400 .92rem var(--kw-text);
+}
+.kenway #search_form select { width: 122px; }
+.kenway #search_form option, .kenway #language_select option { background: var(--kw-wood-dk); color: var(--kw-cream); }
+.kenway #search_form .button { margin: 0; height: 32px; min-height: 0; padding: 0 13px; background: var(--kw-brass); border-color: var(--kw-brass); color: #22160c; }
+
+.kw_bell { position: relative; float: none; }
+.kw_bell_button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 32px;
+	padding: 0 12px;
+	background: none;
+	border: 1px solid rgba(246, 223, 164, .4);
+	border-radius: 3px;
+	color: var(--kw-brass-lt);
+	font: italic 1.02rem var(--kw-fell);
+	white-space: nowrap;
+	cursor: pointer;
+}
+.kenway .kw_bell button { box-shadow: none; background: none; }
+.kenway .kw_bell .kw_bell_button:focus, .kenway .kw_bell .kw_bell_button:active { color: var(--kw-brass-lt); }
+.kenway .kw_bell .kw_bell_button:hover { background: rgba(255, 238, 200, .15); color: #fff; }
+.kw_bell_icon {
+	position: relative;
+	width: 15px;
+	height: 14px;
+	background: linear-gradient(90deg, #fbeab8, var(--kw-brass) 60%, #9a6d28);
+	border-radius: 8px 8px 2px 2px;
+	transform-origin: 50% -2px;
+}
+.kw_bell_icon::after { content: ""; position: absolute; left: 5px; bottom: -4px; width: 5px; height: 5px; border-radius: 50%; background: var(--kw-brass-lt); }
+.kw_bell_button:hover .kw_bell_icon { animation: kw-ring .8s ease-in-out; }
+@keyframes kw-ring { 20% { transform: rotate(20deg); } 45% { transform: rotate(-16deg); } 70% { transform: rotate(9deg); } }
+.kw_skies {
+	position: absolute;
+	right: 0;
+	top: calc(100% + 7px);
+	z-index: 80;
+	width: 190px;
+	margin: 0;
+	padding: 6px;
+	list-style: none;
+	background: var(--kw-paper);
+	border: 1px solid var(--kw-line);
+	border-top: 3px solid var(--kw-brass);
+	box-shadow: 0 20px 34px -12px rgba(0, 0, 0, .5);
+}
+.kenway .kw_skies li { float: none; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.kw_skies button {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	width: 100%;
+	padding: 6px 9px;
+	background: none;
+	border: 0;
+	border-radius: 3px;
+	color: var(--kw-ink);
+	font: 400 1rem var(--kw-text);
+	text-align: start;
+	cursor: pointer;
+}
+.kenway .kw_skies button:hover { background: var(--kw-paper2); }
+.kenway .kw_skies button[aria-pressed="true"] { background: var(--kw-paper2); font-weight: 600; }
+.kw_swatch { width: 30px; height: 20px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .2); }
+.kw_swatch_auto { background: linear-gradient(90deg, #efb3a6 25%, #9ad4e6 0 50%, #c9566c 0 75%, #11264a 0); }
+.kw_swatch_dawn { background: linear-gradient(#7388bd, #efb3a6 45%, #ffe6b4 68%, #356f7f 0); }
+.kw_swatch_day { background: linear-gradient(#3f9fcb, #9ad4e6 68%, #14707f 0); }
+.kw_swatch_dusk { background: linear-gradient(#2f2a5c, #c9566c 45%, #ffbd6b 68%, #57426b 0); }
+.kw_swatch_night { background: linear-gradient(#050a1c, #35587c 68%, #14344f 0); }
+.kw_swatch_storm { background: linear-gradient(#171f24, #7a8a8b 68%, #2a434b 0); }
+
+/* ==========================================================
+   5. The view from the helm, and the rail
+   ========================================================== */
+.kenway #header.kw_hero {
+	--h: 470px;
+	position: relative;
+	z-index: 1;
+	display: block;
+	float: none;
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	box-sizing: border-box;
+	height: var(--h);
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	background: var(--kw-sky2);
+	box-shadow: none;
+	isolation: isolate;
+}
+.kenway #header.kw_hero_low { --h: 218px; }
+.kw_scene, .kw_scene > span { position: absolute; display: block; }
+.kw_scene {
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(var(--kw-sky1), var(--kw-sky2) 45%, var(--kw-sky3) 72%);
+}
+.kw_scene > .kw_stars {
+	inset: 0 0 35%;
+	display: none;
+	background:
+		radial-gradient(1.4px 1.4px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 80px, #dfe9ff, transparent),
+		radial-gradient(1.6px 1.6px at 150px 20px, #fff3d0, transparent), radial-gradient(1px 1px at 210px 120px, #fff, transparent),
+		radial-gradient(1.2px 1.2px at 270px 60px, #fff, transparent), radial-gradient(1px 1px at 50px 140px, #cfe0ff, transparent);
+	background-size: 310px 170px;
+	-webkit-mask: linear-gradient(#000 40%, transparent);
+	mask: linear-gradient(#000 40%, transparent);
+}
+.kw_night .kw_stars { display: block; }
+.kw_scene > .kw_sun {
+	left: var(--kw-sun-x);
+	top: var(--kw-sun-y);
+	width: 74px;
+	height: 74px;
+	border-radius: 50%;
+	background: var(--kw-sun);
+}
+.kw_scene > .kw_sun::before {
+	content: "";
+	position: absolute;
+	inset: -230px;
+	z-index: -1;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, var(--kw-halo) 12%, transparent);
+}
+.kw_night .kw_scene > .kw_sun { width: 58px; height: 58px; background: radial-gradient(circle at 35% 40%, #d9d4bd 0 12%, transparent 13%), radial-gradient(circle at 62% 65%, #ddd8c3 0 9%, transparent 10%), var(--kw-sun); }
+.kw_scene > .kw_clouds {
+	left: 0;
+	width: calc(100% + 1100px);
+	height: 200px;
+	background: linear-gradient(var(--kw-cloud) 40%, color-mix(in srgb, var(--kw-cloud) 65%, var(--kw-sky3)));
+	-webkit-mask: url(../images/kenway/clouds.svg) 0 0 / 1100px 200px repeat-x;
+	mask: url(../images/kenway/clouds.svg) 0 0 / 1100px 200px repeat-x;
+	animation: kw-drift 190s linear infinite;
+	will-change: transform;
+}
+.kw_scene > .kw_clouds_far { top: 18%; opacity: .55; transform-origin: 0 0; scale: .6; width: calc(170% + 1100px); animation-duration: 300s; }
+.kw_scene > .kw_clouds_near { top: -2%; opacity: .85; }
+.kw_storm .kw_clouds { opacity: 1; scale: 1.5; transform-origin: 0 0; animation-duration: 70s; }
+@keyframes kw-drift { to { transform: translateX(-1100px); } }
+.kw_scene > .kw_gull {
+	width: 34px;
+	height: 14px;
+	background: var(--kw-title);
+	opacity: .75;
+	-webkit-mask: url(../images/kenway/gull.svg) center / contain no-repeat;
+	mask: url(../images/kenway/gull.svg) center / contain no-repeat;
+	animation: kw-glide 17s ease-in-out infinite alternate;
+}
+.kw_scene > .kw_gull_1 { left: 52%; top: 22%; }
+.kw_scene > .kw_gull_2 { left: 55.5%; top: 29%; scale: .7; animation-delay: -5s; }
+.kw_scene > .kw_gull_3 { left: 47%; top: 34%; scale: .55; animation-delay: -9s; }
+.kw_night .kw_gull, .kw_storm .kw_gull { display: none; }
+@keyframes kw-glide { 50% { transform: translate(40px, 12px) scaleY(.7); } to { transform: translate(-46px, -10px); } }
+
+/* the landfalls */
+.kw_port_1 { --kw-land-art: url(../images/kenway/port1.svg); --lx-n: 43; --ly: 42%; }
+.kw_port_2 { --kw-land-art: url(../images/kenway/port2.svg); --lx-n: 50; --ly: 66%; }
+.kw_port_3 { --kw-land-art: url(../images/kenway/port3.svg); --lx-n: 50; --ly: 13%; }
+.kw_port_4 { --kw-land-art: url(../images/kenway/port4.svg); --lx-n: 50.5; --ly: 85%; }
+.kw_port_5 { --kw-land-art: url(../images/kenway/port5.svg); --lx-n: 50; --ly: 33%; }
+.kw_port_6 { --kw-land-art: url(../images/kenway/port6.svg); --lx-n: 32.5; --ly: 89%; }
+.kw_port_7 { --kw-land-art: url(../images/kenway/port7.svg); --lx-n: 32; --ly: 82%; }
+.kw_port_8 { --kw-land-art: url(../images/kenway/port8.svg); --lx-n: 35.5; --ly: 32%; }
+.kw_scene > .kw_isle {
+	left: 25%;
+	bottom: calc(var(--h) * .3 - 4px);
+	width: 310px;
+	height: 117px;
+	background: var(--kw-land-art) 50% 100% / contain no-repeat;
+	filter: var(--kw-land);
+	opacity: .85;
+}
+.kw_hero_low .kw_scene > .kw_isle { left: 61%; bottom: calc(var(--h) * .34 - 6px); width: 400px; height: 151px; opacity: 1; }
+
+/* the sea, in three swells */
+.kw_scene > .kw_sea {
+	left: 0;
+	right: -320px;
+	bottom: 0;
+	height: calc(var(--h) * .31);
+	background: linear-gradient(var(--kw-sea1), var(--kw-sea2) 80%);
+	-webkit-mask: url(../images/kenway/wave1.svg) 0 0 / 240px 14px repeat-x, linear-gradient(#000 0 0) 0 13px / 100% 100% no-repeat;
+	mask: url(../images/kenway/wave1.svg) 0 0 / 240px 14px repeat-x, linear-gradient(#000 0 0) 0 13px / 100% 100% no-repeat;
+}
+.kw_scene > .kw_sea_mid {
+	height: calc(var(--h) * .215);
+	background: linear-gradient(color-mix(in srgb, var(--kw-sea1) 55%, var(--kw-sea2)), var(--kw-sea2) 40%, var(--kw-sea3));
+	-webkit-mask: url(../images/kenway/wave2.svg) 0 0 / 320px 34px repeat-x, linear-gradient(#000 0 0) 0 33px / 100% 100% no-repeat;
+	mask: url(../images/kenway/wave2.svg) 0 0 / 320px 34px repeat-x, linear-gradient(#000 0 0) 0 33px / 100% 100% no-repeat;
+	animation: kw-swell 9s linear infinite;
+}
+.kw_scene > .kw_sea_front {
+	height: calc(var(--h) * .12);
+	background: linear-gradient(var(--kw-sea2), var(--kw-sea3) 70%);
+	-webkit-mask: url(../images/kenway/wave2.svg) 90px 0 / 320px 46px repeat-x, linear-gradient(#000 0 0) 0 45px / 100% 100% no-repeat;
+	mask: url(../images/kenway/wave2.svg) 90px 0 / 320px 46px repeat-x, linear-gradient(#000 0 0) 0 45px / 100% 100% no-repeat;
+	animation: kw-swell 6s linear infinite reverse;
+}
+@keyframes kw-swell { to { transform: translateX(-320px); } }
+.kw_calm .kw_sea_mid { animation-duration: 16s; }
+.kw_calm .kw_sea_front { animation-duration: 12s; }
+.kw_fresh .kw_sea_mid { animation-duration: 5s; }
+.kw_fresh .kw_sea_front { animation-duration: 3.6s; }
+.kw_storm .kw_scene > .kw_sea_mid { -webkit-mask-size: 320px 62px, 100% 100%; mask-size: 320px 62px, 100% 100%; -webkit-mask-position: 0 0, 0 61px; mask-position: 0 0, 0 61px; height: calc(var(--h) * .27); }
+.kw_scene > .kw_glitter {
+	left: calc(var(--kw-sun-x) - 90px);
+	bottom: calc(var(--h) * .13);
+	width: 254px;
+	height: calc(var(--h) * .15);
+	background: repeating-linear-gradient(transparent 0 5px, var(--kw-halo) 5px 7px, transparent 7px 11px);
+	-webkit-mask: radial-gradient(closest-side, #000, transparent);
+	mask: radial-gradient(closest-side, #000, transparent);
+}
+
+.kw_scene > .kw_ship {
+	right: max(5%, calc(50% - 640px));
+	bottom: calc(var(--h) * .145);
+	width: 488px;
+	height: 370px;
+	background: url(../images/kenway/ship.svg) 50% 100% / contain no-repeat;
+	filter: var(--kw-land);
+	transform-origin: 55% 92%;
+	animation: kw-roll 7s ease-in-out infinite alternate;
+}
+.kw_night .kw_ship { filter: brightness(.62) saturate(.8) hue-rotate(8deg) drop-shadow(0 0 1px rgba(240, 220, 170, .5)); }
+.kw_dusk .kw_ship { filter: brightness(.68) sepia(.3); }
+.kw_storm .kw_ship { filter: brightness(.66) saturate(.5); animation-duration: 3.2s; margin-bottom: 26px; }
+.kw_storm .kw_hero_low .kw_ship { margin-bottom: 6px; }
+.kw_hero_low .kw_scene > .kw_ship { right: max(4%, calc(50% - 640px)); width: 208px; height: 158px; bottom: calc(var(--h) * .14); }
+@keyframes kw-roll {
+	from { transform: rotate(-1.3deg) translateY(2px); }
+	to { transform: rotate(1.8deg) translateY(-6px); }
+}
+.kw_storm .kw_ship { animation-name: kw-pitch; }
+@keyframes kw-pitch {
+	from { transform: rotate(-6deg) translateY(10px); }
+	to { transform: rotate(5deg) translateY(-14px); }
+}
+.kw_scene > .kw_rain, .kw_scene > .kw_flash { inset: -20% 0 0; display: none; }
+.kw_storm .kw_rain {
+	display: block;
+	background: repeating-linear-gradient(104deg, transparent 0 13px, rgba(220, 235, 240, .2) 13px 14px, transparent 14px 29px);
+	animation: kw-rain .5s linear infinite;
+}
+@keyframes kw-rain { to { transform: translate(-22px, 88px); } }
+.kw_storm .kw_flash { display: block; background: radial-gradient(60% 70% at 30% 10%, rgba(230, 240, 255, .8), transparent); opacity: 0; animation: kw-flash 13s linear infinite; }
+@keyframes kw-flash { 0%, 90%, 92.4%, 100% { opacity: 0; } 91%, 93% { opacity: .55; } }
+
+.kw_title { max-width: 1320px; margin: 0 auto; padding: 46px 30px 0; }
+.kenway h1.forumtitle { float: none; width: auto; max-width: 500px; margin: 0; padding: 0; font: 400 clamp(2.3rem, 4.6vw, 4.1rem)/1.02 var(--kw-fell); letter-spacing: -.012em; text-wrap: balance; }
+.kenway h1.forumtitle a, .kenway h1.forumtitle a:visited, .kenway h1.forumtitle a:hover, .kenway #header h1.forumtitle, .kenway #header #siteslogan { text-shadow: none; }
+.kenway h1.forumtitle a, .kenway h1.forumtitle a:visited, .kenway h1.forumtitle a:hover { color: var(--kw-title); text-decoration: none; }
+.kenway #siteslogan { float: none; max-width: 480px; margin: 12px 0 0; padding: 0; color: var(--kw-title); font: italic 1.3rem/1.35 var(--kw-fell); }
+.kw_title .kw_hoist { margin-top: 20px; }
+.kw_hero_low .kw_title { padding-top: 24px; }
+.kenway .kw_hero_low h1.forumtitle { max-width: 640px; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.kenway .kw_hero_low #siteslogan { margin-top: 6px; font-size: 1.1rem; }
+.kw_hero_low .kw_hoist { display: none; }
+
+.kw_helm {
+	--kw-turn: 0deg;
+	position: absolute;
+	left: 50%;
+	bottom: -118px;
+	width: 262px;
+	height: 262px;
+	margin-left: -131px;
+	background: url(../images/kenway/helm.svg) center / contain no-repeat;
+	filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45));
+	transform: rotate(var(--kw-turn));
+	transition: transform 1.1s var(--kw-ease);
+}
+.kw_night .kw_helm, .kw_storm .kw_helm { filter: brightness(.72) drop-shadow(0 6px 10px rgba(0, 0, 0, .6)); }
+.kw_hero_low .kw_helm { width: 178px; height: 178px; margin-left: -89px; bottom: -84px; }
+
+/* the rail: the main menu, always on one row */
+.kw_rail {
+	position: relative;
+	z-index: 40;
+	background:
+		linear-gradient(rgba(255, 220, 170, .2), transparent 22%, transparent 74%, rgba(0, 0, 0, .35)),
+		linear-gradient(90deg, #7a4b2f, #6a3f28 30%, #7d4e32 55%, #683e27 80%, #784a2e);
+	border-top: 3px solid var(--kw-brass);
+	border-bottom: 1px solid #1f110a;
+	box-shadow: 0 10px 22px -10px rgba(20, 10, 4, .6);
+}
+.kw_night .kw_rail, .kw_storm .kw_rail { background-color: #7a6a64; background-blend-mode: multiply; }
+.kenway #main_menu { float: none; width: auto; margin: 0; padding: 0; }
+.kenway #mobile_user_menu .popup_heading { display: none; }
+.kenway .kw_rail .menu_nav { display: flex; justify-content: center; margin: 0; padding: 0 20px; float: none; white-space: nowrap; }
+.kenway .kw_rail .menu_nav > li { float: none; flex: none; position: relative; margin: 0; padding: 0; }
+.kenway .kw_rail .menu_nav > li > a, .kenway .kw_rail .menu_nav > li > a:visited {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 13px 20px 14px;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--kw-cream);
+	font: 400 1.16rem/1.3 var(--kw-sc);
+	letter-spacing: .015em;
+}
+.kenway .kw_rail .menu_nav > li > a:hover, .kenway .kw_rail .menu_nav > li:hover > a, .kenway .kw_rail .menu_nav > li > a:focus { background: rgba(30, 12, 4, .34); color: #fff; text-decoration: none; }
+.kenway .kw_rail .menu_nav > li > a.active { color: var(--kw-brass-lt); box-shadow: inset 0 -4px var(--kw-brass); }
+.kenway .kw_rail .menu_nav > li > a > .main_icons { display: none; }
+.kenway .kw_rail .menu_nav .subsections > a::after { content: ""; position: static; width: 7px; height: 7px; margin: -4px 0 0 2px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); opacity: .7; }
+.kenway .kw_rail .menu_nav li ul {
+	top: 100%;
+	left: 0;
+	z-index: 90;
+	width: auto;
+	min-width: 220px;
+	margin: 0;
+	padding: 7px;
+	background: var(--kw-paper);
+	border: 1px solid var(--kw-line);
+	border-top: 3px solid var(--kw-brass);
+	border-radius: 0 0 3px 3px;
+	box-shadow: 0 22px 36px -14px rgba(0, 0, 0, .55);
+}
+.kenway .kw_rail .menu_nav li li { float: none; width: auto; margin: 0; padding: 0; border: 0; }
+.kenway .kw_rail .menu_nav li li a, .kenway .kw_rail .menu_nav li li a:visited {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	width: auto;
+	padding: 7px 12px;
+	background: none;
+	border: 0;
+	color: var(--kw-ink);
+	font: 400 1rem/1.4 var(--kw-text);
+}
+.kenway .kw_rail .menu_nav li li a:hover, .kenway .kw_rail .menu_nav li li:hover > a { background: var(--kw-paper2); color: var(--kw-link); text-decoration: none; }
+.kenway .kw_rail .menu_nav li li .main_icons { display: none; }
+.kenway .kw_rail .menu_nav li li.subsections > a::after { transform: rotate(-45deg); margin: 0; }
+.kenway .kw_rail .menu_nav li li ul { top: -8px; left: 100%; border-top-width: 1px; }
+.kenway .kw_rail .menu_nav > li.kw_more[hidden] { display: none; }
+.kenway .kw_rail .menu_nav > li.kw_more > ul, .kenway .kw_rail .menu_nav > li.kw_more > ul ul { left: auto; right: 0; }
+.kenway .kw_rail .menu_nav > li.kw_more > ul ul { right: 100%; }
+.kenway .mobile_user_menu { display: none; }
+
+/* ==========================================================
+   6. Page frame
+   ========================================================== */
+.kenway #wrapper { max-width: 1320px; width: auto; min-height: 340px; margin: 0 auto; padding: 0 30px 60px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.kenway #upper_section { padding: 0; margin: 0; border: 0; background: none; }
+.kenway #inner_section { padding: 0; background: none; border: 0; }
+.kenway #inner_wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 26px; padding: 17px 0 5px; border: 0; color: var(--kw-soft); font-size: .95rem; }
+.kenway #inner_wrap::after { content: none; }
+.kenway #inner_wrap .user, .kenway #inner_wrap .news { float: none; width: auto; margin: 0; padding: 0; text-align: start; }
+.kenway #inner_wrap .user { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.kenway #inner_wrap time { float: none; padding: 0; }
+.kenway .unread_links { display: inline-flex; gap: 16px; }
+.kenway .unread_links li { float: none; margin: 0; padding: 0; }
+.kenway .unread_links a { padding: 0; font-weight: 600; }
+.kenway .news h2, .kenway .news p { display: inline; font: italic 1.08rem var(--kw-fell); }
+.kenway .news h2 { color: var(--kw-ink); }
+.kenway .navigate_section { margin: 7px 0 0; padding: 0; }
+.kenway .navigate_section ul { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; font-size: .97rem; }
+.kenway .navigate_section ul li { float: none; display: inline-flex; align-items: center; padding: 0; }
+.kenway .navigate_section ul li a { padding: 2px 0; }
+.kenway .navigate_section ul li.last a { color: var(--kw-soft); }
+.kenway .dividers { width: 22px; height: 0; margin: 0 9px; padding: 0; border-top: 2px dotted var(--kw-brass); font-size: 0; }
+.kenway #content_section { margin: 0; padding: 0; background: none; border: 0; }
+.kenway #main_content_section { padding: 24px 0 0; }
+
+/* the sheets of paper everything else is written on */
+.kenway .cat_bar, .kenway .title_bar { margin: 0; padding: 0; background: none; border: 0; border-bottom: 2px solid var(--kw-brass); border-radius: 0; }
+.kenway .title_bar { border-bottom-width: 1px; }
+.kenway h3.catbg, .kenway h3.titlebg, .kenway h4.titlebg, .kenway h4.catbg, .kenway h3.catbg a, .kenway h3.catbg a:visited, .kenway h3.titlebg a, .kenway h3.titlebg a:visited { color: var(--kw-ink); }
+.kenway h3.catbg, .kenway h2.catbg { padding: 6px 2px 7px; background: none; border: 0; font-size: 1.6rem; line-height: 1.25; }
+.kenway h3.titlebg, .kenway h4.titlebg, .kenway h4.catbg { padding: 6px 2px; background: none; border: 0; font-size: 1.3rem; line-height: 1.3; }
+.kenway .sub_bar { background: none; border: 0; padding: 0; }
+.kenway h4.subbg, .kenway h3.subbg, .kenway .subbg, .kenway .subbg a { color: var(--kw-ink); font-size: 1.25rem; }
+.kenway h4.subbg { padding: 2px 0 6px; background: none; border: 0; }
+.kenway .cat_bar .desc { margin: 0 2px 8px; padding: 0; color: var(--kw-soft); font-size: 1rem; }
+.kenway .windowbg, .kenway .windowbg:nth-of-type(even), .kenway .windowbg:nth-of-type(odd), .kenway .roundframe, .kenway .bg.odd, .kenway .bg.even {
+	background: var(--kw-paper);
+	border: 1px solid var(--kw-line);
+	border-radius: 0;
+	box-shadow: 0 10px 22px -18px var(--kw-drop);
+	color: var(--kw-ink);
+}
+.kenway .cat_bar + .windowbg, .kenway .cat_bar + .roundframe, .kenway .title_bar + .windowbg, .kenway .title_bar + .roundframe { border-top: 0; }
+.kenway .roundframe { padding: 16px 20px; }
+.kenway .windowbg { padding: 14px 20px; }
+.kenway .information, .kenway .descbox, .kenway .description, .kenway .generic_list_wrapper { background: var(--kw-paper2); border: 1px solid var(--kw-line); border-radius: 0; box-shadow: none; color: var(--kw-ink); }
+.kenway .noticebox, .kenway .infobox, .kenway .errorbox, .kenway .successbox { border-radius: 0; box-shadow: none; color: var(--kw-ink); }
+.kenway .toggle_up::before, .kenway .toggle_down::before { filter: none; }
+
+/* ==========================================================
+   7. Ports of call: the board index
+   ========================================================== */
+.kenway .boardindex_table { margin: 0; }
+.kenway .boardindex_table .main_container { margin: 0 0 46px; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.kenway .cat_bar, .kenway .title_bar, .kenway h3.catbg, .kenway h3.titlebg, .kenway .main_container { box-shadow: none; background-image: none; }
+.kenway .boardindex_table .cat_bar { border: 0; }
+.kenway .boardindex_table h3.catbg { display: flex; align-items: center; gap: 18px; padding: 0 2px 12px; font-size: clamp(1.7rem, 2.8vw, 2.35rem); line-height: 1.1; }
+.kenway .boardindex_table h3.catbg .kw_hoist { margin-left: auto; margin-right: 6px; }
+.kenway .boardindex_table h3.catbg .toggle_up, .kenway .boardindex_table h3.catbg .toggle_down { order: 3; float: none; margin: 0; }
+.kenway .boardindex_table h3.catbg .kw_hoist .kw_flag { zoom: .8; }
+
+.kw_coast {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	background: var(--kw-sea3);
+	box-shadow: 0 22px 36px -24px var(--kw-drop), 0 0 0 1px rgba(0, 0, 0, .12);
+}
+.kw_call { --view: 146px; flex: 1 1 25%; }
+.kw_across_1 .kw_call { flex-basis: 100%; }
+.kw_across_2 .kw_call { flex-basis: 50%; }
+.kw_across_3 .kw_call { flex-basis: 33.33%; }
+.kenway .boardindex_table .kw_call.up_contain {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: flex-start;
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0;
+	padding: calc(var(--view) + 16px) 24px 24px;
+	background: linear-gradient(transparent var(--view), var(--kw-sea2) var(--view), var(--kw-sea3) 100%);
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	color: #e6f0ef;
+}
+.kw_view { position: absolute; inset: 0 0 auto; height: calc(var(--view) + 14px); overflow: hidden; background: linear-gradient(var(--kw-sky2), var(--kw-sky3) 88%); }
+.kw_landfall {
+	position: absolute;
+	left: 4%;
+	right: 4%;
+	bottom: 13px;
+	height: 122px;
+	transform-origin: 50% 100%;
+	transition: transform .7s var(--kw-ease);
+}
+.kw_landfall::before { content: ""; position: absolute; inset: 0; background: var(--kw-land-art) 50% 100% / auto 100% no-repeat; filter: var(--kw-land); }
+.kw_call:hover .kw_landfall { transform: scale(1.07); }
+.kw_shore {
+	position: absolute;
+	inset: auto 0 0;
+	height: 30px;
+	background: linear-gradient(var(--kw-sea1), var(--kw-sea2) 88%);
+	-webkit-mask: url(../images/kenway/wave1.svg) 0 0 / 200px 12px round no-repeat, linear-gradient(#000 0 0) 0 11px / 100% 100% no-repeat;
+	mask: url(../images/kenway/wave1.svg) 0 0 / 200px 12px round no-repeat, linear-gradient(#000 0 0) 0 11px / 100% 100% no-repeat;
+}
+
+/* new posts: a lantern is lit and a flag flies. Read: the lantern is out. */
+.kenway .kw_call .board_icon { position: absolute; top: 14px; right: 32px; z-index: 3; width: 34px; height: 46px; margin: 0; padding: 0; float: none; }
+.kenway .kw_call .board_icon a, .kenway .kw_call .board_icon a::before { display: block; width: 34px; height: 46px; background: none; }
+.kenway .kw_call .board_icon a { position: relative; }
+.kenway .kw_call .board_icon a::before {
+	content: "";
+	background:
+		radial-gradient(circle at 17px 5px, transparent 3px, #2d221b 3.4px 5px, transparent 5.4px),
+		linear-gradient(#2d221b 0 0) 9px 10px / 16px 5px no-repeat,
+		linear-gradient(90deg, #2d221b 2px, transparent 0 7px, #2d221b 7px 9px, transparent 0 14px, #2d221b 14px) 9px 15px / 16px 18px no-repeat,
+		linear-gradient(#2d221b 0 0) 7px 33px / 20px 5px no-repeat,
+		linear-gradient(#5f6f74, #46545a) 10px 15px / 14px 18px no-repeat;
+}
+.kenway .kw_call .board_icon a.board_on::before, .kenway .kw_call .board_icon a.board_on2::before {
+	background:
+		radial-gradient(circle at 17px 5px, transparent 3px, #2d221b 3.4px 5px, transparent 5.4px),
+		linear-gradient(#2d221b 0 0) 9px 10px / 16px 5px no-repeat,
+		linear-gradient(90deg, #2d221b 2px, transparent 0 7px, #2d221b 7px 9px, transparent 0 14px, #2d221b 14px) 9px 15px / 16px 18px no-repeat,
+		linear-gradient(#2d221b 0 0) 7px 33px / 20px 5px no-repeat,
+		radial-gradient(circle at 50% 60%, #fffbe0, #ffd257 45%, #f08a24) 10px 15px / 14px 18px no-repeat;
+}
+.kenway .kw_call .board_icon a.board_on::after, .kenway .kw_call .board_icon a.board_on2::after {
+	content: "";
+	position: absolute;
+	left: -28px;
+	top: -16px;
+	z-index: -1;
+	width: 90px;
+	height: 90px;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, rgba(255, 214, 110, .95), rgba(255, 196, 80, .35) 45%, transparent);
+	animation: kw-lamp 3.6s ease-in-out infinite;
+}
+.kenway .kw_call .board_icon a.board_on2::after { opacity: .5; animation: none; }
+@keyframes kw-lamp { 50% { transform: scale(.88); opacity: .75; } }
+.kenway .kw_call .board_icon a.board_redirect::before { background: radial-gradient(circle at 17px 20px, #a5322a 3px, transparent 3.4px), conic-gradient(from 45deg at 17px 20px, #f6dfa4 45deg, #2d221b 0 90deg, #f6dfa4 0 135deg, #2d221b 0 180deg, #f6dfa4 0 225deg, #2d221b 0 270deg, #f6dfa4 0 315deg, #2d221b 0) 3px 6px / 28px 28px no-repeat; border-radius: 50%; }
+/* a light ashore while there is something to read */
+.kw_call_on .kw_landfall::after, .kw_call_on2 .kw_landfall::after {
+	content: "";
+	position: absolute;
+	left: calc(50% + (var(--lx-n) - 50) * 3.23px - 26px);
+	top: calc(var(--ly) - 26px);
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, #fff6c8 12%, rgba(255, 205, 90, .75) 26%, transparent);
+	opacity: var(--kw-lamp);
+}
+
+.kenway .kw_call > div { align-self: stretch; text-align: start; }
+.kenway .kw_call strong { color: inherit; font-weight: 600; }
+.kw_dot::before { content: "\00b7"; }
+.kenway .kw_call .info { float: none; flex: none; width: auto; margin: 0; padding: 0; }
+.kenway .kw_call a.subject, .kenway .kw_call a.subject:visited { display: inline-block; padding: 0; color: #fff; font: 400 1.62rem/1.15 var(--kw-fell); }
+.kenway .kw_call a.subject:hover { color: var(--kw-brass-lt); }
+.kenway .kw_call .board_description { margin: 6px 0 0; padding: 0; color: #dbe9e8; font-size: 1rem; line-height: 1.45; }
+.kenway .kw_call .moderators, .kenway .kw_call .board_stats { color: #bcd2d3; font-size: .92rem; }
+.kenway .kw_call .moderators { margin: 5px 0 0; padding: 0; }
+.kenway .kw_call a, .kenway .kw_call a:visited { color: var(--kw-brass-lt); }
+.kenway .kw_call .board_stats { display: block; float: none; flex: none; width: auto; margin: 12px 0 0; padding: 0; border: 0; text-align: start; }
+.kenway .kw_call .board_stats p { padding: 0; margin: 0; border: 0; }
+.kenway .kw_call .board_stats p { word-spacing: .05em; }
+.kenway .kw_call .children { order: 4; margin: 10px 0 0; padding: 0; background: none; border: 0; color: #bcd2d3; font-size: .95rem; }
+.kenway .kw_call .children p { margin: 0; padding: 0; }
+.kenway .kw_call .children p > span { padding: 0; margin: 0 0 0 8px; }
+.kenway .kw_call .lastpost { order: 5; display: block; float: none; flex: none; width: auto; margin: auto 0 0; padding: 0; color: #dbe9e8; font-size: .95rem; line-height: 1.45; }
+.kenway .kw_call .lastpost p { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid rgba(255, 255, 255, .17); }
+.kenway .kw_call .lastpost img.avatar { float: right; width: 38px; height: 38px; margin: 2px 0 4px 12px; border-radius: 50%; box-shadow: 0 0 0 2px var(--kw-brass); object-fit: cover; }
+
+.kw_sloop {
+	position: absolute;
+	left: 0;
+	top: 146px;
+	z-index: 4;
+	width: 62px;
+	height: 50px;
+	margin: -46px 0 0;
+	pointer-events: none;
+}
+.kw_sloop.kw_afloat { transition: transform 1.9s cubic-bezier(.45, .05, .25, 1); }
+.kw_sloop::before {
+	content: "";
+	display: block;
+	width: 62px;
+	height: 50px;
+	background: url(../images/kenway/sloop.svg) center / contain no-repeat;
+	filter: var(--kw-land);
+	transform: scaleX(1);
+	transition: transform .4s;
+	animation: kw-bob 3.4s ease-in-out infinite alternate;
+}
+.kw_sloop.kw_east::before { transform: scaleX(-1); }
+.kw_night .kw_sloop::before, .kw_storm .kw_sloop::before { filter: brightness(.7); }
+@keyframes kw-bob { from { rotate: -3deg; } to { rotate: 4deg; translate: 0 -2px; } }
+.kenway .mark_read { margin: -20px 0 40px; overflow: hidden; }
+
+/* ==========================================================
+   8. Ship's papers: the info centre
+   ========================================================== */
+.kenway #info_center { margin: 10px 0 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.kenway #info_center .title_bar { border: 0; margin: 0 0 12px; }
+.kenway #info_center h3.titlebg { font-size: clamp(1.6rem, 2.6vw, 2.1rem); padding: 0 2px; }
+.kenway #upshrink_stats { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 22px; padding: 0; }
+.kw_paper { padding: 20px 24px 22px; background: var(--kw-paper); border: 1px solid var(--kw-line); box-shadow: 0 16px 28px -22px var(--kw-drop); }
+.kw_paper_recent { grid-row: span 3; }
+.kenway #upshrink_stats .kw_paper p.inline { margin: 0; padding: 0; font-size: 1rem; border: 0; }
+.kenway #recent_posts_content { padding: 0; margin: 0; }
+.kenway .kw_paper .subbg .main_icons { display: none; }
+.kenway .kw_paper .subbg a { color: var(--kw-ink); }
+.kenway #ic_recentposts { width: 100%; border-collapse: collapse; }
+.kenway #ic_recentposts th { padding: 6px 8px 6px 0; border: 0; border-bottom: 1px solid var(--kw-line); background: none; color: var(--kw-soft); font-weight: 400; font-size: .9rem; text-align: start; }
+.kenway #ic_recentposts tr.windowbg { background: none; border: 0; box-shadow: none; }
+.kenway #ic_recentposts td { padding: 9px 8px 9px 0; border: 0; border-bottom: 1px solid var(--kw-line); vertical-align: baseline; font-size: .97rem; }
+.kenway #ic_recentposts tr:last-child td { border-bottom: 0; }
+.kenway #ic_recentposts strong { font-weight: 600; }
+.kw_glass { position: relative; float: right; width: 132px; margin: -30px 0 8px 18px; text-align: center; }
+.kw_glass_face {
+	--at: 0;
+	position: relative;
+	display: block;
+	width: 112px;
+	height: 112px;
+	margin: 0 auto;
+	border-radius: 50%;
+	border: 7px solid var(--kw-brass);
+	box-sizing: border-box;
+	background: repeating-conic-gradient(from -120deg, #46352a 0 1.4deg, transparent 1.4deg 24deg), #fbf4e1;
+	box-shadow: 0 0 0 1px #8a6224, inset 0 2px 7px rgba(0, 0, 0, .3), 0 6px 12px -5px rgba(0, 0, 0, .5);
+}
+.kw_glass_face::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: #fbf4e1; }
+.kw_needle { position: absolute; left: 50%; bottom: 50%; width: 3px; height: 38px; margin-left: -1.5px; background: linear-gradient(#a5322a 70%, #46352a 0); transform-origin: 50% 100%; transform: rotate(calc(-120deg + var(--at) * 24deg)); border-radius: 2px 2px 0 0; }
+.kw_needle::after { content: ""; position: absolute; left: -4px; bottom: -5px; width: 11px; height: 11px; border-radius: 50%; background: var(--kw-brass); box-shadow: 0 0 0 1px #8a6224; }
+.kw_glass_1 { --at: 1; } .kw_glass_2 { --at: 2; } .kw_glass_3 { --at: 3; } .kw_glass_4 { --at: 4; } .kw_glass_5 { --at: 5; }
+.kw_glass_6 { --at: 6; } .kw_glass_7 { --at: 7; } .kw_glass_8 { --at: 8; } .kw_glass_9 { --at: 9; } .kw_glass_10 { --at: 10; }
+.kw_glass_low, .kw_glass_high { float: left; margin-top: 4px; color: var(--kw-soft); font: italic .92rem var(--kw-fell); }
+.kw_glass_high { float: right; }
+
+/* ==========================================================
+   9. The log book: the message index
+   ========================================================== */
+.kenway #display_head { margin: 0 0 24px; padding: 0; background: none; border: 0; }
+.kenway h2.display_title { margin: 0; padding: 0; color: var(--kw-ink); font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; text-wrap: balance; }
+.kenway #display_head p { margin: 7px 0 0; padding: 0; color: var(--kw-soft); font-size: 1.02rem; }
+.kenway #messageindex { margin: 10px 0 14px; padding: 0; background: var(--kw-paper); border: 1px solid var(--kw-line); border-radius: 0; box-shadow: 0 20px 32px -26px var(--kw-drop); overflow: visible; }
+.kenway #topic_header, .kenway #topic_container > div { display: grid; grid-template-columns: 74px minmax(0, 1fr) 176px 238px auto; align-items: center; gap: 0 18px; }
+.kenway #messageindex > #topic_header { margin: 0; padding: 0 18px 0 0; background: none; border: 0; border-bottom: 2px solid var(--kw-brass); color: var(--kw-soft); }
+.kenway #topic_header > div { float: none; width: auto; margin: 0; padding: 10px 0; font: italic 1.06rem var(--kw-fell); text-align: start; }
+.kenway #topic_header a, .kenway #topic_header a:visited { color: var(--kw-soft); }
+.kenway #topic_container > div {
+	position: relative;
+	margin: 0;
+	padding: 0 18px 0 0;
+	background: none;
+	border: 0;
+	border-bottom: 1px solid var(--kw-line);
+	box-shadow: none;
+}
+.kenway #topic_container > div:last-child { border-bottom: 0; }
+.kenway #topic_container > div:hover { background: var(--kw-paper2); }
+/* the double red rule of a ledger, down the whole page */
+.kenway #topic_container > div::before, .kw_log .post_wrapper::before { content: ""; position: absolute; left: 73px; top: 0; bottom: 0; width: 4px; border: solid var(--kw-red); border-width: 0 1px; opacity: .38; pointer-events: none; }
+.kenway #topic_container .board_icon { position: relative; float: none; width: auto; height: auto; margin: 0; padding: 0; text-align: center; font-size: 0; }
+.kenway #topic_container .board_icon .kw_flag { transition: transform .4s var(--kw-ease); }
+.kenway #topic_container > div:hover .board_icon .kw_flag { transform: translateY(-3px) skewY(-4deg); }
+.kenway #topic_container .board_icon img { position: absolute; right: 12px; bottom: -10px; width: 18px; height: 18px; margin: 0; }
+.kenway #topic_container .board_icon img[src$="/xx.png"] { display: none; }
+.kenway #topic_container .board_icon .profile_sm { position: absolute; left: 12px; right: auto; top: auto; bottom: -11px; }
+.kenway #topic_container .info { float: none; width: auto; margin: 0; padding: 14px 0 13px; border: 0; }
+.kenway #topic_container .info > div { display: flow-root; }
+.kenway .message_index_title { padding: 0; font: 400 1.32rem/1.25 var(--kw-fell); }
+.kenway .message_index_title .new_posts { position: relative; top: -2px; margin-right: 6px; }
+.kenway .message_index_title a:not(.new_posts), .kenway .message_index_title a:not(.new_posts):visited { color: var(--kw-ink); }
+.kenway .message_index_title a:not(.new_posts):hover { color: var(--kw-link); }
+.kenway .message_index_title .bold_text { font-weight: 400; }
+.kenway #topic_container .info p { float: none; display: inline-block; margin: 3px 0 0; padding: 0; color: var(--kw-soft); font-size: .95rem; }
+.kenway #topic_container .topic_pages { margin: 0 0 0 10px; font-size: .9rem; }
+.kenway #topic_container .icons { display: flex; gap: 6px; margin: 4px 0 0 10px; }
+.kenway #topic_container .board_stats, .kenway #topic_container .lastpost { float: none; width: auto; margin: 0; padding: 0; border: 0; text-align: start; }
+.kenway #topic_container .board_stats p { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; }
+.kw_figure strong { display: block; font: 500 1.18rem/1.15 var(--kw-text); }
+.kw_figure span { color: var(--kw-soft); font-size: .84rem; }
+.kenway #topic_container .lastpost p { padding: 0; color: var(--kw-soft); font-size: .93rem; line-height: 1.42; }
+.kenway #topic_header .moderation, .kenway #topic_container .moderation { float: none; width: auto; margin: 0; padding: 0; background: none; border: 0; }
+.kenway #topic_container > div.sticky { background: linear-gradient(90deg, color-mix(in srgb, var(--kw-brass) 26%, var(--kw-paper)), var(--kw-paper) 60%); }
+.kenway #topic_container > div.locked { color: var(--kw-soft); }
+.kenway #topic_container > div.approvetopic, .kenway #topic_container > div.approvepost { background: var(--kw-warn); }
+.kenway #quick_actions { padding: 12px 18px; border-top: 1px solid var(--kw-line); }
+.kenway #topic_icons, .kenway #topic_icons .information { background: none; border: 0; box-shadow: none; }
+.kenway #topic_icons .information { padding: 14px 2px; color: var(--kw-soft); }
+
+/* ==========================================================
+   10. Log entries: the posts
+   ========================================================== */
+.kenway #forumposts { margin: 14px 0; padding: 0; background: none; }
+.kenway .post_separator { display: none; }
+.kenway #forumposts .windowbg, .kenway #forumposts .windowbg:nth-of-type(even), .kenway #forumposts .windowbg:nth-of-type(odd) {
+	position: relative;
+	margin: 0 0 20px;
+	padding: 0;
+	overflow: visible;
+	background: var(--kw-paper);
+	box-shadow: 0 18px 28px -24px var(--kw-drop);
+}
+.kenway .post_wrapper { position: relative; display: grid; grid-template-columns: 196px minmax(0, 1fr); padding: 0; }
+.kenway .post_wrapper::after { content: none; }
+.kw_log .post_wrapper::before { left: 194px; }
+.kw_log .windowbg:target { box-shadow: 0 0 0 2px var(--kw-brass), 0 18px 28px -24px var(--kw-drop) !important; }
+.kenway .poster { grid-row: 1 / span 2; float: none; width: auto; margin: 0; padding: 26px 18px 22px 24px; background: none; border: 0; text-align: start; }
+.kenway .poster .kw_flag { float: right; margin: 12px 6px 0 8px; }
+.kenway .poster h4, .kenway .poster h4 a, .kenway .poster h4 a:visited { color: var(--kw-ink); font-size: 1.36rem; line-height: 1.18; overflow-wrap: anywhere; }
+.kenway .poster h4 { margin: 0; padding: 0; }
+.kenway .poster ul.user_info { margin: 7px 0 0; padding: 0; color: var(--kw-soft); font-size: .93rem; }
+.kenway .poster li { padding: 0; }
+.kenway .poster li.avatar { margin: 10px 0; }
+.kenway .poster li.avatar img { max-width: 110px; max-height: 110px; margin: 0; padding: 4px; background: var(--kw-cream); border: 1px solid var(--kw-line); box-shadow: 0 3px 8px -3px var(--kw-drop); }
+.kenway .poster li.avatar a { display: inline-block; border: 0; box-shadow: none; }
+.kenway .postarea { float: none; margin: 0; padding: 24px 28px 14px 30px; border: 0; background: none; min-width: 0; }
+.kenway .keyinfo { margin: 0; padding: 0 0 9px; border-bottom: 1px solid var(--kw-line); }
+.kenway .keyinfo .postinfo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 0; padding: 0; font: italic 1rem/1.5 var(--kw-text); }
+.kenway .keyinfo .postinfo > a, .kenway .keyinfo .postinfo > a:visited { color: var(--kw-soft); font-size: 1rem; }
+.kenway .keyinfo .messageicon { position: static !important; }
+.kenway .keyinfo .messageicon:has(img[src$="/xx.png"]) { display: none; }
+.kenway .keyinfo .messageicon img[src$="/xx.png"] { display: none; }
+.kenway .keyinfo .modified { margin-left: auto; color: var(--kw-soft); font-size: .95rem; }
+.kenway .keyinfo .spacer { display: none; }
+.kenway .page_number { order: 2; padding: 0; background: none; border: 0; color: var(--kw-red); font: 600 1rem/1.5 var(--kw-text); }
+.kenway .subject_title { font-size: 1.1rem; }
+.kenway .post { padding: 0; margin: 0; }
+.kenway .inner { min-height: 90px; margin: 0; padding: 15px 0 20px; border: 0; font-size: 1.1rem; line-height: 1.66; max-width: 76ch; }
+.kw_log .windowbg:first-of-type .inner::first-letter { font-size: 1em; }
+.kenway .under_message { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin: 0; padding: 8px 0 0; }
+.kenway .under_message::after { content: none; }
+.kenway .under_message ul { margin: 0; float: none; }
+.kenway .under_message ul.quickbuttons { margin-left: auto; }
+.kenway .under_message .smflikebutton, .kenway .like_count { padding: 0 12px 0 0; }
+.kenway .moderatorbar { grid-column: 2; margin: 0; padding: 0 28px 16px 30px; float: none; border: 0; }
+.kenway .signature, .kenway .custom_fields_above_signature, .kenway .custom_fields_below_signature { margin: 0; padding: 11px 0 0; border-top: 1px dashed var(--kw-line); color: var(--kw-soft); font-size: .95rem; }
+.kenway .attachments { background: var(--kw-paper2); border: 1px solid var(--kw-line); }
+.kenway .bbc_standard_quote, .kenway .bbc_alternate_quote {
+	margin: 12px 0;
+	padding: 13px 20px;
+	background: var(--kw-paper2);
+	border: 1px solid var(--kw-line);
+	border-radius: 0;
+	font-size: 1em;
+	font-style: italic;
+}
+.kenway .inner .smiley { vertical-align: -.2em; }
+.kenway blockquote cite { padding: 0 0 6px; border-bottom: 0; color: var(--kw-soft); font: italic 1rem var(--kw-fell); }
+.kenway blockquote cite::before { color: var(--kw-brass); font-family: var(--kw-fell); }
+.kenway .bbc_code { background: #1c2b36; border: 0; border-left: 4px solid var(--kw-brass); border-radius: 0; box-shadow: none; color: #eef0e6; font-size: .92rem; line-height: 1.6; }
+.kenway .codeheader { color: var(--kw-soft); }
+/* the knot that ties each entry to the log line */
+.kw_knot { position: absolute; left: -9px; top: 34px; width: 17px; height: 17px; background: radial-gradient(circle at 40% 35%, #f1dfb7, #b98f56 70%, #7f5c32); border-radius: 50% 42% 50% 45%; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
+.kw_knot::before, .kw_knot::after { content: ""; position: absolute; left: 6px; width: 5px; height: 12px; background: repeating-linear-gradient(55deg, #d8ba84 0 2px, #9c7543 2px 4px); }
+.kw_knot::before { bottom: 100%; } .kw_knot::after { top: 100%; }
+
+.kw_line {
+	position: fixed;
+	right: max(12px, calc(50% - 712px));
+	top: 50%;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: min(56vh, 440px);
+	padding: 4px 0;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-50%);
+	transition: opacity .3s, visibility .3s;
+}
+.kw_line.kw_shown { opacity: 1; visibility: visible; }
+.kw_line::before, .kw_line_paid { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 5px; border-radius: 3px; background: repeating-linear-gradient(55deg, var(--kw-line) 0 3px, var(--kw-paper2) 3px 6px); }
+.kw_line_paid { background: repeating-linear-gradient(55deg, #d8ba84 0 3px, #9c7543 3px 6px); transform-origin: 50% 0; transform: scaleY(0); transition: transform .35s var(--kw-ease); }
+.kw_line a { position: relative; display: block; width: 23px; height: 16px; flex: 0 1 16px; }
+.kw_line a::before { content: ""; position: absolute; left: 5px; top: 1px; width: 13px; height: 13px; box-sizing: border-box; border-radius: 50% 42% 50% 45%; background: var(--kw-paper); border: 2px solid var(--kw-line); transition: transform .2s; }
+.kw_line a.kw_past::before { background: radial-gradient(circle at 40% 35%, #f1dfb7, #b98f56 70%, #7f5c32); border-color: #9c7543; }
+.kw_line a[aria-current]::before { transform: scale(1.4); box-shadow: 0 0 0 3px color-mix(in srgb, var(--kw-brass) 45%, transparent); }
+.kw_line a span { position: absolute; right: 29px; top: 50%; padding: 4px 11px; background: var(--kw-wood-dk); color: var(--kw-cream); font-size: .92rem; white-space: nowrap; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.kw_line a:hover span, .kw_line a:focus-visible span { opacity: 1; }
+.kenway #quickreply { margin-top: 26px; }
+
+/* ==========================================================
+   11. Forms and buttons
+   ========================================================== */
+.kenway .button, .kenway .quickbuttons li a, .kenway .quickbuttons li ul li a, .kenway .inline_mod_check, .kenway #postmodify input[type="submit"] {
+	box-sizing: border-box;
+	height: auto;
+	min-height: 34px;
+	padding: 4px 14px;
+	background: var(--kw-paper);
+	border: 1px solid var(--kw-line);
+	border-radius: 2px;
+	box-shadow: none;
+	color: var(--kw-ink);
+	font: 400 .97rem/1.5 var(--kw-text);
+	text-transform: none;
+	letter-spacing: 0;
+}
+.kenway input.button, .kenway button.button, .kenway input[type="submit"], .kenway input[type="button"], .kenway input[type="reset"], .kenway .current_page, .kenway .nav_page { font-family: var(--kw-text) !important; }
+.kenway a.button, .kenway a.button:visited, .kenway .quickbuttons a, .kenway .quickbuttons a:visited { color: var(--kw-ink); }
+.kenway .button:hover, .kenway a.button:hover, .kenway .quickbuttons li a:hover, .kenway .button:focus { background: var(--kw-paper2); border-color: var(--kw-brass); color: var(--kw-ink); text-decoration: none; }
+.kenway .button.active, .kenway a.button.active, .kenway a.button.active:visited, .kenway input[type="submit"].button, .kenway .button_strip_reply, .kenway a.button_strip_reply:visited, .kenway a.button_strip_new_topic, .kenway a.button_strip_new_topic:visited, .kenway a.button_strip_reply {
+	background: var(--kw-sea2);
+	border-color: var(--kw-sea3);
+	color: #fff;
+}
+.kenway .button.active:hover, .kenway a.button.active:hover, .kenway input[type="submit"].button:hover, .kenway a.button_strip_reply:hover, .kenway a.button_strip_new_topic:hover { background: var(--kw-sea3); border-color: var(--kw-brass); color: #fff; }
+.kw_night input[type="submit"].button, .kw_night a.button.active, .kw_storm input[type="submit"].button, .kw_storm a.button.active, .kw_night a.button_strip_reply, .kw_night a.button_strip_new_topic, .kw_storm a.button_strip_reply, .kw_storm a.button_strip_new_topic { background: var(--kw-sea1); }
+.kenway #search_form input[type="submit"].button { background: var(--kw-brass); border-color: var(--kw-brass); color: #22160c; }
+.kenway .buttonlist { display: flex; flex-wrap: wrap; gap: 6px; }
+.kenway .buttonlist.floatright { justify-content: flex-end; }
+.kenway .buttonlist .button { margin: 0; }
+.kenway .quickbuttons { display: flex; flex-wrap: wrap; gap: 4px; }
+.kenway .quickbuttons > li, .kenway .quickbuttons li { float: none; margin: 0; padding: 0; background: none; border: 0; }
+.kenway .quickbuttons > li > a { display: flex; align-items: center; gap: 5px; border-color: transparent; background: none; }
+.kenway .quickbuttons li ul { background: var(--kw-paper); border: 1px solid var(--kw-line); border-radius: 2px; box-shadow: 0 14px 26px -12px var(--kw-drop); }
+.kenway .quickbuttons li ul li a { display: block; width: auto; border: 0; }
+.kenway input[type="text"], .kenway input[type="password"], .kenway input[type="email"], .kenway input[type="url"], .kenway input[type="number"], .kenway input[type="date"], .kenway input[type="search"], .kenway input[type="tel"], .kenway select, .kenway textarea {
+	background: var(--kw-paper);
+	border: 1px solid color-mix(in srgb, var(--kw-line) 60%, var(--kw-soft));
+	border-radius: 2px;
+	box-shadow: none;
+	color: var(--kw-ink);
+	font-family: var(--kw-text);
+	font-size: 1rem;
+}
+.kenway input[type="text"], .kenway input[type="password"], .kenway input[type="email"], .kenway input[type="url"], .kenway input[type="number"], .kenway input[type="date"], .kenway input[type="search"], .kenway input[type="tel"], .kenway select { min-height: 34px; padding: 3px 9px; }
+.kenway input[type="checkbox"], .kenway input[type="radio"] { accent-color: var(--kw-sea2); }
+.kenway .pagesection { display: flow-root; margin: 0 0 12px; padding: 0; }
+.kenway .pagelinks { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 0; }
+.kenway .pages { padding: 0 4px; color: var(--kw-soft); }
+.kenway .nav_page, .kenway a.nav_page:visited, .kenway .current_page { min-width: 18px; margin: 0; padding: 3px 9px; border: 1px solid var(--kw-line); border-radius: 2px; background: var(--kw-paper); color: var(--kw-ink); text-align: center; }
+.kenway .current_page { background: var(--kw-sea2); border-color: var(--kw-sea2); color: #fff; font-weight: 600; }
+.kenway .current_page::before, .kenway .current_page::after { content: none; }
+.kenway a.nav_page:hover { border-color: var(--kw-brass); background: var(--kw-paper2); }
+
+/* ==========================================================
+   12. The rest of SMF
+   ========================================================== */
+.kenway table.table_grid { border-collapse: collapse; background: var(--kw-paper); border: 1px solid var(--kw-line); }
+.kenway table.table_grid tr.title_bar, .kenway table.table_grid tr.title_bar th, .kenway .table_grid thead th { background: var(--kw-paper2); color: var(--kw-ink); border: 0; border-bottom: 1px solid var(--kw-line); font-weight: 600; }
+.kenway table.table_grid tr.windowbg { box-shadow: none; border-width: 0 0 1px; }
+.kenway .table_grid td { border-color: var(--kw-line); }
+.kenway hr { border-color: var(--kw-line); background: none; }
+.kenway .popup_window, .kenway .popup_content { background: var(--kw-paper); border-color: var(--kw-line); color: var(--kw-ink); }
+.kenway .popup_window { border-top: 4px solid var(--kw-brass); border-radius: 0; }
+.kenway .popup_heading { background: none; border-bottom: 1px solid var(--kw-line); color: var(--kw-ink); font: 400 1.25rem var(--kw-fell); }
+.kenway .generic_menu .dropmenu, .kenway .dropmenu.generic_menu { background: none; }
+.kenway #genericmenu .menu_nav, .kenway .generic_menu .menu_nav { background: var(--kw-paper2); border-color: var(--kw-line); }
+.kenway .generic_menu .dropmenu li a, .kenway .generic_menu .dropmenu li a:visited { color: var(--kw-ink); font-family: var(--kw-text); text-transform: none; }
+.kenway .generic_menu .dropmenu li a:hover, .kenway .generic_menu .dropmenu li a.active, .kenway .generic_menu .dropmenu li:hover > a { background: var(--kw-sea2); border-color: var(--kw-sea2); color: #fff; }
+.kenway .generic_menu .dropmenu li ul { background: var(--kw-paper); border-color: var(--kw-line); }
+.kenway .progress_bar, .kenway .statsbar { background: var(--kw-paper2); border-color: var(--kw-line); color: var(--kw-ink); }
+.kenway .bar { background-color: color-mix(in srgb, var(--kw-sea1) 60%, var(--kw-paper)); }
+.kenway .generic_bar span, .kenway .progress_bar span { color: var(--kw-ink); }
+.kenway #smf_slider { background: var(--kw-paper); }
+.kenway .ui-datepicker { color-scheme: light; }
+/* SMF's own icons are dark: lift them on dark paper */
+.kw_night .windowbg .main_icons:not(.on, .off), .kw_storm .windowbg .main_icons:not(.on, .off), .kw_night .quickbuttons .main_icons, .kw_storm .quickbuttons .main_icons { filter: brightness(1.55); }
+/* the editor's own page stays white in every sky, so its toolbar does too */
+.kenway .sceditor-container { max-width: 100%; border-color: var(--kw-line); border-radius: 2px; }
+.kenway .sceditor-container textarea { background: #fff; color: #222; }
+.kenway .sceditor-container, .kenway div.sceditor-toolbar { color-scheme: light; }
+
+/* ==========================================================
+   13. Over the side: the footer
+   ========================================================== */
+.kenway #footer.kw_deep {
+	position: relative;
+	height: auto;
+	min-height: 540px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	background: linear-gradient(var(--kw-page) 40px, var(--kw-sea1) 40px, var(--kw-sea2) 190px, var(--kw-sea3) 370px, color-mix(in srgb, var(--kw-sea3) 45%, #020a12));
+	border: 0;
+	color: #dceaea;
+	isolation: isolate;
+}
+.kw_below, .kw_below > span { position: absolute; display: block; }
+.kw_below { inset: 0; z-index: -1; }
+.kw_surface {
+	left: 0;
+	right: -320px;
+	top: 8px;
+	height: 44px;
+	background: var(--kw-sea1);
+	-webkit-mask: url(../images/kenway/wave2.svg) 0 0 / 320px 44px repeat-x;
+	mask: url(../images/kenway/wave2.svg) 0 0 / 320px 44px repeat-x;
+	animation: kw-swell 11s linear infinite;
+}
+.kw_light {
+	inset: 40px -10% 90px;
+	background: repeating-linear-gradient(98deg, transparent 0 80px, rgba(255, 255, 235, .15) 110px 150px, transparent 190px 260px);
+	-webkit-mask: linear-gradient(#000, transparent 90%);
+	mask: linear-gradient(#000, transparent 90%);
+	animation: kw-light 12s ease-in-out infinite alternate;
+}
+.kw_night .kw_light, .kw_storm .kw_light { opacity: .35; }
+@keyframes kw-light { to { transform: translateX(60px); opacity: .6; } }
+.kw_fish {
+	width: 170px;
+	height: 74px;
+	background: color-mix(in srgb, var(--kw-sea1) 45%, #02202c);
+	-webkit-mask: url(../images/kenway/fish.svg) center / contain no-repeat;
+	mask: url(../images/kenway/fish.svg) center / contain no-repeat;
+	animation: kw-shoal 80s linear infinite;
+}
+.kw_fish_1 { left: 104%; top: 150px; }
+.kw_fish_2 { left: 104%; top: 236px; scale: .62; animation-duration: 115s; animation-delay: -60s; }
+@keyframes kw-shoal { to { transform: translateX(calc(-104vw - 340px)); } }
+.kw_wreck { right: 5%; bottom: 44px; width: 520px; height: 246px; background: url(../images/kenway/wreck.svg) center / contain no-repeat; }
+.kw_dusk .kw_wreck { filter: hue-rotate(50deg); }
+.kw_storm .kw_wreck { filter: saturate(.4); }
+.kw_kelp { bottom: 24px; width: 116px; height: 200px; background: url(../images/kenway/kelp.svg) 50% 100% / contain no-repeat; transform-origin: 50% 100%; animation: kw-kelp 7s ease-in-out infinite alternate; }
+.kw_kelp_1 { left: 2%; }
+.kw_kelp_2 { left: 9%; scale: .7; animation-delay: -3s; }
+.kw_kelp_3 { right: 1%; scale: 1.15; animation-delay: -5s; }
+@keyframes kw-kelp { from { transform: skewX(-4deg); } to { transform: skewX(6deg); } }
+.kw_bed { inset: auto 0 0; height: 74px; -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); background: radial-gradient(70% 90px at 22% 100%, #7d6f52, transparent 100%), radial-gradient(60% 110px at 78% 100%, #6a6350, transparent 100%), linear-gradient(transparent, #4b4a40 85%); }
+.kw_chest { left: 17%; bottom: 30px; width: 104px; height: 74px; }
+.kw_chest > span { position: absolute; left: 0; display: block; width: 104px; }
+.kw_chest_box { bottom: 0; height: 52px; background: url(../images/kenway/chest.svg) center / contain no-repeat; }
+.kw_chest_lid { bottom: 46px; height: 35px; background: url(../images/kenway/lid.svg) 50% 100% / contain no-repeat; transform-origin: 4% 100%; transition: transform 1s var(--kw-ease); }
+.kw_chest_glow { bottom: 6px; height: 104px; background: radial-gradient(closest-side, #ffe79a, rgba(255, 200, 80, .5) 45%, transparent); opacity: 0; transition: opacity .8s; }
+.kw_deep:hover .kw_chest_lid, .kw_deep:focus-within .kw_chest_lid { transform: rotate(-32deg); }
+.kw_deep:hover .kw_chest_glow, .kw_deep:focus-within .kw_chest_glow { opacity: 1; }
+.kenway #footer .inner_wrap { max-width: 1260px; margin: 0 auto; padding: 128px 30px 200px; background: none; border: 0; text-align: start; }
+.kenway #footer ul { display: block; margin: 0; padding: 0; }
+.kenway #footer li { float: none; display: block; margin: 0; padding: 2px 0; color: #dceaea; font-size: .98rem; }
+.kenway #footer li.copyright, .kenway #footer .copyright a { font-family: inherit; }
+.kenway #footer li.kw_links { margin-bottom: 12px; font: 400 1.5rem/1.5 var(--kw-fell); }
+.kenway #footer li.kw_links a { margin-right: 24px; }
+.kenway #footer a, .kenway #footer a:visited { color: #fff; }
+.kenway #footer a:hover { color: var(--kw-brass-lt); }
+.kenway #footer p { margin: 0; padding: 2px 0; color: #b9cfd1; font-size: .9rem; }
+
+/* ==========================================================
+   14. Smaller screens
+   ========================================================== */
+@media (max-width: 1430px) {
+	.kw_log .windowbg { margin-right: 0; }
+	.kw_line { right: 2px; }
+}
+@media (max-width: 1100px) {
+	.kenway #search_form select { display: none; }
+	.kenway #search_form, .kenway #search_form input[type="search"] { min-width: 0; flex: 0 1 200px; }
+	.kenway #top_info > li { white-space: nowrap; }
+	.kw_scene > .kw_ship { width: 400px; height: 303px; right: 2%; }
+	.kw_across_4 .kw_call, .kw_across_3 .kw_call { flex-basis: 50%; }
+	.kenway h1.forumtitle { max-width: 52%; }
+	.kenway #topic_header, .kenway #topic_container > div { grid-template-columns: 74px minmax(0, 1fr) 150px 190px auto; }
+	.kw_line { display: none; }
+}
+@media (max-width: 860px) {
+	.kenway #header.kw_hero { --h: 400px; }
+	.kenway #header.kw_hero_low { --h: 180px; }
+	.kw_scene > .kw_isle, .kw_scene > .kw_gull { display: none; }
+	.kw_hero_low .kw_scene > .kw_isle { display: block; left: auto; right: -30px; width: 300px; height: 113px; }
+	.kw_hero_low .kw_scene > .kw_ship { display: none; }
+	.kw_scene > .kw_ship { width: 300px; height: 228px; }
+	.kw_helm { width: 200px; height: 200px; margin-left: -100px; bottom: -92px; }
+	.kw_hero_low .kw_helm { width: 130px; height: 130px; margin-left: -65px; bottom: -68px; }
+	.kenway #upshrink_stats { grid-template-columns: minmax(0, 1fr); }
+	.kw_paper_recent { grid-row: auto; }
+	.kenway #topic_header { display: none; }
+	.kenway #topic_container > div { grid-template-columns: 62px minmax(0, 1fr) auto; padding: 0 14px 12px 0; }
+	.kenway #topic_container > div::before { left: 60px; }
+	.kenway #topic_container .board_icon { display: block !important; grid-column: 1; grid-row: 1 / span 3; align-self: start; padding-top: 19px; }
+	.kenway #topic_container .info { grid-column: 2 / span 2; padding: 13px 0 3px; }
+	.kenway #topic_container .board_stats, .kenway #topic_container .lastpost { grid-column: 2; display: block; }
+	.kenway #topic_container .lastpost p { margin: 0; padding: 0; }
+	.kenway #topic_container .board_stats p { display: flex; gap: 14px; }
+	.kw_figure strong { display: inline; font-size: 1.1rem; }
+	.kenway #topic_container .moderation { grid-column: 3; grid-row: 2 / span 2; }
+	.kenway .post_wrapper { grid-template-columns: minmax(0, 1fr); }
+	.kw_log .post_wrapper::before { content: none; }
+	.kenway .poster { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 14px; padding: 16px 20px 12px; border-bottom: 1px solid var(--kw-line); }
+	.kenway .poster .kw_flag { grid-column: 3; grid-row: 1; float: none; margin: 0; }
+	.kenway .poster h4 { grid-column: 2; grid-row: 1; }
+	.kenway .poster ul.user_info { display: contents; }
+	.kenway .poster ul.user_info::before, .kenway .poster ul.user_info > li::before, .kenway .poster ul.user_info > li::after { content: none; }
+	.kenway .poster ul.user_info > li { display: none; }
+	.kenway .poster ul.user_info > li.avatar { display: block; grid-column: 1; grid-row: 1; margin: 0; }
+	.kenway .poster li.avatar img { max-width: 50px; max-height: 50px; padding: 2px; }
+	.kenway .postarea { padding: 14px 20px 12px; }
+	.kenway .moderatorbar { grid-column: 1; padding: 0 20px 14px; }
+	.kw_knot { left: -8px; top: 20px; }
+	.kw_wreck { width: 380px; height: 180px; right: -40px; }
+}
+@media (max-width: 720px) {
+	.kenway #top_section .inner_wrap { flex-wrap: wrap; gap: 5px 8px; padding: 5px 10px; }
+	.kenway #top_info .textmenu { display: none; }
+	.kenway #top_info .button_login .textmenu, .kenway #top_info .button_signup .textmenu { display: inline; }
+	.kenway #top_section li.welcome { display: none; }
+	.kenway #search_form { display: none; }
+	.kenway .pagesection > .buttonlist, .kenway #moderationbuttons { display: none; }
+	.kenway #wrapper { padding: 0 14px 40px; }
+	.kenway .kw_rail .mobile_user_menu { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; padding: 12px; background: none; border: 0; color: var(--kw-cream); font: 400 1.16rem var(--kw-sc); cursor: pointer; }
+	.kenway .mobile_user_menu .menu_icon { width: 22px; height: 16px; margin: 0; background: linear-gradient(var(--kw-brass-lt) 0 0) 0 0 / 100% 2px, linear-gradient(var(--kw-brass-lt) 0 0) 0 50% / 100% 2px, linear-gradient(var(--kw-brass-lt) 0 0) 0 100% / 100% 2px; background-repeat: no-repeat; }
+	.kenway .mobile_user_menu .menu_icon::before { content: none; }
+	.kenway #mobile_user_menu .popup_heading { display: block; }
+	.kenway .kw_rail .menu_nav { display: block; padding: 6px 0; white-space: normal; }
+	.kenway .kw_rail .menu_nav > li > a, .kenway .kw_rail .menu_nav > li > a:visited { padding: 11px 18px; border-bottom: 1px solid var(--kw-line); color: var(--kw-ink); }
+	.kenway .kw_rail .menu_nav > li > a.active { color: var(--kw-link); box-shadow: inset 4px 0 var(--kw-brass); }
+	.kenway .kw_rail .menu_nav > li > a:hover, .kenway .kw_rail .menu_nav > li:hover > a { background: var(--kw-paper2); color: var(--kw-link); }
+	.kenway .kw_rail .menu_nav .subsections > a::after { position: static; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; border: 0; transform: none; color: var(--kw-soft); }
+	.kenway .kw_rail .menu_nav > li, .kenway .kw_rail .menu_nav > li > a { box-sizing: border-box; width: 100%; }
+	.kenway .kw_rail .menu_nav li ul { position: static; min-width: 0; border: 0; box-shadow: none; }
+	.kw_title { padding: 24px 18px 0; }
+	.kenway h1.forumtitle { max-width: 100%; }
+	.kw_title .kw_hoist { flex-wrap: wrap; gap: 5px 10px; border: 0; }
+	.kw_hero_low .kw_sun, .kw_hero_low .kw_glitter { display: none; }
+	.kw_title .kw_hoist .kw_flag { zoom: .6; }
+	.kenway #header.kw_hero_full { --h: 420px; }
+	.kw_scene > .kw_ship { right: calc(50% - 150px); }
+	.kw_across_2 .kw_call, .kw_across_3 .kw_call, .kw_across_4 .kw_call { flex-basis: 100%; }
+	.kenway .boardindex_table h3.catbg .kw_hoist { display: none; }
+	.kenway .boardindex_table h3.catbg .toggle_up, .kenway .boardindex_table h3.catbg .toggle_down { margin-left: auto; }
+	.kenway #ic_recentposts .recentboard, .kenway #ic_recentposts .recentposter { display: none; }
+	.kenway .inner { font-size: 1.06rem; }
+	.kenway #footer .inner_wrap { padding: 104px 18px 210px; }
+	.kw_chest { left: 30px; }
+	.kw_kelp_2 { display: none; }
+	.kw_wreck { opacity: .7; }
+}
+
+/* right-to-left: the ship goes about, and everything that hangs on a side changes over */
+[dir="rtl"] .kw_scene { transform: scaleX(-1); }
+[dir="rtl"] .kenway #top_info { margin: 0 0 0 auto; }
+[dir="rtl"] .kenway .boardindex_table h3.catbg .kw_hoist { margin-left: 6px; margin-right: auto; }
+[dir="rtl"] .kw_skies { right: auto; left: 0; }
+[dir="rtl"] .kenway .kw_call .board_icon { right: auto; left: 32px; }
+[dir="rtl"] .kenway .kw_call .lastpost img.avatar { float: left; margin: 2px 12px 4px 0; }
+[dir="rtl"] .kenway .poster .kw_flag, [dir="rtl"] .kw_glass { float: left; }
+[dir="rtl"] .kw_log .post_wrapper::before { left: auto; right: 194px; }
+[dir="rtl"] .kenway #topic_container > div::before { left: auto; right: 73px; }
+[dir="rtl"] .kenway #topic_container > div, [dir="rtl"] .kenway #messageindex > #topic_header { padding: 0 0 0 18px; }
+[dir="rtl"] .kenway .keyinfo .modified, [dir="rtl"] .kenway .under_message ul.quickbuttons { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .kw_knot { left: auto; right: -9px; }
+[dir="rtl"] .kenway .kw_rail .menu_nav li ul { left: auto; right: 0; }
+[dir="rtl"] .kenway .kw_rail .menu_nav li li ul { right: 100%; }
+
+/* ==========================================================
+   15. Motion and print
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+	.kenway *, .kenway *::before, .kenway *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+	.kenway #top_section, .kenway #header, .kw_rail, .kw_view, .kw_sloop, .kw_line, .kw_below, .kw_knot, .kenway .quickbuttons, .kenway #quickreply, .kenway .pagesection { display: none !important; }
+	.kenway #footer.kw_deep { min-height: 0; background: none; }
+	.kenway #footer li, .kenway #footer a { color: #000 !important; }
+	.kenway .kw_call.up_contain { padding-top: 12px !important; background: none !important; }
+	.kenway .kw_call, .kenway .kw_call * { color: #000 !important; }
+}
