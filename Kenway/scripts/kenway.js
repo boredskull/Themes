@@ -1,5 +1,5 @@
 /*!
- * Kenway, an SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see license.txt.
+ * Kenway, an SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see LICENSE.txt.
  * The ship's bell, the helm, the menu's "More", the sloop and the log line.
  */
 (function () {
@@ -116,7 +116,7 @@
 			while (rest.firstElementChild)
 				list.insertBefore(rest.firstElementChild, more);
 			more.hidden = true;
-			if (window.matchMedia('(max-width: 720px)').matches)
+			if (window.matchMedia('(max-width: 560px)').matches)
 				return;
 
 			var room = rail.clientWidth - 40, items = Array.prototype.slice.call(list.children).filter(function (item) {

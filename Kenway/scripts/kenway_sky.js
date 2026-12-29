@@ -1,5 +1,5 @@
 /*!
- * Kenway, an SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see license.txt.
+ * Kenway, an SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see LICENSE.txt.
  * Picks the sky before the page is painted: the member's choice, or the hour on their own clock.
  */
 (function (root) {

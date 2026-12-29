@@ -1,6 +1,6 @@
 /*
  * Kenway, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
- * ISC licence, see license.txt. The view from the helm.
+ * ISC licence, see LICENSE.txt. The view from the helm.
  *
  *  1. Fonts            6. Page frame        11. Forms and buttons
  *  2. The five skies   7. Ports of call     12. The rest of SMF
@@ -12,11 +12,11 @@
 /* ==========================================================
    1. Fonts
    ========================================================== */
-@font-face { font-family: "Kenway Fell"; src: url(../fonts/fell.woff) format("woff"); font-display: swap; }
-@font-face { font-family: "Kenway Fell"; src: url(../fonts/fell-italic.woff) format("woff"); font-style: italic; font-display: swap; }
-@font-face { font-family: "Kenway Fell SC"; src: url(../fonts/fell-sc.woff) format("woff"); font-display: swap; }
-@font-face { font-family: "Kenway Text"; src: url(../fonts/vollkorn.woff) format("woff"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "Kenway Text"; src: url(../fonts/vollkorn-italic.woff) format("woff"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Kenway Fell"; src: url(../fonts/fell.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Kenway Fell"; src: url(../fonts/fell-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Kenway Fell SC"; src: url(../fonts/fell-sc.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Kenway Text"; src: url(../fonts/vollkorn.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Kenway Text"; src: url(../fonts/vollkorn-italic.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
 
 /* ==========================================================
    2. The five skies. Everything on every page is coloured from here.
@@ -336,7 +336,8 @@ html { background: var(--kw-sea3); }
 	right: 0;
 	top: calc(100% + 7px);
 	z-index: 80;
-	width: 190px;
+	box-sizing: border-box;
+	width: 204px;
 	margin: 0;
 	padding: 6px;
 	list-style: none;
@@ -666,7 +667,9 @@ html { background: var(--kw-sea3); }
 .kenway .news h2 { color: var(--kw-ink); }
 .kenway .navigate_section { margin: 7px 0 0; padding: 0; }
 .kenway .navigate_section ul { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; font-size: .97rem; }
-.kenway .navigate_section ul li { float: none; display: inline-flex; align-items: center; padding: 0; }
+.kenway .navigate_section ul li { float: none; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .25em; padding: 0; }
+.kenway .navigate_section .dividers { align-self: center; }
+.kenway .navigate_section ul li, .kenway .navigate_section ul li * { font-size: .97rem; line-height: 1.55; }
 .kenway .navigate_section ul li a { padding: 2px 0; }
 .kenway .navigate_section ul li.last a { color: var(--kw-soft); }
 .kenway .dividers { width: 22px; height: 0; margin: 0 9px; padding: 0; border-top: 2px dotted var(--kw-brass); font-size: 0; }
@@ -1075,7 +1078,21 @@ html { background: var(--kw-sea3); }
 .kenway .quickbuttons > li, .kenway .quickbuttons li { float: none; margin: 0; padding: 0; background: none; border: 0; }
 .kenway .quickbuttons > li > a { display: flex; align-items: center; gap: 5px; border-color: transparent; background: none; }
 .kenway .quickbuttons li ul { background: var(--kw-paper); border: 1px solid var(--kw-line); border-radius: 2px; box-shadow: 0 14px 26px -12px var(--kw-drop); }
-.kenway .quickbuttons li ul li a { display: block; width: auto; border: 0; }
+.kenway .quickbuttons li ul { width: max-content; }
+.kenway .quickbuttons li ul li a { display: flex; align-items: center; gap: 7px; width: auto; border: 0; white-space: nowrap; }
+/* SMF places the notifications menu by its spot on the page: keep it under its button */
+.kenway .buttonlist { position: relative; }
+.kenway .buttonlist > .top_menu {
+	top: calc(100% + 6px) !important;
+	left: auto !important;
+	right: 0;
+	box-sizing: border-box;
+	width: min(400px, calc(100vw - 32px));
+	min-width: 0;
+	height: auto !important;
+}
+.kenway .pagesection { position: relative; overflow: visible; }
+.kenway .pagesection:has(.top_menu[style*="block"]) { z-index: 5; }
 .kenway input[type="text"], .kenway input[type="password"], .kenway input[type="email"], .kenway input[type="url"], .kenway input[type="number"], .kenway input[type="date"], .kenway input[type="search"], .kenway input[type="tel"], .kenway select, .kenway textarea {
 	background: var(--kw-paper);
 	border: 1px solid color-mix(in srgb, var(--kw-line) 60%, var(--kw-soft));
@@ -1086,6 +1103,8 @@ html { background: var(--kw-sea3); }
 	font-size: 1rem;
 }
 .kenway input[type="text"], .kenway input[type="password"], .kenway input[type="email"], .kenway input[type="url"], .kenway input[type="number"], .kenway input[type="date"], .kenway input[type="search"], .kenway input[type="tel"], .kenway select { min-height: 34px; padding: 3px 9px; }
+.kenway input[type="number"] { min-width: 5.4em; }
+.kenway input[type="time"] { min-height: 34px; padding: 3px 6px; background: var(--kw-paper); border: 1px solid color-mix(in srgb, var(--kw-line) 60%, var(--kw-soft)); border-radius: 2px; color: var(--kw-ink); font: 400 .95rem var(--kw-text); }
 .kenway input[type="checkbox"], .kenway input[type="radio"] { accent-color: var(--kw-sea2); }
 .kenway .pagesection { display: flow-root; margin: 0 0 12px; padding: 0; }
 .kenway .pagelinks { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 0; }
@@ -1104,6 +1123,8 @@ html { background: var(--kw-sea3); }
 .kenway .table_grid td { border-color: var(--kw-line); }
 .kenway hr { border-color: var(--kw-line); background: none; }
 .kenway .popup_window, .kenway .popup_content { background: var(--kw-paper); border-color: var(--kw-line); color: var(--kw-ink); }
+/* pop-ups open over the top bar and the rail */
+.kenway .popup_container, .kenway .popup_container[id] { z-index: 100 !important; }
 .kenway .popup_window { border-top: 4px solid var(--kw-brass); border-radius: 0; }
 .kenway .popup_heading { background: none; border-bottom: 1px solid var(--kw-line); color: var(--kw-ink); font: 400 1.25rem var(--kw-fell); }
 .kenway .generic_menu .dropmenu, .kenway .dropmenu.generic_menu { background: none; }
@@ -1118,6 +1139,16 @@ html { background: var(--kw-sea3); }
 .kenway .ui-datepicker { color-scheme: light; }
 /* SMF's own icons are dark: lift them on dark paper */
 .kw_night .windowbg .main_icons:not(.on, .off), .kw_storm .windowbg .main_icons:not(.on, .off), .kw_night .quickbuttons .main_icons, .kw_storm .quickbuttons .main_icons { filter: brightness(1.55); }
+/* these two are black, so they are turned light instead */
+:is(.kw_night, .kw_storm) :is(.windowbg, .quickbuttons, .kenway) .main_icons.quote, :is(.kw_night, .kw_storm) .kenway a[class*="mobile_generic_menu"] .menu_icon { filter: invert(.85); }
+.kenway :is(label, span)[style*="#777"] { color: var(--kw-soft) !important; }
+/* today */
+.kenway #main_grid td.calendar_today, .kenway #month_grid td.calendar_today { background: color-mix(in srgb, var(--kw-brass) 30%, var(--kw-paper)); }
+/* the first row of admin and profile menus opens over the second */
+@media (min-width: 561px) {
+	.kenway #genericmenu, .kenway #adm_submenus { position: relative; z-index: 4; }
+	.kenway #adm_submenus { z-index: 3; }
+}
 /* the editor's own page stays white in every sky, so its toolbar does too */
 .kenway .sceditor-container { max-width: 100%; border-color: var(--kw-line); border-radius: 2px; }
 .kenway .sceditor-container textarea { background: #fff; color: #222; }
@@ -1207,6 +1238,9 @@ html { background: var(--kw-sea3); }
 	.kenway #search_form select { display: none; }
 	.kenway #search_form, .kenway #search_form input[type="search"] { min-width: 0; flex: 0 1 200px; }
 	.kenway #top_info > li { white-space: nowrap; }
+	/* clear of the forum's name, and of the ship */
+	.kw_day, .kw_night { --kw-sun-x: 55%; }
+	.kw_title .kw_hoist .kw_flag { zoom: .64; }
 	.kw_scene > .kw_ship { width: 400px; height: 303px; right: 2%; }
 	.kw_across_4 .kw_call, .kw_across_3 .kw_call { flex-basis: 50%; }
 	.kenway h1.forumtitle { max-width: 52%; }
@@ -1251,23 +1285,22 @@ html { background: var(--kw-sea3); }
 }
 @media (max-width: 720px) {
 	.kenway #top_section .inner_wrap { flex-wrap: wrap; gap: 5px 8px; padding: 5px 10px; }
+	.kw_day, .kw_night { --kw-sun-x: 76%; --kw-sun-y: 7%; }
+	.kenway #top_section .inner_wrap:not(:has(#languages_form)) { flex-wrap: nowrap; }
+	.kenway #top_info > li > a, .kenway #top_info > li > a:visited { padding: 5px 8px; }
+	.kw_bell { min-width: 0; }
+	.kw_bell_button { max-width: 100%; padding: 0 9px; gap: 7px; font-size: .95rem; }
+	.kw_bell_icon { flex: none; }
+	.kw_bell_text { padding-inline: 1px 4px; overflow: hidden; text-overflow: ellipsis; }
+	.kenway .alert_text, .kenway #alerts_menu .unread_notify { white-space: normal; }
+	.kenway .table_grid th, .kenway .table_grid tr td { padding-left: 5px; padding-right: 5px; }
+	.kenway.action_admin table.table_grid, .kenway.action_moderate table.table_grid, .kenway table#stats { display: block; overflow-x: auto; }
 	.kenway #top_info .textmenu { display: none; }
 	.kenway #top_info .button_login .textmenu, .kenway #top_info .button_signup .textmenu { display: inline; }
 	.kenway #top_section li.welcome { display: none; }
 	.kenway #search_form { display: none; }
 	.kenway .pagesection > .buttonlist, .kenway #moderationbuttons { display: none; }
 	.kenway #wrapper { padding: 0 14px 40px; }
-	.kenway .kw_rail .mobile_user_menu { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; padding: 12px; background: none; border: 0; color: var(--kw-cream); font: 400 1.16rem var(--kw-sc); cursor: pointer; }
-	.kenway .mobile_user_menu .menu_icon { width: 22px; height: 16px; margin: 0; background: linear-gradient(var(--kw-brass-lt) 0 0) 0 0 / 100% 2px, linear-gradient(var(--kw-brass-lt) 0 0) 0 50% / 100% 2px, linear-gradient(var(--kw-brass-lt) 0 0) 0 100% / 100% 2px; background-repeat: no-repeat; }
-	.kenway .mobile_user_menu .menu_icon::before { content: none; }
-	.kenway #mobile_user_menu .popup_heading { display: block; }
-	.kenway .kw_rail .menu_nav { display: block; padding: 6px 0; white-space: normal; }
-	.kenway .kw_rail .menu_nav > li > a, .kenway .kw_rail .menu_nav > li > a:visited { padding: 11px 18px; border-bottom: 1px solid var(--kw-line); color: var(--kw-ink); }
-	.kenway .kw_rail .menu_nav > li > a.active { color: var(--kw-link); box-shadow: inset 4px 0 var(--kw-brass); }
-	.kenway .kw_rail .menu_nav > li > a:hover, .kenway .kw_rail .menu_nav > li:hover > a { background: var(--kw-paper2); color: var(--kw-link); }
-	.kenway .kw_rail .menu_nav .subsections > a::after { position: static; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; border: 0; transform: none; color: var(--kw-soft); }
-	.kenway .kw_rail .menu_nav > li, .kenway .kw_rail .menu_nav > li > a { box-sizing: border-box; width: 100%; }
-	.kenway .kw_rail .menu_nav li ul { position: static; min-width: 0; border: 0; box-shadow: none; }
 	.kw_title { padding: 24px 18px 0; }
 	.kenway h1.forumtitle { max-width: 100%; }
 	.kw_title .kw_hoist { flex-wrap: wrap; gap: 5px 10px; border: 0; }
@@ -1285,6 +1318,20 @@ html { background: var(--kw-sea3); }
 	.kw_kelp_2 { display: none; }
 	.kw_wreck { opacity: .7; }
 }
+/* the point where SMF turns its menus into pop-ups */
+@media (max-width: 560px) {
+	.kenway .kw_rail .mobile_user_menu { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; padding: 12px; background: none; border: 0; color: var(--kw-cream); font: 400 1.16rem var(--kw-sc); cursor: pointer; }
+	.kenway .mobile_user_menu .menu_icon { width: 22px; height: 16px; margin: 0; background: linear-gradient(var(--kw-brass-lt) 0 0) 0 0 / 100% 2px, linear-gradient(var(--kw-brass-lt) 0 0) 0 50% / 100% 2px, linear-gradient(var(--kw-brass-lt) 0 0) 0 100% / 100% 2px; background-repeat: no-repeat; }
+	.kenway .mobile_user_menu .menu_icon::before { content: none; }
+	.kenway #mobile_user_menu .popup_heading { display: block; }
+	.kenway .kw_rail .menu_nav { display: block; padding: 6px 0; white-space: normal; }
+	.kenway .kw_rail .menu_nav > li > a, .kenway .kw_rail .menu_nav > li > a:visited { padding: 11px 18px; border-bottom: 1px solid var(--kw-line); color: var(--kw-ink); }
+	.kenway .kw_rail .menu_nav > li > a.active { color: var(--kw-link); box-shadow: inset 4px 0 var(--kw-brass); }
+	.kenway .kw_rail .menu_nav > li > a:hover, .kenway .kw_rail .menu_nav > li:hover > a { background: var(--kw-paper2); color: var(--kw-link); }
+	.kenway .kw_rail .menu_nav .subsections > a::after { position: static; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; border: 0; transform: none; color: var(--kw-soft); }
+	.kenway .kw_rail .menu_nav > li, .kenway .kw_rail .menu_nav > li > a { box-sizing: border-box; width: 100%; }
+	.kenway .kw_rail .menu_nav li ul { position: static; min-width: 0; border: 0; box-shadow: none; }
+}
 
 /* right-to-left: the ship goes about, and everything that hangs on a side changes over */
 [dir="rtl"] .kw_scene { transform: scaleX(-1); }
@@ -1301,6 +1348,11 @@ html { background: var(--kw-sea3); }
 [dir="rtl"] .kw_knot { left: auto; right: -9px; }
 [dir="rtl"] .kenway .kw_rail .menu_nav li ul { left: auto; right: 0; }
 [dir="rtl"] .kenway .kw_rail .menu_nav li li ul { right: 100%; }
+[dir="rtl"] .kenway .kw_rail .menu_nav > li.kw_more > ul { left: 0; right: auto; }
+[dir="rtl"] .kenway .kw_rail .menu_nav > li.kw_more > ul ul { left: 100%; right: auto; }
+[dir="rtl"] .kenway .buttonlist > .top_menu { left: 0 !important; right: auto; }
+[dir="rtl"] .kenway .kw_rail .menu_nav li li.subsections > a::after { transform: rotate(135deg); }
+[dir="rtl"] .kenway #footer li.kw_links a { margin: 0 0 0 24px; }
 
 /* ==========================================================
    15. Motion and print

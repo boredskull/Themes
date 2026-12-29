@@ -11,7 +11,7 @@
  *
  * Kenway, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Kenway's own changes: ISC licence, see license.txt.
+ * Kenway's own changes: ISC licence, see LICENSE.txt.
  */
 
 /**
