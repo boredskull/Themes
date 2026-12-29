@@ -51,7 +51,7 @@
 	/* Text */
 	--au-text: light-dark(#0f172a, #e8ebf2);
 	--au-text-2: light-dark(#475569, #a3aabb);
-	--au-muted: light-dark(#64748b, #7b8396);
+	--au-muted: light-dark(#56657b, #949cae);
 
 	/* Depth and shape */
 	--au-shadow: 0 1px 2px light-dark(rgba(15, 23, 42, 0.04), rgba(0, 0, 0, 0.3)), 0 8px 24px light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.35));
@@ -167,6 +167,10 @@ input[type="file"] {
 }
 select[size], select[multiple] {
 	height: auto;
+}
+/* some of SMF's ordinary drop-downs have a size too */
+select:is([size="0"], [size="1"]):not([multiple]) {
+	height: 38px;
 }
 
 /* ------------------------------------------------------------------
@@ -339,10 +343,11 @@ h1.forumtitle.au_brand a, h1.forumtitle.au_brand a:visited, h1.forumtitle.au_bra
 }
 #main_menu .dropmenu {
 	display: flex;
-	flex-wrap: wrap;
 	gap: 2px;
 }
 #main_menu .dropmenu > li {
+	flex: none;
+	white-space: nowrap;
 	position: relative;
 	margin: 0;
 	font-size: 14px;
@@ -381,6 +386,31 @@ h1.forumtitle.au_brand a, h1.forumtitle.au_brand a:visited, h1.forumtitle.au_bra
 	top: calc(100% + 10px);
 	left: 0;
 	margin: 0;
+}
+
+#main_menu .dropmenu .au_more > ul {
+	left: auto;
+	right: 0;
+}
+#main_menu .dropmenu .au_more ul ul {
+	left: auto;
+	right: 100%;
+	top: 0;
+}
+#main_menu .au_more li > a .main_icons {
+	display: none;
+}
+[dir="rtl"] #main_menu .dropmenu li ul {
+	left: auto;
+	right: 0;
+}
+[dir="rtl"] #main_menu .dropmenu .au_more > ul {
+	left: 0;
+	right: auto;
+}
+[dir="rtl"] #main_menu .dropmenu .au_more ul ul {
+	left: 100%;
+	right: auto;
 }
 
 /* Tools: search, member chips, mode button */
@@ -577,6 +607,9 @@ h1.forumtitle.au_brand a, h1.forumtitle.au_brand a:visited, h1.forumtitle.au_bra
 	outline-offset: 3px;
 }
 @media (prefers-color-scheme: dark) {
+	:root:not([data-mode="light"]) #au_page :is(.toggle_up, .toggle_down) {
+		filter: invert(1) hue-rotate(180deg) brightness(1.3);
+	}
 	:root:not([data-mode="light"]) .au_mode_icon {
 		width: 10px;
 		height: 10px;
@@ -1402,7 +1435,57 @@ dl.settings dt, dl.settings dd, .settings_title {
 	filter: var(--au-icon-filter);
 }
 .quickbuttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
 	gap: 6px;
+}
+.quickbuttons > li {
+	float: none;
+}
+.quickbuttons > li:hover {
+	background: none;
+	box-shadow: none;
+}
+.inline_mod_check, .inline_mod_check:last-child, .inline_mod_check:only-child {
+	display: inline-grid;
+	place-items: center;
+	height: 34px;
+	min-height: 34px;
+	margin: 0;
+	padding: 0 12px;
+	border-radius: 999px;
+}
+.quickbuttons li ul, .post_options ul {
+	width: max-content;
+}
+.post_options ul a {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	width: auto;
+	white-space: nowrap;
+}
+/* SMF places the notifications menu by its spot on the page: keep it under its button */
+.buttonlist {
+	position: relative;
+}
+.buttonlist > .top_menu {
+	top: calc(100% + 6px) !important;
+	left: auto !important;
+	right: 0;
+	box-sizing: border-box;
+	width: min(400px, calc(100vw - 32px));
+	min-width: 0;
+	height: auto !important;
+}
+.pagesection {
+	display: flow-root;
+	position: relative;
+	overflow: visible;
+}
+.pagesection:has(.top_menu[style*="block"]) {
+	z-index: 20;
 }
 .quickbuttons > li {
 	background: none;
@@ -1585,7 +1668,9 @@ dl.settings dt, dl.settings dd, .settings_title {
 	font: 800 18px var(--au-font);
 	letter-spacing: -0.02em;
 }
-.popup_container {
+/* pop-ups open over the glass bar */
+.popup_container, .popup_container[id] {
+	z-index: 100 !important;
 	background: light-dark(rgba(15, 23, 42, 0.45), rgba(0, 0, 0, 0.7));
 }
 .popup_window {
@@ -1824,7 +1909,148 @@ legend {
 	margin-top: -14px;
 }
 
+/* ------------------------------------------------------------------
+   SMF's own pages: text, lines and boxes that the default styles only
+   colour for a light page
+   ------------------------------------------------------------------ */
+#au_page :is(h4, h5, .position, dt, legend),
+#au_page :is(.list_posts, .topic_details, .username) :is(h5, span) {
+	color: var(--au-text);
+}
+#au_page .display_title, #au_page .display_title span {
+	color: var(--au-text);
+}
+#au_page :is(#display_head, .information) > p, #au_page .position, #au_page .topic_details h5 span {
+	color: var(--au-text-2);
+}
+#au_page :is(label, span)[style*="#777"] {
+	color: var(--au-muted) !important;
+}
+#au_page :is(td, .information, .list_posts, #helpmain, li.windowbg, dl.settings, .windowbg) {
+	border-color: var(--au-line-2);
+}
+#au_page .windowbg:is(.sticky, .locked, .selected) {
+	border-color: var(--au-ring);
+}
+#au_page .windowbg.selected {
+	background: linear-gradient(90deg, var(--au-soft), transparent 60%), var(--au-solid);
+}
+#au_page .admin_group legend {
+	padding: 1px 12px;
+	border: 1px solid var(--au-line-2);
+	border-radius: 999px;
+	background: var(--au-card-2);
+}
+#au_page :is(input, select, textarea):disabled {
+	color: var(--au-muted);
+	background: var(--au-card-2);
+	border-color: var(--au-line-2);
+}
+#au_page .pagelinks .button {
+	padding: 0 14px;
+}
+#main_menu .au_more[hidden] {
+	display: none;
+}
+/* bars: member posts, statistics, tasks */
+#au_page :is(.generic_bar, .statsbar) {
+	overflow: hidden;
+	background: var(--au-card-2);
+	border-color: var(--au-line-2);
+	border-radius: 8px;
+}
+#au_page :is(.generic_bar, .statsbar) .bar {
+	background: color-mix(in oklab, var(--au-t1) 45%, var(--au-solid));
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+#au_page :is(.generic_bar, .statsbar) span {
+	color: var(--au-text);
+	text-shadow: none;
+}
+#au_page .toggle_up::before, #au_page .toggle_down::before {
+	border-radius: 5px;
+}
+[data-mode="dark"] #au_page :is(.toggle_up, .toggle_down) {
+	filter: invert(1) hue-rotate(180deg) brightness(1.3);
+}
+/* calendar */
+#au_page :is(.calendar_table, .calendar_week) {
+	background: var(--au-solid);
+	border-color: var(--au-line-2);
+}
+#au_page :is(#main_grid, #month_grid) :is(th, td.weeks) {
+	background: var(--au-card-2);
+	border-color: var(--au-line-2);
+	color: var(--au-text-2);
+}
+#au_page :is(.calendar_table, .calendar_week) .days_wrapper {
+	border-color: var(--au-line-2);
+}
+#au_page :is(#main_grid, #month_grid) td.days {
+	border-color: var(--au-line-2);
+	border-radius: 0;
+	box-shadow: none;
+}
+#au_page :is(#main_grid, #month_grid) td.days.disabled {
+	background: var(--au-card-2);
+}
+#au_page :is(#main_grid, #month_grid) td.days.calendar_today {
+	background: color-mix(in oklab, var(--au-t1) 18%, var(--au-solid));
+}
+#au_page .week_month_title a {
+	color: var(--au-text);
+}
+#au_page .holiday > span {
+	color: light-dark(#025dff, #82aaff);
+}
+/* the search box beside a heading in the admin area */
+.cat_bar .admin_search {
+	float: right;
+	margin: 6px 8px 0 12px;
+	padding: 0;
+}
+/* headings and the box below them are one card */
+#au_page :is(.cat_bar, .title_bar) + :is(.windowbg, .roundframe, .information, .descbox) {
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+/* a heading row in a table is still a table row */
+.table_grid tr.title_bar {
+	display: table-row;
+	border: 0;
+}
+#au_page a[class*="mobile_generic_menu"] .menu_icon {
+	filter: var(--au-icon-filter);
+}
+h1.forumtitle.au_brand a {
+	text-shadow: none;
+}
+/* the first row of admin and profile menus opens over the second */
+@media (min-width: 561px) {
+	#genericmenu, #adm_submenus {
+		position: relative;
+		z-index: 4;
+	}
+	#adm_submenus {
+		z-index: 3;
+	}
+}
+
 /* Right-to-left */
+[dir="rtl"] .buttonlist > .top_menu {
+	left: 0 !important;
+	right: auto;
+}
+[dir="rtl"] .cat_bar .admin_search {
+	float: left;
+	margin: 6px 12px 0 8px;
+}
+[dir="rtl"] .boardindex_table .main_container > .cat_bar h3::before {
+	margin-right: 0;
+	margin-left: 14px;
+}
 [dir="rtl"] .au_tools {
 	margin-left: 0;
 	margin-right: auto;

@@ -30,6 +30,28 @@
 }
 
 @media (max-width: 720px) {
+	.navigate_section ul li {
+		line-height: 1.7;
+		white-space: normal;
+	}
+	.table_grid th, .table_grid tr td {
+		padding-left: 6px;
+		padding-right: 6px;
+	}
+	.action_admin table.table_grid, .action_moderate table.table_grid, table#stats {
+		display: block;
+		overflow-x: auto;
+	}
+	.cat_bar .admin_search {
+		float: none;
+		box-sizing: border-box;
+		width: 100%;
+		margin: 0;
+		padding: 8px 10px 0;
+	}
+	.admin_search input[type="search"] {
+		width: 100%;
+	}
 	#au_page {
 		width: calc(100% - 20px);
 		padding-top: 10px;
@@ -141,8 +163,10 @@
 		display: inline-block;
 		filter: var(--au-icon-filter);
 	}
-	#mobile_user_menu .popup_window {
+	#mobile_user_menu .popup_window, #genericmenu .popup_window, #adm_submenus .popup_window {
 		background: var(--au-solid);
+		border: 1px solid var(--au-line-2);
+		border-radius: 18px;
 	}
 	h1.forumtitle {
 		max-width: none;

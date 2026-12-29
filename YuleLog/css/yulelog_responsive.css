@@ -8,7 +8,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /* Narrow desktops */
@@ -189,13 +189,17 @@
 	}
 	.yulelog #top_info {
 		order: 2;
+		margin: 0 auto 0 0;
 	}
 	.yulelog #top_info > li > a {
 		padding: 0 8px;
 	}
+	.yulelog #top_info, .yulelog #top_info > li {
+		position: static;
+	}
 	.yulelog #top_info .top_menu {
-		position: fixed;
-		top: 74px;
+		position: absolute;
+		top: calc(100% + 8px);
 		left: 8px;
 		right: 8px;
 		width: auto;
@@ -444,5 +448,43 @@
 		white-space: normal;
 		overflow: visible;
 		text-overflow: clip;
+	}
+}
+
+/* Phones: the menu button sits at the end of the bar, and the admin menu opens over the bar */
+@media (max-width: 560px) {
+	.yulelog #top_section #main_menu {
+		flex: none !important;
+		width: 0;
+	}
+	.yulelog #top_section a.mobile_user_menu {
+		margin-left: auto;
+	}
+	.yulelog #wrapper:has(.popup_container[style*="block"]) {
+		z-index: 70;
+	}
+}
+
+/* Phones: the moon hangs over the pines, clear of the forum's name */
+@media (max-width: 560px) {
+	.yl_lodge_head .yl_moon {
+		top: 100px;
+		right: 9%;
+		width: 26px;
+		height: 26px;
+	}
+	.yulelog :is(#genericmenu, #adm_submenus) .popup_window {
+		border: 1px solid var(--yl-line-strong);
+		border-radius: 18px;
+	}
+}
+@media (max-width: 720px) {
+	.yulelog .table_grid :is(th, td) {
+		padding-left: 6px;
+		padding-right: 6px;
+	}
+	.yulelog:has(.action_admin, .action_moderate, .action_stats) table.table_grid {
+		display: block;
+		overflow-x: auto;
 	}
 }

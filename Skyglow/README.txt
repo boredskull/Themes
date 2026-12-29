@@ -1,95 +1,158 @@
-SKYGLOW for SMF 2.1  -  version 1.1.0
-=====================================
+[center][img]https://boredskull.net/template/header.png[/img]
 
-A modern SMF 2.1 theme built almost entirely in CSS that leaves the classic
-SMF look behind:
+[size=18pt][b]Skyglow 1.1.1[/b][/size]
+[i]Let your community shine.[/i][/center]
 
-  - a floating frosted-glass bar holding the forum name, the menu, a pill
-    search, icon chips for messages / alerts / profile and the mode button
-  - an aurora of soft colour behind the whole page (it can drift, if you like)
-  - a bento-grid welcome area on the board index: a big welcome tile with
-    gradient type and quick buttons, the news tile and three stat tiles
-  - boards laid out as bento cards; the first board of each category is a
-    wide featured card when there is room (container queries)
-  - big category headings instead of colour bars, chevron breadcrumbs
-  - posts as cards with the poster as a header row (avatar, name, group chip)
-  - six palettes (theme variants): Borealis, Dusk, Ember, Lagoon, Orchid
-    and Mono - each with a light and a dark mode
-  - dark mode follows the visitor's device; the moon/sun button switches it
-    and the choice is remembered in their browser
-  - the logo mark, board icons, avatar badges and mode icon are CSS; every
-    other icon comes from the default theme
+Skyglow is a theme that puts Simple Machines Forum under a glowing aurora, with a floating glass bar, a welcome area and boards laid out as cards of different sizes. It is built almost entirely in CSS and comes in six palettes, each with a light and a dark mode.
 
-INSTALL
-  Admin > Themes and Layout > Install a new theme > upload Skyglow.zip
-  (theme_info.xml sits at the zip root, so SMF installs it as "Skyglow").
+[size=14pt][b]🎨 Design & Features[/b][/size]
+[hr]
+[list]
+[li][b]Glass bar:[/b] floats over the page, with your menu, search and member controls[/li]
+[li][b]One-row menu:[/b] items that do not fit move into a More menu[/li]
+[li][b]Aurora background:[/b] soft colours behind every page, which can drift if you like[/li]
+[li][b]Welcome area:[/b] a greeting, quick buttons, your news and forum totals on the board index[/li]
+[li][b]Gradient headings:[/b] in the welcome area[/li]
+[li][b]Board cards:[/b] the first board in each category is wider when there is room. A single-column list is also available[/li]
+[li][b]Large category headings:[/b] in place of the usual bars[/li]
+[li][b]Chevron breadcrumbs:[/b] above each page[/li]
+[li][b]Post cards:[/b] with the avatar, name and group across the top[/li]
+[li][b]Six palettes:[/b] Borealis, Dusk, Ember, Lagoon, Orchid and Mono[/li]
+[li][b]Light and dark modes:[/b] for every palette, which makes 12 combinations[/li]
+[li][b]Automatic appearance:[/b] follows the visitor's device, and a choice made with the button is remembered in the browser[/li]
+[li][b]Drawn in CSS:[/b] the logo mark, board icons and avatar badges[/li]
+[li][b]Made for everyone:[/b] desktops, tablets, phones and reduced motion[/li]
+[/list]
 
-UPGRADING FROM AN EARLIER VERSION
-  Unzip Skyglow.zip and upload its files over your existing Themes/Skyglow
-  folder (by FTP or your host's file manager). Your theme settings are kept.
-  Please don't upgrade by uploading the zip in Themes and Layout: SMF 2.1
-  shows the new version number but leaves the old files in place.
+[size=14pt][b]📸 Screenshot[/b][/size]
+[hr]
+See thumbnail.png in the images folder, or the [url=https://boredskull.net/forum/index.php/topic,116.0.html]release topic[/url] for full-size pictures.
 
-PALETTES
-  - pick the forum default in Admin > Themes and Layout > Theme Settings
-  - leave "Disable user variant selection" unticked there to let members
-    choose their own
-  Each palette is css/index_{palette}.css and sets the three aurora colours
-  (--au-a, --au-b, --au-c) and two deeper tones for buttons and links
-  (--au-accent, --au-accent-2). A new palette is a tiny file plus one entry
-  in $settings['theme_variants'] in index.template.php.
+[size=14pt][b]🐛 Fixed in 1.1.1[/b][/size]
+[hr]
+[b]Dark mode[/b]
+[list]
+[li]Board and topic titles, profile details, topic summaries and form headings can be read. They were dark grey on a dark page[/li]
+[li]The calendar is dark. Its headings, week numbers and today's date were white, and hard to read[/li]
+[li]The bars in the statistics and members list match the theme[/li]
+[li]Tables, the help page, disabled boxes, the admin centre and the theme list no longer have white lines or boxes[/li]
+[/list]
 
-THEME SETTINGS
-  Default colour mode       Follow the visitor's device / Light / Dark
-  Boards as a list          rows in one card instead of the bento grid
-  Hide the welcome area     no hero on the board index
-  Let the aurora drift      off by default, as it keeps every visitor's device
-                            working while a page is open (always still for
-                            visitors who prefer reduced motion)
-  Extra "Home" button URL   adds a Home tab to your main site and renames the
-                            forum's own Home tab to "Forum"
-  The usual SMF options (logo image URL, slogan, random news line) still work.
-  With the welcome area hidden (or on other pages), the news line shows as a
-  slim pill under the bar.
+[b]Every mode[/b]
+[list]
+[li]The main menu stays on one row. It wrapped onto two or three on many screens[/li]
+[li]The headings of tables line up with their columns, in the members list and admin area[/li]
+[li]Pop-ups, such as help and the admin menu on phones, open over the glass bar[/li]
+[li]The notifications menu in topics and boards opens under its button[/li]
+[li]The More menu on posts has each icon beside its label[/li]
+[li]Headings join the box below them[/li]
+[li]Small text is easier to read[/li]
+[li]Drop-down lists in the admin area are no longer squashed[/li]
+[li]Phones and small tablets: tables and admin pages stay inside the screen[/li]
+[li]Saving Theme Settings keeps Skyglow's own image address. It was replaced with the default theme's, which changed the picture in the theme list[/li]
+[li]SMF's own comments are back in the main template, for mods that use them as install points[/li]
+[li]SMF's licence is included for the templates based on its default theme[/li]
+[li]About half the download size, with smaller pictures in the theme list[/li]
+[/list]
 
-FILES
-  index.template.php           layout (glass bar, welcome area, footer)
-  Settings.template.php        default settings + Skyglow options
-  css/skyglow.css               the theme, loaded right after the default index.css
-  css/index_*.css              the six palettes
-  css/skyglow_responsive.css    tablet and phone layouts
-  scripts/skyglow.js            the light/dark switch
-  scripts/                     also the output folder for SMF's minified JavaScript
-  languages/ThemeStrings.english.php  theme strings (copy to translate)
-  languages/Settings.english.php      description + palette names
-  Every other template, CSS file, script and image falls back to the default
-  theme automatically.
+[size=14pt][b]🆕 New Since 1.0.0[/b][/size]
+[hr]
+[list]
+[li]The aurora is drawn with gradients in place of a very large blur[/li]
+[li]The aurora is still by default. Let the aurora drift brings the movement back[/li]
+[li]The welcome area and pop-ups no longer blur what is behind them[/li]
+[li]Shared CSS and JavaScript are downloaded once, not once for each type of page[/li]
+[/list]
 
-BROWSER SUPPORT
-  Uses light-dark(), color-mix(), container queries and backdrop-filter -
-  supported by every current browser (Chrome/Edge 123+, Firefox 120+,
-  Safari 17.5+).
+[size=14pt][b]📥 Installation[/b][/size]
+[hr]
+[list]
+[li]Download the Skyglow theme package[/li]
+[li]Make sure the file is named [b]Skyglow.zip[/b][/li]
+[li]Navigate to [b]Admin > Configuration > Themes and Layout[/b][/li]
+[li]Upload the theme package using the [b]Install a New Theme[/b] option[/li]
+[li]Select Skyglow and choose your palette and mode[/li]
+[/list]
 
-NOTES
-  The post editor's writing area keeps SMF's own (light) look in dark mode.
+[b]Upgrading:[/b] copy the files from Skyglow.zip over your existing Skyglow folder in Themes, by FTP or your host's file manager. Then empty the forum cache in [b]Admin > Maintenance > Forum Maintenance[/b]. Your settings are kept.
 
-EFFICIENCY
-  SMF joins the CSS and JavaScript of each page into one file. Pages that use
-  slightly different files each get their own copy, so visitors keep downloading
-  the same styles. Skyglow sends the files shared by every page as their own
-  bundles, which browsers download once, followed by what the page needs.
-  This needs "Minimize CSS and JavaScript files" to be on in SMF's settings.
+Please do not upgrade by uploading the zip in Themes and Layout. SMF shows the new version number but can leave the old files in place.
 
-CHANGELOG
-  1.1.0  Efficiency release.
-         - the aurora is drawn with gradients instead of a huge blur
-         - the aurora is still by default; "Let the aurora drift" brings the
-           movement back and replaces "Keep the aurora still"
-         - the welcome tiles and pop-ups no longer blur what is behind them
-         - shared CSS and JavaScript are only downloaded once, not once per
-           page type
-         - much smaller theme picker thumbnails
-  1.0.0  First release.
+If you have saved Theme Settings before, open [b]Theme Settings[/b] for Skyglow and check that the images URL ends in /Themes/Skyglow/images.
 
-LICENSE
-  ISC (see LICENSE.txt).
+[b]Compatibility:[/b] SMF 2.1.x
+[b]Based on:[/b] SMF 2.1 default theme
+[b]Responsive design:[/b] Yes
+[b]Appearances:[/b] Light, Dark or Automatic
+[b]Palettes:[/b] Borealis, Dusk, Ember, Lagoon, Orchid and Mono
+[b]Browsers:[/b] Chrome and Edge 123, Firefox 120, Safari 17.5, or newer
+
+[size=14pt][b]⚙️ Customisation[/b][/size]
+[hr]
+[b]Palettes[/b]
+[list]
+[li][b]Borealis:[/b] teal and green, like the northern lights[/li]
+[li][b]Dusk:[/b] violet and pink[/li]
+[li][b]Ember:[/b] warm tones[/li]
+[li][b]Lagoon:[/b] water blues[/li]
+[li][b]Orchid:[/b] purples[/li]
+[li][b]Mono:[/b] greys[/li]
+[/list]
+
+In [b]Admin > Configuration > Themes and Layout > Theme Settings[/b]:
+[list]
+[li][b]Palette:[/b] choose the default for your forum, and whether members can pick their own[/li]
+[li][b]Default colour mode:[/b] the visitor's device, Light or Dark[/li]
+[li][b]Boards as a list:[/b] rows in place of cards[/li]
+[li][b]Hide the welcome area:[/b] your news then shows below the glass bar[/li]
+[li][b]Let the aurora drift:[/b] off by default, as it keeps every visitor's device working while a page is open[/li]
+[li][b]Extra Home button:[/b] links to your main site. The forum's own Home button is then called Forum[/li]
+[li][b]SMF's own options:[/b] your logo, slogan and news[/li]
+[/list]
+
+To add a palette, copy one of the css/index_ files, change its colours, and add its name to the theme_variants line in index.template.php.
+
+[size=14pt][b]⚡ Performance & Efficiency[/b][/size]
+[hr]
+SMF joins the CSS and JavaScript of each page into one file, so visitors download much of the same code again for each type of page. Skyglow sends the files that every page shares as their own bundles, which browsers download once and keep.
+
+Turn on [b]Minimize CSS and JavaScript files[/b] in SMF's settings to get this benefit.
+
+[size=14pt][b]🧩 Mod Compatibility[/b][/size]
+[hr]
+Skyglow uses SMF's own board, topic and message templates, so most mods that edit those find what they expect. Mods with their own templates, menus or styling may need adjusting.
+
+Individual mod compatibility is not guaranteed.
+
+[size=14pt][b]💡 Good to Know[/b][/size]
+[hr]
+[list]
+[li]Keep SMF's default theme in place. Skyglow uses its icons and templates[/li]
+[li]The aurora never moves for visitors who ask their device for reduced motion[/li]
+[li]The post editor stays light in dark mode[/li]
+[li]Older browsers may not support every feature[/li]
+[li]No fonts or files are loaded from other sites[/li]
+[li]Other languages can be added by copying the English files in the languages folder[/li]
+[li]No SMF core files need to be modified[/li]
+[/list]
+
+[size=14pt][b]💻 Source Code[/b][/size]
+[hr]
+The source code is freely available. Contributions, suggestions and improvements are always welcome.
+[list]
+[li][url=https://github.com/boredskull/Themes/tree/main/Skyglow]GitHub[/url][/li]
+[li][url=https://codeberg.org/BoredSkullOnline]Codeberg[/url][/li]
+[/list]
+
+[hr]
+[center][b]Free and open source. No premium edition.[/b]
+No advertisements. No hidden costs.
+
+Released under the [url=https://opensource.org/license/isc-license-txt]ISC Licence[/url]. Copyright (c) 2026 BoredSkull. See LICENSE.txt.
+Original SMF templates retain their respective BSD licence, copyright Simple Machines and individual contributors. See SMF-LICENSE.txt.
+
+Original theme design by BoredSkull. Icons come from the forum's own default theme.
+
+[b][url=https://boredskull.net/]BoredSkull.net[/url][/b]
+
+[b]Bugs and Support Requests should not be posted in this topic 💀[/b][/center]

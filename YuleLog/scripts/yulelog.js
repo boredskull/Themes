@@ -10,7 +10,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 (function () {
 	'use strict';
@@ -97,8 +97,9 @@
 			return;
 		}
 
+		// SMF keeps a sky picked earlier in the visit above the saved one, so tell it about the new one too.
 		var go = function () {
-			window.location.href = here;
+			window.location.href = withVariant;
 		};
 		var ping = new Image();
 		ping.onload = go;

@@ -1,5 +1,5 @@
 /**
- * YuleLog 1.0.0 by BoredSkull (https://boredskull.net), ISC licence.
+ * YuleLog 1.0.1 by BoredSkull (https://boredskull.net), ISC licence.
  * Sky: Frost. A bright snowy morning: white and ice blue, with a deep blue accent.
  */
 :root {
@@ -14,10 +14,10 @@
 	--yl-surface: #ffffff;
 	--yl-surface-2: #f1f6fd;
 	--yl-surface-3: #e4eefa;
-	--yl-glass: rgb(255 255 255 / 0.8);
+	--yl-glass: rgb(255 255 255 / 0.92);
 	--yl-text: #0f1f3d;
 	--yl-muted: #4c5c7b;
-	--yl-faint: #6a7a98;
+	--yl-faint: #5d6c8a;
 	--yl-line: rgb(15 31 61 / 0.09);
 	--yl-line-strong: rgb(15 31 61 / 0.16);
 	--yl-pine: #c3d5ee;

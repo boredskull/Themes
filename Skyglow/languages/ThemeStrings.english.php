@@ -9,12 +9,13 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.1.0
+ * @version 1.1.1
  */
 
 $txt['au_forum'] = 'Forum';
 $txt['au_site_home'] = 'Home';
 $txt['au_main_nav'] = 'Main menu';
+$txt['au_more'] = 'More';
 $txt['au_search_placeholder'] = 'Search the forum';
 $txt['au_language'] = 'Language';
 $txt['au_mode_toggle'] = 'Dark mode';

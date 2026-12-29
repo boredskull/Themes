@@ -11,7 +11,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  *
  * Contents
  *  1. Fonts
@@ -41,21 +41,21 @@
 @font-face {
 	font-family: "YuleLog Display";
 	src: url("../fonts/Cormorant-Latin.woff2") format("woff2");
-	font-weight: 300 700;
+	font-weight: 500 700;
 	font-display: swap;
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
 	font-family: "YuleLog Display";
 	src: url("../fonts/Cormorant-LatinExt.woff2") format("woff2");
-	font-weight: 300 700;
+	font-weight: 500 700;
 	font-display: swap;
 	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
 	font-family: "YuleLog Sans";
 	src: url("../fonts/NunitoSans-Latin.woff2") format("woff2");
-	font-weight: 200 1000;
+	font-weight: 400 800;
 	font-style: normal;
 	font-display: swap;
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -63,7 +63,7 @@
 @font-face {
 	font-family: "YuleLog Sans";
 	src: url("../fonts/NunitoSans-LatinExt.woff2") format("woff2");
-	font-weight: 200 1000;
+	font-weight: 400 800;
 	font-style: normal;
 	font-display: swap;
 	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -71,7 +71,7 @@
 @font-face {
 	font-family: "YuleLog Sans";
 	src: url("../fonts/NunitoSans-Latin-Italic.woff2") format("woff2");
-	font-weight: 200 1000;
+	font-weight: 400 800;
 	font-style: italic;
 	font-display: swap;
 }
@@ -104,7 +104,7 @@
 	--yl-surface: #12224a;
 	--yl-surface-2: #182b58;
 	--yl-surface-3: #213668;
-	--yl-glass: rgb(18 34 74 / 0.72);
+	--yl-glass: rgb(18 34 74 / 0.9);
 	--yl-text: #eef3ff;
 	--yl-muted: #b2c0dd;
 	--yl-faint: #8c9cc0;
@@ -180,9 +180,13 @@ html.yulelog {
 	background: color-mix(in oklab, var(--yl-accent) 35%, transparent);
 }
 .yulelog strong, .yulelog b {
+	color: inherit;
 	font-weight: 700;
 }
 .yulelog hr {
+	height: 0;
+	background: none;
+	box-shadow: none;
 	border: 0;
 	border-top: 1px solid var(--yl-line);
 }
@@ -229,8 +233,6 @@ html.yulelog {
 	border: 1px solid var(--yl-line);
 	border-radius: var(--yl-pill);
 	box-shadow: var(--yl-shadow);
-	-webkit-backdrop-filter: blur(18px) saturate(1.5);
-	backdrop-filter: blur(18px) saturate(1.5);
 }
 .yulelog #header {
 	display: block;
@@ -1069,7 +1071,12 @@ html.yulelog {
 }
 
 /* Page index */
+.yulelog .pagesection:has(.top_menu[style*="block"]) {
+	z-index: 20;
+}
 .yulelog .pagesection {
+	position: relative;
+	overflow: visible;
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
@@ -1188,6 +1195,9 @@ html.yulelog {
 }
 
 /* Popups and overlays */
+.yulelog .popup_container, .yulelog .popup_container[id] {
+	z-index: 100 !important;
+}
 .yulelog .popup_container {
 	background: rgb(10 12 16 / 0.42);
 }
@@ -1799,9 +1809,31 @@ html.yulelog {
 .yulelog #alerts_menu > div {
 	padding: 8px 10px;
 }
-.yulelog .top_menu .alerts_unread {
-	max-height: 360px;
+/* SMF's scroll bar script measures these menus too small: let them size and scroll themselves */
+.yulelog .top_menu.scrollable {
+	height: auto !important;
+	max-height: none;
+}
+.yulelog .top_menu.scrollable > .viewport {
+	width: auto !important;
+	height: auto !important;
+	max-height: min(430px, 65vh);
+	padding: 0;
 	overflow-y: auto;
+}
+.yulelog .top_menu.scrollable .overview {
+	position: static !important;
+}
+.yulelog .top_menu.scrollable .scroll-bar {
+	display: none !important;
+}
+.yulelog .top_menu .alerts_unread {
+	max-height: none;
+	overflow: visible;
+}
+.yulelog .alerts_opts {
+	display: flex;
+	gap: 14px;
 }
 
 /* The variant picker */
@@ -2090,8 +2122,6 @@ html.yulelog {
 	border: 1px solid var(--yl-line);
 	border-radius: var(--yl-radius);
 	box-shadow: var(--yl-shadow);
-	-webkit-backdrop-filter: blur(14px);
-	backdrop-filter: blur(14px);
 }
 .yl_countdown_lantern {
 	grid-row: 1 / span 2;
@@ -2105,6 +2135,7 @@ html.yulelog {
 .yl_countdown_number {
 	color: var(--yl-text);
 	font: 600 3rem/0.9 var(--yl-display);
+	font-variant-numeric: lining-nums;
 }
 .yl_countdown_label {
 	color: var(--yl-muted);
@@ -2218,14 +2249,6 @@ html.yulelog {
 	filter: invert(0.88) hue-rotate(180deg) brightness(1.1);
 }
 
-/* Frosted glass for boards, posts and panels on night skies */
-.yulelog body:not(.yl_v_frost) .yl_cat .up_contain,
-.yulelog body:not(.yl_v_frost) #forumposts .windowbg,
-.yulelog body:not(.yl_v_frost) #messageindex,
-.yulelog body:not(.yl_v_frost) .roundframe {
-	-webkit-backdrop-filter: blur(10px);
-	backdrop-filter: blur(10px);
-}
 
 /* ==========================================================================
    12. Motion
@@ -2409,11 +2432,9 @@ html.yulelog {
 	top: 0;
 	z-index: 60;
 	margin: 0 0 26px;
-	background: color-mix(in oklab, var(--yl-surface) 86%, transparent);
+	background: var(--yl-surface);
 	border-bottom: 1px solid var(--yl-line);
 	box-shadow: 0 10px 30px -22px rgb(0 0 0 / 0.6);
-	-webkit-backdrop-filter: blur(18px) saturate(1.4);
-	backdrop-filter: blur(18px) saturate(1.4);
 }
 .yulelog #top_section.yl_bar::before {
 	content: "";
@@ -2435,8 +2456,6 @@ html.yulelog {
 	border: 0;
 	border-radius: 0;
 	box-shadow: none;
-	-webkit-backdrop-filter: none;
-	backdrop-filter: none;
 }
 .yulelog #top_section.yl_bar .inner_wrap::before {
 	display: none;
@@ -2488,8 +2507,6 @@ html.yulelog {
 	border: 1px solid var(--yl-line);
 	border-radius: var(--yl-radius);
 	box-shadow: var(--yl-shadow);
-	-webkit-backdrop-filter: blur(12px);
-	backdrop-filter: blur(12px);
 }
 .yl_lodge_card::after,
 .yulelog .yl_layout_rows > div[id$="_boards"]::after,
@@ -2610,8 +2627,6 @@ html.yulelog {
 	background: none;
 	border: 0;
 	box-shadow: none;
-	-webkit-backdrop-filter: none;
-	backdrop-filter: none;
 }
 .yl_lodge_countdown::after {
 	display: none;
@@ -2697,7 +2712,7 @@ html.yulelog {
 .yulelog .yl_layout_rows .up_contain,
 .yulelog .boardindex_table[id$="_childboards"] .up_contain {
 	display: grid;
-	grid-template-columns: 44px minmax(0, 1fr) 104px minmax(0, 230px);
+	grid-template-columns: 44px minmax(0, 1fr) 84px minmax(0, 262px);
 	grid-template-areas: "icon info stats last" ". kids kids kids";
 	align-items: center;
 	gap: 4px 18px;
@@ -3003,8 +3018,6 @@ html.yulelog {
 	border: 0;
 	box-shadow: none;
 	text-align: center;
-	-webkit-backdrop-filter: none;
-	backdrop-filter: none;
 }
 .yulelog #display_head::before {
 	content: "";
@@ -3282,8 +3295,8 @@ html.yulelog {
 .yulelog #forumposts .poster img.avatar {
 	width: 104px;
 	height: 104px;
-	max-width: none;
-	max-height: none;
+	max-width: none !important;
+	max-height: none !important;
 	object-fit: cover;
 	border-radius: 50%;
 	border: 3px solid var(--yl-snowcap);
@@ -3365,4 +3378,173 @@ html.yulelog {
 	white-space: normal;
 	overflow: visible;
 	text-overflow: clip;
+}
+
+/* ------------------------------------------------------------------
+   SMF's own pages: text, lines and boxes that the default styles only
+   colour for a light page
+   ------------------------------------------------------------------ */
+.yulelog #content_section :is(h4, h5, .position, dt, legend),
+.yulelog #content_section :is(.list_posts, .topic_details, .username) :is(h5, span) {
+	color: var(--yl-text);
+}
+.yulelog #content_section .display_title, .yulelog #content_section .display_title span {
+	color: var(--yl-text);
+}
+.yulelog #content_section :is(#display_head, .information) > p, .yulelog #content_section .position, .yulelog #content_section .topic_details h5 span {
+	color: var(--yl-muted);
+}
+.yulelog #content_section :is(label, span)[style*="#777"] {
+	color: var(--yl-muted) !important;
+}
+.yulelog #content_section :is(td, .information, .list_posts, #helpmain, li.windowbg, dl.settings, .windowbg) {
+	border-color: var(--yl-line);
+}
+.yulelog #content_section .windowbg:is(.sticky, .locked, .selected) {
+	border-color: var(--yl-accent-line);
+}
+.yulelog #content_section .windowbg.selected {
+	background: linear-gradient(90deg, var(--yl-accent-soft), transparent 60%), var(--yl-surface);
+}
+.yulelog #content_section .admin_group legend {
+	padding: 1px 12px;
+	border: 1px solid var(--yl-line);
+	border-radius: 999px;
+	background: var(--yl-surface-2);
+}
+.yulelog #content_section :is(input, select, textarea):disabled {
+	color: var(--yl-muted);
+	background: var(--yl-surface-2);
+	border-color: var(--yl-line);
+}
+.yulelog #content_section .pagelinks .button {
+	padding: 0 14px;
+}
+/* bars: member posts, statistics, tasks */
+.yulelog #content_section :is(.generic_bar, .statsbar) {
+	overflow: hidden;
+	background: var(--yl-surface-2);
+	border-color: var(--yl-line);
+	border-radius: 8px;
+}
+.yulelog #content_section :is(.generic_bar, .statsbar) .bar {
+	background: color-mix(in oklab, var(--yl-accent) 45%, var(--yl-surface));
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+.yulelog #content_section :is(.generic_bar, .statsbar) span {
+	color: var(--yl-text);
+	text-shadow: none;
+}
+/* calendar */
+.yulelog #content_section :is(.calendar_table, .calendar_week) {
+	background: var(--yl-surface);
+	border-color: var(--yl-line);
+}
+.yulelog #content_section :is(#main_grid, #month_grid) :is(th, td.weeks) {
+	background: var(--yl-surface-2);
+	border-color: var(--yl-line);
+	color: var(--yl-muted);
+}
+.yulelog #content_section :is(.calendar_table, .calendar_week) .days_wrapper {
+	border-color: var(--yl-line);
+}
+.yulelog #content_section :is(#main_grid, #month_grid) td.days {
+	border-color: var(--yl-line);
+	border-radius: 0;
+	box-shadow: none;
+}
+.yulelog #content_section :is(#main_grid, #month_grid) td.days.disabled {
+	background: var(--yl-surface-2);
+}
+.yulelog #content_section :is(#main_grid, #month_grid) td.days.calendar_today {
+	background: color-mix(in oklab, var(--yl-accent) 18%, var(--yl-surface));
+}
+.yulelog #content_section .week_month_title a {
+	color: var(--yl-text);
+}
+.yulelog #content_section .holiday > span {
+	color: light-dark(#025dff, #82aaff);
+}
+.yulelog .page_number {
+	color: var(--yl-muted);
+}
+.yulelog .codeoperation {
+	color: var(--yl-accent-ink);
+}
+.yulelog #content_section :is(.sub_bar, .inner), .yulelog .top_menu :is(.alerts_unread, .pm_unread, .unread_notify) {
+	border-color: var(--yl-line);
+}
+.yulelog #forumposts .inner {
+	border-top: 0;
+	box-shadow: none;
+}
+.yulelog .current_page::before, .yulelog .current_page::after {
+	content: none;
+}
+.yulelog a[class*="mobile_generic_menu"] .text_menu {
+	color: var(--yl-text);
+}
+.yulelog input[type="file"] {
+	color: var(--yl-text);
+	background: var(--yl-surface);
+	border-color: var(--yl-line-strong);
+}
+.yulelog .auto_suggest_div {
+	border-color: var(--yl-line-strong);
+}
+/* the flake stays in front of headings that hold more than a name */
+.yulelog .cat_bar h3.catbg:has(> .floatleft:first-child)::before {
+	float: left;
+	margin-top: 0.3em;
+}
+/* boards without new posts: a cabin window with the light out */
+.yulelog .yl_layout_rows .board_icon a:is(.board_off, .board_redirect),
+.yulelog .boardindex_table[id$="_childboards"] .board_icon a:is(.board_off, .board_redirect) {
+	width: 14px;
+	height: 14px;
+	background: linear-gradient(var(--yl-line-strong), var(--yl-line-strong)) 50% / 1px 100% no-repeat, linear-gradient(var(--yl-line-strong), var(--yl-line-strong)) 50% / 100% 1px no-repeat;
+	border: 1px solid var(--yl-line-strong);
+	border-radius: 3px;
+}
+.yulelog .board_icon a:is(.board_off, .board_redirect)::before {
+	content: none;
+}
+/* SMF places the notifications menu by its spot on the page: keep it under its button */
+.yulelog .buttonlist {
+	position: relative;
+}
+.yulelog .buttonlist > .top_menu {
+	top: calc(100% + 6px) !important;
+	left: auto !important;
+	right: 0;
+	box-sizing: border-box;
+	width: min(400px, calc(100vw - 32px));
+	min-width: 0;
+	height: auto !important;
+}
+.yulelog .post_options ul {
+	width: max-content;
+}
+.yulelog .post_options ul a {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	width: auto;
+	white-space: nowrap;
+}
+/* the first row of admin and profile menus opens over the second */
+@media (min-width: 561px) {
+	#genericmenu, #adm_submenus {
+		position: relative;
+		z-index: 4;
+	}
+	#adm_submenus {
+		z-index: 3;
+	}
+}
+[dir="rtl"] .buttonlist > .top_menu {
+	left: 0 !important;
+	right: auto;
 }
