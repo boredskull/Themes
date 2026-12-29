@@ -1,0 +1,794 @@
+/*!
+ * Ishtar for SMF 2.1
+ * SMF's Babylon theme, rebuilt in modern CSS.
+ *
+ * @package Ishtar
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull, based on Babylon by Simple Machines
+ * @license ISC (see LICENSE.txt)
+ * @version 1.0.0
+ */
+
+/* Loaded after SMF's own index.css and responsive.css, which it builds on.
+   Contents: 1 colours and sizes, 2 base, 3 header, 4 buttons, 5 menus, 6 navigation trail and footer, 7 bars and panels,
+   8 board index, 9 message index, 10 topics, 11 forms, 12 other pages, 13 icons, 14 appearance panel and navigator,
+   15 smaller screens, motion and print. */
+
+/* Babylon's button lettering, five pixels tall. It is only sharp at 8px, or multiples of it. */
+@font-face { font-family: "Ishtar Pixel"; src: url("../fonts/ishtar-pixel.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Ishtar Icons"; src: url("../fonts/ishtar-icons.woff2") format("woff2"); font-weight: 900; font-display: block; }
+
+/* 1. Colours and sizes
+------------------------------------------------- */
+/* Each palette is five colours. Everything else is mixed from them, for light and dark. The first is Babylon's own. */
+:root, [data-ish-palette="babylon"] { --blue: #6b8eae; --tint: #d4d4d4; --silver: #c1c0c6; --lit: #bdb8cf; --streak: #9c8fc8; }
+[data-ish-palette="lapis"] { --blue: #3f6cb4; --tint: #cfd4de; --silver: #b9c1d1; --lit: #dcc07a; --streak: #b98a1c; }
+[data-ish-palette="euphrates"] { --blue: #3f8a90; --tint: #ced9d9; --silver: #b6c8c8; --lit: #dcc59a; --streak: #b58a43; }
+[data-ish-palette="gardens"] { --blue: #5f905c; --tint: #d3d9cf; --silver: #bdc9b6; --lit: #dbb0c0; --streak: #b8567c; }
+[data-ish-palette="terracotta"] { --blue: #b8674a; --tint: #ddd4cd; --silver: #cfc0b5; --lit: #e0bd72; --streak: #b8851d; }
+[data-ish-palette="evening"] { --blue: #7d6cb0; --tint: #d5d2de; --silver: #c2bdd0; --lit: #e0b2b4; --streak: #bd5f68; }
+
+:root {
+	color-scheme: light;
+	--page: light-dark(var(--tint), color-mix(in oklab, var(--blue) 6%, #15161a));
+	--paper: light-dark(#fff, color-mix(in oklab, var(--blue) 6%, #1e2025));
+	--cell: light-dark(#f0f0f0, color-mix(in oklab, var(--blue) 6%, #292c32));
+	--cell-2: light-dark(color-mix(in oklab, var(--tint) 53%, #efefef), color-mix(in oklab, var(--blue) 8%, #32363d));
+	--line: light-dark(#828181, #5a5f69);
+	--rule: light-dark(#666, #5a5f69);
+	--soft: light-dark(#b9b9bb, #474b53);
+	--text: light-dark(#000, #e4e6ea);
+	--muted: light-dark(#444, #b4b9c2);
+	--link: light-dark(#000, color-mix(in oklab, var(--blue) 35%, #fff));
+	--link-2: light-dark(#323232, #fff);
+	--title: light-dark(var(--blue), color-mix(in oklab, var(--blue) 62%, #000));
+	--box: light-dark(#efefef, var(--cell));
+	--frame: #7a7777;
+	--hover: light-dark(color-mix(in oklab, var(--blue) 20%, #fff), color-mix(in oklab, var(--blue) 35%, #23262b));
+	--quote: light-dark(#c3b8d0, color-mix(in oklab, #c3b8d0 18%, #22252a));
+	--code: light-dark(#ccc, #1a1c20);
+	--alert: light-dark(#d00000, #ff9d92);
+	--good: light-dark(#066b06, #86d68a);
+	--mark: light-dark(#ff0, #6b6100);
+	--shadow: 0 2px 6px light-dark(#0004, #000a);
+
+	/* The buttons: a gradient, then the original's pictures over the end of it. */
+	--key: linear-gradient(color-mix(in oklab, var(--blue) 74%, #fff), var(--blue) 50%, color-mix(in oklab, var(--blue) 86%, #1b3c5c));
+	--sheet: url("../images/babylon/buttons.png");
+	/* The brushed bars, for the palettes and modes that the original pictures don't suit. */
+	--bar: linear-gradient(90deg, light-dark(#a3a2a8, #81858f), #0000 340px) 0 0 / 100% 3px no-repeat, linear-gradient(light-dark(#eaeaea, #4c5058), light-dark(#eaeaea, #4a4e56) 10px, light-dark(var(--silver), color-mix(in oklab, var(--silver) 13%, #2c2f35)) 60px);
+	--bar-lit: linear-gradient(90deg, var(--streak), #0000 340px) 0 0 / 100% 3px no-repeat, linear-gradient(light-dark(color-mix(in oklab, var(--lit) 32%, #f2f2f2), #4f4d5c), light-dark(var(--lit), color-mix(in oklab, var(--lit) 40%, #24262c)) 60px);
+
+	--size: 13px;
+	--small: 10px;
+	--gap: 5px;
+	--edge: 30px;
+	--scale: 1;           /* of the buttons */
+	--sans: Tahoma, Verdana, "DejaVu Sans", Geneva, sans-serif;
+
+	&[data-ish-mode="dark"] { color-scheme: dark; }
+	&[data-ish-mode="auto"] { color-scheme: light dark; }
+	&[data-ish-text="small"] { --size: 12px; }
+	&[data-ish-text="large"] { --size: 16px; --small: 13px; --scale: 1.5; }
+	&[data-ish-density="compact"] { --gap: 3px; }
+	&[data-ish-density="roomy"] { --gap: 9px; }
+	&[data-ish-width="fixed"] { --edge: max(30px, 50% - 600px); }
+}
+/* In Babylon's own colours, the bars are its own pictures. */
+:root[data-ish-palette="babylon"][data-ish-mode="light"] { --bar: #c0c0c0 url("../images/babylon/catbg.jpg"); --bar-lit: #c0c0c0 url("../images/babylon/catbg2.jpg"); }
+@media (prefers-color-scheme: light) {
+	:root[data-ish-palette="babylon"][data-ish-mode="auto"] { --bar: #c0c0c0 url("../images/babylon/catbg.jpg"); --bar-lit: #c0c0c0 url("../images/babylon/catbg2.jpg"); }
+}
+
+/* 2. Base
+------------------------------------------------- */
+html { font-size: 16px; background: var(--paper); }
+body { background: var(--paper); color: var(--text); font: var(--size)/normal var(--sans); }
+#footerfix { display: flex; flex-direction: column; }
+a, a:visited, .bbc_link, .info .subject, .poster h4, .poster h4 a, .poster li:hover h4 a, .poster h4 a:focus, .poster li.poster_online a,
+.keyinfo .postinfo a, .keyinfo .postinfo a strong, .page_number, .subject_title a, .codeoperation, .search_results li a strong, #smfAnnouncements dt a { color: var(--link); }
+a { text-decoration: underline; }
+a:hover, .bbc_link:hover { color: var(--link-2); text-decoration: underline; }
+.bbc_link, .boardslist a { border: 0; }
+h1, h2, h3, h4, h5, h6, strong, .strong, .dropmenu li strong, #ic_recentposts .recenttime strong, #post_draft_options .settings strong { color: inherit; }
+hr { height: 1px; border: 0; background: var(--rule); box-shadow: none; }
+:focus-visible { outline: 2px solid light-dark(#1d4f80, #9cc8f2) !important; outline-offset: 1px; }
+#main_content_section:focus { outline: 0 !important; }
+::selection { background: var(--blue); color: #fff; }
+[hidden], [data-ish-out] { display: none !important; }
+.ish_sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.smalltext, .counter, .event_time, .event_location, .modified { font-size: var(--small); color: var(--text); }
+.red, .meaction, .error, .alert, .warn_mute, .moderation_link { color: var(--alert); }
+.green, .success, .warn_watch, .event { color: var(--good); }
+.holiday { color: light-dark(#000080, #aab4ff); }
+.birthday { color: light-dark(#920ac4, #e2a3f7); }
+.highlight { background: var(--mark); color: inherit; }
+.ish_skip {
+	position: fixed; inset: 8px auto auto 8px; z-index: 3000; padding: 8px 14px; background: var(--paper); border: 1px solid var(--line);
+	&:not(:focus) { inset-block-start: -100px; }
+}
+/* Member groups have their own colours, chosen for a pale page. On a dark one, this swaps light for dark and keeps the hue. */
+:root[data-ish-mode="dark"] a[style*="color"] { filter: invert(1) hue-rotate(180deg); }
+@media (prefers-color-scheme: dark) { :root[data-ish-mode="auto"] a[style*="color"] { filter: invert(1) hue-rotate(180deg); } }
+
+/* 3. Header
+------------------------------------------------- */
+#header, #top_section .inner_wrap, #ish_menubar, #wrapper, #footer .inner_wrap { box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding-inline: var(--edge); }
+#header {
+	display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 57px; padding-block: 12px 0; background: none; border: 0; border-radius: 0; box-shadow: none;
+	&::after { display: none; }
+}
+h1.forumtitle {
+	flex: 1 1 auto; min-width: 0; margin: 0; padding: 0 5px; font: 400 32px/1.2 Georgia, "Times New Roman", serif;
+	a, a:visited, a:hover { color: var(--text); text-decoration: none; text-shadow: none; overflow-wrap: anywhere; }
+	img { display: block; max-width: 100%; height: auto; }
+}
+img.ish_logo { flex: none; width: 250px; max-width: 100%; height: auto; margin: 0; padding: 0; }
+h1.forumtitle img.ish_logo { margin-inline-start: -5px; }
+/* The logo was drawn for a white page. */
+:root[data-ish-mode="dark"] img.ish_logo { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) { :root[data-ish-mode="auto"] img.ish_logo { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; } }
+#siteslogan { max-width: 45%; margin: 0; padding: 0 5px; font-size: var(--size); color: var(--text); text-align: end; }
+
+/* The appearance controls, in the corner. */
+#ish_opener { flex: none; display: grid; justify-items: end; gap: 6px; }
+.ish_swatches {
+	display: flex; gap: 4px; margin: 0; padding: 0;
+	button { box-sizing: border-box; width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; cursor: pointer; background: linear-gradient(#ffffff80, #ffffff1a 48%, #0000 49%, #ffffff33), var(--blue); border: 1px solid var(--frame); border-radius: 2px; box-shadow: inset 0 0 0 1px #ffffff80; }
+	button[aria-pressed="true"] { outline: 1px solid var(--text); outline-offset: 1px; }
+	#ish_dark { margin-inline-start: 6px; background: linear-gradient(135deg, #fff 50%, #2a2d34 50%); box-shadow: none; }
+}
+
+#top_section { background: none; border: 0; box-shadow: none; :root[data-ish-folded] & { display: none; } }
+#top_section .inner_wrap { display: grid; grid-template-columns: minmax(0, 1fr) 262px; gap: 0 11px; padding-block: 0; &::after { display: none; } }
+/* A solid strip, with a tab hanging over its start that opens into the box below. */
+.ish_box { margin: 0 0 8px; }
+.ish_box > h2 {
+	position: relative; height: 14px; margin: 0; background: var(--title); font-size: 0;
+	> span {
+		position: absolute; inset: -1px auto auto -1px; z-index: 1; box-sizing: border-box; min-width: 86px; height: 18px; padding: 5px 26px 0 5px; text-align: center;
+		color: #fff; font: 8px/8px "Ishtar Pixel", var(--sans); text-transform: uppercase; text-shadow: 1px 1px 1px #2c4a66b0; white-space: nowrap;
+		border: 1px solid var(--frame); border-block-end: 0; border-radius: 3px 3px 0 0;
+		background: var(--key) 1px 1px / calc(100% - 25px) 14px no-repeat, var(--box);
+		[dir="rtl"] & { inset: -1px -1px auto auto; padding: 5px 5px 0 26px; background-position: calc(100% - 1px) 1px, 0 0; }
+	}
+	> span::after { content: ""; position: absolute; inset: 1px 1px auto auto; width: 21px; height: 14px; background: var(--sheet) var(--at); [dir="rtl"] & { inset: 1px auto auto 1px; } }
+}
+.ish_userinfo > h2 { --at: -484px -1px; }
+.ish_news > h2 { --at: -462px -1px; }
+.ish_stats > h2 { --at: -440px -1px; }
+.ish_box_body {
+	box-sizing: border-box; padding: 5px; font-size: var(--small); line-height: normal; background: var(--box); border: 1px solid light-dark(#7a7777, var(--line));
+	p { margin: 0; padding: 0; }
+}
+.ish_userinfo .ish_box_body { display: flex; gap: 7px; min-height: 82px; font-family: Verdana, "DejaVu Sans", Arial, sans-serif; }
+.ish_avatar img { display: block; width: auto; max-width: 100px; height: auto; max-height: 100px; }
+#top_section .unread_links { margin: 0; padding: 0; list-style: none; font-size: inherit; li { display: block; margin: 0; padding: 0; } li::before, li::after { content: none; } }
+.ish_guest { flex: 1; min-width: 0; .welcome { padding: 0; line-height: inherit; } time { display: block; } }
+#guest_form { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin: 3px 0 0; overflow: visible; font-size: inherit; input:not([type="submit"]) { width: 90px; } p { flex: 1 0 100%; text-align: end; } }
+.ish_news .ish_box_body { height: 62px; overflow: auto; }
+.ish_stats .ish_box_body { min-height: 47px; }
+#search_form { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; float: none; margin: 0 0 1px; padding: 0; font-size: var(--size); input[type="search"] { width: 190px; } .button { min-width: 60px; } }
+#languages_form { margin: 0; padding: 0 0 6px; }
+
+/* 4. Buttons
+------------------------------------------------- */
+/* Three sizes: 18 pixels tall for topics and boards, 16 for menus and 13 for posts. */
+.buttonlist > .button, #mobile_action .button, #mobile_moderation .button { --h: 18px; --w: 86px; --cell: 22px; --lift: 2px; }
+#main_menu .dropmenu > li > a, #ish_menubar #top_info > li > a, #ish_open, .generic_menu .dropmenu > li > a, .mobile_user_menu, a[class^="mobile_generic_menu_"] { --h: 16px; --w: 76px; --cell: 19px; --lift: 0px; }
+.quickbuttons > li > a, .pagelinks > a.button { --h: 13px; --w: 62px; --cell: 15px; --lift: 1px; }
+.buttonlist > .button, #mobile_action .button, #mobile_moderation .button, #main_menu .dropmenu > li > a, #ish_menubar #top_info > li > a, #ish_open, .generic_menu .dropmenu > li > a, .mobile_user_menu, a[class^="mobile_generic_menu_"],
+.quickbuttons > li > a, .pagelinks > a.button, .generic_menu .dropmenu > li > a.active.active.active {
+	position: relative; zoom: var(--scale); box-sizing: border-box; display: inline-flex; float: none; align-items: center; justify-content: center; gap: 4px;
+	width: auto; min-width: var(--w); height: var(--h); min-height: 0; margin: 0; padding: 0 5px var(--lift); vertical-align: top;
+	color: #fff; font: 400 8px/8px "Ishtar Pixel", var(--sans); letter-spacing: 0; text-transform: uppercase; text-shadow: 1px 1px 1px #2c4a66b0; text-decoration: none; white-space: nowrap; text-indent: 0; cursor: pointer;
+	background: var(--key); border: 1px solid var(--frame); border-radius: 3px; box-shadow: inset 0 1px #fbfcfd, inset 1px 0 #d7d7d7, inset 0 -1px #d7d7d7, inset -1px 0 #d7d7d7;
+}
+:is(#main_menu .dropmenu, #top_info, .generic_menu .dropmenu) > li:hover > a, #top_info > li > a.open, #ish_open:hover, .buttonlist > .button:is(:hover, :focus), .quickbuttons > li:hover > a, .quickbuttons > li > a:focus, .pagelinks > a.button:is(:hover, :focus),
+:is(#main_menu .dropmenu, #top_info, .generic_menu .dropmenu) > li > a:focus, #mobile_action .button:hover, #mobile_moderation .button:hover, .mobile_user_menu:hover, a[class^="mobile_generic_menu_"]:hover,
+.generic_menu .dropmenu > li:hover > a.active.active.active.active {
+	color: #fff; text-decoration: none; text-shadow: 1px 1px 1px #2c4a66; background: linear-gradient(#ffffff26, #ffffff26), var(--key); border: 1px solid light-dark(#333, #bbb); box-shadow: inset 0 1px #fbfcfd, inset 1px 0 #d7d7d7, inset 0 -1px #d7d7d7, inset -1px 0 #d7d7d7;
+}
+/* The current admin, profile or message section, and any chosen view. The main menu never marked one. */
+.generic_menu .dropmenu > li > a.active.active.active, .buttonlist > .button.active.active:not(.button_strip_new_topic, .button_strip_reply, .button_strip_new_poll) { background: linear-gradient(#0f2c4a80, #0f2c4a80), var(--key); font-weight: 400; }
+/* The pictures. */
+.buttonlist > .button:is(.button_strip_new_topic, .button_strip_post_poll, .button_strip_new_poll, .button_strip_reply, .button_strip_add_poll, .button_strip_print, .button_strip_markread, .button_strip_mark_unread, .button_strip_notify, .button_strip_unnotify, .button_strip_move, .button_strip_delete, .button_strip_lock, .button_strip_sticky, .button_strip_merge, .button_strip_remove_poll, .button_strip_calendar, .button_strip_post_event, .button_strip_delete_selected, .button_strip_restore_selected, .button_strip_quick_mod_delete_selected, .button_strip_send, .button_strip_split),
+.quickbuttons > li > a:has(> .quote),
+.quickbuttons > li > a:has(> .quote_selected),
+.quickbuttons > li > a:has(> .modify_button),
+.quickbuttons > li > a:has(> .quick_edit_button),
+.quickbuttons > li > a:has(> .remove_button, > .delete),
+.quickbuttons > li > a:has(> .split_button),
+.quickbuttons > li > a:has(> .reply_button, > .reply),
+.quickbuttons > li > a:has(> .approve_button),
+.quickbuttons > .post_options > a,
+.pagelinks > a.button[href="#bot"],
+.pagelinks > a.button[href="#main_content_section"] { padding-inline: 2px calc(var(--cell) + 2px); }
+.buttonlist > .button:is(.button_strip_new_topic, .button_strip_post_poll, .button_strip_new_poll, .button_strip_reply, .button_strip_add_poll, .button_strip_print, .button_strip_markread, .button_strip_mark_unread, .button_strip_notify, .button_strip_unnotify, .button_strip_move, .button_strip_delete, .button_strip_lock, .button_strip_sticky, .button_strip_merge, .button_strip_remove_poll, .button_strip_calendar, .button_strip_post_event, .button_strip_delete_selected, .button_strip_restore_selected, .button_strip_quick_mod_delete_selected, .button_strip_send, .button_strip_split)::after,
+.quickbuttons > li > a:has(> .quote)::after,
+.quickbuttons > li > a:has(> .quote_selected)::after,
+.quickbuttons > li > a:has(> .modify_button)::after,
+.quickbuttons > li > a:has(> .quick_edit_button)::after,
+.quickbuttons > li > a:has(> .remove_button, > .delete)::after,
+.quickbuttons > li > a:has(> .split_button)::after,
+.quickbuttons > li > a:has(> .reply_button, > .reply)::after,
+.quickbuttons > li > a:has(> .approve_button)::after,
+.quickbuttons > .post_options > a::after,
+.pagelinks > a.button[href="#bot"]::after,
+.pagelinks > a.button[href="#main_content_section"]::after {
+	content: ""; position: absolute; inset: 0 0 auto auto; width: var(--cell); height: calc(var(--h) - 2px); margin: 0; padding: 0; border-radius: 0 2px 2px 0;
+	background: var(--sheet) var(--at) no-repeat; image-rendering: pixelated; [dir="rtl"] & { inset: 0 auto auto 0; border-radius: 2px 0 0 2px; }
+}
+.button_strip_new_topic { --at: -264px 0px; }
+.button_strip_post_poll { --at: -242px 0px; }
+.button_strip_new_poll { --at: -242px 0px; }
+.button_strip_reply { --at: -330px 0px; }
+.button_strip_add_poll { --at: 0px 0px; }
+.button_strip_print { --at: -308px 0px; }
+.button_strip_markread { --at: -396px 0px; }
+.button_strip_mark_unread { --at: -418px 0px; }
+.button_strip_notify { --at: -286px 0px; }
+.button_strip_unnotify { --at: -550px 0px; }
+.button_strip_move { --at: -44px 0px; }
+.button_strip_delete { --at: -66px 0px; }
+.button_strip_lock { --at: -22px 0px; }
+.button_strip_sticky { --at: -110px 0px; }
+.button_strip_merge { --at: -220px 0px; }
+.button_strip_remove_poll { --at: -88px 0px; }
+.button_strip_calendar { --at: -132px 0px; }
+.button_strip_post_event { --at: -132px 0px; }
+.button_strip_delete_selected { --at: -154px 0px; }
+.button_strip_restore_selected { --at: -352px 0px; }
+.button_strip_quick_mod_delete_selected { --at: -154px 0px; }
+.button_strip_send { --at: -374px 0px; }
+.button_strip_split { --at: -220px 0px; }
+.quickbuttons > li > a:has(> .quote) { --at: -135px -30px; }
+.quickbuttons > li > a:has(> .quote_selected) { --at: -135px -30px; }
+.quickbuttons > li > a:has(> .modify_button) { --at: -105px -30px; }
+.quickbuttons > li > a:has(> .quick_edit_button) { --at: -150px -30px; }
+.quickbuttons > li > a:has(> .remove_button, > .delete) { --at: -30px -30px; }
+.quickbuttons > li > a:has(> .split_button) { --at: -180px -30px; }
+.quickbuttons > li > a:has(> .reply_button, > .reply) { --at: -165px -30px; }
+.quickbuttons > li > a:has(> .approve_button) { --at: 0px -30px; }
+.quickbuttons > .post_options > a { --at: -45px -30px; }
+.pagelinks > a.button[href="#bot"] { --at: -60px -30px; }
+.pagelinks > a.button[href="#main_content_section"] { --at: -75px -30px; }
+.buttonlist { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; vertical-align: top; > .button > .main_icons { display: none; } }
+
+/* 5. Menus
+------------------------------------------------- */
+#ish_menubar { display: flex; align-items: center; gap: 4px; position: relative; z-index: 60; padding-block: 6px 7px; border-block-end: 1px solid gray; }
+#main_menu { flex: 0 1 auto; min-width: 0; margin: 0; padding: 0; background: none; }
+#top_info { display: flex; flex: none; gap: 4px; margin: 0; padding: 0; list-style: none; }
+#top_info > li { display: block; position: relative; margin: 0; padding: 0; font-size: inherit; line-height: 1; }
+/* Menu pictures sit in the pale cell. Any from a mod get a plain one. */
+#main_menu .dropmenu > li > a:has(> :is(.main_icons, img)), #ish_menubar #top_info > li > a:has(> :is(.main_icons, img)), #ish_open { padding-inline: 3px calc(var(--cell) + 3px); }
+:is(#main_menu .dropmenu, #top_info) > li > a > :is(.main_icons, img), #ish_open > .main_icons {
+	position: absolute; inset: 0 0 auto auto; box-sizing: border-box; display: block; width: 19px; height: 14px; margin: 0; padding: 0; border-inline-start: 1px solid #d7d7d7; border-radius: 0 2px 2px 0; background: linear-gradient(#fff 1px, #efefef 1px 12px, #bdbdbd 12px); object-fit: contain;
+	[dir="rtl"] & { inset: 0 auto auto 0; }
+	&::before { position: absolute; inset: -1px 0 0; margin: auto; }
+}
+#ish_menubar li > a > .main_icons.main_icons:is(.home, .help, .search, .admin, .administration, .moderate, .profile, .inbox, .alerts, .calendar, .mlist, .people, .login, .logout, .regcenter, .ish_palette), #ish_open > .main_icons.main_icons { background: var(--sheet) var(--at) no-repeat; border: 0; &::before { content: none; } }
+#ish_menubar .main_icons.home { --at: -57px -16px; }
+#ish_menubar .main_icons.help { --at: -38px -16px; }
+#ish_menubar .main_icons.search { --at: -190px -16px; }
+#ish_menubar .main_icons.admin { --at: 0px -16px; }
+#ish_menubar .main_icons.administration { --at: 0px -16px; }
+#ish_menubar .main_icons.moderate { --at: -133px -16px; }
+#ish_menubar .main_icons.profile { --at: -152px -16px; }
+#ish_menubar .main_icons.inbox { --at: -247px -16px; }
+#ish_menubar .main_icons.alerts { --at: -266px -16px; }
+#ish_menubar .main_icons.calendar { --at: -19px -16px; }
+#ish_menubar .main_icons.mlist { --at: -114px -16px; }
+#ish_menubar .main_icons.people { --at: -114px -16px; }
+#ish_menubar .main_icons.login { --at: -76px -16px; }
+#ish_menubar .main_icons.logout { --at: -95px -16px; }
+#ish_menubar .main_icons.regcenter { --at: -171px -16px; }
+.main_icons.ish_palette { --at: -228px -16px; }
+#main_menu .ish_more > a { padding-inline-end: calc(var(--cell) + 4px); &::after { content: ""; position: absolute; inset: 0 0 auto auto; width: 19px; height: 14px; background: var(--sheet) -304px -16px no-repeat; [dir="rtl"] & { inset: 0 auto auto 0; } } }
+#profile_menu_top::after { content: none; }
+#top_info .top_menu { inset: calc(100% + 2px) auto auto 0; font-size: var(--size); line-height: 1.4; }
+#top_info > li:nth-last-child(-n + 3) .top_menu { inset-inline: auto 0; }
+.amt { margin: 0; margin-inline-start: 3px; padding: 0 4px; border: 0; border-radius: 2px; background: #b22; color: #fff; text-shadow: none; }
+:is(#main_menu, #top_info) .amt, .dropmenu li .active .amt, #top_info li .active .amt { padding: 1px 2px; font: 8px/8px "Ishtar Pixel"; background: #b22; color: #fff; }
+#top_info .amt { margin: 0; }
+#ish_fold {
+	flex: none; width: 17px; height: 16px; min-height: 0; margin: 0 12px 0 0; padding: 0; cursor: pointer; background: url("../images/babylon/upshrink.gif") no-repeat; border: 0; box-shadow: none; zoom: var(--scale); image-rendering: pixelated;
+	[dir="rtl"] & { margin: 0 0 0 12px; }
+	:root[data-ish-folded] & { background-image: url("../images/babylon/upshrink2.gif"); }
+}
+.dropmenu li ul, .top_menu, .quickbuttons li ul, .post_options ul, .popup_window, #main_menu .popup_window, #genericmenu .popup_window, #adm_submenus .popup_window,
+#post_draft_options, .atwho-view, .tooltip, .popup_content, .auto_suggest_div, div.sceditor-dropdown, div.sceditor-smileyPopup {
+	background: var(--cell); color: var(--text); border: 1px solid var(--line); border-radius: 0; box-shadow: var(--shadow);
+}
+.dropmenu li ul { padding: 2px; }
+.dropmenu li li { border: 0; border-radius: 0; font-size: var(--size); }
+.dropmenu li li a, .dropmenu li:hover li a, .top_menu a, .post_options ul a, div.sceditor-dropdown a { color: var(--text); text-decoration: none; }
+.dropmenu li li a, .dropmenu li:hover li a, .post_options ul a { border: 0; border-radius: 0; line-height: 1.9; font-size: 11px; }
+.dropmenu li li:hover { background: none; }
+.dropmenu li li:hover > a, .dropmenu li li a:hover, .dropmenu li li a:focus, .top_menu a:hover, .post_options ul a:hover, .post_options ul a:focus,
+.notify_dropdown a:hover, .notify_dropdown a:focus, .unread_notify:hover, .auto_suggest_item_hover, .atwho-view .cur { background: var(--hover); color: var(--text); border-color: #0000; text-decoration: none; }
+.popup_heading { background: var(--title); color: #fff; border-radius: 0; font-size: var(--size); a { color: #fff; } }
+.auto_suggest_item { background: var(--cell); color: var(--text); }
+.atwho-view :is(strong, small), div.sceditor-dropdown label { color: inherit; }
+.atwho-view ul li, .pm_unread, .alerts_unread, .unread_notify { border-color: var(--soft); }
+@media (min-width: 721px) {
+	.mobile_user_menu, a[class^="mobile_generic_menu_"] { display: none; }
+	:is(#main_menu, #genericmenu, #adm_submenus) .popup_window { background: none; border: 0; box-shadow: none; }
+	#main_menu .dropmenu { display: flex; gap: 4px; margin: 0; padding: 0; background: none; }
+	#main_menu .dropmenu > li { flex: none; margin: 0; padding: 0; font-size: inherit; line-height: 1; }
+	/* Anything that doesn't fit on the line is in here. */
+	#main_menu .ish_more {
+		position: relative;
+		> ul { inset-inline-end: 0; }
+		> ul ul { display: none; }
+		li a { min-width: 0; }
+		li .main_icons { display: inline-block; width: 19px; height: 14px; margin-inline-end: 6px; vertical-align: middle; }
+	}
+	.generic_menu .dropmenu { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; background: none; }
+	.generic_menu .dropmenu > li { margin: 0; line-height: 1; font-size: inherit; }
+	#genericmenu, #adm_submenus { overflow: visible; margin: 0 0 8px; padding: 0; background: none; border: 0; }
+	.generic_menu, :is(#genericmenu, #adm_submenus) :is(.popup_container, .popup_window) { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+}
+
+/* 6. Navigation trail and footer
+------------------------------------------------- */
+#wrapper { flex: 1 0 auto; padding: 8px calc(var(--edge) - 10px) 14px; background: var(--page); border: 0; border-radius: 0; box-shadow: none; }
+#upper_section, #inner_section, #content_section, #main_content_section { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+.navigate_section, #main_content_section .navigate_section {
+	float: none; width: auto; margin: 0 0 6px; padding: 0; background: none; border: 0;
+	ul { display: flex; flex-wrap: wrap; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; font-size: var(--size); overflow: visible; }
+	li { float: none; padding: 0; color: var(--text); text-shadow: none; line-height: normal; font-weight: 700; }
+	li :is(a, em, span) { display: inline; margin: 0; padding: 0; color: var(--text); }
+	a { text-decoration: none; }
+	a:hover, a:hover span { color: light-dark(#c33, #ff9d92); text-decoration: underline; }
+	.dividers { font-size: 0; }
+	.dividers::before { content: "|"; font: 400 var(--size)/1 var(--sans); padding-inline: 5px; }
+	.board_moderators { font-weight: 400; font-size: var(--small); }
+}
+#main_content_section > .navigate_section { clear: both; margin: 8px 0 0; }
+/* The folder tree. Each step sits one further in, joined to the one above. */
+@media (min-width: 721px) {
+	:root:not([data-ish-tree="line"]) {
+		#main_content_section > .navigate_section { display: none; }
+		#inner_section > .navigate_section ul {
+			display: grid;
+			li { --step: 0; position: relative; margin-inline-start: calc(var(--step) * 13px); padding-inline-start: 20px; line-height: 16px; min-height: 16px; }
+			li:nth-child(3) { --step: 2; } li:nth-child(2) { --step: 1; } li:nth-child(4) { --step: 3; } li:nth-child(5) { --step: 4; } li:nth-child(6) { --step: 5; } li:nth-child(n + 7) { --step: 6; }
+			li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 1px; width: 16px; height: 13px; background: url("../images/babylon/folder_open.gif") no-repeat; }
+			li ~ li::after { content: ""; position: absolute; inset-inline-start: -13px; inset-block-start: 1px; width: 13px; height: 13px; background: url("../images/babylon/linktree_side.gif") no-repeat; [dir="rtl"] & { scale: -1 1; } }
+			.dividers { display: none; }
+		}
+	}
+}
+#footer {
+	margin: 0; padding: 8px 0 7px; background: var(--paper); border: 0; border-block-start: 1px solid gray; text-align: center;
+	.inner_wrap::after { display: none; }
+	ul { display: grid; gap: 2px; margin: 0; padding: 0; }
+	li { float: none; }
+	:is(li, p, a) { color: var(--text); font-size: 11px; }
+	:is(li:not(.copyright), p), li:not(.copyright) a { color: var(--muted); font-size: var(--small); }
+	p { margin: 4px 0 0; padding: 0; }
+}
+:root[data-ish-mode="dark"] .ish_ip { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) { :root[data-ish-mode="auto"] .ish_ip { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; } }
+
+/* 7. Bars and panels
+------------------------------------------------- */
+div.cat_bar, .sub_bar {
+	background: var(--bar); color: var(--text); border: 1px solid var(--line); border-radius: 0; box-shadow: none; text-shadow: none;
+	h3, h4 { padding: 5px; font: 700 var(--size)/normal var(--sans); }
+	.desc { color: var(--text); font-size: var(--small); margin: 0 5px 5px; }
+}
+h3.catbg, h3.catbg a, h3.catbg a:hover, .cat_bar h3 a, h4.catbg, h4.catbg a, .sub_bar :is(h3, h4, a, .subbg) { color: var(--text); text-shadow: none; }
+.title_bar {
+	background: var(--title); color: #fff; border: 1px solid var(--line); border-radius: 0; box-shadow: none; text-shadow: none;
+	h3, h4 { padding-block: 4px; font: 400 var(--size)/normal var(--sans); }
+	:is(h3, h4):not(.config_hd) { padding-inline: 5px; }
+	:is(h3, h4, a, a:hover, .titlebg) { color: #fff; text-shadow: none; }
+}
+.titlebg, .titlebg a { color: inherit; }
+.table_caption, tr.table_caption td { color: var(--text); }
+.table_grid th { background: var(--title); color: #fff; font-weight: 400; a { color: #fff; } }
+.roundframe, .windowbg, .descbox, .generic_list_wrapper, .content, .profileblock, .postbg, #helpmain, .coppa_contact, .information, .description, .bg.odd, .bg.even { background: var(--cell); color: var(--text); border-color: var(--line); border-radius: 0; box-shadow: none; }
+.roundframe, .windowbg, .information { margin-block-start: 0; }
+.cat_bar + :is(.roundframe, .windowbg, .information, .descbox, .generic_list_wrapper), .title_bar + :is(.roundframe, .windowbg, .information) { border-block-start: 0; }
+.stripes:nth-of-type(odd), .windowbg:nth-of-type(odd), .bg.odd, .alternative { background: var(--cell-2); }
+.stripes:nth-of-type(even), .windowbg:nth-of-type(even), .bg.even, .alternative2, .table_grid tr:nth-child(even) td { background: var(--cell); }
+tr.windowbg:hover, .windowbg:target, .windowbg.highlight2, .unread_pm, #pick_theme .selected, .tfacode, .highlight2 { background: var(--hover); color: var(--text); }
+.approvebg, .approvebg2, .windowbg.approvetopic, .windowbg.approvepost { background: light-dark(#f6e0d4, #46342a); color: var(--text); border-color: var(--line); }
+.table_grid :is(td, th, tr), .action_admin .table_grid td, .topic_table td, .generic_list_wrapper table.table_grid, .list_posts, .report_results th, .signature, .keyinfo, .attachments,
+.under_message, .custom_fields_above_signature, .custom_fields_below_signature, .inner, .post div, .moderatorbar, #detailedinfo dl, #tracking dl { border-color: var(--line); }
+.signature, .attachments, .custom_fields_above_signature, .custom_fields_below_signature, .inner, .list_posts { box-shadow: none; }
+/* These keep their pale backgrounds in both modes, so their text stays dark. */
+.errorbox, .warningbox, .infobox, .noticebox { color: #222; border-radius: 0; a { color: #123a63; } :is(.error, .alert) { color: #b00000; } }
+.toggle_up::before, .toggle_down::before, .toggle_up:hover::before, .toggle_down:hover::before {
+	content: ""; display: inline-block; width: 12px; height: 12px; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; vertical-align: -1px; background: url("../images/babylon/collapse.gif") center no-repeat;
+}
+.toggle_down::before, .toggle_down:hover::before { background-image: url("../images/babylon/expand.gif"); [dir="rtl"] & { scale: -1 1; } }
+.cat_bar :is(.toggle_up, .toggle_down).floatright { float: inline-start; margin: 0; margin-inline-end: 3px; }
+.title_bar :is(.toggle_up, .toggle_down).floatright { float: inline-end; }
+
+/* A grey rule, a white gap, then the cells with white lines between them. */
+#boardindex_table .main_container, .boardindex_table.main_container, #info_center, .mark_read, .pagesection, #display_head.information {
+	box-sizing: border-box; margin: 0 0 14px; padding: 2px; background: var(--paper); border: 1px solid var(--line); border-radius: 0; box-shadow: none;
+}
+#boardindex_table .cat_bar, .boardindex_table .cat_bar, #info_center :is(.title_bar, .sub_bar) { margin: 0 0 1px; border: 0; }
+
+/* 8. Board index
+------------------------------------------------- */
+#boardindex_table { margin: 0; }
+#boardindex_table .cat_bar { min-height: 28px; &.ish_lit { background: var(--bar-lit); } .ish_unread { float: inline-end; font-weight: 400; } }
+.boardindex_table.main_container > .cat_bar { background: var(--title); h3 { padding: 5px; color: #fff; font-weight: 400; } }
+.boardindex_table .up_contain {
+	display: grid; grid-template: "icon info stats last" 1fr "icon kids stats last" auto / 6% minmax(0, 1fr) 95px 22%; gap: 0 1px; align-items: stretch;
+	margin: 0; padding: 0; background: none; color: var(--text); border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+	+ .up_contain { margin-block-start: 1px; }
+	> div { box-sizing: border-box; display: block; align-self: stretch; width: auto; min-width: 0; margin: 0; padding: var(--gap) 5px; border: 0; background: var(--cell); overflow-wrap: anywhere; }
+	> .board_icon { grid-area: icon; min-width: 42px; display: grid; justify-items: center; align-content: start; background: var(--cell-2); }
+	> .info { grid-area: info; }
+	> .info:not(:has(~ .children)) { grid-row: 1 / 3; }
+	> .children { grid-area: kids; padding-block-start: 0; }
+	> .board_stats { grid-area: stats; display: grid; place-content: center; text-align: center; background: var(--cell-2); }
+	> .lastpost { grid-area: last; display: grid; align-content: center; }
+	> :is(.children, .board_stats, .lastpost), .moderators { font-size: var(--small); }
+	p { margin: 0; padding: 0; border: 0; font-size: inherit; }
+	.info .subject { font-size: var(--size); font-weight: 700; }
+	.board_description { margin: 0; padding: 0; font-size: var(--size); line-height: inherit; }
+	.moderators, .children { font-style: italic; color: var(--text); }
+	.children p { display: block; }
+	.children p > strong:first-child { font-weight: 400; font-size: inherit; }
+	.children p > .strong a:not(.new_posts) { font-weight: 700; }
+	.children .new_posts { display: none; }
+}
+.board_icon a:is(.board_on, .board_on2, .board_off, .board_redirect) {
+	--glass: url("../images/babylon/off.gif"); display: block; width: 32px; height: 32px; margin: 0; padding: 0; background: var(--glass) center no-repeat; text-decoration: none; &::before, &::after { content: none; }
+}
+.board_icon a.board_on { --glass: url("../images/babylon/on.gif"); }
+.board_icon a.board_on2 { --glass: url("../images/babylon/on2.gif"); }
+.board_icon a.board_redirect { --glass: url("../images/babylon/redirect.gif"); }
+/* In the other palettes, the "color" blend tints the glass and leaves the white alone. */
+:root:not([data-ish-palette="babylon"]) :is(.board_icon a:is(.board_on, .board_on2), .ish_key .ish_new::before) { background: linear-gradient(var(--blue), var(--blue)), var(--glass) center no-repeat; background-blend-mode: color; border-radius: 2px; }
+.mark_read { float: none; display: grid; grid-template-columns: 1fr auto; align-items: center; background: linear-gradient(var(--title), var(--title)) content-box, var(--paper); .buttonlist { grid-area: 1 / 2; margin-inline-end: 5px; float: none; } }
+.ish_key {
+	grid-area: 1 / 1; display: flex; flex-wrap: wrap; gap: 4px 27px; margin: 0; padding: 5px; list-style: none; color: #fff; font-size: var(--small);
+	li { display: flex; align-items: center; gap: 2px; }
+	li::before { --glass: url("../images/babylon/new_none.gif"); content: ""; width: 20px; height: 20px; background: var(--glass) center no-repeat; }
+	.ish_new::before { --glass: url("../images/babylon/new_some.gif"); }
+}
+.ish_tools { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 12px; margin: 0 0 6px; font-size: var(--small); input[type="search"] { width: 14em; } label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; } [role="status"] { order: -1; &:empty { margin-inline-end: -12px; } } }
+@media (min-width: 721px) {
+	/* The tools share a line with the trail, so they take no room of their own. */
+	#content_section:has(.ish_tools) { margin-block-start: calc(-27px - (var(--size) - 13px)); }
+	#content_section:has(.ish_tools) #main_content_section { position: relative; pointer-events: none; > * { pointer-events: auto; } }
+	.ish_tools { margin-inline-start: 45%; height: 21px; }
+}
+#info_center {
+	.title_bar h3 { text-align: center; }
+	#upshrink_stats { margin: 0; padding: 0; border: 0; background: none; }
+	.sub_bar { h4 { padding: 3px 4px; } .main_icons { display: none; } a { text-decoration: none; } }
+	/* Every section has its picture in a column of its own. */
+	.sub_bar + * { min-height: 33px; }
+	.sub_bar ~ :is(p, div):not(.sub_bar) { box-sizing: border-box; position: relative; margin: 0 0 1px; padding: 4px; padding-inline-start: 33px; border: 0; font-size: var(--small); line-height: normal; background: linear-gradient(90deg, var(--cell-2) 28px, var(--paper) 28px 29px, var(--cell) 29px); [dir="rtl"] & { background: linear-gradient(-90deg, var(--cell-2) 28px, var(--paper) 28px 29px, var(--cell) 29px); } }
+	.sub_bar + :is(p, div)::before { content: ""; position: absolute; inset: 0 auto 0 4px; width: 20px; background: url("../images/post/xx.png") center no-repeat; [dir="rtl"] & { inset: 0 4px 0 auto; } }
+	.sub_bar:has(.stats) + *::before { background-image: url("../images/babylon/info.gif"); }
+	.sub_bar:has(.people) + *::before { background-image: url("../images/babylon/online.gif"); }
+	.sub_bar:has(.calendar) + *::before { background-image: url("../images/babylon/calendar.gif"); }
+	.ish_big { font-size: var(--size); }
+	.ish_stats_row { display: grid; grid-template-columns: 1fr 1fr 32%; gap: 0 10px; p { margin: 0; padding: 0; } }
+	#ic_recentposts { width: 100%; margin: 0; font-size: inherit; background: none; tr { background: none; } tr:first-child { display: none; } :is(td, th) { padding: 1px 2px; line-height: normal; border: 0; background: none; } strong { font-weight: 400; } }
+}
+
+/* 9. Message index
+------------------------------------------------- */
+#display_head.information { margin-block-end: 7px; padding: 8px; background: var(--bar); box-shadow: inset 0 0 0 2px var(--paper); font-size: var(--small); p { margin: 0; padding: 0; font-size: inherit; color: var(--text); } }
+/* Pages on the left, buttons on the right, on a brushed bar. */
+.pagesection {
+	display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 40px; margin: 0 0 7px; padding: 2px 8px; font-size: var(--size); overflow: visible;
+	background: var(--bar); background-origin: border-box; box-shadow: inset 0 0 0 2px var(--paper);
+	.pagelinks { order: -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 3px; float: none; margin: 0; padding: 0; > a.button { order: 9; margin-inline-start: 4px; } }
+	.buttonlist { float: none; justify-content: flex-end; }
+}
+.pagelinks { color: var(--text); .pages { margin: 0; font-weight: 700; color: var(--text); &::after { content: ":"; } } .current_page { padding: 0; color: var(--text); font-weight: 700; &::before { content: "["; font-weight: 400; } &::after { content: "]"; font-weight: 400; } } }
+.pagelinks a.nav_page, .topic_pages a.nav_page { display: inline; float: none; height: auto; min-width: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: var(--link); font: inherit; text-shadow: none; text-decoration: underline; &:hover { background: none; color: var(--link-2); border: 0; box-shadow: none; } }
+#messageindex + .pagesection, #forumposts + .pagesection, form + .pagesection { margin-block: 7px 7px; }
+#messageindex { margin: 0; padding: 1px; background: var(--line); border: 0; border-radius: 0; box-shadow: none; }
+#topic_header { margin: 0 0 1px; padding: 0; background: none; border: 0; border-radius: 0; color: #fff; font: 400 var(--size)/normal var(--sans); > div, h3 { padding: 6px 4px; background: var(--title); } :is(a, h3) { color: #fff; font-weight: 400; } input { display: block; margin: 0 auto !important; width: 13px; height: 13px; } }
+#topic_container { margin: 0; }
+.main_icons:is(.sort_up, .sort_down) { margin-inline-start: 4px; &::before { width: 12px; height: 12px; margin: 0; background: url("../images/babylon/sort_down.gif") center no-repeat; vertical-align: -1px; } &.sort_up::before { background-image: url("../images/babylon/sort_up.gif"); } }
+#topic_header, #topic_container > .windowbg {
+	--extra: ;
+	display: grid; grid-template: "kind icon info by reps views last mod" auto / 5% 4% minmax(0, 1fr) 14% 5% 4.4% 24% var(--extra); gap: 1px; align-items: stretch; border: 0;
+	#messageindex:has(#topic_header > .moderation) & { --extra: 40px; }
+	#messageindex:has(.moderation > a) & { --extra: 48px; }
+	&:has(> h3) { display: block; }
+	> div { box-sizing: border-box; align-self: stretch; width: auto; min-width: 0; margin: 0; border: 0; }
+	> .ish_kind { grid-area: kind; } > .board_icon { grid-area: icon; } > .info { grid-area: info; } > .ish_by { grid-area: by; } > .board_stats { grid-area: reps; } > .ish_views { grid-area: views; } > .lastpost { grid-area: last; } > .moderation { grid-area: mod; }
+	> :is(.board_stats, .ish_views, .moderation) { text-align: center; }
+	#topic_header& > .board_icon { grid-area: 1 / 1 / 2 / 3; }
+}
+#topic_container > .windowbg {
+	margin: 0; padding: 0; background: none; border-radius: 0; font-size: var(--size); overflow: visible;
+	+ .windowbg { margin-block-start: 1px; }
+	> div { display: grid; align-content: center; padding: calc(var(--gap) - 1px) 4px; background: var(--cell); }
+	> :is(.info, .board_stats, .ish_views, .moderation) { background: var(--cell-2); }
+	> :is(.ish_kind, .board_icon) { justify-items: center; }
+	&:is(.approvetopic, .approvepost) > .info { background: light-dark(#e4a17c, #6b4a34); }
+	.info > div { display: block; min-width: 0; }
+	.message_index_title { overflow-wrap: anywhere; }
+	.icons { float: inline-end; }
+	.topic_pages { display: inline; float: none; margin: 0; font-size: var(--small); .pages { display: none; } }
+	> .lastpost { display: block; font-size: var(--small); align-content: center; }
+	.moderation input { width: 13px; height: 13px; margin: 0 auto; }
+	p { margin: 0; padding: 0; border: 0; font-size: inherit; }
+	.ish_label { display: none; }
+}
+.ish_last { float: inline-end; width: 15px; height: 17px; margin: 1px 4px 0; background: url("../images/babylon/last_post.gif") no-repeat; }
+/* Six columns for you, how busy it is and polls, by four rows for locked and sticky. */
+.ish_topic {
+	--mine: 0; --heat: 0; --poll: 0; --locked: 0; --pinned: 0;
+	display: inline-block; width: 16px; height: 16px; vertical-align: middle; background: url("../images/babylon/topics.png") calc(-16px * (var(--mine) * 6 + var(--heat) * 2 + var(--poll))) calc(-16px * (var(--pinned) * 2 + var(--locked))) no-repeat;
+	&.mine { --mine: 1; } &.hot { --heat: 1; } &.veryhot { --heat: 2; } &.poll { --poll: 1; } &.locked { --locked: 1; } &.pinned { --pinned: 1; }
+}
+.new_posts, a.new_posts, a.new_posts:visited {
+	display: inline-block; box-sizing: border-box; height: 9px; padding: 1px 4px 0; background: #4444cf; color: #fff; border: 1px solid #000; border-radius: 4px; box-shadow: none;
+	font: 400 8px/7px "Ishtar Pixel", var(--sans); text-transform: lowercase; text-decoration: none; text-shadow: none; vertical-align: 1px; zoom: var(--scale);
+}
+html[lang|="en"] .new_posts { width: 23px; padding: 0; background: url("../images/babylon/new.gif") no-repeat; border: 0; border-radius: 0; font-size: 0; image-rendering: pixelated; }
+#quick_actions { box-sizing: border-box; margin: 1px 0 0; padding: 3px 4px; background: var(--title); border: 0; }
+#topic_icons { margin: 0; padding: 0; background: none; border: 0; &::before { content: none; } .information { display: flex; flex-wrap: wrap; gap: 4px 60px; padding: 0; background: none; border: 0; font-size: var(--small); } #message_index_jump_to { order: 9; float: none; margin: 0; margin-inline-start: auto; align-self: center; padding: 0; } }
+.ish_legend { margin: 0; padding: 0; list-style: none; li { min-height: 16px; } }
+
+/* 10. Topics
+------------------------------------------------- */
+#display_head:not(.information) { margin: -20px 0 4px; font-size: var(--small); text-align: end; .nextlinks { float: none; margin: 0; } }
+@media (min-width: 721px) { #display_head:not(.information) { position: relative; pointer-events: none; a { pointer-events: auto; } } }
+#poll { margin-block-end: 14px; }
+#ish_topic_bar {
+	display: grid; grid-template-columns: 16% minmax(0, 1fr); align-items: center; padding: 6px; background: var(--title); color: #fff; border: 1px solid var(--line); border-block-end: 0; box-shadow: inset 0 0 0 2px var(--paper);
+	h2 { margin: 0; padding: 0; color: inherit; font: 400 var(--size)/normal var(--sans); overflow-wrap: anywhere; }
+}
+.ish_viewing { margin: 0; padding: 3px 6px; background: var(--cell); border: 1px solid var(--line); border-block-end: 0; font-size: var(--small); }
+#forumposts {
+	margin: 0; padding: 0; background: none; border: 0; box-shadow: none;
+	.cat_bar { margin: 0; }
+	:is(.windowbg, .approvebg) { margin: 0; padding: 3px; border: 1px solid var(--line); ~ :is(.windowbg, .approvebg) { border-block-start: 0; } }
+	.post_separator { display: none; }
+	.windowbg:nth-of-type(odd) { background: var(--cell-2); }
+	.windowbg:nth-of-type(even) { background: var(--cell); }
+}
+.post_wrapper {
+	display: grid; grid-template: "who post" 1fr "who foot" auto / 16% minmax(0, 1fr); float: none; width: auto;
+	> .poster { grid-area: who; float: none; box-sizing: border-box; width: auto; min-height: 0; margin: 0; padding: var(--gap); overflow-wrap: anywhere; }
+	> .postarea { grid-area: post; display: flex; flex-direction: column; float: none; width: auto; min-width: 0; margin: 0; padding: var(--gap) var(--gap) 0; }
+	> .moderatorbar { grid-area: foot; float: none; width: auto; min-width: 0; margin: 0; padding: 0 var(--gap) var(--gap); }
+}
+.poster {
+	h4 { margin: 0; font-size: var(--size); font-weight: 700; }
+	:is(ul, li, .ish_starter) { margin: 0; padding: 0; font-size: var(--small); font-weight: 400; line-height: normal; }
+	li.membergroup, li.title { font-weight: 400; }
+	li.ish_status { margin-block: 8px; .on, .off { display: inline-block; width: 11px; height: 11px; margin: 0; background: url("../images/babylon/useroff.gif") no-repeat; border: 0; border-radius: 0; vertical-align: middle; } .on { background-image: url("../images/babylon/useron.gif"); } }
+	.avatar { margin-block: 8px; border-radius: 0; img { max-width: 100%; border-radius: 0; } }
+	.ish_starter { display: block; font-style: italic; }
+}
+/* Gold stars for ranks, unless the forum has its own pictures. */
+.poster .icons img[src$="/membericons/icon.png"] { content: url("../images/babylon/star.gif"); }
+.poster .icons img[src$="/membericons/iconadmin.png"] { content: url("../images/babylon/staradmin.gif"); }
+.poster .icons img[src$="/membericons/icongmod.png"] { content: url("../images/babylon/stargmod.gif"); }
+.poster .icons img[src$="/membericons/iconmod.png"] { content: url("../images/babylon/starmod.gif"); }
+.keyinfo {
+	display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 4px; align-items: center; margin: 0; padding: 3px 3px 5px; border: 0; border-block-end: 1px solid var(--rule);
+	.postinfo { display: contents; }
+	.messageicon { grid-area: 1 / 1 / 3; position: static !important; z-index: auto !important; margin: 0; }
+	.subject_title { grid-area: 1 / 2; padding: 0; font-weight: 700; a { font-size: var(--size); } }
+	.postinfo > a.smalltext { grid-area: 2 / 2; font-size: var(--small); font-weight: 400; text-decoration: none; }
+	.quickbuttons { grid-area: 1 / 3 / 3; }
+	.spacer { display: none; }
+	> [id$="_quick_mod"] { grid-area: 4 / 1 / 5 / 4; }
+}
+.post { flex: 1 0 auto; overflow: visible; }
+.inner { min-height: 40px; padding: 7px 0; border: 0; font-size: var(--size); line-height: 1.3; overflow-wrap: anywhere; }
+.under_message { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2px 12px; margin: 0; padding: 2px 0; border: 0; clear: both; font-size: var(--small); ul { float: none; margin: 0; font-size: inherit; } .modified { float: none; padding: 0; font-style: italic; } .ish_foot { margin-inline-start: auto; } }
+.ish_ip { display: inline-block; width: 16px; height: 16px; background: url("../images/babylon/ip.gif") center no-repeat; vertical-align: middle; }
+.poster_ip { a.show_on_hover::before { content: none; } a.show_on_hover::after { content: attr(data-hover); } a.show_on_hover > span { display: none; } a.show_on_hover:hover::after { content: attr(data-hover); } }
+.signature { padding: 1em 0 3px; border-block-start: 1px solid var(--rule); font-size: .85em; line-height: 1.3; }
+/* When somebody chooses "above the post", the author column becomes a bar. */
+:root[data-ish-posts="top"] #forumposts .post_wrapper {
+	grid-template: "who" auto "post" 1fr "foot" auto / minmax(0, 1fr);
+	> .poster { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; border: 0; border-block-end: 1px solid var(--rule); padding-block: 2px 5px; }
+	.user_info { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; flex: 1; margin: 0; padding: 0; }
+	.user_info > li { width: auto; margin: 0; padding: 0; }
+	.avatar { order: -1; margin: 0; img { width: 40px; height: 40px; min-width: 0; object-fit: cover; } }
+	.blurb { display: none; }
+}
+.quickbuttons { float: none; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px; margin: 0; }
+.quickbuttons > li, .quickbuttons li:hover { float: none; background: none; }
+.quickbuttons > li > a > .main_icons { display: none; }
+.inline_mod_check input { position: static; width: 13px; height: 13px; margin: 0; vertical-align: top; }
+/* Messages, email and websites. */
+.poster .profile_icons { display: flex; gap: 4px; }
+.poster .profile_icons .main_icons:is(.im_on, .im_off, .mail, .www) { opacity: 1; &::before { content: ""; width: 16px; height: 16px; background: url("../images/babylon/im_on.gif") center no-repeat; } }
+.poster .profile_icons .im_off::before { background-image: url("../images/babylon/im_off.gif") !important; }
+.poster .profile_icons .mail::before { background-image: url("../images/babylon/email_sm.gif") !important; }
+.poster .profile_icons .www::before { background-image: url("../images/babylon/www_sm.gif") !important; }
+.quickbuttons li ul { inset-inline: auto 0; min-width: 0; padding: 2px; }
+.inline_mod_check, .inline_mod_check:only-child, .inline_mod_check:last-child { height: auto; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; line-height: 1; }
+.bbc_standard_quote, .bbc_alternate_quote, .bbc_code { margin: 1px 0 6px; padding: 1px 2px; border: 1px solid light-dark(#000, var(--line)); border-radius: 0; color: var(--text); font-size: 11px; line-height: 1.4; }
+.bbc_standard_quote { background: var(--quote); }
+.bbc_alternate_quote { background: color-mix(in oklab, var(--quote) 65%, var(--cell)); }
+.bbc_code { background: var(--code); font-family: "Courier New", ui-monospace, monospace; line-height: 1.3; max-height: 24em; }
+.quoteheader, .codeheader, blockquote cite { display: block; margin: 0; padding: 0; background: none; border: 0; color: var(--text); font: 700 11px/1.3 var(--sans); }
+blockquote cite::before, .bbc_standard_quote::before { content: none; }
+#quickreply { margin: 7px 0 0; padding: 0; background: none; border: 0; }
+#moderationbuttons { margin-block: 4px; }
+#display_jump_to { text-align: end; font-size: var(--small); }
+
+/* 11. Forms
+------------------------------------------------- */
+input, select, textarea, button, #chrome input { font-family: var(--sans); }
+input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="image"], [type="range"]), textarea, select {
+	background: light-dark(#fff, #17191d); color: var(--text); border: 1px solid var(--line); border-radius: 0; box-shadow: none; font-size: var(--size);
+}
+input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="image"], [type="range"], [type="file"], [type="color"]), select:not([size], [multiple]) { box-sizing: border-box; height: calc(var(--size) + 9px); padding: 0 4px; line-height: normal; }
+#top_section :is(input, select), .ish_tools input { font-size: 12px; height: 20px; }
+input:is([type="checkbox"], [type="radio"]) { accent-color: var(--blue); }
+textarea { padding: 6px 8px; }
+fieldset, #tracking fieldset { border-color: var(--line); border-radius: 0; }
+legend, fieldset legend { color: var(--text); }
+/* Plain grey buttons for forms, as the browsers of the day drew them. */
+.button, button.button, input.button.button {
+	box-sizing: border-box; height: auto; min-height: 20px; padding: 1px 8px; background: light-dark(#ececec, #3a3e46); color: var(--text); border: 1px solid var(--frame); border-radius: 0; box-shadow: inset 1px 1px light-dark(#fff, #ffffff1a);
+	font: 400 12px/1.35 var(--sans); text-shadow: none; text-transform: none; text-decoration: none;
+	&:is(:hover, :focus) { background: var(--hover); color: var(--text); border-color: light-dark(#333, #bbb); }
+}
+:is(input, textarea, select, .button):disabled, .button.disabled { background: var(--cell-2); color: var(--muted); border-color: var(--soft); opacity: .7; }
+.sceditor-container { background: var(--paper); border-color: var(--line); border-radius: 0; textarea { background: light-dark(#fff, #17191d); color: var(--text); } }
+/* SMF's editor icons are drawn for a pale toolbar, and its writing area is always light. */
+.sceditor-toolbar { background: #e1e1e1; border-color: var(--line); border-radius: 0; color-scheme: light; }
+.sceditor-container iframe { background: #fff; color-scheme: light; }
+
+/* 12. Other pages
+------------------------------------------------- */
+#detailedinfo dt, #tracking dt, dl.addrules dt.floatleft { color: var(--muted); }
+.activity_stats li span, .generic_bar, .progress_bar, #personal_messages .capacity_bar { background: var(--cell-2); border-color: var(--line); color: var(--text); }
+:is(.generic_bar, .progress_bar) span { text-shadow: none; }
+:is(.generic_bar, .progress_bar, .capacity_bar, .statsbar) .bar { background: light-dark(color-mix(in oklab, var(--blue) 45%, #fff), var(--title)); }
+:is(#month_grid, #main_grid) table { background: var(--cell); border-color: var(--line); }
+:is(#month_grid, #main_grid) :is(th:first-child, th.days, td.weeks, td.disabled) { background: var(--cell-2); border-color: var(--line); }
+:is(#month_grid, #main_grid) :is(td.days, tr, tbody tr:nth-child(2), tr.days_wrapper > td:nth-child(2)), .event_wrapper:not(:last-child) { border-color: var(--line); }
+#main_grid .calendar_week tr { border-color: var(--line) !important; }
+.calendar_today, td.days:hover { background: var(--hover); }
+div.week_month_title a, div.week_add_event > a, #main_grid .active_post_event > a { color: var(--muted); }
+.search_results li, #smfAnnouncements :is(dt, dd), #package_list li, .package_section, .perm_boards li, #manage_boards li.windowbg, ul.moderation_notes li,
+fieldset.admin_group legend, #post_draft_options .settings :is(dd, dt), .backtrace:not(:last-child) { border-color: var(--soft); }
+fieldset.admin_group legend, #manage_boards li.windowbg:hover, .denyboards_layout .board:hover { background: var(--hover); }
+.perm_groups, #manage_boards li:is(#recycle_board, .redirect_board), .errorfile_table, .errorfile_table td, .errorfile_table .file_line { background: var(--cell-2); }
+.errorfile_table .current, .errorfile_table .file_line.current { background: var(--hover); }
+.perm_read, .perm_writable, .perm_execute, .perm_custom { color: #222; }
+.perm_no_change { background: var(--cell-2); }
+#admin_content, #admincenter { .cat_bar, .title_bar { margin-block-start: 0; } }
+
+/* 13. Icons
+------------------------------------------------- */
+/* Only SMF's best-known icons are replaced. The rest, including any added by mods, keep their own picture. */
+.menu_icon::before, .main_icons:is(.home, .help, .search, .admin, .administration, .moderate, .profile, .inbox, .alerts, .mlist, .people, .login, .logout, .regcenter,
+	.calendar, .reply, .reply_button, .quote, .modify, .modify_button, .quick_edit_button, .delete, .remove_button, .print, .stats, .hide_popup, .lock, .sticky, .poll, .watch, .move, .like, .unlike,
+	.www, .mail, .im_on, .im_off)::before {
+	display: inline-block; width: 1.3em; height: auto; background: none; border: 0; box-shadow: none; color: inherit; font: 900 12px/1 "Ishtar Icons"; text-align: center; text-indent: 0; vertical-align: -.05em;
+}
+.menu_icon { width: auto; height: auto; background: none; &::before { content: "\f0c9"; } }
+.main_icons.hide_popup::before { content: "\f00d"; }
+.main_icons {
+	&.search::before { content: "\f002"; } &.home::before { content: "\f015"; } &.help::before { content: "\f059"; } &:is(.admin, .administration)::before { content: "\f085"; }
+	&.moderate::before { content: "\f3ed"; } &.profile::before { content: "\f007"; } &:is(.inbox, .mail, .im_on, .im_off)::before { content: "\f0e0"; } &.alerts::before { content: "\f0f3"; }
+	&:is(.mlist, .people)::before { content: "\f0c0"; } &.login::before { content: "\f2f6"; } &.logout::before { content: "\f2f5"; } &.regcenter::before { content: "\f234"; }
+	&.calendar::before { content: "\f073"; } &:is(.reply, .reply_button)::before { content: "\f3e5"; } &.quote::before { content: "\f10d"; }
+	&:is(.modify, .modify_button, .quick_edit_button)::before { content: "\f044"; } &:is(.delete, .remove_button)::before { content: "\f2ed"; } &.print::before { content: "\f02f"; }
+	&.stats::before { content: "\f080"; } &.lock::before { content: "\f023"; } &.sticky::before { content: "\f08d"; } &.poll::before { content: "\f681"; } &.watch::before { content: "\f06e"; }
+	&.move::before { content: "\f0b2"; } &.like::before { content: "\f164"; } &.unlike::before { content: "\f165"; } &.www::before { content: "\f0ac"; } &.im_off { opacity: .55; }
+}
+
+/* 14. Appearance panel and navigator
+------------------------------------------------- */
+#ish_panel {
+	position: fixed; inset: 0; box-sizing: border-box; width: min(430px, calc(100% - 20px)); max-height: calc(100dvh - 20px); margin: auto; padding: 2px; overflow: auto;
+	background: var(--paper); color: var(--text); border: 1px solid var(--line); box-shadow: var(--shadow);
+	&::backdrop { background: #0007; }
+	.cat_bar { display: flex; align-items: center; justify-content: space-between; margin: 0; }
+	fieldset { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 8px 10px 10px; border: 1px solid var(--line); border-block-start: 0; background: var(--cell); }
+	fieldset:nth-of-type(even) { background: var(--cell-2); }
+	legend { float: inline-start; width: 100%; margin: 0 0 2px; padding: 0; font-weight: 700; background: none; border: 0; }
+	label { position: relative; flex: 1 1 28%; display: grid; cursor: pointer; }
+	input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+	label span { display: grid; place-items: center; min-height: 30px; padding: 2px 6px; background: linear-gradient(light-dark(#fff, #4a4f58), light-dark(#d9d9dc, #353941)); color: var(--text); border: 1px solid var(--line); border-radius: 0; font-size: var(--small); text-align: center; }
+	label span[data-ish-palette] { grid-template: 13px auto / 1fr; padding: 0 0 4px; overflow: hidden; gap: 4px; min-height: 40px; }
+	label span[data-ish-palette]::before { content: ""; width: 100%; height: 100%; background: linear-gradient(90deg, var(--blue) 50%, var(--silver) 50% 75%, var(--lit) 75%); }
+	input:checked + span { outline: 2px solid light-dark(#222, #fff); outline-offset: -1px; font-weight: 700; }
+	input:focus-visible + span { box-shadow: 0 0 0 4px light-dark(#1d4f80, #9cc8f2); }
+}
+.ish_x::before { content: "\f00d"; font: 900 13px/1 "Ishtar Icons"; }
+.ish_arrow::before { font: 900 12px/1 "Ishtar Icons"; }
+.ish_up::before { content: "\f077"; }
+.ish_down::before { content: "\f078"; }
+.ish_top::before { content: "\f062"; }
+.ish_close { width: 30px; height: 26px; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; }
+.ish_panel_foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; p { margin: 0; } .button { flex: none; cursor: pointer; } }
+#ish_nav {
+	position: fixed; z-index: 50; inset: auto 14px 16px auto; display: grid; width: 40px; padding: 2px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: var(--small);
+	[dir="rtl"] & { inset: auto auto 16px 14px; }
+	button { height: 30px; margin: 0; padding: 0; background: var(--key); color: #fff; border: 0; cursor: pointer; &:hover { background: linear-gradient(#ffffff26, #ffffff26), var(--key); } }
+	output { padding: 5px 0; text-align: center; white-space: nowrap; font-size: 10px; }
+	button + button { border-block-start: 2px solid var(--paper); }
+}
+/* A thin line that fills as a topic is read. It is only there in browsers that can do this in CSS alone. */
+#ish_progress { display: none; }
+@supports (animation-timeline: scroll()) {
+	#ish_progress { display: block; position: fixed; z-index: 200; inset: 0 0 auto; height: 3px; background: var(--streak); transform-origin: 0 0; animation: ish-read linear both; animation-timeline: scroll(root); [dir="rtl"] & { transform-origin: 100% 0; } }
+}
+@keyframes ish-read { from { transform: scaleX(0); } }
+
+/* 15. Smaller screens, motion and print
+------------------------------------------------- */
+@media (max-width: 980px) {
+	:root[data-ish-width] { --edge: 14px; }
+	#wrapper { padding-inline: 10px; }
+	#topic_header, #topic_container > .windowbg { grid-template-columns: 34px 30px minmax(0, 1fr) 15% 54px 46px 25% var(--extra); }
+	.boardindex_table .up_contain { grid-template-columns: 44px minmax(0, 1fr) 80px 28%; }
+}
+@media (max-width: 720px) {
+	/* Same buttons, big enough for a thumb. */
+	:root { --scale: 1.75; --size: 14px; --small: 11px; }
+	.keyinfo .quickbuttons { --scale: 1.5; }
+	.pagelinks { --scale: 1.5; }
+	#header { min-height: 0; padding-block: 10px 8px; gap: 8px; }
+	h1.forumtitle { padding: 0; font-size: 24px; }
+	#smflogo, .ish_stats { display: none; }
+	.ish_swatches { display: none; }
+	#top_section .inner_wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+	.ish_news .ish_box_body { height: auto; }
+	.ish_avatar img { max-width: 56px; }
+	#ish_menubar { flex-wrap: wrap; position: static; gap: 6px; padding-block: 4px 8px; }
+	.mobile_user_menu, a[class^="mobile_generic_menu_"] { display: inline-flex; }
+	.mobile_user_menu .menu_icon, a[class^="mobile_generic_menu_"] .menu_icon { display: none; }
+	#ish_fold { margin: 0; }
+	#ish_menubar > :is(a, button), #top_info { align-self: center; margin-block: 0; }
+	#main_menu { flex: none; }
+	#top_info { gap: 6px; padding: 0; }
+	#top_info > li { position: static; }
+	#ish_menubar #top_info > li > a { min-width: 0; width: 21px; height: 16px; padding: 0; > .textmenu { display: none; } > .main_icons { border-radius: 2px; } }
+	#ish_menubar #top_info .amt { position: absolute; inset: -4px -4px auto auto; z-index: 1; }
+	#top_info .top_menu, #top_info > li:nth-last-child(-n + 3) .top_menu { inset: auto 8px auto; min-width: 0; width: auto; box-sizing: border-box; }
+	:is(#main_menu, .generic_menu) .popup_window .dropmenu > li { margin: 0; }
+	:is(#main_menu, .generic_menu) .popup_window .dropmenu > li > a { display: flex; justify-content: flex-start; width: 100%; height: 22px; padding-block: 0; padding-inline-start: 6px !important; border-width: 0 0 1px; border-radius: 0; box-shadow: none; > .main_icons { inset-block-start: 3px; } }
+	:is(#main_menu, .generic_menu) .popup_window .dropmenu li li a { padding: 6px 18px; font-size: 13px; line-height: 1.4; }
+	#inner_section > .navigate_section { margin-block-end: 8px; }
+	.boardindex_table .up_contain { grid-template: "icon info" 1fr "icon kids" auto "icon last" auto / 44px minmax(0, 1fr); > .board_stats { display: none; } > .lastpost { padding-block: 1px 5px; } > .lastpost:empty { display: none; } }
+	.boardindex_table .up_contain > .info:not(:has(~ .children)) { grid-row: 1 / 3; }
+	#info_center .ish_stats_row { grid-template-columns: 1fr; }
+	#info_center #ic_recentposts :is(.recentboard, .recentposter) { display: none; }
+	#topic_header { display: none; }
+	#topic_container > .windowbg {
+		grid-template: "kind info mod" auto "kind by mod" auto "kind last mod" auto / 32px minmax(0, 1fr) auto; row-gap: 0;
+		> :is(.board_icon, .board_stats, .ish_views) { display: none; }
+		> .ish_kind { display: grid; }
+		> .ish_by { display: block; padding-block: 0; background: var(--cell-2); font-size: var(--small); }
+		> .lastpost { padding-block: 0 5px; background: var(--cell-2); }
+		.ish_label { display: inline; }
+		.ish_last { display: none; }
+	}
+	#display_head:not(.information) { margin: 0 0 6px; }
+	#ish_topic_bar { grid-template-columns: 1fr; > span { display: none; } }
+	#forumposts .post_wrapper { grid-template: "who" auto "post" auto "foot" auto / minmax(0, 1fr); > .poster { padding-block: 2px 5px; border-block-end: 1px solid var(--rule); } }
+	.poster { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; .user_info { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0; } li.ish_status { margin: 0; } }
+	.poster :is(.avatar, .icons, .blurb, .postgroup, .profile, .im_icons) { display: none; }
+	.keyinfo .quickbuttons { grid-area: 3 / 1 / 4 / 4; justify-content: flex-start; margin-block-start: 5px; }
+	.mark_read { grid-template-columns: 1fr; .buttonlist { grid-area: auto; justify-self: end; margin-block-end: 5px; } }
+	.ish_tools { justify-content: flex-start; input[type="search"] { flex: 1; width: auto; } }
+	#main_content_section .pagesection { padding: 4px 8px; }
+	.pagesection .buttonlist { display: none; }
+	.mobile_buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin: 0; margin-inline-start: auto; float: none; .button { display: inline-flex; align-items: center; } }
+	#mobile_action .buttonlist, #moderationbuttons_mobile .buttonlist { display: grid; gap: 4px; padding: 6px; }
+	#topic_icons .information { gap: 4px 30px; }
+}
+@media (prefers-reduced-motion: reduce) { #ish_progress { display: none; } }
+@media print { #top_section, #ish_menubar, #ish_nav, #ish_progress, .pagesection, #quickreply, .quickbuttons { display: none !important; } }
