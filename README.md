@@ -39,7 +39,7 @@ Versions below are taken from the individual theme manifests in this repository.
 | [Squiggle](Squiggle/) | 1.0.0 | — | [Readme](Squiggle/readme.txt) |
 | [Tangent](Tangent/) | 1.0.1 | [Preview](Tangent/images/thumbnail.png) | [Readme](Tangent/README.txt) |
 | [Terrane](Terrane/) | 1.0.1 | [Preview](Terrane/images/thumbnail.png) | [Readme](Terrane/README.txt) |
-| [Tessera](Tessera/) | 1.0.0 | [Preview](Tessera/images/thumbnail.png) | [Readme](Tessera/README.txt) |
+| [Tessera](Tessera/) | 1.0.1 | [Preview](Tessera/images/thumbnail.png) | [Readme](Tessera/README.txt) |
 | [Veyora](Veyora/) | 1.0.1 | [Preview](Veyora/images/thumbnail.png) | [Readme](Veyora/README.txt) |
 | [Wisp](Wisp/) | 1.0.1 | [Preview](Wisp/images/thumbnail.png) | [Readme](Wisp/README.txt) |
 | [YuleLog](YuleLog/) | 1.0.0 | [Preview](YuleLog/images/thumbnail.png) | [Readme](YuleLog/README.txt) |
