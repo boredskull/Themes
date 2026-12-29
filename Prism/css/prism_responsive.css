@@ -59,12 +59,50 @@
 		display: none;
 	}
 	#prism_rail #main_menu {
-		flex: 1 1 auto;
+		flex: 1 1 100%;
+		min-width: 0;
 	}
 	#prism_rail .dropmenu {
 		flex-direction: row;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		gap: 2px;
+	}
+	#prism_rail .dropmenu > li {
+		flex: none;
+		white-space: nowrap;
+	}
+	#prism_rail .prism_more li > a .main_icons {
+		display: none;
+	}
+	#prism_rail .dropmenu > li.subsections:not(.prism_more):nth-last-child(-n+3) > ul {
+		left: auto;
+		right: 0;
+	}
+	#prism_rail .dropmenu .prism_more > ul {
+		left: auto;
+		right: 0;
+	}
+	#prism_rail .dropmenu .prism_more ul ul {
+		left: auto;
+		right: 100%;
+		top: 0;
+	}
+	[dir="rtl"] #prism_rail .dropmenu li ul {
+		left: auto;
+		right: 0;
+	}
+	[dir="rtl"] #prism_rail .dropmenu > li.subsections:not(.prism_more):nth-last-child(-n+3) > ul,
+	[dir="rtl"] #prism_rail .dropmenu .prism_more > ul {
+		left: 0;
+		right: auto;
+	}
+	[dir="rtl"] #prism_rail .dropmenu .prism_more ul ul {
+		left: 100%;
+		right: auto;
+	}
+	/* the default theme hides these on tablets */
+	.up_contain .board_stats, .boardindex_table .up_contain .board_stats {
+		display: block !important;
 	}
 	#prism_rail .dropmenu > li > a {
 		padding: 7px 11px;
@@ -108,6 +146,30 @@
 	}
 	#top_info .main_icons {
 		display: inline-block;
+	}
+	.navigate_section ul li {
+		line-height: 1.7;
+	}
+	.table_grid th, .table_grid tr td {
+		padding-left: 6px;
+		padding-right: 6px;
+	}
+	.action_admin table.table_grid, .action_moderate table.table_grid, table#stats {
+		display: block;
+		overflow-x: auto;
+	}
+	.cat_bar .admin_search {
+		order: -1;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 5px 0;
+	}
+	.admin_search input[type="search"] {
+		width: 100%;
+	}
+	#footer li.prism_footlinks {
+		display: flex;
+		flex-wrap: wrap;
 	}
 	.up_contain, .prism_boardlist .up_contain,
 	.boardindex_table .up_contain, .prism_boardlist .boardindex_table .up_contain,
@@ -187,8 +249,9 @@
 		flex: 1 1 100%;
 		max-width: none;
 	}
-	#mobile_user_menu .popup_window {
+	#mobile_user_menu .popup_window, #genericmenu .popup_window, #adm_submenus .popup_window {
 		background: var(--p-surface);
+		border: 1px solid var(--p-border);
 	}
 	#languages_form {
 		display: none;

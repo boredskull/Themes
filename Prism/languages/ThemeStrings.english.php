@@ -9,12 +9,13 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.1.0
+ * @version 1.1.1
  */
 
 $txt['prism_forum'] = 'Forum';
 $txt['prism_site_home'] = 'Home';
 $txt['prism_main_nav'] = 'Main menu';
+$txt['prism_more'] = 'More';
 $txt['prism_search_placeholder'] = 'Search the forum...';
 $txt['prism_search_where'] = 'Where to search';
 $txt['prism_language'] = 'Language';

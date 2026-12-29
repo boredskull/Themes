@@ -5,15 +5,43 @@
  * A modern, CSS-driven SMF 2.1 theme: an app-style layout with a side rail,
  * a slim top bar and card-based boards, in six accent colours (theme
  * variants), each with a light and a dark mode. Every icon comes from the
- * default theme; the only script is a tiny light/dark switch.
+ * default theme; the only script is the light/dark switch and the tablet menu.
+ *
+ * Based on the SMF 2.1 default theme, copyright Simple Machines and individual
+ * contributors, BSD licence (see SMF-LICENSE.txt).
  *
  * @package Prism
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull.
- * @license ISC
+ * @license ISC (see LICENSE.txt)
  *
- * @version 1.1.0
+ * @version 1.1.1
  */
+
+/*	This template is, perhaps, the most important template in the theme. It
+	contains the main template layer that displays the header and footer of
+	the forum, namely with main_above and main_below. It also contains the
+	menu sub template, which appropriately displays the menu; the init sub
+	template, which is there to set the theme up; (init can be missing.) and
+	the linktree sub template, which sorts out the link tree.
+
+	The init sub template should load any data and set any hardcoded options.
+
+	The main_above sub template is what is shown above the main content, and
+	should contain anything that should be shown up there.
+
+	The main_below sub template, conversely, is shown after the main content.
+	It should probably contain the copyright statement and some other things.
+
+	The linktree sub template should display the link tree, using the data
+	in the $context['linktree'] variable.
+
+	The menu sub template should display all the relevant buttons the user
+	wants and or needs.
+
+	For more information on the templating system, please see the site at:
+	https://www.simplemachines.org/
+*/
 
 /**
  * Initialize the template... mainly little settings.
@@ -22,31 +50,35 @@ function template_init()
 {
 	global $settings, $txt;
 
-	// The version this template/theme is for.
+	/* $context, $options and $txt may be available for use, but may not be fully populated yet. */
+
+	// The version this template/theme is for. This should probably be the version of SMF it was created for.
 	$settings['theme_version'] = '2.1';
 
 	// The accent colours. Each one is css/index_{variant}.css and only sets the accent.
 	// (Keep this on one line: SMF reads it straight out of this file for the theme picker.)
 	$settings['theme_variants'] = array('indigo', 'teal', 'rose', 'amber', 'violet', 'emerald');
 
-	// We keep our extra strings in languages/ThemeStrings.{language}.php
+	// Set the following variable to true if this theme requires the optional theme strings file to be loaded.
+	// (Ours are in languages/ThemeStrings.{language}.php)
 	$settings['require_theme_strings'] = true;
 
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last and the first post on the message index and recent pages.
 	$settings['avatars_on_indexes'] = false;
+
+	// Set the following variable to true if this theme wants to display the avatar of the user that posted the last post on the board index.
 	$settings['avatars_on_boardIndex'] = false;
 
-	// Login and register live in the top bar, not the main menu.
+	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
+	// (Prism has them in the top bar.)
 	$settings['login_main_menu'] = false;
 
 	// This theme ships no icon images of its own: use the default theme's.
 	// (Our own images folder only holds the theme picker thumbnails.)
 	if (!empty($settings['default_images_url']))
-	{
 		$settings['images_url'] = $settings['default_images_url'];
-		$settings['actual_images_url'] = $settings['default_images_url'];
-	}
 
-	// Page index formatting.
+	// This defines the formatting for the page indexes used throughout the forum.
 	$settings['page_index'] = array(
 		'extra_before' => '<span class="pages">' . $txt['pages'] . '</span>',
 		'previous_page' => '<span class="main_icons previous_page"></span>',
@@ -86,6 +118,35 @@ function template_html_above()
 <head>
 	<meta charset="', $context['character_set'], '">';
 
+	/*
+		You don't need to manually load index.css, this will be set up for you.
+		Note that RTL will also be loaded for you.
+		To load other CSS and JS files you should use the functions
+		loadCSSFile() and loadJavaScriptFile() respectively.
+		This approach will let you take advantage of SMF's automatic CSS
+		minimization and other benefits. You can, of course, manually add any
+		other files you want after template_css() has been run.
+
+	*	Short example:
+			- CSS: loadCSSFile('filename.css', array('minimize' => true));
+			- JS:  loadJavaScriptFile('filename.js', array('minimize' => true));
+			You can also read more detailed usages of the parameters for these
+			functions on the SMF wiki.
+
+	*	Themes:
+			The most efficient way of writing multi themes is to use a master
+			index.css plus variant.css files. If you've set them up properly
+			(through $settings['theme_variants']), the variant files will be loaded
+			for you automatically.
+			Additionally, tweaking the CSS for the editor requires you to include
+			a custom 'jquery.sceditor.theme.css' file in the css folder if you need it.
+
+	*	MODs:
+			If you want to load CSS or JS files in here, the best way is to use the
+			'integrate_load_theme' hook for adding multiple files, or using
+			'integrate_pre_css_output', 'integrate_pre_javascript_output' for a single file.
+	*/
+
 	// load in any css from mods or themes so they can overwrite if wanted
 	prism_css();
 
@@ -108,7 +169,9 @@ function template_html_above()
 		echo '>';
 	}
 
-	// Tint the browser bar with the accent colour.
+	/*	What is your Lollipop's color?
+		Theme Authors, you can change the color here to make sure your theme's main color gets visible on tab */
+	// Prism uses the accent colour.
 	$prism_accents = array('indigo' => '#5b5bd6', 'teal' => '#0e9488', 'rose' => '#e0457b', 'amber' => '#d97706', 'violet' => '#8b5cf6', 'emerald' => '#16a34a');
 	$prism_accent = ltrim(isset($context['theme_variant']) ? $context['theme_variant'] : '', '_');
 	echo '
@@ -277,7 +340,8 @@ function prism_javascript()
 }
 
 /**
- * The upper part of the main template layer: the side rail and the top bar.
+ * The upper part of the main template layer. This is the stuff that shows above the main forum content.
+ * In Prism that is the side rail and the top bar.
  */
 function template_body_above()
 {
@@ -304,7 +368,7 @@ function template_body_above()
 				</a>', empty($settings['site_slogan']) ? '' : '
 				<p id="siteslogan">' . $settings['site_slogan'] . '</p>', '
 			</div>
-			<nav id="main_menu" aria-label="', $txt['prism_main_nav'], '">
+			<nav id="main_menu" aria-label="', $txt['prism_main_nav'], '" data-more="', $txt['prism_more'], '">
 				<div id="mobile_user_menu" class="popup_container">
 					<div class="popup_window description">
 						<div class="popup_heading">', $txt['mobile_user_menu'], '
@@ -695,7 +759,7 @@ function template_menu()
 		$menu_buttons = array_merge(array(
 			'prism_site' => array(
 				'title' => $txt['prism_site_home'],
-				'href' => $settings['prism_home_url'],
+				'href' => htmlspecialchars($settings['prism_home_url'], ENT_QUOTES, 'UTF-8', false),
 				'icon' => '<span class="main_icons home"></span>',
 				'active_button' => false,
 				'sub_buttons' => array(),

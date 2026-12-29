@@ -40,7 +40,7 @@
 	/* Text */
 	--p-text: light-dark(#1b1f2b, #e7e9f0);
 	--p-text-2: light-dark(#545b6e, #aab0c0);
-	--p-muted: light-dark(#868ca0, #737a8e);
+	--p-muted: light-dark(#666c80, #8f96a8);
 
 	/* Status */
 	--p-danger: light-dark(#d93a3a, #ff6b6b);
@@ -158,6 +158,10 @@ input[type="file"] {
 }
 select[size], select[multiple] {
 	height: auto;
+}
+/* some of SMF's ordinary drop-downs have a size too */
+select:is([size="0"], [size="1"]):not([multiple]) {
+	height: 34px;
 }
 
 /* ------------------------------------------------------------------
@@ -428,8 +432,7 @@ select[size], select[multiple] {
 	gap: 12px;
 	min-height: 68px;
 	padding: 12px var(--p-gutter);
-	/* nearly solid: blurring what's behind would be redone for every frame of scrolling */
-	background: color-mix(in oklab, var(--p-bg) 95%, transparent);
+	background: var(--p-bg);
 	border-bottom: 1px solid var(--p-border);
 }
 
@@ -678,6 +681,9 @@ select[size], select[multiple] {
 		5.7px -5.7px 0 -2.5px currentColor, -5.7px 5.7px 0 -2.5px currentColor;
 }
 @media (prefers-color-scheme: dark) {
+	:root:not([data-mode="light"]) #prism_app :is(.toggle_up, .toggle_down) {
+		filter: invert(1) hue-rotate(180deg) brightness(1.3);
+	}
 	:root:not([data-mode="light"]) .prism_mode_icon {
 		width: 8px;
 		height: 8px;
@@ -1358,7 +1364,20 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 	opacity: 0.75;
 }
 .quickbuttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
 	gap: 6px;
+}
+.quickbuttons > li {
+	float: none;
+}
+.inline_mod_check, .inline_mod_check:last-child, .inline_mod_check:only-child {
+	display: inline-grid;
+	place-items: center;
+	height: 32px;
+	margin: 0;
+	border-radius: 999px;
 }
 .quickbuttons > li {
 	background: none;
@@ -1368,7 +1387,40 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 	border-radius: 999px;
 }
 .quickbuttons li ul, .post_options ul {
+	width: max-content;
 	border-radius: var(--p-radius-sm);
+}
+.post_options ul a {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	width: auto;
+	white-space: nowrap;
+}
+.quickbuttons > li:hover {
+	background: none;
+	box-shadow: none;
+}
+/* SMF places the notifications menu by its spot on the page: keep it under its button */
+.buttonlist {
+	position: relative;
+}
+.buttonlist > .top_menu {
+	top: calc(100% + 6px) !important;
+	left: auto !important;
+	right: 0;
+	box-sizing: border-box;
+	width: min(400px, calc(100vw - 32px));
+	min-width: 0;
+	height: auto !important;
+}
+.pagesection {
+	display: flow-root;
+	position: relative;
+	overflow: visible;
+}
+.pagesection:has(.top_menu[style*="block"]) {
+	z-index: 20;
 }
 .buttonlist .button + .button {
 	margin-left: 6px;
@@ -1495,7 +1547,9 @@ input[type="submit"].button:hover, .button[type="submit"]:hover {
 .pm_unread, .alerts_unread {
 	border-color: var(--p-border);
 }
-.popup_container {
+/* pop-ups open over the side rail and the top bar */
+.popup_container, .popup_container[id] {
+	z-index: 100 !important;
 	background: light-dark(rgba(20, 24, 40, 0.45), rgba(0, 0, 0, 0.7));
 }
 .popup_window {
@@ -1696,7 +1750,126 @@ legend {
 	filter: var(--p-icon-filter);
 }
 
+/* ------------------------------------------------------------------
+   SMF's own pages: text, lines and boxes that the default styles only
+   colour for a light page
+   ------------------------------------------------------------------ */
+#prism_app :is(h4, h5, .position, dt, legend),
+#prism_app :is(.list_posts, .topic_details, .username) :is(h5, span) {
+	color: var(--p-text);
+}
+#prism_app #display_head p, #prism_app .position, #prism_app .topic_details h5 span {
+	color: var(--p-text-2);
+}
+#prism_app :is(label, span)[style*="#777"] {
+	color: var(--p-muted) !important;
+}
+#prism_app :is(td, .information, .list_posts, #helpmain, li.windowbg, dl.settings, .windowbg) {
+	border-color: var(--p-border);
+}
+#prism_app .windowbg:is(.sticky, .locked, .selected) {
+	border-color: var(--p-accent-line);
+}
+#prism_app .windowbg.selected {
+	background: linear-gradient(90deg, var(--p-accent-soft), transparent 60%), var(--p-surface);
+}
+#prism_app .admin_group legend {
+	padding: 1px 12px;
+	border: 1px solid var(--p-border);
+	border-radius: 999px;
+	background: var(--p-surface-2);
+}
+#prism_app :is(input, select, textarea):disabled {
+	color: var(--p-muted);
+	background: var(--p-surface-3);
+	border-color: var(--p-border);
+}
+#prism_app .pagelinks .button {
+	padding: 0 14px;
+}
+/* the menu's "More" is for tablets */
+#prism_rail .prism_more[hidden] {
+	display: none;
+}
+/* bars: member posts, statistics, tasks */
+#prism_app :is(.generic_bar, .statsbar) {
+	overflow: hidden;
+	background: var(--p-surface-3);
+	border-color: var(--p-border);
+	border-radius: 6px;
+}
+#prism_app :is(.generic_bar, .statsbar) .bar {
+	background: color-mix(in oklab, var(--p-accent) 45%, var(--p-surface));
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+#prism_app :is(.generic_bar, .statsbar) span {
+	color: var(--p-text);
+	text-shadow: none;
+}
+#prism_app .toggle_up::before, #prism_app .toggle_down::before {
+	border-radius: 5px;
+}
+[data-mode="dark"] #prism_app :is(.toggle_up, .toggle_down) {
+	filter: invert(1) hue-rotate(180deg) brightness(1.3);
+}
+/* calendar */
+#prism_app :is(.calendar_table, .calendar_week) {
+	background: var(--p-surface);
+	border-color: var(--p-border);
+}
+#prism_app :is(#main_grid, #month_grid) :is(th, td.weeks) {
+	background: var(--p-surface-2);
+	border-color: var(--p-border);
+	color: var(--p-text-2);
+}
+#prism_app :is(.calendar_table, .calendar_week) .days_wrapper {
+	border-color: var(--p-border);
+}
+#prism_app :is(#main_grid, #month_grid) td.days {
+	border-color: var(--p-border);
+	border-radius: 0;
+	box-shadow: none;
+}
+#prism_app :is(#main_grid, #month_grid) td.days.disabled {
+	background: var(--p-surface-2);
+}
+#prism_app :is(#main_grid, #month_grid) td.days.calendar_today {
+	background: color-mix(in oklab, var(--p-accent) 18%, var(--p-surface));
+}
+#prism_app .week_month_title a {
+	color: var(--p-text);
+}
+#prism_app .holiday > span {
+	color: light-dark(#025dff, #82aaff);
+}
+/* the search box beside a heading in the admin area */
+.cat_bar .admin_search {
+	order: 4;
+	float: none;
+	margin-left: auto;
+}
+/* the first row of admin and profile menus opens over the second */
+@media (min-width: 561px) {
+	#genericmenu, #adm_submenus {
+		position: relative;
+		z-index: 4;
+	}
+	#adm_submenus {
+		z-index: 3;
+	}
+}
+
 /* Right-to-left */
+[dir="rtl"] .buttonlist > .top_menu {
+	left: 0 !important;
+	right: auto;
+}
+[dir="rtl"] .cat_bar .admin_search {
+	margin-left: 0;
+	margin-right: auto;
+}
 [dir="rtl"] #prism_rail {
 	border-right: 0;
 	border-left: 1px solid var(--p-border);
