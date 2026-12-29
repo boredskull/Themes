@@ -10,7 +10,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 (function () {
 	'use strict';
@@ -295,22 +295,26 @@
 	   theirs for the visit. Either way the current page reloads.
 	   ------------------------------------------------------------------ */
 	function pickVariant(variant) {
-		var here = window.location.href.replace(/[;&?]variant=[a-z]+/, '');
-		var withVariant = here + (here.indexOf('?') > -1 ? ';' : '?') + 'variant=' + encodeURIComponent(variant);
+		// The address of this page, without a variant or a #post.
+		var here = window.location.href.split('#')[0].replace(/([?;&])variant=[a-z]*[;&]?/, '$1').replace(/[?;&]$/, '');
 
 		if (!data.member || typeof smf_scripturl === 'undefined' || typeof smf_session_id === 'undefined') {
-			window.location.href = withVariant;
+			window.location.href = here + (here.indexOf('?') > -1 ? ';' : '?') + 'variant=' + encodeURIComponent(variant);
 			return;
 		}
 
 		var go = function () {
-			window.location.href = here;
+			if (here === window.location.href.split('#')[0])
+				window.location.reload();
+			else
+				window.location.href = here;
 		};
+		// "variant=saved" clears any choice SMF remembers for the visit, which would win over the saved one.
 		var ping = new Image();
 		ping.onload = go;
 		ping.onerror = go;
 		ping.src = smf_prepareScriptUrl(smf_scripturl) + 'action=jsoption;var=theme_variant;val=' + encodeURIComponent(variant) +
-			';' + smf_session_var + '=' + smf_session_id + (data.theme ? ';th=' + data.theme : '') + ';time=' + Date.now();
+			';' + smf_session_var + '=' + smf_session_id + (data.theme ? ';th=' + data.theme : '') + ';variant=saved;time=' + Date.now();
 	}
 
 	doc.addEventListener('click', function (e) {
@@ -320,6 +324,37 @@
 		e.preventDefault();
 		pickVariant(swatch.getAttribute('data-lm-variant'));
 	});
+
+	/* ------------------------------------------------------------------
+	   The visual editor is a page of its own, with SMF's black text. In the
+	   dark variants it gets the variant's colours.
+	   ------------------------------------------------------------------ */
+	function darkEditor() {
+		Array.prototype.forEach.call(doc.querySelectorAll('.sceditor-container iframe'), function (frame) {
+			var page = null;
+			try {
+				page = frame.contentDocument;
+			}
+			catch (e) {}
+			if (!page || !page.head)
+				return;
+			var look = getComputedStyle(doc.documentElement);
+			var style = page.createElement('style');
+			style.textContent = 'html, body { background: ' + look.getPropertyValue('--lm-surface') + '; color-scheme: dark; }' +
+				'html, body, p, li, table, code::before { color: #f3f2ed; } a { color: ' + look.getPropertyValue('--lm-accent-ink') + '; }' +
+				'blockquote, code { background: ' + look.getPropertyValue('--lm-surface-2') + ' !important; color: #f3f2ed !important; border-color: #4a5160 !important; }';
+			page.head.appendChild(style);
+			frame.style.colorScheme = 'dark'; // or the browser paints white round the page
+		});
+	}
+	// SMF builds the editor once the page has loaded, so wait for it to appear.
+	if (/lm_v_(graphite|obsidian)/.test(doc.body.className) && doc.querySelector('textarea') && 'MutationObserver' in window)
+		new MutationObserver(function (changes, observer) {
+			if (doc.querySelector('.sceditor-container iframe')) {
+				observer.disconnect();
+				darkEditor();
+			}
+		}).observe(doc.body, { childList: true, subtree: true });
 
 	/* ------------------------------------------------------------------
 	   Topics: reading progress, author details, long quotes

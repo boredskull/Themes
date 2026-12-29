@@ -10,7 +10,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  *
  * Contents
  *  1. Font
@@ -30,6 +30,7 @@
  * 15. Footer
  * 16. Icons
  * 17. Motion
+ * 18. SMF's fixed colours and sizes
  */
 
 /* ==========================================================================
@@ -39,14 +40,14 @@
 @font-face {
 	font-family: "Lamina Sans";
 	src: url("../fonts/DMSans-Variable.woff2") format("woff2");
-	font-weight: 100 1000;
+	font-weight: 400 700;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: "Lamina Sans";
 	src: url("../fonts/DMSans-Italic-Variable.woff2") format("woff2");
-	font-weight: 100 1000;
+	font-weight: 400 700;
 	font-style: italic;
 	font-display: swap;
 }
@@ -82,7 +83,7 @@
 	--lm-surface-3: light-dark(#efeff3, #2b303b);
 	--lm-text: light-dark(#161b26, #f3f2ed);
 	--lm-muted: light-dark(#5b6270, #a6abb6);
-	--lm-faint: light-dark(#7d8492, #858c9a);
+	--lm-faint: light-dark(#646b79, #9aa1ae);
 	--lm-line: light-dark(rgb(20 24 32 / 0.08), rgb(255 255 255 / 0.08));
 	--lm-line-strong: light-dark(rgb(20 24 32 / 0.15), rgb(255 255 255 / 0.15));
 
@@ -166,7 +167,7 @@ html.lamina:has(body.lm_v_obsidian) {
 }
 .lamina .lm_skip {
 	position: absolute;
-	left: 12px;
+	inset-inline-start: 12px;
 	top: -100px;
 	z-index: 1000;
 	padding: 10px 16px;
@@ -197,7 +198,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina #top_section.lm_capsule {
 	position: sticky;
 	top: 0;
-	z-index: 60;
+	z-index: 5; /* under SMF's pop-ups, which are at 6 */
 	padding: 14px 16px 0;
 	background: none;
 	border: 0;
@@ -214,7 +215,8 @@ html.lamina:has(body.lm_v_obsidian) {
 	max-width: var(--lm-width);
 	min-height: 64px;
 	margin: 0 auto;
-	padding: 8px 10px 8px 22px;
+	padding-block: 8px 8px;
+	padding-inline: 22px 10px;
 	background: color-mix(in oklab, var(--lm-surface) 88%, transparent);
 	border: 1px solid var(--lm-line);
 	border-radius: var(--lm-pill);
@@ -227,7 +229,8 @@ html.lamina:has(body.lm_v_obsidian) {
 	flex: none;
 	width: auto;
 	max-width: none;
-	margin: 0 8px 0 0;
+	margin-block: 0 0;
+	margin-inline: 0 8px;
 	padding: 0;
 }
 .lamina #header::after {
@@ -273,6 +276,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	background: var(--lm-solar);
 }
 .lm_forumname {
+	padding-block: 4px; /* room for the tails of g and y */
 	max-width: 24ch;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -363,7 +367,6 @@ html.lamina:has(body.lm_v_obsidian) {
 	box-shadow: var(--lm-shadow-pop);
 }
 .lamina .dropmenu li li {
-	width: auto;
 	margin: 0;
 	padding: 0;
 	font-size: 0.9rem;
@@ -372,7 +375,8 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina .dropmenu li li a,
 .lamina .dropmenu li:hover li a {
 	display: block;
-	padding: 8px 30px 8px 12px;
+	padding-block: 8px 8px;
+	padding-inline: 12px 30px;
 	line-height: 1.35;
 	border: 0;
 	border-radius: 11px;
@@ -399,7 +403,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina .dropmenu li li:hover ul,
 .lamina .dropmenu li li ul {
 	top: -6px;
-	left: calc(100% + 4px);
+	inset-inline-start: calc(100% + 4px);
 	margin: 0;
 }
 .lamina .dropmenu li:hover ul ul,
@@ -412,7 +416,7 @@ html.lamina:has(body.lm_v_obsidian) {
 }
 .lamina .dropmenu li li.subsections > a::after {
 	top: 50%;
-	right: 12px;
+	inset-inline-end: 12px;
 	padding: 0;
 	transform: translateY(-50%);
 	color: var(--lm-faint);
@@ -421,7 +425,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	content: "";
 	width: 8px;
 	height: 8px;
-	margin-left: 2px;
+	margin-inline-start: 2px;
 	background: currentColor;
 	-webkit-mask: var(--lm-i-chevron) center / contain no-repeat;
 	mask: var(--lm-i-chevron) center / contain no-repeat;
@@ -429,7 +433,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina .amt {
 	display: inline-block;
 	min-width: 18px;
-	margin-left: 4px;
+	margin-inline-start: 4px;
 	padding: 0 6px;
 	border-radius: var(--lm-pill);
 	background: var(--lm-btn);
@@ -452,7 +456,8 @@ html.lamina:has(body.lm_v_obsidian) {
 	min-width: 170px;
 	height: 42px;
 	margin: 0;
-	padding: 0 8px 0 14px;
+	padding-block: 0 0;
+	padding-inline: 14px 8px;
 	background: var(--lm-surface-2);
 	border-radius: var(--lm-pill);
 	transition: box-shadow 0.2s var(--lm-ease), background-color 0.2s;
@@ -502,7 +507,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	display: block;
 	position: absolute;
 	top: calc(100% + 8px);
-	right: 0;
+	inset-inline-end: 0;
 	z-index: 2;
 	max-width: 220px;
 	box-shadow: var(--lm-shadow-lift);
@@ -591,7 +596,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina #alerts_menu_top .amt {
 	position: absolute;
 	top: 3px;
-	right: 0;
+	inset-inline-end: 0;
 	margin: 0;
 }
 .lamina #profile_menu_top::after {
@@ -601,7 +606,8 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina #profile_menu_top .lm_initial {
 	width: 34px;
 	height: 34px;
-	margin: 0 0 0 -6px;
+	margin-block: 0 0;
+	margin-inline: -6px 0;
 	border-radius: 50%;
 	object-fit: cover;
 	float: none;
@@ -614,8 +620,8 @@ html.lamina:has(body.lm_v_obsidian) {
 }
 .lamina #top_info .top_menu {
 	top: calc(100% + 10px);
-	left: auto;
-	right: 0;
+	inset-inline-start: auto;
+	inset-inline-end: 0;
 	width: min(380px, 92vw);
 	padding: 8px;
 	background: var(--lm-surface);
@@ -626,7 +632,12 @@ html.lamina:has(body.lm_v_obsidian) {
 	box-sizing: border-box;
 }
 .lamina #top_info .top_menu.scrollable {
-	box-sizing: border-box;
+	box-sizing: content-box; /* SMF's scroller cannot measure a border-box: the pop-up shrank to one line */
+	width: min(364px, calc(92vw - 16px));
+}
+.lamina #alerts_menu .alerts_opts {
+	display: flex;
+	gap: 14px;
 }
 .lamina #top_info.lm_guest .button_login a,
 .lamina #top_info .button_login a,
@@ -785,7 +796,8 @@ html.lamina:has(body.lm_v_obsidian) {
 	font-size: inherit;
 }
 .lamina #inner_wrap .news h2 {
-	padding: 0 6px 0 0;
+	padding-block: 0 0;
+	padding-inline: 0 6px;
 	color: var(--lm-accent-ink);
 	font: 650 0.72rem/1.4 var(--lm-font);
 	letter-spacing: 0.08em;
@@ -875,7 +887,8 @@ html.lamina:has(body.lm_v_obsidian) {
 	box-shadow: none;
 }
 .lamina .noticebox, .lamina .infobox, .lamina .errorbox {
-	padding: 12px 16px 12px 42px;
+	padding-block: 12px 12px;
+	padding-inline: 42px 16px;
 	background-position: 14px 50%;
 	box-shadow: none;
 }
@@ -1037,8 +1050,6 @@ html.lamina:has(body.lm_v_obsidian) {
 }
 .lamina .quickbuttons > li {
 	float: none;
-	border: 0;
-	background: none;
 }
 .lamina .quickbuttons > li > a {
 	min-height: 30px;
@@ -1088,7 +1099,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina .pagelinks .pages {
 	color: var(--lm-muted);
 	font-size: 0.86rem;
-	margin-right: 4px;
+	margin-inline-end: 4px;
 }
 .lamina .pagelinks .nav_page,
 .lamina .pagelinks .current_page,
@@ -1136,7 +1147,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	transition: border-color 0.15s, box-shadow 0.15s;
 }
 .lamina select {
-	padding-right: 26px;
+	padding-inline-end: 26px;
 }
 .lamina input[type="text"]:focus,
 .lamina input[type="email"]:focus,
@@ -1150,7 +1161,6 @@ html.lamina:has(body.lm_v_obsidian) {
 	box-shadow: 0 0 0 4px var(--lm-accent-glow);
 }
 .lamina fieldset {
-	border-color: var(--lm-line);
 	border-radius: var(--lm-radius-sm);
 }
 .lamina dl.settings dt, .lamina dl.settings dd {
@@ -1178,8 +1188,10 @@ html.lamina:has(body.lm_v_obsidian) {
 	text-shadow: none;
 	padding: 10px;
 }
-.lamina .table_grid th:first-child { border-top-left-radius: 12px; }
-.lamina .table_grid th:last-child { border-top-right-radius: 12px; }
+.lamina .table_grid th:first-child { border-top-left-radius: 12px;
+}
+.lamina .table_grid th:last-child { border-top-right-radius: 12px;
+}
 .lamina .table_grid td {
 	border-bottom: 1px solid var(--lm-line);
 	padding: 9px 10px;
@@ -1213,8 +1225,6 @@ html.lamina:has(body.lm_v_obsidian) {
 	color: var(--lm-text);
 	border: 1px solid var(--lm-line);
 	border-radius: 14px;
-	box-shadow: none;
-	background: var(--lm-surface-2);
 }
 .lamina #profile_menu .profile_user_avatar img {
 	border-radius: 50%;
@@ -1241,7 +1251,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina blockquote.bbc_alternate_quote {
 	background: var(--lm-surface-2);
 	border: 0;
-	border-left: 3px solid var(--lm-accent);
+	border-inline-start: 3px solid var(--lm-accent);
 	border-radius: 0 12px 12px 0;
 	box-shadow: none;
 	color: var(--lm-text);
@@ -1271,7 +1281,6 @@ html.lamina:has(body.lm_v_obsidian) {
 	text-decoration-color: var(--lm-accent-line);
 	text-underline-offset: 3px;
 }
-
 
 /* ==========================================================================
    7. Masthead, guest welcome, perspectives, Pulse
@@ -1523,7 +1532,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina .lm_cat h3.catbg .toggle_up,
 .lamina .lm_cat h3.catbg .toggle_down {
 	order: 2;
-	margin-left: auto;
+	margin-inline-start: auto;
 	opacity: 0.55;
 }
 .lamina .lm_cat .cat_bar .desc {
@@ -1551,7 +1560,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	width: auto;
 	margin: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 	align-self: auto;
 }
 .lamina .lm_cat .board_icon a {
@@ -1665,7 +1674,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina .lm_cat .moderation_link.amt {
 	position: absolute;
 	top: 16px;
-	right: 16px;
+	inset-inline-end: 16px;
 }
 
 /* Cards: Mosaic and Editorial */
@@ -1691,11 +1700,11 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina .lm_layout_editorial .board_icon {
 	position: absolute;
 	top: 26px;
-	right: 26px;
+	inset-inline-end: 26px;
 }
 .lamina .lm_layout_mosaic .info,
 .lamina .lm_layout_editorial .info {
-	padding-right: 24px;
+	padding-inline-end: 24px;
 }
 .lamina .lm_layout_mosaic .lastpost,
 .lamina .lm_layout_editorial .lastpost {
@@ -1801,11 +1810,16 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina .lm_layout_directory .up_contain:hover {
 	background: var(--lm-surface-2);
 }
-.lamina .lm_layout_directory .board_icon { grid-area: icon; }
-.lamina .lm_layout_directory .info { grid-area: info; }
-.lamina .lm_layout_directory .board_stats { grid-area: stats; }
-.lamina .lm_layout_directory .lastpost { grid-area: last; }
-.lamina .lm_layout_directory .children { grid-area: kids; }
+.lamina .lm_layout_directory .board_icon { grid-area: icon;
+}
+.lamina .lm_layout_directory .info { grid-area: info;
+}
+.lamina .lm_layout_directory .board_stats { grid-area: stats;
+}
+.lamina .lm_layout_directory .lastpost { grid-area: last;
+}
+.lamina .lm_layout_directory .children { grid-area: kids;
+}
 .lamina .lm_layout_directory .info .subject {
 	font-size: 1.04rem;
 }
@@ -1845,7 +1859,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina .lm_layout_minimal .lastpost {
 	flex: 0 1 45%;
 	max-width: 45%;
-	text-align: right;
+	text-align: end;
 }
 
 .lamina .mark_read {
@@ -1870,8 +1884,8 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina #info_center.roundframe::before {
 	content: "";
 	position: absolute;
-	left: 30px;
-	right: 30px;
+	inset-inline-start: 30px;
+	inset-inline-end: 30px;
 	top: 0;
 	height: 3px;
 	border-radius: 0 0 3px 3px;
@@ -1976,7 +1990,8 @@ html.lamina:has(body.lm_v_obsidian) {
 	align-items: center;
 	gap: 12px;
 	margin: 0;
-	padding: 10px 18px 10px 14px;
+	padding-block: 10px 10px;
+	padding-inline: 14px 18px;
 	background: var(--lm-surface);
 	border: 1px solid var(--lm-line);
 	border-radius: var(--lm-pill);
@@ -2044,7 +2059,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	font: 650 0.76rem/1.3 var(--lm-font);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-	text-align: left;
+	text-align: start;
 }
 .lamina #messageindex #topic_header > div.info {
 	grid-column: 2 / 4;
@@ -2096,8 +2111,8 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina #topic_container .windowbg.sticky {
 	background: color-mix(in oklab, var(--lm-solar) 7%, var(--lm-surface));
 }
-.lamina #topic_container .windowbg.locked .message_index_title {
-	opacity: 0.8;
+.lamina #topic_container .windowbg.locked .message_index_title .preview a:is(:link, :visited) {
+	color: var(--lm-muted);
 }
 .lamina #topic_container .board_icon {
 	width: 0;
@@ -2159,7 +2174,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	gap: 4px;
 	margin: 6px 0 0;
 }
-.lamina #topic_container .info .icons:empty {
+.lamina #topic_container .info .icons:not(:has(*)) {
 	display: none;
 }
 .lamina #topic_container .info .icons .main_icons {
@@ -2192,7 +2207,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina a.new_posts:visited,
 .lamina .new_posts {
 	display: inline-block;
-	margin-right: 6px;
+	margin-inline-end: 6px;
 	padding: 1px 8px;
 	border-radius: var(--lm-pill);
 	background: var(--lm-btn);
@@ -2206,7 +2221,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	width: auto;
 	margin: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 }
 .lamina #topic_container .board_stats p {
 	margin: 0;
@@ -2241,7 +2256,7 @@ html.lamina:has(body.lm_v_obsidian) {
 }
 .lamina #topic_container .moderation {
 	width: auto;
-	text-align: right;
+	text-align: end;
 }
 .lamina #topic_container .moderation input,
 .lamina #topic_header .moderation input {
@@ -2321,9 +2336,9 @@ html.lamina:has(body.lm_v_obsidian) {
 
 .lamina .lm_progress {
 	position: fixed;
-	left: 0;
+	inset-inline-start: 0;
 	top: 0;
-	z-index: 70;
+	z-index: 5;
 	height: 3px;
 	width: 100%;
 	background: linear-gradient(90deg, var(--lm-accent), var(--lm-glacier));
@@ -2387,7 +2402,6 @@ html.lamina:has(body.lm_v_obsidian) {
 	color: var(--lm-faint);
 }
 .lamina .page_number {
-	color: var(--lm-faint);
 	font-weight: 600;
 }
 .lamina .inner {
@@ -2428,13 +2442,14 @@ html.lamina:has(body.lm_v_obsidian) {
 	box-shadow: none;
 }
 .lamina .under_message .quickbuttons {
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 .lamina .attachments {
 	padding-top: 14px;
 }
 .lamina .attached {
-	padding: 0 10px 10px 0;
+	padding-block: 0 10px;
+	padding-inline: 0 10px;
 }
 .lamina .attached .atc_img,
 .lamina .postarea .bbc_img {
@@ -2452,8 +2467,8 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina blockquote.lm_quote_clip::after {
 	content: "";
 	position: absolute;
-	left: 0;
-	right: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
 	bottom: 0;
 	height: 64px;
 	background: linear-gradient(transparent, var(--lm-surface-2));
@@ -2474,12 +2489,12 @@ html.lamina:has(body.lm_v_obsidian) {
 /* Timeline: the author above each post, posts joined by a line */
 .lamina .lm_posts_timeline #forumposts {
 	position: relative;
-	padding-left: 58px;
+	padding-inline-start: 58px;
 }
 .lamina .lm_posts_timeline #forumposts::before {
 	content: "";
 	position: absolute;
-	left: 21px;
+	inset-inline-start: 21px;
 	top: 70px;
 	bottom: 24px;
 	width: 2px;
@@ -2487,7 +2502,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	background: linear-gradient(var(--lm-accent-line), var(--lm-line) 30%, var(--lm-line));
 }
 .lamina .lm_posts_timeline #forumposts > .cat_bar {
-	margin-left: -58px;
+	margin-inline-start: -58px;
 }
 .lamina .lm_posts_timeline .poster {
 	float: none;
@@ -2522,7 +2537,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	display: block;
 	order: 1;
 	position: absolute;
-	left: -92px;
+	inset-inline-start: -92px;
 	top: -4px;
 	z-index: 1;
 }
@@ -2552,7 +2567,7 @@ html.lamina:has(body.lm_v_obsidian) {
 }
 .lamina .lm_posts_timeline .poster .lm_details_toggle {
 	order: 4;
-	margin-left: auto;
+	margin-inline-start: auto;
 	padding: 3px 10px;
 	border: 0;
 	border-radius: var(--lm-pill);
@@ -2588,7 +2603,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina .lm_posts_timeline .post_wrapper::before {
 	content: "";
 	position: absolute;
-	left: -77px;
+	inset-inline-start: -77px;
 	top: 8px;
 	width: 14px;
 	height: 14px;
@@ -2607,13 +2622,13 @@ html.lamina:has(body.lm_v_obsidian) {
 /* Traditional: author in a column on the left */
 .lamina .lm_posts_traditional .poster {
 	width: 170px;
-	text-align: left;
+	text-align: start;
 }
 .lamina .lm_posts_traditional .postarea,
 .lamina .lm_posts_traditional .moderatorbar {
-	margin-left: 196px;
-	padding-left: 24px;
-	border-left: 1px solid var(--lm-line);
+	margin-inline-start: 196px;
+	padding-inline-start: 24px;
+	border-inline-start: 1px solid var(--lm-line);
 }
 .lamina .lm_posts_traditional .poster ul.user_info > li {
 	color: var(--lm-muted);
@@ -2703,7 +2718,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lm_dock {
 	position: sticky;
 	bottom: 20px;
-	z-index: 55;
+	z-index: 4;
 	display: flex;
 	gap: 2px;
 	width: max-content;
@@ -2883,7 +2898,7 @@ html.lamina:has(body.lm_v_obsidian) {
 }
 .lamina #footer li.floatright {
 	order: 3;
-	margin-left: auto;
+	margin-inline-start: auto;
 	float: none;
 }
 .lamina #footer li.copyright {
@@ -2920,24 +2935,32 @@ html.lamina:has(body.lm_v_obsidian) {
 	-webkit-mask: var(--lm-i) center / contain no-repeat;
 	mask: var(--lm-i) center / contain no-repeat;
 }
-.lm_i_search { --lm-i: var(--lm-i-search); }
-.lm_i_home { --lm-i: var(--lm-i-home); }
-.lm_i_unread { --lm-i: var(--lm-i-unread); }
-.lm_i_replies { --lm-i: var(--lm-i-replies); }
-.lm_i_reply { --lm-i: var(--lm-i-reply); }
-.lm_i_plus { --lm-i: var(--lm-i-plus); }
-.lm_i_mail { --lm-i: var(--lm-i-mail); }
-.lm_i_bell { --lm-i: var(--lm-i-bell); }
-.lm_i_command { --lm-i: var(--lm-i-command); }
+.lm_i_search { --lm-i: var(--lm-i-search);
+}
+.lm_i_home { --lm-i: var(--lm-i-home);
+}
+.lm_i_unread { --lm-i: var(--lm-i-unread);
+}
+.lm_i_replies { --lm-i: var(--lm-i-replies);
+}
+.lm_i_reply { --lm-i: var(--lm-i-reply);
+}
+.lm_i_plus { --lm-i: var(--lm-i-plus);
+}
+.lm_i_mail { --lm-i: var(--lm-i-mail);
+}
+.lm_i_bell { --lm-i: var(--lm-i-bell);
+}
+.lm_i_command { --lm-i: var(--lm-i-command);
+}
 
-/* SMF's sprite icons are dark on transparent; lift them in the dark variants. */
-.lamina .lm_v_graphite .main_icons::before,
-.lamina .lm_v_obsidian .main_icons::before,
-.lamina .lm_v_graphite .toggle_up,
-.lamina .lm_v_graphite .toggle_down,
-.lamina .lm_v_obsidian .toggle_up,
-.lamina .lm_v_obsidian .toggle_down {
-	filter: invert(0.85) hue-rotate(180deg);
+/* SMF's icons keep their colours in the dark variants; the black ones are turned over. */
+.lamina :is(.lm_v_graphite, .lm_v_obsidian) .main_icons::before {
+	filter: brightness(1.2);
+}
+.lamina :is(.lm_v_graphite, .lm_v_obsidian) .sceditor-button div,
+.lamina :is(.lm_v_graphite, .lm_v_obsidian) .quickbuttons .quote::before {
+	filter: invert(0.88) hue-rotate(180deg) saturate(1.2);
 }
 
 /* ==========================================================================
@@ -2957,9 +2980,12 @@ html.lamina:has(body.lm_v_obsidian) {
 	background: var(--lm-accent);
 	opacity: 0.85;
 }
-.lm_page_strata i:nth-child(2) { width: 64%; background: var(--lm-glacier); }
-.lm_page_strata i:nth-child(3) { width: 38%; background: var(--lm-solar); }
-.lm_page_strata i:nth-child(4) { width: 18%; background: var(--lm-line-strong); }
+.lm_page_strata i:nth-child(2) { width: 64%; background: var(--lm-glacier);
+}
+.lm_page_strata i:nth-child(3) { width: 38%; background: var(--lm-solar);
+}
+.lm_page_strata i:nth-child(4) { width: 18%; background: var(--lm-line-strong);
+}
 
 /* Every section title carries the mark */
 .lamina .cat_bar h3.catbg::before {
@@ -2968,7 +2994,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	flex: none;
 	width: 16px;
 	height: 11px;
-	margin-right: 10px;
+	margin-inline-end: 10px;
 	vertical-align: 1px;
 	background:
 		linear-gradient(var(--lm-accent), var(--lm-accent)) 0 0 / 100% 3px no-repeat,
@@ -2994,6 +3020,11 @@ html.lamina:has(body.lm_v_obsidian) {
 /* Boards: an editorial masthead */
 .lamina #display_head.lm_board_head {
 	margin: 18px 0 0;
+}
+.lamina #display_head .lm_kicker {
+	margin: 0 0 10px;
+	color: var(--lm-faint);
+	font-size: 0.76rem;
 }
 .lamina .lm_board_head .lm_kicker a:link,
 .lamina .lm_board_head .lm_kicker a:visited {
@@ -3075,8 +3106,8 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina #forumposts .windowbg.lm_op::before {
 	content: "";
 	position: absolute;
-	left: 40px;
-	right: 40px;
+	inset-inline-start: 40px;
+	inset-inline-end: 40px;
 	top: 0;
 	height: 3px;
 	border-radius: 0 0 3px 3px;
@@ -3088,7 +3119,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	position: fixed;
 	top: 88px;
 	left: 50%;
-	z-index: 58;
+	z-index: 4;
 	display: flex;
 	align-items: center;
 	gap: 14px;
@@ -3179,7 +3210,7 @@ html.lamina:has(body.lm_v_obsidian) {
 .lm_nav_list::before {
 	content: "";
 	position: absolute;
-	left: 4px;
+	inset-inline-start: 4px;
 	top: 8px;
 	bottom: 8px;
 	width: 2px;
@@ -3192,7 +3223,8 @@ html.lamina:has(body.lm_v_obsidian) {
 	grid-template-columns: 10px minmax(0, 1fr) auto;
 	gap: 10px;
 	align-items: center;
-	padding: 6px 8px 6px 0;
+	padding-block: 6px 6px;
+	padding-inline: 0 8px;
 	border-radius: 10px;
 	color: var(--lm-muted);
 	font-size: 0.86rem;
@@ -3280,8 +3312,9 @@ html.lamina:has(body.lm_v_obsidian) {
 	float: none;
 	width: auto;
 	margin: -64px 0 0;
-	padding: 0 0 30px 32px;
-	text-align: left;
+	padding-block: 0 30px;
+	padding-inline: 32px 0;
+	text-align: start;
 }
 .lamina #basicinfo img.avatar {
 	order: -1;
@@ -3367,7 +3400,8 @@ html.lamina:has(body.lm_v_obsidian) {
 	grid-column: 2;
 	float: none;
 	width: auto;
-	padding: 30px 32px 30px 0;
+	padding-block: 30px 30px;
+	padding-inline: 0 32px;
 }
 .lamina #detailedinfo dl.settings {
 	display: grid;
@@ -3538,7 +3572,8 @@ html.lamina:has(body.lm_v_obsidian) {
 	vertical-align: middle;
 }
 .lamina select {
-	padding: 7px 34px 7px 12px;
+	padding-block: 7px 7px;
+	padding-inline: 12px 34px;
 	border-radius: 12px;
 	background-color: var(--lm-surface);
 	cursor: pointer;
@@ -3549,7 +3584,7 @@ html.lamina:has(body.lm_v_obsidian) {
 	height: auto;
 }
 .lamina input[type="number"] {
-	padding-right: 4px;
+	padding-inline-end: 4px;
 }
 .lamina input[type="checkbox"],
 .lamina input[type="radio"] {
@@ -3606,8 +3641,9 @@ html.lamina:has(body.lm_v_obsidian) {
 	text-decoration: none;
 }
 .lamina #profile_menu .profile_user_avatar {
-	float: left;
-	margin: 6px 12px 6px 8px;
+	float: inline-start;
+	margin-block: 6px 6px;
+	margin-inline: 8px 12px;
 }
 .lamina #profile_menu .profile_user_avatar img.avatar {
 	display: block;
@@ -3618,7 +3654,8 @@ html.lamina:has(body.lm_v_obsidian) {
 	object-fit: cover;
 }
 .lamina #profile_menu .profile_user_info {
-	margin: 10px 8px 6px 0;
+	margin-block: 10px 6px;
+	margin-inline: 0 8px;
 }
 .lamina #profile_menu .profile_username {
 	font-size: 1.15rem;
@@ -3651,16 +3688,9 @@ html.lamina:has(body.lm_v_obsidian) {
 	margin: 0 0 4px;
 }
 .lamina #pm_menu .no_unread,
-.lamina #alerts_menu .no_unread,
-.lamina #pm_menu > div,
-.lamina #alerts_menu > div {
+.lamina #alerts_menu .no_unread {
 	padding: 8px 10px;
 }
-.lamina .top_menu .alerts_unread {
-	max-height: 360px;
-	overflow-y: auto;
-}
-
 /* The variant picker */
 .lm_variants {
 	display: inline-flex;
@@ -3686,11 +3716,16 @@ html.lamina:has(body.lm_v_obsidian) {
 .lamina a.lm_swatch.active {
 	box-shadow: 0 0 0 2px var(--lm-surface), 0 0 0 4px var(--lm-text);
 }
-.lm_swatch_iris { background: linear-gradient(135deg, #fff 0 45%, #7865ef 45%); }
-.lm_swatch_glacier { background: linear-gradient(135deg, #fff 0 45%, #63c5da 45%); }
-.lm_swatch_solar { background: linear-gradient(135deg, #fff 0 45%, #e9b66a 45%); }
-.lm_swatch_graphite { background: linear-gradient(135deg, #2b303b 0 45%, #a79bf6 45%); }
-.lm_swatch_obsidian { background: linear-gradient(135deg, #000 0 45%, #a79bf6 45%); }
+.lm_swatch_iris { background: linear-gradient(135deg, #fff 0 45%, #7865ef 45%);
+}
+.lm_swatch_glacier { background: linear-gradient(135deg, #fff 0 45%, #63c5da 45%);
+}
+.lm_swatch_solar { background: linear-gradient(135deg, #fff 0 45%, #e9b66a 45%);
+}
+.lm_swatch_graphite { background: linear-gradient(135deg, #2b303b 0 45%, #a79bf6 45%);
+}
+.lm_swatch_obsidian { background: linear-gradient(135deg, #000 0 45%, #a79bf6 45%);
+}
 .lm_masthead_tools {
 	display: flex;
 	flex-wrap: wrap;
@@ -3737,4 +3772,340 @@ html.lamina:has(body.lm_v_obsidian) {
 		animation-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
 	}
+}
+
+/* ==========================================================================
+   18. SMF's fixed colours and sizes
+   Pages without a layout of their own keep some of SMF's light colours;
+   these follow the variant.
+   ========================================================================== */
+
+html.lamina dl.settings, html.lamina #detailedinfo dl, html.lamina #tracking dl,
+html.lamina .pm_unread, html.lamina .alerts_unread, html.lamina .unread_notify,
+html.lamina #topic_icons .information, html.lamina #messageindex .information, html.lamina #helpmain, html.lamina #manage_boards li.windowbg,
+html.lamina .boardindex_table .board_stats p, html.lamina .up_contain .lastpost,
+html.lamina .bbc_alternate_quote, html.lamina #post_draft_options,
+html.lamina #post_draft_options .settings dd, html.lamina #post_draft_options .settings dt,
+html.lamina .errorfile_table td, html.lamina .perm_boards li, html.lamina .package_section,
+html.lamina #package_list li, html.lamina .search_results li, html.lamina ul.moderation_notes li,
+html.lamina .report_results th, html.lamina #personal_messages .capacity_bar,
+html.lamina .atwho-view ul li, html.lamina abbr {
+	border-color: var(--lm-line);
+}
+html.lamina #detailedinfo dt, html.lamina #tracking dt,
+html.lamina #basicinfo h4 span.position, html.lamina .table_caption,
+html.lamina legend {
+	color: var(--lm-muted);
+}
+html.lamina .errorfile_table, html.lamina .errorfile_table td, html.lamina .errorfile_table .file_line,
+html.lamina .activity_stats li span, html.lamina #personal_messages .capacity_bar,
+html.lamina .perm_groups, html.lamina .perm_no_change, html.lamina #manage_boards li#recycle_board,
+html.lamina #manage_boards li.redirect_board, html.lamina .denyboards_layout .board:hover,
+html.lamina #post_draft_options, html.lamina .unread_pm {
+	background: var(--lm-surface-2);
+}
+
+/* SMF draws a white line inside these with a shadow */
+html.lamina .list_posts, html.lamina .signature, html.lamina .attachments, html.lamina .under_message,
+html.lamina .custom_fields_above_signature, html.lamina .custom_fields_below_signature,
+html.lamina #calendar .calendar_table tr, html.lamina #calendar .calendar_table tr th, html.lamina #calendar .calendar_table tr td {
+	box-shadow: none;
+}
+
+/* Calendar */
+html.lamina #calendar #main_grid .calendar_table tr td, html.lamina #calendar #month_grid .calendar_table tr td,
+html.lamina #calendar .calendar_table thead, html.lamina #calendar .calendar_table tbody,
+html.lamina #calendar .calendar_table thead tr th, html.lamina #calendar .calendar_table tr.days_wrapper {
+	border-color: var(--lm-line);
+}
+html.lamina #calendar .calendar_table, html.lamina #calendar .calendar_table th,
+html.lamina #calendar .calendar_table tr td.weeks {
+	background: var(--lm-surface-2);
+	border-color: var(--lm-line);
+}
+html.lamina #calendar .calendar_table tr, html.lamina #calendar .calendar_table tr td {
+	background: transparent;
+	border-color: var(--lm-line);
+}
+html.lamina #calendar .calendar_table tr td.disabled {
+	background: var(--lm-surface-2);
+}
+html.lamina #calendar .calendar_table td.disabled a, html.lamina #calendar .calendar_table td.disabled span {
+	color: var(--lm-faint);
+}
+html.lamina #calendar .calendar_table tr td.calendar_today, html.lamina #calendar .calendar_table tr td.days:hover {
+	background: var(--lm-accent-soft);
+}
+html.lamina #calendar .calendar_table tr td:not(.disabled, .weeks, .calendar_today, :hover) {
+	background: var(--lm-surface);
+}
+.lamina hr {
+	height: 0;
+	background: none;
+	box-shadow: none;
+}
+.lamina .list_posts,
+.lamina .auto_suggest_div,
+.lamina .popup_content,
+.lamina #manage_boards li.windowbg {
+	border-color: var(--lm-line);
+}
+.lamina .popup_content {
+	background: none;
+	box-shadow: none;
+}
+.lamina .auto_suggest_div {
+	background: var(--lm-surface);
+	color: var(--lm-text);
+}
+.lamina .auto_suggest_item_hover,
+.lamina .atwho-view .cur {
+	background: var(--lm-accent-soft);
+	color: var(--lm-text);
+}
+.lamina #main_content_section :is(.table_grid, .report_results) :is(th, td) {
+	border-inline: 0;
+	border-color: var(--lm-line);
+}
+.lamina #main_content_section tr.title_bar {
+	background: none;
+	border: 0;
+}
+.lamina #main_content_section tr.windowbg {
+	box-shadow: none;
+}
+.lamina #main_content_section legend {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	color: var(--lm-text);
+}
+.lamina .windowbg label,
+.lamina .dropmenu li strong,
+.lamina .bbc_table td,
+.lamina .generic_bar,
+.lamina .generic_bar span,
+.lamina .progress_bar,
+.lamina .progress_bar span {
+	color: inherit;
+}
+.lamina .generic_bar .bar,
+.lamina .progress_bar .bar {
+	opacity: 0.42;
+}
+.lamina .page_number {
+	color: var(--lm-faint);
+}
+.lamina #display_head p {
+	color: var(--lm-muted);
+}
+.lamina .birthday,
+.lamina .event,
+.lamina .holiday > span {
+	color: var(--lm-accent-ink);
+}
+.lamina #pick_theme .windowbg.selected {
+	background: var(--lm-accent-soft);
+	border-color: color-mix(in srgb, var(--lm-accent) 40%, transparent);
+}
+.lamina input[type="number"] {
+	min-width: 7em;
+}
+.lamina blockquote::before,
+.lamina blockquote cite::before {
+	content: none;
+}
+/* The theme settings headings keep room for their icon. */
+.lamina h3.config_hd {
+	padding-inline-start: 45px;
+}
+.lamina .quickbuttons > li {
+	background: none;
+	border: 0;
+}
+.lamina .title_bar h3.config_hd,
+.lamina .cat_bar h3.config_hd {
+	padding-inline-start: 45px;
+}
+.lamina strong,
+.lamina .strong {
+	color: inherit;
+}
+.lamina :is(.pagelinks, .buttonlist) {
+	z-index: 3; /* SMF lifts these above everything */
+}
+.lamina .pagelinks .current_page::after {
+	content: none; /* SMF closes the number with a bracket */
+}
+.lamina .sceditor-container textarea {
+	font-family: var(--lm-mono) !important;
+}
+.lamina :is(.sceditor-container, div.sceditor-toolbar, div.sceditor-group, div.sceditor-dropdown, div.sceditor-smileyPopup) {
+	border-color: var(--lm-line);
+}
+.lamina :is(.sceditor-container, div.sceditor-dropdown, div.sceditor-smileyPopup) {
+	background: var(--lm-surface);
+	color: var(--lm-text);
+}
+.lamina .codeoperation {
+	color: var(--lm-accent-ink);
+}
+.lamina .mobile_generic_menu_panel .text_menu,
+.lamina [class*="mobile_generic_menu"] .text_menu {
+	color: var(--lm-accent-ink);
+}
+.lamina :is(.generic_bar, .progress_bar) {
+	background: var(--lm-surface-2);
+	border-color: var(--lm-line);
+}
+.lamina fieldset {
+	border-color: var(--lm-line);
+}
+.lamina #ic_recentposts td {
+	border-color: var(--lm-line);
+	border-width: 0 0 1px;
+}
+/* Open and close arrows, drawn so they take the text colour. */
+.lamina .toggle_up::before,
+.lamina .toggle_down::before,
+.lamina .toggle_up:hover::before,
+.lamina .toggle_down:hover::before {
+	content: "";
+	display: inline-block;
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	border: 1px solid var(--lm-line-strong);
+	border-radius: 50%;
+	background:
+		linear-gradient(to bottom right, transparent 42%, var(--lm-muted) 43% 60%, transparent 61%) 5px 7px / 5px 6px no-repeat,
+		linear-gradient(to bottom left, transparent 42%, var(--lm-muted) 43% 60%, transparent 61%) 10px 7px / 5px 6px no-repeat,
+		var(--lm-surface);
+	box-sizing: border-box;
+	filter: none;
+	vertical-align: middle;
+}
+.lamina .toggle_down::before,
+.lamina .toggle_down:hover::before {
+	transform: scaleY(-1);
+}
+.lamina .roundframe :is(.toggle_up, .toggle_down)::before {
+	margin-inline-end: 6px;
+}
+
+@media (max-width: 720px) {
+	.lamina #main_content_section .table_grid :is(th, td) {
+		padding: 7px 4px;
+	}
+	.lamina #event_options #tz {
+		max-width: calc(100% - 95px);
+	}
+	.lamina .generic_list_wrapper {
+		overflow-x: auto;
+	}
+	.lamina img.theme_thumbnail {
+		max-width: 120px;
+	}
+	/* SMF moves these into the User actions and Moderation buttons */
+	.lamina .pagesection .buttonlist,
+	.lamina #moderationbuttons {
+		display: none;
+	}
+}
+.lamina .generic_bar .bar {
+	border-radius: 0;
+}
+.lamina input[type="time"] {
+	min-width: 8em;
+}
+.lamina .pagelinks .current_page::before,
+.lamina .pagelinks .current_page::after {
+	content: none;
+}
+.lamina h3.config_hd .main_icons::before {
+	margin: 0;
+}
+/* SMF puts a shadow inside every button element */
+.lamina :is(.lm_dock button, .lm_details_toggle, .lm_quote_toggle) {
+	box-shadow: none;
+}
+.lm_dock button[hidden] {
+	display: none !important; /* shown by the script, which opens the command centre */
+}
+.lamina .lm_cat h3.catbg::before {
+	margin: 0;
+}
+.lamina .lm_cat h3.catbg > a:empty {
+	position: absolute;
+}
+.lamina #memberlist .cat_bar h3.catbg {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+}
+.lamina #memberlist .cat_bar h3.catbg > .floatright {
+	margin-inline-start: auto;
+}
+.lamina .sceditor-container :is(div.sceditor-toolbar, div.sceditor-group) {
+	background: var(--lm-surface-2);
+}
+.lamina .sceditor-container a.sceditor-button:is(.active, :hover) {
+	background: var(--lm-surface-3);
+	box-shadow: none;
+}
+.lamina .sceditor-container iframe,
+.lamina .sceditor-container textarea {
+	background: var(--lm-surface);
+	color: var(--lm-text);
+}
+.lamina #main_menu .dropmenu .lm_more > ul {
+	max-width: calc(100vw - 24px);
+}
+html.lamina h5.floatleft, html.lamina h5.floatleft span {
+	color: var(--lm-muted);
+}
+/* the dot on the line is for authors without an avatar */
+.lamina .lm_posts_timeline .post_wrapper:has(.user_info > li.avatar)::before {
+	display: none;
+}
+.lamina .lm_posts_timeline .poster ul.user_info > li.avatar img.avatar {
+	background: var(--lm-surface-3);
+}
+.lamina .notify_dropdown {
+	inset-inline: 0 auto;
+	width: min(440px, calc(100vw - 48px));
+	white-space: normal;
+}
+/* Unread and Unread replies keep their columns in line */
+.lamina #unread #topic_header .board_icon {
+	display: block;
+	width: 0;
+	padding: 0;
+	overflow: hidden;
+}
+.lamina #unread #topic_container .recent_title {
+	display: block;
+}
+.lamina #unread #topic_container .recent_title .preview a:is(:link, :visited) {
+	color: var(--lm-text);
+	font: 600 1.04rem/1.35 var(--lm-font);
+}
+.lamina #unread #topic_container .lastpost {
+	display: block;
+}
+
+/* Right to left: the bands, marks and progress start from the right */
+.lamina[dir="rtl"] .cat_bar h3.catbg::before,
+.lamina[dir="rtl"] .windowbg.lm_op::before,
+.lamina[dir="rtl"] #info_center::before,
+.lamina[dir="rtl"] #display_head::after,
+.lamina[dir="rtl"] #profileview::before,
+.lamina[dir="rtl"] .lm_hero_art {
+	transform: scaleX(-1);
+}
+.lamina[dir="rtl"] :is(.lm_progress, .lm_topicbar_meter i) {
+	transform-origin: 100% 50%;
+}
+.lamina[dir="rtl"] .bbc_list {
+	padding: 0 2.2em 0 0;
 }

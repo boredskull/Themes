@@ -19,7 +19,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -72,14 +72,13 @@ function template_init()
 	$settings['login_main_menu'] = false;
 
 	// Lamina ships only its own thumbnails, so SMF's templates keep the default icon set.
-	if (!empty($settings['default_images_url']))
-		$settings['images_url'] = $settings['default_images_url'];
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// The five variants. Each one is css/index_{variant}.css; Graphite and Obsidian are the dark ones.
 	$settings['theme_variants'] = array('iris', 'glacier', 'solar', 'graphite', 'obsidian');
 
 	// The browser bar colour for each variant.
-	$settings['lm_theme_colours'] = array('iris' => '#ffffff', 'glacier' => '#ffffff', 'solar' => '#ffffff', 'graphite' => '#12151c', 'obsidian' => '#000000');
+	$settings['lm_theme_colours'] = array('iris' => '#ffffff', 'glacier' => '#ffffff', 'solar' => '#ffffff', 'graphite' => '#141820', 'obsidian' => '#000000');
 
 	// Lamina loads right after index.css, so mods can still style their own parts.
 	// SMF loads the variant (index_{variant}.css) itself. The phone rules load after SMF's responsive.css.
@@ -987,7 +986,6 @@ function template_lm_command_data()
 			'placeholder' => $txt['lm_cmd_placeholder'],
 			'search_for' => $txt['lm_cmd_search_for'],
 			'none' => $txt['lm_cmd_none'],
-			'close' => $txt['lm_cmd_close'],
 			'hint' => $txt['lm_cmd_hint'],
 			'more' => $txt['lm_more'],
 			'details' => $txt['lm_author_details'],
@@ -998,12 +996,11 @@ function template_lm_command_data()
 			'reply' => $txt['lm_ctx_reply'],
 			'nav_top' => $txt['lm_nav_top'],
 			'nav_bottom' => $txt['lm_nav_bottom'],
-			'nav_post' => $txt['lm_nav_post'],
 		),
 		'topic' => template_lm_topic_data(),
 		'theme' => isset($settings['theme_id']) ? (int) $settings['theme_id'] : 0,
 		'member' => !empty($context['user']['is_logged']),
-	)));
+	), JSON_HEX_TAG));
 }
 
 /**

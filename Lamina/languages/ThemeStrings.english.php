@@ -1,6 +1,17 @@
 <?php
 // Version: 2.1; ThemeStrings (Lamina)
 
+/**
+ * Lamina's own text.
+ *
+ * @package Lamina
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
+ */
+
 // Every piece of Lamina's own text. Copy this file to ThemeStrings.yourlanguage.php to translate it.
 
 // The three navigation layers.
@@ -25,7 +36,6 @@ $txt['lm_cmd_title'] = 'Command centre';
 $txt['lm_cmd_placeholder'] = 'Type a page, a board or an action…';
 $txt['lm_cmd_search_for'] = 'Search the forum for “%1$s”';
 $txt['lm_cmd_none'] = 'Nothing matches. Press Enter to search the forum instead.';
-$txt['lm_cmd_close'] = 'Close';
 $txt['lm_cmd_hint'] = '↑ ↓ to move, Enter to open, Esc to close';
 $txt['lm_cmd_here'] = 'On this page';
 $txt['lm_cmd_menu'] = 'Menu';
@@ -67,8 +77,6 @@ $txt['lm_progress'] = 'Reading progress';
 $txt['lm_navigator'] = 'In this topic';
 $txt['lm_nav_top'] = 'Back to top';
 $txt['lm_nav_bottom'] = 'Last post';
-$txt['lm_nav_post'] = 'Post %1$s';
-$txt['lm_topic_by'] = 'Started by %1$s';
 
 // Footer.
 $txt['lm_credit'] = 'Lamina by <a href="https://boredskull.net" target="_blank" rel="noopener">BoredSkull</a>';

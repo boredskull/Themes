@@ -8,7 +8,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /* Narrow desktops */
@@ -77,7 +77,7 @@
 	}
 	.lamina .lm_posts_traditional .postarea,
 	.lamina .lm_posts_traditional .moderatorbar {
-		margin-left: 150px;
+		margin-inline-start: 150px;
 	}
 }
 
@@ -88,7 +88,8 @@
 	}
 	.lamina #top_section .inner_wrap {
 		min-height: 56px;
-		padding: 6px 6px 6px 16px;
+		padding-block: 6px 6px;
+		padding-inline: 16px 6px;
 		border-radius: 22px;
 	}
 	.lamina #wrapper {
@@ -169,14 +170,14 @@
 
 	/* Topics: no gutter, the author inline */
 	.lamina .lm_posts_timeline #forumposts {
-		padding-left: 0;
+		padding-inline-start: 0;
 	}
 	.lamina .lm_posts_timeline #forumposts::before,
 	.lamina .lm_posts_timeline .post_wrapper::before {
 		display: none;
 	}
 	.lamina .lm_posts_timeline #forumposts > .cat_bar {
-		margin-left: 0;
+		margin-inline-start: 0;
 	}
 	.lamina .lm_posts_timeline .poster ul.user_info > li.avatar {
 		position: static;
@@ -195,9 +196,9 @@
 	}
 	.lamina .lm_posts_traditional .postarea,
 	.lamina .lm_posts_traditional .moderatorbar {
-		margin-left: 0;
-		padding-left: 0;
-		border-left: 0;
+		margin-inline-start: 0;
+		padding-inline-start: 0;
+		border-inline-start: 0;
 	}
 
 	/* The dock becomes the bottom bar */
@@ -206,8 +207,8 @@
 	}
 	.lm_dock {
 		position: fixed;
-		left: 0;
-		right: 0;
+		inset-inline-start: 0;
+		inset-inline-end: 0;
 		bottom: 0;
 		justify-content: space-around;
 		width: auto;
@@ -237,7 +238,7 @@
 	.lamina .lm_dock .lm_count {
 		position: absolute;
 		top: 4px;
-		left: calc(50% + 6px);
+		inset-inline-start: calc(50% + 6px);
 	}
 	.lamina .lm_dock .lm_dock_label {
 		max-width: 100%;
@@ -342,7 +343,8 @@
 	.lamina #mobile_user_menu .dropmenu li ul {
 		position: relative;
 		top: 0;
-		padding: 0 0 4px 12px;
+		padding-block: 0 4px;
+		padding-inline: 12px 0;
 		box-shadow: none;
 		background: none;
 	}
@@ -358,8 +360,8 @@
 	.lamina #top_info .top_menu {
 		position: fixed;
 		top: 74px;
-		left: 8px;
-		right: 8px;
+		inset-inline-start: 8px;
+		inset-inline-end: 8px;
 		width: auto;
 	}
 	.lamina #top_info .button_login a,
@@ -384,7 +386,7 @@
 		content: none;
 	}
 	.lamina .lm_posts_timeline .poster .lm_details_toggle {
-		margin-left: 0;
+		margin-inline-start: 0;
 	}
 }
 
@@ -423,7 +425,7 @@
 @media (max-width: 720px) {
 	.lm_topicbar {
 		top: 74px;
-		padding-left: 16px;
+		padding-inline-start: 16px;
 	}
 	.lm_topicbar_meter {
 		display: none;
@@ -432,8 +434,8 @@
 		padding: 24px 20px;
 	}
 	.lamina #forumposts .windowbg.lm_op::before {
-		left: 20px;
-		right: 20px;
+		inset-inline-start: 20px;
+		inset-inline-end: 20px;
 	}
 	.lamina #detailedinfo dl.settings {
 		grid-template-columns: minmax(0, 1fr);
@@ -448,5 +450,45 @@
 	.lm_board_facts .button {
 		width: 100%;
 		justify-content: center;
+	}
+}
+
+@media (max-width: 900px) {
+	.lamina #main_menu .dropmenu .lm_more {
+		position: relative;
+	}
+	.lamina #main_menu .dropmenu .lm_more > ul {
+		inset-inline: auto 0;
+	}
+}
+
+/* Phones: SMF's tables fit, and the menu's backdrop covers the page */
+@media (max-width: 720px) {
+	.lamina .table_grid th {
+		padding: 7px 4px;
+		font-size: 0.72rem;
+		letter-spacing: 0;
+	}
+	.lamina .table_grid td {
+		padding: 9px 5px;
+		overflow-wrap: break-word;
+	}
+	.lamina #main_content_section .pagelinks {
+		display: flex;
+		align-items: center;
+	}
+	.lamina #unread #topic_container .lastpost {
+		display: none;
+	}
+}
+@media (max-width: 560px) {
+	.lamina #top_info .top_menu.scrollable {
+		box-sizing: content-box;
+		width: calc(100vw - 32px);
+	}
+	.lamina #top_section .inner_wrap {
+		background: var(--lm-surface);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
 	}
 }
