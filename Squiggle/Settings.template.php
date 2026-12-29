@@ -7,11 +7,11 @@
  * @package Squiggle
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
- * @license ISC, see license.txt
- * @version 1.0.0
+ * @license ISC, see LICENSE.txt
+ * @version 1.0.1
  *
  * Template functions follow the markup of the SMF 2.1 default theme so that
- * mods find what they expect:
+ * mods find what they expect. SMF-LICENSE.txt has their licence in full.
  * @copyright 2025 Simple Machines and individual contributors
  * @license https://www.simplemachines.org/about/smf/license.php BSD
  */
@@ -218,7 +218,15 @@ function template_options()
  */
 function template_settings()
 {
-	global $context, $txt;
+	global $context, $settings, $txt;
+
+	// Our thumbnail lives in our own images folder; everything else comes from SMF's.
+	$settings['images_url'] = $settings['theme_url'] . '/images';
+
+	// Show the normal amounts for the hats. SMF saves an empty number as 0, which would switch the hats off.
+	foreach (array('sprout' => 100, 'party' => 1000, 'crown' => 5000) as $hat => $normal)
+		if (!isset($settings['squiggle_' . $hat]) || $settings['squiggle_' . $hat] === '')
+			$settings['squiggle_' . $hat] = $normal;
 
 	$context['theme_settings'] = array(
 		array(

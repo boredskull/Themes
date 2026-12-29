@@ -1,6 +1,6 @@
 /*
  * Squiggle - the pencil case, a menu that stays on one row, and doodling on the page.
- * Copyright (c) 2026 BoredSkull (https://boredskull.net) - ISC, see license.txt
+ * Copyright (c) 2026 BoredSkull (https://boredskull.net) - ISC, see LICENSE.txt
  */
 (function () {
 	'use strict';
@@ -103,7 +103,7 @@
 		var svg, tools, strokes = [], tip = 1, rubbing = false, current = null, drawing = false;
 
 		// One sheet per page: the address without the session, so a link always finds its doodles.
-		var page = 'squiggle:' + location.pathname + location.search.replace(/PHPSESSID=[^&;]+/, '').replace(/\.(msg\d+|new|from\d+)/, '');
+		var page = 'squiggle:' + location.pathname + location.search.replace(/PHPSESSID=[^&;]+/, '').replace(/[;&]?\b[0-9a-f]{7,12}=[0-9a-f]{32}\b/, '').replace(/\.(msg\d+|new|from\d+)/, '');
 
 		function load() {
 			try {

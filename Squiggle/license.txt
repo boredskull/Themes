@@ -16,9 +16,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 -----------------------------------------------------------------------
 
-The template functions follow the markup of the SMF 2.1 default theme,
-copyright Simple Machines and individual contributors, BSD licence:
-https://www.simplemachines.org/about/smf/license.php
+The templates index.template.php, BoardIndex.template.php and
+Settings.template.php are based on SMF's default theme, which is
+Copyright (c) Simple Machines and individual contributors and licensed
+under the BSD 3-Clause licence (see SMF-LICENSE.txt). SMF's icons are
+not included; they come from the forum's own default theme.
 
 The fonts in fonts/ are under the SIL Open Font License 1.1:
 Shantell Sans, see fonts/shantell-sans-OFL.txt

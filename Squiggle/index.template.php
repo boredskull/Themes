@@ -7,11 +7,11 @@
  * @package Squiggle
  * @author BoredSkull https://boredskull.net
  * @copyright 2026 BoredSkull
- * @license ISC, see license.txt
- * @version 1.0.0
+ * @license ISC, see LICENSE.txt
+ * @version 1.0.1
  *
  * Template functions follow the markup of the SMF 2.1 default theme so that
- * mods find what they expect:
+ * mods find what they expect. SMF-LICENSE.txt has their licence in full.
  * @copyright 2025 Simple Machines and individual contributors
  * @license https://www.simplemachines.org/about/smf/license.php BSD
  */
@@ -80,6 +80,9 @@ function template_init()
 	// Add the identifier as an array key. IE array('smf_script'); Some external files might not add identifiers, on those cases SMF uses its filename as reference.
 	if (!isset($settings['disable_files']))
 		$settings['disable_files'] = array();
+
+	// Squiggle ships no icons of its own, so they come from SMF's default theme.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// The artwork, then the theme. These load after SMF's own responsive.css (9000).
 	loadCSSFile('doodles.css', array('minimize' => true, 'order_pos' => 9100), 'squiggle_doodles');
@@ -276,7 +279,15 @@ function template_html_above()
 	/*	What is your Lollipop's color?
 		Theme Authors, you can change the color here to make sure your theme's main color gets visible on tab */
 	echo '
-	<meta name="theme-color" content="#CDE9FF">';
+	';
+
+	// The browser's own bar matches the sky, on paper and on chalkboard.
+	$mode = squiggle_pref('mode');
+	if ($mode === 'auto')
+		echo '<meta name="theme-color" content="#CDE9FF" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#2C4656" media="(prefers-color-scheme: dark)">';
+	else
+		echo '<meta name="theme-color" content="', $mode === 'board' ? '#2C4656' : '#CDE9FF', '">';
 
 	// Please don't index these Mr Robot.
 	if (!empty($context['robot_no_index']))

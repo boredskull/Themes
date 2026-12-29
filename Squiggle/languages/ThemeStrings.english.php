@@ -1,5 +1,15 @@
 <?php
-// Version: 1.0.0; ThemeStrings - Squiggle by BoredSkull
+// Version: 1.0.1; ThemeStrings - Squiggle by BoredSkull
+
+/**
+ * Squiggle - the theme's own wording.
+ *
+ * @package Squiggle
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC, see LICENSE.txt
+ * @version 1.0.1
+ */
 
 $txt['sq_case'] = 'Pencil case';
 $txt['sq_more'] = 'More';
@@ -44,7 +54,7 @@ $txt['sq_style_default'] = 'Default handwriting';
 $txt['sq_hat_sprout'] = 'Posts for a sprout (normally 100)';
 $txt['sq_hat_party'] = 'Posts for a party hat (normally 1,000)';
 $txt['sq_hat_crown'] = 'Posts for a crown (normally 5,000)';
-$txt['sq_hat_desc'] = 'Boards with this many posts wear this hat. Leave empty for the normal amount, or set to 0 to turn it off.';
+$txt['sq_hat_desc'] = 'Boards with this many posts wear this hat. Set it to 0 to turn the hat off.';
 $txt['sq_credit'] = 'Squiggle drawn by <a href="https://boredskull.net">BoredSkull</a> &copy; 2026';
 
 ?>
