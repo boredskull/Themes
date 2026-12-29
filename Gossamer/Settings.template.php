@@ -18,7 +18,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /**
@@ -230,7 +230,10 @@ function template_options()
  */
 function template_settings()
 {
-	global $context, $txt;
+	global $context, $settings, $txt;
+
+	// This page previews the four silks, and their thumbnails live in our own images folder.
+	$settings['images_url'] = $settings['theme_url'] . '/images';
 
 	$context['theme_settings'] = array(
 		array(

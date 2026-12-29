@@ -9,7 +9,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 (function () {
 	'use strict';
@@ -40,6 +40,11 @@
 			root.setAttribute('data-gs-tone', 'dark');
 		else
 			root.removeAttribute('data-gs-tone');
+
+		// The browser's own bar follows too.
+		var bar = document.querySelector('meta[name="theme-color"]');
+		if (bar)
+			bar.setAttribute('content', root.hasAttribute('data-gs-tone') ? '#0f1519' : '#ffffff');
 	};
 	window.gs_tone();
 

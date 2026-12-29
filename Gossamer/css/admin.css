@@ -16,7 +16,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /* Start with most common */
@@ -170,7 +170,7 @@ fieldset.admin_group .inactive {
 	height: 32px;
 }
 .large_admin_menu_icon::before {
-	background: url(../images/icons/admin_sprite.png) no-repeat -5px -47px;
+	background: url(../../default/images/icons/admin_sprite.png) no-repeat -5px -47px;
 	margin: 0 auto;
 	display: block;
 	content: '';
@@ -577,10 +577,6 @@ ul.moderation_notes li {
 }
 #taskpad .button, #admin_form_wrapper {
 	margin: 5px 0 5px 0;
-}
-h3.config_hd {
-	background: url(../images/icons/config_hd.png) no-repeat 12px;
-	padding: 8px 0 8px 45px;
 }
 .full_width {
 	width: 100%;

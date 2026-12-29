@@ -20,11 +20,11 @@ thumbnails are original work, under the licence above.
 
 The templates index.template.php, BoardIndex.template.php,
 Memberlist.template.php and Settings.template.php, the stylesheets
-css/index.css, css/admin.css and css/calendar.css, the index.php files
-and every other image in images/ are SMF's own or based on SMF's default
-theme, which is Copyright (c) Simple Machines and individual
+css/index.css, css/admin.css and css/calendar.css, and the index.php
+files are SMF's own or based on SMF's default theme, which is Copyright (c) Simple Machines and individual
 contributors and licensed under the BSD 3-Clause licence (see
-SMF-LICENSE.txt).
+SMF-LICENSE.txt). SMF's icons are not included; they come from the
+forum's own default theme.
 
 Bellota and Mulish (fonts/) are licensed under the SIL Open Font License
 1.1 (see fonts/OFL-Bellota.txt and fonts/OFL-Mulish.txt).

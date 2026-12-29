@@ -10,7 +10,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 (function () {
 	'use strict';
@@ -29,8 +29,18 @@
 	function saveOption(name, value, done) {
 		var ping = new Image();
 		ping.onload = ping.onerror = done || null;
-		ping.src = smf_prepareScriptUrl(smf_scripturl) + 'action=jsoption;var=' + name + ';val=' + encodeURIComponent(value) +
+		ping.src = smf_prepareScriptUrl(smf_scripturl) + 'action=jsoption;var=' + name + ';val=' + value +
 			';' + smf_session_var + '=' + smf_session_id + (data.theme ? ';th=' + data.theme : '') + ';time=' + Date.now();
+	}
+
+	// The page is all here now, so the browser's bar can be matched.
+	if (window.gs_tone)
+		window.gs_tone();
+
+	// After a change of silk, tidy the address, so a copied link doesn't change it for someone else.
+	if (window.history.replaceState && /[?;&]variant=/.test(window.location.search)) {
+		var tidy = window.location.search.replace(/([?;&])variant=[a-z]+[;&]?/, '$1').replace(/[?;&]+$/, '');
+		window.history.replaceState(null, '', window.location.pathname + tidy + window.location.hash);
 	}
 
 	/* ------------------------------------------------------------------
@@ -149,14 +159,15 @@
 			var variant = silk.getAttribute('data-gs-variant');
 			var here = window.location.href.split('#')[0].replace(/([;&?])variant=[a-z]+/, '$1').replace(/[;&?]+$/, '');
 			var there = here + (here.indexOf('?') > -1 ? ';' : '?') + 'variant=' + variant;
-			var go = function () {
-				window.location.href = there;
-			};
 
+			// SMF remembers a silk from the address for the whole visit, over the one saved in the profile.
+			// Members' silks are only ever saved, and the extra word clears one remembered from before.
 			if (data.member)
-				saveOption('theme_variant', variant, go);
+				saveOption('theme_variant', variant + ';variant=saved', function () {
+					window.location.href = here;
+				});
 			else
-				go();
+				window.location.href = there;
 		}
 		else if (loom && loom.open && !loom.contains(e.target))
 			loom.open = false;

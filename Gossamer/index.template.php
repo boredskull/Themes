@@ -19,7 +19,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -70,6 +70,9 @@ function template_init()
 
 	// Set the following variable to true if this theme wants to display the login and register buttons in the main forum menu.
 	$settings['login_main_menu'] = false;
+
+	// Gossamer ships only its own drawings, so the other images come from SMF's default theme.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// The four silks. Each one is css/index_{variant}.css, and each has a light and a dark side.
 	$settings['theme_variants'] = array('dew', 'heather', 'rowan', 'skylark');

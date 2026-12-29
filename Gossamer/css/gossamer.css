@@ -11,7 +11,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  *
  * Contents
  *  1. Fonts
@@ -70,21 +70,21 @@
 @font-face {
 	font-family: "Mulish";
 	src: url("../fonts/Mulish-latin-ext.woff2") format("woff2");
-	font-weight: 200 1000;
+	font-weight: 400 800;
 	font-display: swap;
 	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
 	font-family: "Mulish";
 	src: url("../fonts/Mulish-latin.woff2") format("woff2");
-	font-weight: 200 1000;
+	font-weight: 400 800;
 	font-display: swap;
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
 	font-family: "Mulish";
 	src: url("../fonts/Mulish-Italic-latin.woff2") format("woff2");
-	font-weight: 200 1000;
+	font-weight: 400 800;
 	font-style: italic;
 	font-display: swap;
 }
@@ -270,6 +270,7 @@ html:not(.gs_has_js) .gs_js {
 	padding: 30px 24px 20px;
 }
 #header {
+	display: block; /* the slogan sits under the name */
 	flex: 0 1 auto;
 	width: auto;
 	margin: 0;
@@ -786,6 +787,7 @@ a.mobile_user_menu {
 	padding: 0;
 }
 .navigate_section ul {
+	display: block;
 	padding: 0;
 	background: none;
 	border: 0;
@@ -797,6 +799,11 @@ a.mobile_user_menu {
 	color: var(--faint);
 	font-size: 0.88rem;
 	line-height: 1.6;
+}
+.navigate_section ul li {
+	float: none;
+	display: inline-block;
+	vertical-align: baseline;
 }
 .navigate_section ul li .dividers {
 	margin: 0 0.5em;
@@ -897,7 +904,7 @@ a.mobile_user_menu {
 	opacity: 0.95;
 	transform: translateY(-50%);
 }
-.news {
+div.news {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 2px 14px;
@@ -905,11 +912,11 @@ a.mobile_user_menu {
 	padding: 0 0 0 16px;
 	border-left: 3px solid var(--accent);
 }
-.news h2 {
+div.news h2 {
 	color: var(--accent-ink);
 	font: 700 1.1rem/1.45 var(--display);
 }
-.news p {
+div.news p {
 	color: var(--ink-soft);
 }
 
@@ -1129,6 +1136,20 @@ a.button.active:hover, a.button_strip_reply:hover, input[type="submit"]:hover {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
+}
+/* SMF places the notifications menu by its spot on the page; keep it under its button, inside the page */
+.buttonlist {
+	position: relative;
+	z-index: 3;
+}
+.buttonlist > .top_menu {
+	top: calc(100% + 6px) !important;
+	left: auto !important;
+	right: 0;
+	box-sizing: border-box;
+	width: min(375px, calc(100vw - 32px));
+	min-width: 0;
+	height: auto !important;
 }
 .buttonrow .button, .buttonrow .button:first-child, .buttonrow .button:last-child {
 	display: block;
@@ -1422,7 +1443,8 @@ fieldset {
 .main_icons.ban::before, .main_icons.ignore::before { content: "\f05e"; }
 .main_icons.reports::before, .main_icons.logs::before, .main_icons.manlabels::before { content: "\f46d"; }
 .main_icons.maintain::before { content: "\f7d9"; }
-.main_icons.manrules::before, .main_icons.filter::before { content: "\f0b0"; }
+.main_icons.manrules::before { content: "\f0b0"; }
+.main_icons.filter::before { content: "\f002"; }
 .main_icons.paid::before { content: "\f09d"; }
 .main_icons.smiley::before { content: "\f118"; }
 .main_icons.support::before { content: "\f1cd"; }
@@ -2356,6 +2378,19 @@ form#postmodify .roundframe {
 #main_menu .popup_container, #genericmenu > .popup_container, #adm_submenus > .popup_container {
 	z-index: auto;
 }
+/* The first row's menus open over the second row */
+@media (min-width: 721px) {
+	#genericmenu, #adm_submenus {
+		position: relative;
+		z-index: 2;
+	}
+	#adm_submenus {
+		z-index: 1;
+	}
+}
+#admin_content span[style*="#777"] {
+	color: var(--faint) !important;
+}
 .tooltip, #ajax_in_progress, .atwho-view {
 	background: var(--surface);
 	border: 1px solid var(--line-strong);
@@ -2390,6 +2425,10 @@ div.sceditor-group {
 	background: none;
 	border: 0;
 }
+/* The visual editor writes on white, in every silk and at night */
+.sceditor-container:has(iframe):not(:has(iframe[style*="display: none"])) {
+	background: #fff;
+}
 .sceditor-container textarea {
 	background: var(--surface);
 	color: var(--ink);
@@ -2416,6 +2455,10 @@ div.sceditor-dropdown {
 }
 #month_grid .cat_bar h3.catbg::after {
 	content: none;
+}
+#main_grid td.calendar_today, #month_grid td.calendar_today {
+	background: var(--surface-3);
+	box-shadow: inset 0 0 0 1px var(--accent);
 }
 .calendar_table td.windowbg, .calendar_table .windowbg, table.calendar_table tr.windowbg:hover {
 	border-radius: 0;
@@ -2447,8 +2490,12 @@ div.sceditor-dropdown {
 }
 
 @media (max-width: 720px) {
-	.cat_bar h3.catbg {
+	.cat_bar h3.catbg:has(> .floatright a + a) {
 		flex-wrap: wrap;
+	}
+	table.table_grid td, table.table_grid th {
+		padding: 9px 4px;
+		overflow-wrap: break-word;
 	}
 	:root {
 		--pad: 16px;
@@ -2785,7 +2832,7 @@ div.sceditor-dropdown {
 	left: auto;
 	right: 23px;
 }
-[dir="rtl"] .news {
+[dir="rtl"] div.news {
 	padding: 0 16px 0 0;
 	border-left: 0;
 	border-right: 3px solid var(--accent);
@@ -2816,6 +2863,13 @@ div.sceditor-dropdown {
 }
 [dir="rtl"] blockquote cite::before {
 	margin: 0 0 0 8px;
+}
+[dir="rtl"] .buttonlist > .top_menu {
+	left: 0 !important;
+	right: auto;
+}
+[dir="rtl"] .quickbuttons .main_icons {
+	margin: 0 0 0 4px;
 }
 [dir="rtl"] .gs_dangler {
 	right: auto;

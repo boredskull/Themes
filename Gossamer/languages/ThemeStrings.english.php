@@ -9,7 +9,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see LICENSE.txt)
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 // Copy this file to ThemeStrings.yourlanguage.php to translate it.
