@@ -11,9 +11,9 @@ Versions below are taken from the individual theme manifests in this repository.
 | Theme | Version | Preview | Theme notes |
 | --- | --- | --- | --- |
 | [8bit](8bit/) | 1.1.1 | [Preview](8bit/images/thumbnail.png) | [Readme](8bit/README.txt) |
-| [Aether](Aether/) | 1.0.0 | [Preview](Aether/images/thumbnail.png) | [Readme](Aether/README.txt) |
+| [Aether](Aether/) | 1.0.1 | [Preview](Aether/images/thumbnail.png) | [Readme](Aether/README.txt) |
 | [Altaïr](Altair/) | 1.0.1 | [Preview](Altair/images/thumbnail.png) | [Readme](Altair/readme.txt) |
-| [Atelier](Atelier/) | 1.0.1 | [Preview](Atelier/images/thumbnail.png) | [Readme](Atelier/README.txt) |
+| [Atelier](Atelier/) | 1.0.2 | [Preview](Atelier/images/thumbnail.png) | [Readme](Atelier/README.txt) |
 | [Bessemer](Bessemer/) | 1.0.0 | [Preview](Bessemer/images/thumbnail.png) | [Readme](Bessemer/README.txt) |
 | [Bloc](Bloc/) | 1.0.1 | [Preview](Bloc/images/thumbnail.png) | [Readme](Bloc/README.txt) |
 | [Canopy](Canopy/) | 1.0.2 | [Preview](Canopy/images/thumbnail.png) | [Readme](Canopy/README.txt) |
@@ -22,20 +22,20 @@ Versions below are taken from the individual theme manifests in this repository.
 | [Ezio](Ezio/) | 1.0.1 | [Preview](Ezio/images/thumbnail.png) | [Readme](Ezio/readme.txt) |
 | [Gossamer](Gossamer/) | 1.0.1 | [Preview](Gossamer/images/thumbnail.png) | [Readme](Gossamer/README.txt) |
 | [Halftone](Halftone/) | 1.0.3 | [Preview](Halftone/images/thumbnail.png) | [Readme](Halftone/README.txt) |
-| [Kage](Kage/) | 1.0.0 | [Preview](Kage/images/thumbnail.png) | [Readme](Kage/readme.txt) |
-| [Kenway](Kenway/) | 1.0.0 | [Preview](Kenway/images/thumbnail.png) | [Readme](Kenway/readme.txt) |
+| [Kage](Kage/) | 1.0.1 | [Preview](Kage/images/thumbnail.png) | [Readme](Kage/readme.txt) |
+| [Kenway](Kenway/) | 1.0.1 | [Preview](Kenway/images/thumbnail.png) | [Readme](Kenway/readme.txt) |
 | [Kiln](Kiln/) | 1.0.1 | [Preview](Kiln/images/thumbnail.png) | [Readme](Kiln/README.txt) |
 | [Kreulich](Kreulich/) | 1.0.1 | [Preview](Kreulich/images/thumbnail.png) | [Readme](Kreulich/README.txt) |
 | [Lamina](Lamina/) | 1.0.1 | [Preview](Lamina/images/thumbnail.png) | [Readme](Lamina/README.txt) |
 | [Lattice](Lattice/) | 1.0.1 | [Preview](Lattice/images/thumbnail.png) | [Readme](Lattice/README.txt) |
 | [Loomis](Loomis/) | 1.0.1 | [Preview](Loomis/images/thumbnail.png) | [Readme](Loomis/README.txt) |
-| [Medjay](Medjay/) | 1.0.0 | [Preview](Medjay/images/thumbnail.png) | [Readme](Medjay/readme.txt) |
+| [Medjay](Medjay/) | 1.0.1 | [Preview](Medjay/images/thumbnail.png) | [Readme](Medjay/readme.txt) |
 | [Misthios](Misthios/) | 1.0.1 | [Preview](Misthios/images/thumbnail.png) | [Readme](Misthios/readme.txt) |
 | [Nelorvyn](Nelorvyn/) | 1.0.1 | [Preview](Nelorvyn/images/thumbnail.png) | [Readme](Nelorvyn/README.txt) |
-| [Prism](Prism/) | 1.1.0 | [Preview](Prism/images/thumbnail.png) | [Readme](Prism/README.txt) |
+| [Prism](Prism/) | 1.1.1 | [Preview](Prism/images/thumbnail.png) | [Readme](Prism/README.txt) |
 | [Raytrace](Raytrace/) | 1.0.1 | [Preview](Raytrace/images/thumbnail.png) | [Readme](Raytrace/README.txt) |
 | [Saor Alba](SaorAlba/) | 1.1.2 | [Preview](SaorAlba/images/thumbnail.png) | [Readme](SaorAlba/README.txt) |
-| [Skyglow](Skyglow/) | 1.1.0 | [Preview](Skyglow/images/thumbnail.png) | [Readme](Skyglow/README.txt) |
+| [Skyglow](Skyglow/) | 1.1.1 | [Preview](Skyglow/images/thumbnail.png) | [Readme](Skyglow/README.txt) |
 | [Sounding](Sounding/) | 1.0.2 | [Preview](Sounding/images/thumbnail.png) | [Readme](Sounding/README.txt) |
 | [Squiggle](Squiggle/) | 1.0.1 | — | [Readme](Squiggle/readme.txt) |
 | [Tangent](Tangent/) | 1.0.1 | [Preview](Tangent/images/thumbnail.png) | [Readme](Tangent/README.txt) |
@@ -44,7 +44,7 @@ Versions below are taken from the individual theme manifests in this repository.
 | [The Core](TheCore/) | 1.0.0 | [Preview](TheCore/images/thumbnail.png) | [Readme](TheCore/README.txt) |
 | [Veyora](Veyora/) | 1.0.1 | [Preview](Veyora/images/thumbnail.png) | [Readme](Veyora/README.txt) |
 | [Wisp](Wisp/) | 1.0.1 | [Preview](Wisp/images/thumbnail.png) | [Readme](Wisp/README.txt) |
-| [YuleLog](YuleLog/) | 1.0.0 | [Preview](YuleLog/images/thumbnail.png) | [Readme](YuleLog/README.txt) |
+| [YuleLog](YuleLog/) | 1.0.1 | [Preview](YuleLog/images/thumbnail.png) | [Readme](YuleLog/README.txt) |
 
 ## Install a theme
 
