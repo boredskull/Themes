@@ -25,7 +25,7 @@ Versions below are taken from the individual theme manifests in this repository.
 | [Kenway](Kenway/) | 1.0.0 | [Preview](Kenway/images/thumbnail.png) | [Readme](Kenway/readme.txt) |
 | [Kiln](Kiln/) | 1.0.1 | [Preview](Kiln/images/thumbnail.png) | [Readme](Kiln/README.txt) |
 | [Kreulich](Kreulich/) | 1.0.0 | [Preview](Kreulich/images/thumbnail.png) | [Readme](Kreulich/README.txt) |
-| [Lamina](Lamina/) | 1.0.0 | [Preview](Lamina/images/thumbnail.png) | [Readme](Lamina/README.txt) |
+| [Lamina](Lamina/) | 1.0.1 | [Preview](Lamina/images/thumbnail.png) | [Readme](Lamina/README.txt) |
 | [Lattice](Lattice/) | 1.0.1 | [Preview](Lattice/images/thumbnail.png) | [Readme](Lattice/README.txt) |
 | [Loomis](Loomis/) | 1.0.1 | [Preview](Loomis/images/thumbnail.png) | [Readme](Loomis/README.txt) |
 | [Medjay](Medjay/) | 1.0.0 | [Preview](Medjay/images/thumbnail.png) | [Readme](Medjay/readme.txt) |
