@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Core, an SMF 2.1 theme. Copyright (c) 2026 BoredSkull, ISC licence (see LICENSE.txt). -->
+<theme-info xmlns="http://www.simplemachines.org/xml/theme-info" xmlns:smf="http://www.simplemachines.org/">
+	<id>boredskull:the-core</id>
+	<version>1.0.0</version>
+	<install for="2.1.0 - 2.1.99" />
+	<name>The Core</name>
+	<author name="BoredSkull">https://boredskull.net</author>
+	<website>https://boredskull.net</website>
+	<layers>html,body</layers>
+	<templates>index</templates>
+</theme-info>
