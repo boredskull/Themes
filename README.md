@@ -1,6 +1,6 @@
 # BoredSkull Themes
 
-Free themes for Simple Machines Forum (SMF) 2.1. This repository contains **33 themes**, each in its own folder. Open a preview to see the design or read the theme notes for its features and settings.
+Free themes for Simple Machines Forum (SMF) 2.1. This repository contains **34 themes**, each in its own folder. Open a preview to see the design or read the theme notes for its features and settings.
 
 Visit [BoredSkull.net](https://boredskull.net/) for downloads and support, or explore our [free SMF mods](https://github.com/boredskull/Mods).
 
@@ -14,6 +14,7 @@ Versions below are taken from the individual theme manifests in this repository.
 | [Aether](Aether/) | 1.0.0 | [Preview](Aether/images/thumbnail.png) | [Readme](Aether/README.txt) |
 | [Altaïr](Altair/) | 1.0.1 | [Preview](Altair/images/thumbnail.png) | [Readme](Altair/readme.txt) |
 | [Atelier](Atelier/) | 1.0.1 | [Preview](Atelier/images/thumbnail.png) | [Readme](Atelier/README.txt) |
+| [Bessemer](Bessemer/) | 1.0.0 | [Preview](Bessemer/images/thumbnail.png) | [Readme](Bessemer/README.txt) |
 | [Bloc](Bloc/) | 1.0.1 | [Preview](Bloc/images/thumbnail.png) | [Readme](Bloc/README.txt) |
 | [Canopy](Canopy/) | 1.0.2 | [Preview](Canopy/images/thumbnail.png) | [Readme](Canopy/README.txt) |
 | [Chromara](Chromara/) | 1.0.3 | [Preview](Chromara/images/thumbnail.png) | [Readme](Chromara/readme.txt) |
