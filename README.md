@@ -1,6 +1,6 @@
 # BoredSkull Themes
 
-Free themes for Simple Machines Forum (SMF) 2.1. This repository contains **35 themes**, each in its own folder. Open a preview to see the design or read the theme notes for its features and settings.
+Free themes for Simple Machines Forum (SMF) 2.1. This repository contains **36 themes**, each in its own folder. Open a preview to see the design or read the theme notes for its features and settings.
 
 Visit [BoredSkull.net](https://boredskull.net/) for downloads and support, or explore our [free SMF mods](https://github.com/boredskull/Mods).
 
@@ -22,6 +22,7 @@ Versions below are taken from the individual theme manifests in this repository.
 | [Ezio](Ezio/) | 1.0.1 | [Preview](Ezio/images/thumbnail.png) | [Readme](Ezio/readme.txt) |
 | [Gossamer](Gossamer/) | 1.0.1 | [Preview](Gossamer/images/thumbnail.png) | [Readme](Gossamer/README.txt) |
 | [Halftone](Halftone/) | 1.0.3 | [Preview](Halftone/images/thumbnail.png) | [Readme](Halftone/README.txt) |
+| [Ishtar](Ishtar/) | 1.0.0 | [Preview](Ishtar/images/thumbnail.png) | [Readme](Ishtar/README.txt) |
 | [Kage](Kage/) | 1.0.1 | [Preview](Kage/images/thumbnail.png) | [Readme](Kage/readme.txt) |
 | [Kenway](Kenway/) | 1.0.1 | [Preview](Kenway/images/thumbnail.png) | [Readme](Kenway/readme.txt) |
 | [Kiln](Kiln/) | 1.0.1 | [Preview](Kiln/images/thumbnail.png) | [Readme](Kiln/README.txt) |
