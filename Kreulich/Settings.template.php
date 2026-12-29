@@ -11,6 +11,17 @@
  */
 
 /**
+ * Kreulich - SMF's own settings, with the depth gauge added.
+ *
+ * @package Kreulich
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
+ */
+
+/**
  * This pseudo-template defines all the theme options
  */
 function template_options()
@@ -172,7 +183,10 @@ function template_options()
  */
 function template_settings()
 {
-	global $context, $txt;
+	global $context, $settings, $txt;
+
+	// This page previews the two shifts, and their thumbnails live in our own images folder.
+	$settings['images_url'] = $settings['theme_url'] . '/images';
 
 	$context['theme_settings'] = array(
 		array(

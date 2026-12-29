@@ -1,6 +1,17 @@
 <?php
 // Version: 2.1; ThemeStrings (Kreulich)
 
+/**
+ * Kreulich's own text.
+ *
+ * @package Kreulich
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
+ */
+
 // Copy this file to ThemeStrings.yourlanguage.php to translate it.
 
 $txt['kr_skip'] = 'Skip to content';

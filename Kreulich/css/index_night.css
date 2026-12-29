@@ -10,5 +10,5 @@
 	--brass: #c39443; --brass-ink: #e3b868; --flame: #ffb950; --glow: rgba(255, 178, 66, 0.5);
 	--good: #8fcfa6; --good-bg: #1d3226; --bad: #f29c92; --bad-bg: #3b2220; --warn-bg: #382d18; --plum: #c6a9e0;
 	--shade: rgba(0, 0, 0, 0.3); --shadow: rgba(0, 0, 0, 0.6);
-	--bar: #6b4e1c; --icons: invert(0.85);
+	--bar: #6b4e1c; --icons: invert(0.85); --editor-icons: invert(0.88) hue-rotate(180deg) saturate(1.2);
 }

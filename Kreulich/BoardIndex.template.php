@@ -11,6 +11,17 @@
  */
 
 /**
+ * Kreulich - SMF's board index, with every category a numbered level of the mine.
+ *
+ * @package Kreulich
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
+ */
+
+/**
  * The top part of the outer layer of the boardindex
  */
 function template_boardindex_outer_above()

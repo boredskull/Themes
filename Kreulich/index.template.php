@@ -64,6 +64,13 @@
  *
  * With love, always,
  * your family
+ *
+ * @package Kreulich
+ * @author BoredSkull https://boredskull.net
+ * @copyright 2026 BoredSkull
+ * @license ISC (see LICENSE.txt)
+ *
+ * @version 1.0.1
  */
 
 /**
@@ -105,6 +112,9 @@ function template_init()
 	// Add the identifier as an array key. IE array('smf_script'); Some external files might not add identifiers, on those cases SMF uses its filename as reference.
 	if (!isset($settings['disable_files']))
 		$settings['disable_files'] = array();
+
+	// Kreulich ships only its own drawings, so the icons come from SMF's default theme.
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// Kreulich: Day Shift and Night Shift. SMF loads css/index_day.css or css/index_night.css for us.
 	$settings['theme_variants'] = array('day', 'night');
@@ -172,7 +182,7 @@ function template_kreulich_shift()
 		return;
 
 	// Back to this same page, without an earlier switch or session token in the address.
-	$here = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
+	$here = '/' . ltrim(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', '/');
 	$here = preg_replace('~[;&]?(kr_shift|' . preg_quote($context['session_var'], '~') . ')=[^;&#]*~', '', $here);
 	$here = rtrim(preg_replace('~#.*$~', '', $here), '?;&');
 

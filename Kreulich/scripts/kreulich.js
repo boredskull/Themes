@@ -1,5 +1,7 @@
 /*!
- * Kreulich - https://boredskull.net
+ * Kreulich 1.0.1 - https://boredskull.net
+ * Copyright (c) 2026 BoredSkull. ISC licence, see LICENSE.txt.
+ *
  * The cage, the winding wheel, the depth gauge, and a menu that keeps to one row.
  */
 (function () {
@@ -53,6 +55,12 @@
 			line.appendChild(inner);
 			list.appendChild(line);
 		});
+	}
+
+	// After a change of shift, tidy the address, so a copied link doesn't change it again or carry the session.
+	if (window.history.replaceState && /[?;&]kr_shift=/.test(window.location.search)) {
+		var tidy = window.location.search.replace(/[;&]?kr_shift=.*$/, '');
+		window.history.replaceState(null, '', window.location.pathname + (tidy.length > 1 ? tidy : '') + window.location.hash);
 	}
 
 	// The main menu: what doesn't fit moves under "More", and comes back when there's room.

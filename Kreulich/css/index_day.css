@@ -10,5 +10,5 @@
 	--brass: #b08334; --brass-ink: #7a5615; --flame: #f3a62f; --glow: rgba(243, 166, 47, 0.38);
 	--good: #2f6b45; --good-bg: #e9f4ec; --bad: #a3352c; --bad-bg: #fbeceb; --warn-bg: #fdf4e0; --plum: #6b4a86;
 	--shade: rgba(35, 40, 46, 0.06); --shadow: rgba(35, 48, 60, 0.22);
-	--bar: #f6cf8d; --icons: none;
+	--bar: #f6cf8d; --icons: none; --editor-icons: none;
 }

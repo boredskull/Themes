@@ -1,0 +1,101 @@
+/* Kreulich: the editor's frame follows the shift. The page you write on stays lit paper, whichever it is. */
+.sceditor-container {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	color: var(--ink);
+}
+div.sceditor-dnd-cover {
+	border: 5px dashed var(--line-2);
+	color: var(--muted);
+}
+div.sceditor-resize-cover {
+	background: var(--line-2);
+}
+div.sceditor-smileyPopup,
+div.sceditor-dropdown {
+	border: 1px solid var(--line);
+	background: var(--surface);
+	color: var(--ink);
+	box-shadow: none;
+}
+div.sceditor-dropdown {
+	border: 1px solid var(--line);
+	background: var(--surface);
+	color: var(--ink);
+	box-shadow: none;
+}
+div.sceditor-dropdown a,
+div.sceditor-dropdown a:link {
+	color: var(--ink);
+}
+div.sceditor-dropdown label {
+	color: var(--ink);
+}
+div.sceditor-dropdown input,
+div.sceditor-dropdown textarea {
+	border: 1px solid var(--line);
+	border-top-color: var(--line-2);
+}
+div.sceditor-dropdown input:focus,
+div.sceditor-dropdown textarea:focus {
+	border-color: var(--line-2);
+	border-top-color: var(--line-2);
+	box-shadow: none;
+}
+div.sceditor-dropdown .button {
+	color: var(--ink);
+	background: var(--surface-2);
+	border: solid 1px var(--line);
+}
+div.sceditor-dropdown .button:hover {
+	background: var(--surface-2);
+	box-shadow: none;
+}
+.sceditor-pastetext textarea {
+	border: 1px solid var(--line);
+}
+.sceditor-more {
+	border-top: 1px solid var(--line);
+}
+.sceditor-dropdown a:hover {
+	background: var(--surface-2);
+}
+.sceditor-fontsize-option,
+.sceditor-font-option,
+.sceditor-format a {
+	color: var(--ink);
+}
+.sceditor-color-option:hover {
+	border: 1px solid var(--line-2);
+}
+div.sceditor-toolbar {
+	background: var(--surface-2);
+	border-bottom: 1px solid var(--line);
+}
+div.sceditor-group {
+	background: var(--surface-3);
+	border-bottom: 1px solid var(--line-2);
+}
+.sceditor-button:hover,
+.sceditor-button:active,
+.sceditor-button.active {
+	background: var(--surface);
+	box-shadow: none;
+}
+.sceditor-button:active {
+	background: var(--surface);
+	box-shadow: none;
+}
+.sceditor-button svg {
+	fill: var(--ink);
+}
+.sceditor-button.disabled svg {
+	fill: var(--muted);
+}
+.sceditor-button div {
+	filter: var(--editor-icons);
+}
+.sceditor-container a.sceditor-button:is(:hover, .active) {
+	background: var(--accent-bg);
+	box-shadow: none;
+}

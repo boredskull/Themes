@@ -472,7 +472,7 @@ a img {
 	width: 17px;
 	height: 17px;
 	display: inline-block;
-	background: var(--surface-2) url(../images/icons/toggle.png) no-repeat 0 0 / 17px;
+	background: var(--surface-2) url(../../default/images/icons/toggle.png) no-repeat 0 0 / 17px;
 	overflow: hidden;
 	content: "";
 	vertical-align: middle;
@@ -1743,11 +1743,11 @@ tr.windowbg td, tr.bg td, .table_grid tr td {
 	width: 16px;
 	height: 16px;
 	display: inline-block;
-	background: url(../images/icons/main_icons_sprite.png) no-repeat -5px -5px / 260px auto;
+	background: url(../../default/images/icons/main_icons_sprite.png) no-repeat -5px -5px / 260px auto;
 	vertical-align: middle;
 }
 .main_icons.alerts::before {
-	background: url(../images/icons/bell.png);
+	background: url(../../default/images/icons/bell.png);
 	background-size: 16px;
 }
 /* Load better icons for higher resolution screens */
@@ -1755,10 +1755,10 @@ tr.windowbg td, tr.bg td, .table_grid tr td {
 	screen and (-webkit-min-device-pixel-ratio: 1.66),
 	screen and (min-resolution: 160dpi) {
 	.main_icons::before {
-		background-image: url(../images/icons/main_icons_sprite_hd.png);
+		background-image: url(../../default/images/icons/main_icons_sprite_hd.png);
 	}
 	.main_icons.alerts::before {
-		background-image: url(../images/icons/bell_hd.png);
+		background-image: url(../../default/images/icons/bell_hd.png);
 	}
 }
 
@@ -2111,7 +2111,7 @@ tr.windowbg td, tr.bg td, .table_grid tr td {
 .errorbox::before, .noticebox::before, .infobox::before {
 	width: 16px;
 	height: 16px;
-	background: url(../images/icons/main_icons_sprite.png) no-repeat -57px -83px;
+	background: url(../../default/images/icons/main_icons_sprite.png) no-repeat -57px -83px;
 	left: 10px;
 	content: "";
 	position: absolute;
@@ -2373,7 +2373,7 @@ dl {
 }
 
 .profile_pie {
-	background: url(../images/stats_pie.png);
+	background: url(../../default/images/stats_pie.png);
 	background-size: auto 20px;
 	float: left;
 	height: 20px;
@@ -2997,7 +2997,7 @@ h3 .collapse {
 	margin: 4px 4px 0 0;
 }
 .board_icon a {
-	background: url(../images/boardicons.png) no-repeat 0 0 / 90px;
+	background: url(../../default/images/boardicons.png) no-repeat 0 0 / 90px;
 	display: inline-block;
 	width: 45px;
 	height: 45px;
@@ -3913,16 +3913,16 @@ h3.profile_hd::before {
 h3.profile_hd::before,
 .main_icons.profile_hd::before {
 	content: "";
-	background: url(../images/icons/profile_hd.png) no-repeat;
+	background: url(../../default/images/icons/profile_hd.png) no-repeat;
 	height: 24px;
 	width: 24px;
 	display: inline-block;
 }
 .main_icons.profile_sm::before {
-	background: url(../images/icons/profile_sm.png) no-repeat;
+	background: url(../../default/images/icons/profile_sm.png) no-repeat;
 }
 .xx {
-	background: url(../images/post/xx.png) 2px no-repeat;
+	background: url(../../default/images/post/xx.png) 2px no-repeat;
 	padding: 25px 6px 25px 18px;
 }
 
@@ -4220,9 +4220,9 @@ img.theme_thumbnail {
    The colours themselves are in index_day.css and index_night.css.
    ========================================================================== */
 
-@font-face { font-family: "Newsreader"; src: url(../fonts/newsreader-latin-ext.woff2) format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Newsreader"; src: url(../fonts/newsreader-latin.woff2) format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Newsreader"; src: url(../fonts/newsreader-latin-italic.woff2) format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(../fonts/newsreader-latin-ext.woff2) format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Newsreader"; src: url(../fonts/newsreader-latin.woff2) format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Newsreader"; src: url(../fonts/newsreader-latin-italic.woff2) format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
 @font-face { font-family: "Barlow"; src: url(../fonts/barlow-latin-ext-400.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Barlow"; src: url(../fonts/barlow-latin-400.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
 @font-face { font-family: "Barlow"; src: url(../fonts/barlow-latin-ext-600.woff2) format("woff2"); font-weight: 500 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+2C60-2C7F, U+A720-A7FF; }
@@ -4280,7 +4280,7 @@ input[type="submit"].button[name="preview"]:hover, input[type="submit"].button[n
 .buttonlist .button, .pagelinks .button { margin: 0 0 0 4px; }
 .buttonrow .button, .buttonrow .button:first-child, .buttonrow .button:last-child { display: inline-block; border-radius: var(--r); margin: 0 4px 4px 0; }
 .new_posts, a.new_posts, a.new_posts:visited { top: 0; padding: 0 0.45em; font: 600 0.75rem/1.25rem var(--ui); color: #2a1c02; background: var(--flame); border-radius: 4px; opacity: 1; vertical-align: 0.1em; }
-.amt { background: var(--flame); color: #2a1c02; font-weight: 600; border-radius: 4px; padding: 0 0.4em; }
+.amt { flex: none; line-height: 1.25rem; background: var(--flame); color: #2a1c02; font-weight: 600; border-radius: 4px; padding: 0 0.4em; }
 a.moderation_link, a.moderation_link:visited { background: var(--flame); color: #2a1c02; }
 
 /* The lamps ---------------------------------------------------------------- */
@@ -4535,12 +4535,23 @@ blockquote cite::before { display: none; }
 #footer a { color: var(--link); font-size: inherit; }
 #footer p { flex: 1 1 100%; }
 
+/* SMF places this menu by its place on the page, but the shaft moves the starting point. Keep it under its button. */
+.buttonlist { position: relative; z-index: 3; }
+.buttonlist > .top_menu { top: 100% !important; left: auto !important; right: 0; width: min(24em, calc(100vw - 48px)); min-width: 0; box-sizing: border-box; height: auto !important; }
+/* Alerts wrap onto a second line, instead of being cut off. */
+#top_section .top_menu { white-space: normal; }
+/* Headings sit over their columns. */
+#memberlist .table_grid :is(th, td) { text-align: start; }
+#memberlist .table_grid .is_online { text-align: center; }
+#memberlist .generic_bar { text-align: center; }
+
 /* The depth gauge ------------------------------------------------------------------ */
 #kr_gauge { position: fixed; z-index: 4; right: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%; box-shadow: 0 4px 14px var(--shadow); }
 #kr_gauge svg { display: block; width: 100%; height: 100%; }
 .kr_dial { fill: var(--surface); stroke: var(--brass); stroke-width: 4; }
 .kr_ticks { stroke: var(--muted); stroke-width: 1.75; fill: none; }
 .kr_needle { fill: var(--ink); transform-box: view-box; transform-origin: 32px 32px; transform: rotate(var(--kr-depth, -135deg)); }
+body:has(> #kr_gauge) #footer .inner_wrap { padding-inline-end: 64px; box-sizing: border-box; } /* room for the gauge */
 html.kr_at_top #kr_gauge { opacity: 0.6; }
 html.kr_at_top #kr_gauge:hover { opacity: 1; }
 #kr_gauge:hover .kr_dial { fill: var(--accent-bg); }

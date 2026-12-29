@@ -500,7 +500,7 @@ h3.profile_hd {
 	border-left: none;
 }
 .profile_pie {
-	background-image: url(../images/stats_pie_rtl.png);
+	background-image: url(../../default/images/stats_pie_rtl.png);
 	float: right;
 	margin-right: 0;
 	margin-left: 1em;
@@ -706,4 +706,19 @@ code.bbc_code, pre.file_content {
 	#wrapper { padding-right: 0; }
 	.kr_level { right: 0; }
 	#boardindex_table .cat_bar { padding-left: 0; padding-right: 52px; }
+}
+.buttonlist > .top_menu { left: 0 !important; right: auto; }
+.kr_more > ul { left: 0; right: auto; }
+.quickbuttons > li { margin-left: 0; margin-right: 4px; }
+.buttonlist .button, .pagelinks .button { margin: 0 4px 0 0; }
+.keyinfo .messageicon { margin: 0 0 0 8px; }
+.page_number { padding: 10px 12px 0 0; }
+blockquote { padding: 14px 20px 16px 34px; background: linear-gradient(135deg, var(--paper) 15px, var(--line-2) 15px, var(--line-2) 16px, transparent 16px), var(--surface-2); }
+#main_menu .dropmenu > li:first-child > a { margin-left: 0; margin-right: -12px; }
+#top_info .welcome { padding: 0 0 0 10px; }
+.bbc_list { padding: 0 2.2em 0 0; }
+@media (max-width: 720px) {
+	.boardindex_table .lastpost, .up_contain .lastpost { padding: 4px 46px 0 0; }
+	.children { padding-left: 0; padding-right: 46px; }
+	#kr_gauge { right: auto; left: 12px; }
 }
