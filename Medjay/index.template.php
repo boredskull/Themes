@@ -11,7 +11,7 @@
  *
  * Medjay, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Medjay's own changes: ISC licence, see license.txt.
+ * Medjay's own changes: ISC licence, see LICENSE.txt.
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -52,11 +52,7 @@ function template_init()
 	$settings['theme_version'] = '2.1';
 
 	// SMF's own icons are used from the default theme, so they are not shipped, or downloaded, twice.
-	if (!empty($settings['default_images_url']))
-	{
-		$settings['images_url'] = $settings['default_images_url'];
-		$settings['actual_images_url'] = $settings['default_images_url'];
-	}
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// Set the following variable to true if this theme requires the optional theme strings file to be loaded.
 	$settings['require_theme_strings'] = true;
@@ -161,7 +157,7 @@ function template_html_above()
 	/*	What is your Lollipop's color?
 		Theme Authors, you can change the color here to make sure your theme's main color gets visible on tab */
 	echo '
-	<meta name="theme-color" content="#b98f55">';
+	<meta name="theme-color" content="#2a1f17">';
 
 	// Please don't index these Mr Robot.
 	if (!empty($context['robot_no_index']))

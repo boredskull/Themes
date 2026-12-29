@@ -1,5 +1,5 @@
 /*!
- * Kage, an SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see license.txt.
+ * Kage, an SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see LICENSE.txt.
  * The season picker, the menu's "More", the paper screens and the incense.
  */
 (function () {
@@ -89,23 +89,24 @@
 			while (rest.firstElementChild)
 				list.insertBefore(rest.firstElementChild, more);
 			more.hidden = true;
-			if (window.matchMedia('(max-width: 720px)').matches)
+			if (window.matchMedia('(max-width: 560px)').matches)
 				return;
 
-			var room = rail.clientWidth - 40, items = Array.prototype.slice.call(list.children).filter(function (item) {
+			var look = window.getComputedStyle(list), gap = parseFloat(look.columnGap) || 0,
+				room = list.clientWidth - parseFloat(look.paddingLeft) - parseFloat(look.paddingRight) + gap, items = Array.prototype.slice.call(list.children).filter(function (item) {
 				return item !== more;
 			}), used = 0;
 			items.forEach(function (item) {
-				used += item.offsetWidth;
+				used += item.offsetWidth + gap;
 			});
 			if (used <= room)
 				return;
 
 			more.hidden = false;
-			used += more.offsetWidth;
+			used += more.offsetWidth + gap;
 			while (used > room && items.length > 1) {
 				var last = items.pop();
-				used -= last.offsetWidth;
+				used -= last.offsetWidth + gap;
 				rest.insertBefore(last, rest.firstChild);
 			}
 		}

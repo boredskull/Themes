@@ -1,6 +1,6 @@
 /*
  * Medjay, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
- * ISC licence, see license.txt. The Nile by day, the tomb by torchlight.
+ * ISC licence, see LICENSE.txt. The Nile by day, the tomb by torchlight.
  *
  *  1. Fonts            6. Page frame         11. Forms and buttons
  *  2. Sun and torch    7. The river          12. The rest of SMF
@@ -12,9 +12,9 @@
 /* ==========================================================
    1. Fonts
    ========================================================== */
-@font-face { font-family: "Medjay Head"; src: url(../fonts/elmessiri.woff) format("woff"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "Medjay Text"; src: url(../fonts/cairo.woff) format("woff"); font-weight: 200 1000; font-display: swap; }
-@font-face { font-family: "Medjay Signs"; src: url(../fonts/hieroglyphs.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Medjay Head"; src: url(../fonts/elmessiri.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Medjay Text"; src: url(../fonts/cairo.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Medjay Signs"; src: url(../fonts/hieroglyphs.woff2) format("woff2"); font-display: swap; }
 
 /* ==========================================================
    2. Sun and torch. Everything on every page is coloured from here.
@@ -413,7 +413,9 @@ html { background: var(--mj-sea); }
 .medjay .news h2 { color: var(--mj-ink); }
 .medjay .navigate_section { margin: 7px 0 0; padding: 0; }
 .medjay .navigate_section ul { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; font-size: .97rem; }
-.medjay .navigate_section ul li { float: none; display: inline-flex; align-items: center; padding: 0; }
+.medjay .navigate_section ul li { float: none; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .25em; padding: 0; }
+.medjay .navigate_section .dividers { align-self: center; }
+.medjay .navigate_section ul li, .medjay .navigate_section ul li * { font-size: .97rem; line-height: 1.55; }
 .medjay .navigate_section ul li a { padding: 2px 0; }
 .medjay .navigate_section ul li.last a { color: var(--mj-soft); }
 .medjay .dividers { width: 22px; height: 0; margin: 0 9px; padding: 0; border-top: 2px dotted var(--mj-gold); font-size: 0; }
@@ -635,6 +637,8 @@ html { background: var(--mj-sea); }
    10. Posts
    ========================================================== */
 .medjay .post_separator { display: none; }
+/* room for the ends of the roller */
+.medjay #forumposts.mj_scroll, .medjay #forumposts .mj_scroll { margin: 26px 16px; }
 .medjay #forumposts .windowbg, .medjay #forumposts .windowbg:nth-of-type(even), .medjay #forumposts .windowbg:nth-of-type(odd) { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; box-shadow: none; }
 /* papyrus came in sheets, pasted end to end: the seam between one post and the next */
 .medjay #forumposts .windowbg + .post_separator + .windowbg { border-top: 1px solid var(--mj-line); box-shadow: inset 0 7px 7px -7px var(--mj-drop); }
@@ -717,7 +721,21 @@ html { background: var(--mj-sea); }
 .medjay .quickbuttons > li, .medjay .quickbuttons li { float: none; margin: 0; padding: 0; background: none; border: 0; }
 .medjay .quickbuttons > li > a { display: flex; align-items: center; gap: 5px; border-color: transparent; background: none; }
 .medjay .quickbuttons li ul { background: var(--mj-paper); border: 1px solid var(--mj-line); border-radius: 2px; box-shadow: 0 14px 26px -12px var(--mj-drop); }
-.medjay .quickbuttons li ul li a { display: block; width: auto; border: 0; }
+.medjay .quickbuttons li ul { width: max-content; }
+.medjay .quickbuttons li ul li a { display: flex; align-items: center; gap: 7px; width: auto; border: 0; white-space: nowrap; }
+/* SMF places the notifications menu by its spot on the page: keep it under its button */
+.medjay .buttonlist { position: relative; }
+.medjay .buttonlist > .top_menu {
+	top: calc(100% + 6px) !important;
+	left: auto !important;
+	right: 0;
+	box-sizing: border-box;
+	width: min(400px, calc(100vw - 32px));
+	min-width: 0;
+	height: auto !important;
+}
+.medjay .pagesection { position: relative; overflow: visible; }
+.medjay .pagesection:has(.top_menu[style*="block"]) { z-index: 20; }
 .medjay input[type="text"], .medjay input[type="password"], .medjay input[type="email"], .medjay input[type="url"], .medjay input[type="number"], .medjay input[type="date"], .medjay input[type="search"], .medjay input[type="tel"], .medjay select, .medjay textarea {
 	background: var(--mj-paper);
 	border: 1px solid color-mix(in srgb, var(--mj-line) 60%, var(--mj-soft));
@@ -728,6 +746,8 @@ html { background: var(--mj-sea); }
 	font-size: 1rem;
 }
 .medjay input[type="text"], .medjay input[type="password"], .medjay input[type="email"], .medjay input[type="url"], .medjay input[type="number"], .medjay input[type="date"], .medjay input[type="search"], .medjay input[type="tel"], .medjay select { min-height: 34px; padding: 3px 9px; }
+.medjay input[type="number"] { min-width: 5.4em; }
+.medjay input[type="time"] { min-height: 34px; padding: 3px 6px; background: var(--mj-paper); border: 1px solid color-mix(in srgb, var(--mj-line) 60%, var(--mj-soft)); border-radius: 2px; color: var(--mj-ink); font: 400 .95rem var(--mj-text); }
 .medjay input[type="checkbox"], .medjay input[type="radio"] { accent-color: var(--mj-nile); }
 .medjay .pagesection { display: flow-root; margin: 0 0 12px; padding: 0; }
 .medjay .pagelinks { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 0; }
@@ -748,6 +768,8 @@ html { background: var(--mj-sea); }
 .medjay .table_grid td { border-color: var(--mj-line); }
 .medjay hr { border-color: var(--mj-line); background: none; }
 .medjay .popup_window, .medjay .popup_content { background: var(--mj-paper); border-color: var(--mj-line); color: var(--mj-ink); }
+/* pop-ups open over the top bar and the lintel */
+.medjay .popup_container, .medjay .popup_container[id] { z-index: 100 !important; }
 .medjay .popup_window { border-top: 4px solid var(--mj-gold); border-radius: 0; }
 .medjay .popup_heading { background: none; border-bottom: 1px solid var(--mj-line); color: var(--mj-ink); font: 400 1.25rem var(--mj-head); }
 .medjay .generic_menu .dropmenu, .medjay .dropmenu.generic_menu { background: none; }
@@ -761,7 +783,17 @@ html { background: var(--mj-sea); }
 .medjay #smf_slider { background: var(--mj-paper); }
 .medjay .ui-datepicker { color-scheme: light; }
 /* SMF's own icons are dark: lift them on dark paper */
-.mj_night .windowbg .main_icons:not(.on, .off), .off), .mj_night .quickbuttons .main_icons { filter: brightness(1.55); }
+.mj_night .windowbg .main_icons:not(.on, .off), .mj_night .quickbuttons .main_icons { filter: brightness(1.55); }
+/* these two are black, so they are turned light instead */
+.mj_night :is(.windowbg, .quickbuttons, .medjay) .main_icons.quote, .mj_night .medjay a[class*="mobile_generic_menu"] .menu_icon { filter: invert(.85); }
+.medjay :is(label, span)[style*="#777"] { color: var(--mj-soft) !important; }
+/* today */
+.medjay #main_grid td.calendar_today, .medjay #month_grid td.calendar_today { background: color-mix(in srgb, var(--mj-gold) 30%, var(--mj-paper)); }
+/* the first row of admin and profile menus opens over the second */
+@media (min-width: 561px) {
+	.medjay #genericmenu, .medjay #adm_submenus { position: relative; z-index: 4; }
+	.medjay #adm_submenus { z-index: 3; }
+}
 /* the editor's own page stays white in every sky, so its toolbar does too */
 .medjay .sceditor-container { max-width: 100%; border-color: var(--mj-line); border-radius: 2px; }
 .medjay .sceditor-container textarea { background: #fff; color: #222; }
@@ -818,6 +850,8 @@ html { background: var(--mj-sea); }
 	.mj_valley #inner_wrap > div { max-width: 100%; }
 	.medjay #inner_wrap .news { justify-content: flex-start; }
 	.medjay .boardindex_table .cat_bar, .medjay #info_center .title_bar { min-width: 0; max-width: none; width: auto; margin-left: -66px; }
+	/* only the board index has the river beside it */
+	.medjay #wrapper:not(.mj_valley) .boardindex_table .cat_bar { margin-left: 0; }
 	.mj_banks { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 10px; }
 	.medjay .mj_slab.up_contain, .medjay .mj_slab:nth-child(even) { top: 0; grid-template-columns: 104px minmax(0, 1fr); padding: 24px 16px 14px 14px; }
 	.medjay .mj_slab > div, .medjay .mj_slab:nth-child(even) > div { grid-column: 2; }
@@ -859,9 +893,26 @@ html { background: var(--mj-sea); }
 	.medjay #top_section li.welcome, .medjay #search_form { display: none; }
 	.medjay .pagesection > .buttonlist, .medjay #moderationbuttons { display: none; }
 	.medjay .mj_light button { padding: 0 10px; }
+	.medjay .alert_text, .medjay #alerts_menu .unread_notify { white-space: normal; }
+	.medjay .table_grid th, .medjay .table_grid tr td { padding-left: 5px; padding-right: 5px; }
+	.medjay.action_admin table.table_grid, .medjay.action_moderate table.table_grid, .medjay table#stats { display: block; overflow-x: auto; }
+	.medjay #forumposts.mj_scroll, .medjay #forumposts .mj_scroll { margin: 20px 2px; }
 	.medjay #wrapper { padding: 0 14px 40px; }
 	.medjay #wrapper.mj_valley { padding-left: 68px; }
 	.medjay .boardindex_table .cat_bar, .medjay #info_center .title_bar { margin-left: -54px; padding: 15px 14px 7px; }
+	.medjay #header.mj_gate { --gate: 150px; }
+	.medjay #header.mj_gate_low { --gate: 170px; }
+	.mj_title { padding: 26px 6px 0; }
+	.mj_title .mj_cartouche { gap: 0; padding: 3px 11px; font-size: .95rem; }
+	.medjay h1.forumtitle { font-size: 2rem; }
+	.medjay .mj_scroll { margin: 20px 2px; }
+	.mj_roll { margin: 0 -6px; }
+	.mj_roll::before, .mj_roll::after { width: 8px; } .mj_roll::before { left: -7px; } .mj_roll::after { right: -7px; }
+	.medjay #ic_recentposts .recentposter { display: none; }
+	.medjay .inner { font-size: 1.03rem; }
+}
+/* the point where SMF turns its menus into pop-ups */
+@media (max-width: 560px) {
 	.medjay .mj_lintel .mobile_user_menu { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; padding: 11px; background: none; border: 0; color: #3a2412; font: 600 1.06rem var(--mj-head); cursor: pointer; }
 	.mj_night .medjay .mj_lintel .mobile_user_menu { color: var(--mj-cream); }
 	.medjay .mobile_user_menu .menu_icon { width: 22px; height: 16px; margin: 0; background: linear-gradient(currentColor 0 0) 0 0 / 100% 2px, linear-gradient(currentColor 0 0) 0 50% / 100% 2px, linear-gradient(currentColor 0 0) 0 100% / 100% 2px; background-repeat: no-repeat; }
@@ -874,26 +925,31 @@ html { background: var(--mj-sea); }
 	.medjay .mj_lintel .menu_nav > li > a.active::before { content: none; }
 	.medjay .mj_lintel .menu_nav .subsections > a::after { position: static; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; border: 0; transform: none; color: var(--mj-soft); }
 	.medjay .mj_lintel .menu_nav li ul { position: static; min-width: 0; border: 0; box-shadow: none; }
-	.medjay #header.mj_gate { --gate: 150px; }
-	.medjay #header.mj_gate_low { --gate: 170px; }
-	.mj_title { padding: 26px 6px 0; }
-	.mj_title .mj_cartouche { gap: 0; padding: 3px 11px; font-size: .95rem; }
-	.medjay h1.forumtitle { font-size: 2rem; }
-	.medjay .mj_scroll { margin: 20px 2px; }
-	.mj_roll { margin: 0 -6px; }
-	.mj_roll::before, .mj_roll::after { width: 8px; } .mj_roll::before { left: -7px; } .mj_roll::after { right: -7px; }
-	.medjay #ic_recentposts .recentposter { display: none; }
-	.medjay .inner { font-size: 1.03rem; }
+}
+
+@media (max-width: 480px) {
+	/* the light switch shows its signs alone, so the top bar stays on one line; the words are still read aloud */
+	.medjay .mj_light button { padding: 0 13px; }
+	.mj_light_word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 /* right-to-left */
 [dir="rtl"] .medjay #top_info { margin: 0 0 0 auto; }
-[dir="rtl"] .mj_slab:nth-child(odd) .mj_canal { left: auto; right: 100%; }
-[dir="rtl"] .mj_slab:nth-child(even) .mj_canal { right: auto; left: 100%; }
+@media (min-width: 901px) {
+	[dir="rtl"] .mj_slab:nth-child(odd) .mj_canal { left: auto; right: 100%; }
+	[dir="rtl"] .mj_slab:nth-child(even) .mj_canal { right: auto; left: 100%; }
+	[dir="rtl"] .medjay .mj_slab_on.up_contain:nth-child(odd) { border-right: 1px solid var(--mj-line); border-left: 6px solid #7fae5a; }
+	[dir="rtl"] .medjay .mj_slab_on.up_contain:nth-child(even) { border-left: 1px solid var(--mj-line); border-right: 6px solid #7fae5a; }
+}
 [dir="rtl"] .medjay .poster { padding: 28px 86px 24px 10px; }
 [dir="rtl"] .medjay .poster .mj_cartouche { left: auto; right: 28px; }
 [dir="rtl"] .medjay .keyinfo .modified, [dir="rtl"] .medjay .under_message ul.quickbuttons { margin-left: 0; margin-right: auto; }
 [dir="rtl"] .medjay .mj_lintel .menu_nav li ul { left: auto; right: 0; }
+[dir="rtl"] .medjay .mj_lintel .menu_nav li li ul { right: 100%; }
+[dir="rtl"] .medjay .mj_lintel .menu_nav li li.subsections > a::after { transform: rotate(135deg); }
+[dir="rtl"] .medjay .mj_lintel .menu_nav > li.mj_more > ul { left: 0; right: auto; }
+[dir="rtl"] .medjay .mj_lintel .menu_nav > li.mj_more > ul ul { left: 100%; right: auto; }
+[dir="rtl"] .medjay .buttonlist > .top_menu { left: 0 !important; right: auto; }
 
 /* ==========================================================
    15. Motion and print

@@ -4,7 +4,7 @@
  * Every word Medjay adds to the forum lives here, ready for translation.
  *
  * @package Medjay
- * @version 1.0.0
+ * @version 1.0.1
  * @license ISC
  */
 

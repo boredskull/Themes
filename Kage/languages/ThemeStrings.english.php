@@ -4,7 +4,7 @@
  * Every word Kage adds to the forum lives here, ready for translation.
  *
  * @package Kage
- * @version 1.0.0
+ * @version 1.0.1
  * @license ISC
  */
 

@@ -1,6 +1,6 @@
 [center][img]https://boredskull.net/template/header.png[/img]
 
-[size=18pt][b]Atelier 1.0.1[/b][/size]
+[size=18pt][b]Atelier 1.0.2[/b][/size]
 [i]A carefully crafted space for conversation.[/i][/center]
 
 Atelier is an editorial-style theme for Simple Machines Forum, inspired by bound books, printed publishing and classic typography.
@@ -16,7 +16,7 @@ Ivory backgrounds, dark ink colours, thin dividers and brass accents carry throu
 [li][b]Contents-page board layout:[/b] categories and boards are set out like a book's table of contents[/li]
 [li][b]Elegant serif headings:[/b] display type with an editorial look[/li]
 [li][b]Refined masthead:[/b] centred branding with fine decorative rules[/li]
-[li][b]Minimalist navigation:[/b] understated controls[/li]
+[li][b]Minimalist navigation:[/b] a words-only main menu that stays on one row[/li]
 [li][b]Fine dividing lines:[/b] lighter separators in place of heavy borders[/li]
 [li][b]Coordinated interface styling:[/b] consistent colours for buttons, forms, member controls and discussions[/li]
 [li][b]Visible keyboard focus:[/b] brass-coloured focus indicators[/li]
@@ -30,6 +30,13 @@ See the images folder in this package, or the gallery in the [url=https://boreds
 
 [size=14pt][b]🐛 Fixed Since 1.0.0[/b][/size]
 [hr]
+[b]Version 1.0.2[/b]
+[list]
+[li]Long main menus show their full labels on desktop: with 12 or more items, every label was being cut short[/li]
+[li]Icons no longer appear beside only some menu items: the main menu is words only, including items added by mods[/li]
+[li]Number badges in the main menu are no longer trimmed at the top and bottom[/li]
+[/list]
+
 [b]Version 1.0.1[/b]
 [list]
 [li]Links in the message, alert and profile menus are readable: they were ivory on ivory[/li]
@@ -92,6 +99,7 @@ Mods that add their own styling may require visual adjustments. Individual mod c
 [li]Standard icons, the editor and the admin templates are retained[/li]
 [li]Uses locally available fonts with system fallbacks[/li]
 [li]No additional JavaScript or external font downloads[/li]
+[li]With 12 or more main menu items, labels can still be shortened in narrow windows and on small tablets[/li]
 [li]No SMF core files need to be modified[/li]
 [/list]
 

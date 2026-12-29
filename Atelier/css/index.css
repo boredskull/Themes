@@ -2,7 +2,7 @@
  * Atelier — a BoredSkull theme for SMF 2.1
  * https://boredskull.net
  * Copyright (c) 2026 BoredSkull. Released under the ISC licence (see license.txt).
- * Version 1.0.1
+ * Version 1.0.2
  *
  * A CSS-only theme: every template comes from the Default theme
  * and this stylesheet is the whole design.
@@ -363,7 +363,7 @@ img#smflogo {
 		border-bottom: 1px solid var(--a-rule);
 		background: none;
 	}
-	/* one row, however many items mods add: they close up and shorten rather than wrap */
+	/* one row, however many items mods add: the spacing closes up first, then the letters */
 	#main_menu .dropmenu > li {
 		float: none;
 		flex: 0 1 auto;
@@ -374,6 +374,9 @@ img#smflogo {
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+		/* room for the whole number badge */
+		padding-block: 4px;
+		margin-block: -4px;
 	}
 	#main_menu .dropmenu > li > a {
 		position: relative;
@@ -382,7 +385,7 @@ img#smflogo {
 		gap: 6px;
 		height: auto;
 		line-height: 1;
-		padding: 9px clamp(4px, 1vw, 12px) 11px;
+		padding: 9px var(--a-menu-pad, clamp(4px, 1vw, 12px)) 11px;
 		margin: 0;
 		border: 0;
 		border-radius: 0;
@@ -396,10 +399,25 @@ img#smflogo {
 		text-shadow: none;
 		text-transform: uppercase;
 	}
+	#main_menu .dropmenu:has(> li:nth-child(9)) {
+		--a-menu-pad: 4px;
+		justify-content: space-evenly;
+		gap: 0;
+	}
 	#main_menu .dropmenu:has(> li:nth-child(9)) > li > a {
+		font-size: clamp(.62rem, 1.3vw, .72rem);
 		letter-spacing: .06em;
 	}
-	#main_menu .dropmenu > li > a .main_icons {
+	#main_menu .dropmenu:has(> li:nth-child(12)) > li > a {
+		font-size: clamp(.62rem, 1.08vw, .72rem);
+		letter-spacing: .04em;
+	}
+	#main_menu .dropmenu:has(> li:nth-child(15)) > li > a {
+		font-size: clamp(.62rem, .95vw, .68rem);
+		letter-spacing: .02em;
+	}
+	/* the menu is words only: SMF's icons are spans, the ones mods add are images */
+	#main_menu .dropmenu > li > a > :is(.main_icons, img) {
 		display: none;
 	}
 	#main_menu .dropmenu > li > a::after {
@@ -430,10 +448,15 @@ img#smflogo {
 		font-weight: 600;
 	}
 	#main_menu .dropmenu > li > a.active::after {
-		width: calc(100% - 24px);
+		width: calc(100% - 2 * var(--a-menu-pad, 12px));
 	}
 	#main_menu .dropmenu > li > a .amt {
 		margin-inline-start: 2px;
+	}
+}
+@media (min-width: 561px) and (max-width: 768px) {
+	#main_menu .dropmenu:has(> li:nth-child(7)):not(:has(> li:nth-child(9))) > li > a {
+		letter-spacing: .06em;
 	}
 }
 .dropmenu li ul {

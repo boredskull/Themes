@@ -1,5 +1,5 @@
 /*!
- * Kage, an SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see license.txt.
+ * Kage, an SMF 2.1 theme by BoredSkull (https://boredskull.net). ISC licence, see LICENSE.txt.
  * Sets the season and the light before the page is painted: the member's choice, or the calendar and the device.
  */
 (function (root) {

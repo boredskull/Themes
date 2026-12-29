@@ -11,7 +11,7 @@
  *
  * Kage, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Kage's own changes: ISC licence, see license.txt.
+ * Kage's own changes: ISC licence, see LICENSE.txt.
  */
 
 /*	This template is, perhaps, the most important template in the theme. It
@@ -52,15 +52,13 @@ function template_init()
 	$settings['theme_version'] = '2.1';
 
 	// SMF's own icons are used from the default theme, so they are not shipped, or downloaded, twice.
-	if (!empty($settings['default_images_url']))
-	{
-		$settings['images_url'] = $settings['default_images_url'];
-		$settings['actual_images_url'] = $settings['default_images_url'];
-	}
+	$settings['images_url'] = $settings['default_images_url'];
 
 	// The shadows on the paper screen come from SMF's own list of who is viewing a board or topic.
 	// The admin's choice about printing that list as text is kept, and still followed.
-	$settings['kg_print_viewing'] = !empty($settings['display_who_viewing']) ? $settings['display_who_viewing'] : 0;
+	// SMF runs this twice on the Theme Settings page, so only the first look counts.
+	if (!isset($settings['kg_print_viewing']))
+		$settings['kg_print_viewing'] = !empty($settings['display_who_viewing']) ? $settings['display_who_viewing'] : 0;
 	if (empty($settings['kg_hide_company']))
 		$settings['display_who_viewing'] = max(1, $settings['kg_print_viewing']);
 
@@ -167,7 +165,7 @@ function template_html_above()
 	/*	What is your Lollipop's color?
 		Theme Authors, you can change the color here to make sure your theme's main color gets visible on tab */
 	echo '
-	<meta name="theme-color" content="#27374f">';
+	<meta name="theme-color" content="#2f241e">';
 
 	// Please don't index these Mr Robot.
 	if (!empty($context['robot_no_index']))

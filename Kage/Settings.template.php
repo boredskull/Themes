@@ -11,7 +11,7 @@
  *
  * Kage, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
  * Based on the SMF 2.1 default theme (BSD, see SMF-LICENSE.txt).
- * Kage's own changes: ISC licence, see license.txt.
+ * Kage's own changes: ISC licence, see LICENSE.txt.
  */
 
 /**
@@ -168,7 +168,11 @@ function template_options()
  */
 function template_settings()
 {
-	global $context, $txt;
+	global $context, $settings, $txt;
+
+	// Show the admin's own choice here, not the one Kage works with to find who is behind the paper.
+	if (isset($settings['kg_print_viewing']))
+		$settings['display_who_viewing'] = $settings['kg_print_viewing'];
 
 	$context['theme_settings'] = array(
 		array(

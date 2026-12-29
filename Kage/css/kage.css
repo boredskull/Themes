@@ -1,6 +1,6 @@
 /*
  * Kage, an SMF 2.1 theme by BoredSkull (https://boredskull.net).
- * ISC licence, see license.txt. A quiet house, and the garden behind it.
+ * ISC licence, see LICENSE.txt. A quiet house, and the garden behind it.
  *
  *  1. Fonts              6. Page frame        11. Forms and buttons
  *  2. Light and shadow   7. Rooms and mats    12. The rest of SMF
@@ -401,7 +401,9 @@ html { background: var(--kg-sand); }
 .kage .news h2 { color: var(--kg-ink); }
 .kage .navigate_section { margin: 7px 0 0; padding: 0; }
 .kage .navigate_section ul { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; font-size: .97rem; }
-.kage .navigate_section ul li { float: none; display: inline-flex; align-items: center; padding: 0; }
+.kage .navigate_section ul li { float: none; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .25em; padding: 0; }
+.kage .navigate_section .dividers { align-self: center; }
+.kage .navigate_section ul li, .kage .navigate_section ul li * { font-size: .97rem; line-height: 1.55; }
 .kage .navigate_section ul li a { padding: 2px 0; }
 .kage .navigate_section ul li.last a { color: var(--kg-soft); }
 .kage .dividers { width: 22px; height: 0; margin: 0 9px; padding: 0; border-top: 2px dotted var(--kg-accent); font-size: 0; }
@@ -434,7 +436,7 @@ html { background: var(--kg-sand); }
 
 html:has(> .kage), .kage { overflow-x: clip; }
 .kage #wrapper { position: relative; }
-.kage #wrapper > div { position: relative; z-index: 1; }
+.kage #wrapper > div { position: relative; }
 /* the shadow the theme is named for: a branch somewhere behind you */
 .kg_shade { position: absolute; right: calc(50% - 50vw + 1px); top: 0; z-index: 0; width: 900px; height: 620px; background: url(../images/kage/shade.svg) 100% 0 / contain no-repeat; opacity: .085; pointer-events: none; transform-origin: 100% 0; animation: kg-shade 14s ease-in-out infinite alternate; }
 .kg_dark .kg_shade { opacity: .4; }
@@ -760,7 +762,21 @@ html:has(> .kage), .kage { overflow-x: clip; }
 .kage .quickbuttons > li, .kage .quickbuttons li { float: none; margin: 0; padding: 0; background: none; border: 0; }
 .kage .quickbuttons > li > a { display: flex; align-items: center; gap: 5px; border-color: transparent; background: none; }
 .kage .quickbuttons li ul { background: var(--kg-paper); border: 1px solid var(--kg-line); border-radius: 2px; box-shadow: 0 14px 26px -12px var(--kg-drop); }
-.kage .quickbuttons li ul li a { display: block; width: auto; border: 0; }
+.kage .quickbuttons li ul { width: max-content; }
+.kage .quickbuttons li ul li a { display: flex; align-items: center; gap: 7px; width: auto; border: 0; white-space: nowrap; }
+/* SMF places the notifications menu by its spot on the page: keep it under its button */
+.kage .buttonlist { position: relative; }
+.kage .buttonlist > .top_menu {
+	top: calc(100% + 6px) !important;
+	left: auto !important;
+	right: 0;
+	box-sizing: border-box;
+	width: min(400px, calc(100vw - 32px));
+	min-width: 0;
+	height: auto !important;
+}
+.kage .pagesection { position: relative; overflow: visible; }
+.kage .pagesection:has(.top_menu[style*="block"]) { z-index: 20; }
 .kage input[type="text"], .kage input[type="password"], .kage input[type="email"], .kage input[type="url"], .kage input[type="number"], .kage input[type="date"], .kage input[type="search"], .kage input[type="tel"], .kage select, .kage textarea {
 	background: var(--kg-paper);
 	border: 1px solid color-mix(in srgb, var(--kg-line) 60%, var(--kg-soft));
@@ -771,6 +787,8 @@ html:has(> .kage), .kage { overflow-x: clip; }
 	font-size: 1rem;
 }
 .kage input[type="text"], .kage input[type="password"], .kage input[type="email"], .kage input[type="url"], .kage input[type="number"], .kage input[type="date"], .kage input[type="search"], .kage input[type="tel"], .kage select { min-height: 34px; padding: 3px 9px; }
+.kage input[type="number"] { min-width: 5.4em; }
+.kage input[type="time"] { min-height: 34px; padding: 3px 6px; background: var(--kg-paper); border: 1px solid color-mix(in srgb, var(--kg-line) 60%, var(--kg-soft)); border-radius: 2px; color: var(--kg-ink); font: 400 .95rem var(--kg-text); }
 .kage input[type="checkbox"], .kage input[type="radio"] { accent-color: var(--kg-indigo); }
 .kage .pagesection { display: flow-root; margin: 0 0 12px; padding: 0; }
 .kage .pagelinks { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 0; }
@@ -790,6 +808,8 @@ html:has(> .kage), .kage { overflow-x: clip; }
 .kage .table_grid td { border-color: var(--kg-line); }
 .kage hr { border-color: var(--kg-line); background: none; }
 .kage .popup_window, .kage .popup_content { background: var(--kg-paper); border-color: var(--kg-line); color: var(--kg-ink); }
+/* pop-ups open over the top bar and the front of the house */
+.kage .popup_container, .kage .popup_container[id] { z-index: 100 !important; }
 .kage .popup_window { border-top: 4px solid var(--kg-accent); border-radius: 0; }
 .kage .popup_heading { background: none; border-bottom: 1px solid var(--kg-line); color: var(--kg-ink); font: 400 1.25rem var(--kg-head); }
 .kage .generic_menu .dropmenu, .kage .dropmenu.generic_menu { background: none; }
@@ -803,7 +823,17 @@ html:has(> .kage), .kage { overflow-x: clip; }
 .kage #smf_slider { background: var(--kg-paper); }
 .kage .ui-datepicker { color-scheme: light; }
 /* SMF's own icons are dark: lift them on dark paper */
-.kg_dark .windowbg .main_icons:not(.on, .off), .off), .kg_dark .quickbuttons .main_icons { filter: brightness(1.55); }
+.kg_dark .windowbg .main_icons:not(.on, .off), .kg_dark .quickbuttons .main_icons { filter: brightness(1.55); }
+/* these two are black, so they are turned light instead */
+.kg_dark :is(.windowbg, .quickbuttons, .kage) .main_icons.quote, .kg_dark .kage a[class*="mobile_generic_menu"] .menu_icon { filter: invert(.85); }
+.kage :is(label, span)[style*="#777"] { color: var(--kg-soft) !important; }
+/* today */
+.kage #main_grid td.calendar_today, .kage #month_grid td.calendar_today { background: color-mix(in srgb, var(--kg-accent) 30%, var(--kg-paper)); }
+/* the first row of admin and profile menus opens over the second */
+@media (min-width: 561px) {
+	.kage #genericmenu, .kage #adm_submenus { position: relative; z-index: 4; }
+	.kage #adm_submenus { z-index: 3; }
+}
 /* the editor's own page stays white in every sky, so its toolbar does too */
 .kage .sceditor-container { max-width: 100%; border-color: var(--kg-line); border-radius: 2px; }
 .kage .sceditor-container textarea { background: #fff; color: #222; }
@@ -893,21 +923,15 @@ html:has(> .kage), .kage { overflow-x: clip; }
 }
 @media (max-width: 720px) {
 	.kage #top_section .inner_wrap { flex-wrap: wrap; gap: 5px 8px; padding: 5px 10px; }
+	.kage .alert_text, .kage #alerts_menu .unread_notify { white-space: normal; }
+	.kage .table_grid th, .kage .table_grid tr td { padding-left: 5px; padding-right: 5px; }
+	.kage.action_admin table.table_grid, .kage.action_moderate table.table_grid, .kage table#stats { display: block; overflow-x: auto; }
+	.kg_choices { max-width: calc(100vw - 20px); box-sizing: border-box; }
 	.kage #top_info .textmenu { display: none; }
 	.kage #top_info .button_login .textmenu, .kage #top_info .button_signup .textmenu { display: inline; }
 	.kage #top_section li.welcome, .kage #search_form { display: none; }
 	.kage .pagesection > .buttonlist, .kage #moderationbuttons { display: none; }
 	.kage #wrapper { padding: 0 14px 40px; }
-	.kage .kg_noren .mobile_user_menu { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; width: 200px; margin: 0 auto; padding: 14px 10px 16px; background: linear-gradient(90deg, transparent calc(50% - 2px), rgba(0, 0, 0, .35) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)) 0 100% / 100% 16px no-repeat, linear-gradient(#253a5b, #2f4668); border: 0; box-shadow: 0 9px 12px -6px rgba(20, 16, 10, .5); color: #f4efe4; font: 400 1.06rem var(--kg-head); cursor: pointer; }
-	.kage .mobile_user_menu .menu_icon { width: 20px; height: 14px; margin: 0; background: linear-gradient(currentColor 0 0) 0 0 / 100% 2px, linear-gradient(currentColor 0 0) 0 50% / 100% 2px, linear-gradient(currentColor 0 0) 0 100% / 100% 2px; background-repeat: no-repeat; }
-	.kage .mobile_user_menu .menu_icon::before { content: none; }
-	.kage #mobile_user_menu .popup_heading { display: block; }
-	.kage .kg_noren .menu_nav { display: block; padding: 6px 0; white-space: normal; }
-	.kage .kg_noren .menu_nav > li, .kage .kg_noren .menu_nav > li > a { box-sizing: border-box; width: 100%; }
-	.kage .kg_noren .menu_nav > li > a.menu, .kage .kg_noren .menu_nav > li:nth-child(n) > a, .kage .kg_noren .menu_nav > li:nth-child(n) > a:visited { padding: 11px 18px; background: none; border-bottom: 1px solid var(--kg-line); box-shadow: none; color: var(--kg-ink); transform: none; }
-	.kage .kg_noren .menu_nav > li:nth-child(n) > a.active { box-shadow: inset 4px 0 var(--kg-vermilion); }
-	.kage .kg_noren .menu_nav .subsections > a::after { position: static; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; border: 0; transform: none; color: var(--kg-soft); }
-	.kage .kg_noren .menu_nav li ul { position: static; min-width: 0; margin: 0; border: 0; box-shadow: none; }
 	/* the garden goes behind, and the name is written on the sky */
 	.kg_front_full { --h: 440px; } .kg_front_low { --h: 190px; }
 	.kg_garden { left: 0; border-left: 0; }
@@ -917,7 +941,10 @@ html:has(> .kage), .kage { overflow-x: clip; }
 	.kg_title { padding: 0 44px; }
 	.kg_front_full .kg_title { padding-top: 92px; } .kg_front_low .kg_title { padding-top: 78px; }
 	.kage .kg_front_low h1.forumtitle { font-size: 1.35rem; }
-	.kg_garden > .kg_moon { left: 60%; }
+	/* clear of the name */
+	.kg_garden > .kg_moon { left: 74%; top: 17%; width: 56px; height: 56px; }
+	.kg_front_low .kg_garden > .kg_moon { left: 72%; top: 20%; }
+	.kg_front_low .kg_garden > .kg_bridge { display: none; }
 	.kg_title .kg_kanji { display: none; }
 	.kage #upshrink_stats { grid-template-columns: minmax(0, 1fr); }
 	.kg_paper, .kg_paper_recent, .kg_alcove { grid-column: 1; }
@@ -933,10 +960,33 @@ html:has(> .kage), .kage { overflow-x: clip; }
 	.kg_floor { padding: 0 6px 10px; }
 	.kage #footer .inner_wrap { padding: 250px 14px 20px; }
 }
+/* the point where SMF turns its menus into pop-ups */
+@media (max-width: 560px) {
+	.kage .kg_noren .mobile_user_menu { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; width: 200px; margin: 0 auto; padding: 14px 10px 16px; background: linear-gradient(90deg, transparent calc(50% - 2px), rgba(0, 0, 0, .35) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)) 0 100% / 100% 16px no-repeat, linear-gradient(#253a5b, #2f4668); border: 0; box-shadow: 0 9px 12px -6px rgba(20, 16, 10, .5); color: #f4efe4; font: 400 1.06rem var(--kg-head); cursor: pointer; }
+	.kage .mobile_user_menu .menu_icon { width: 20px; height: 14px; margin: 0; background: linear-gradient(currentColor 0 0) 0 0 / 100% 2px, linear-gradient(currentColor 0 0) 0 50% / 100% 2px, linear-gradient(currentColor 0 0) 0 100% / 100% 2px; background-repeat: no-repeat; }
+	.kage .mobile_user_menu .menu_icon::before { content: none; }
+	.kage #mobile_user_menu .popup_heading { display: block; }
+	.kage .kg_noren .menu_nav { display: block; padding: 6px 0; white-space: normal; }
+	.kage .kg_noren .menu_nav > li, .kage .kg_noren .menu_nav > li > a { box-sizing: border-box; width: 100%; }
+	.kage .kg_noren .menu_nav > li > a.menu, .kage .kg_noren .menu_nav > li:nth-child(n) > a, .kage .kg_noren .menu_nav > li:nth-child(n) > a:visited { padding: 11px 18px; background: none; border-bottom: 1px solid var(--kg-line); box-shadow: none; color: var(--kg-ink); transform: none; }
+	.kage .kg_noren .menu_nav > li:nth-child(n) > a.active { box-shadow: inset 4px 0 var(--kg-vermilion); }
+	.kage .kg_noren .menu_nav .subsections > a::after { position: static; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; border: 0; transform: none; color: var(--kg-soft); }
+	.kage .kg_noren .menu_nav li ul { position: static; min-width: 0; margin: 0; border: 0; box-shadow: none; }
+}
 
 /* right-to-left */
 [dir="rtl"] .kg_garden { transform: scaleX(-1); left: 0; right: calc(50% - 130px); }
 [dir="rtl"] .kg_screen_left { left: auto; right: calc(50% - 118px); }
+@media (min-width: 861px) {
+	[dir="rtl"] .kage #forumposts .windowbg:nth-of-type(n) { background: linear-gradient(-90deg, transparent calc(100% - 226px), color-mix(in srgb, var(--kg-paper2) 60%, transparent) calc(100% - 226px)), var(--kg-paper); }
+}
+@media (max-width: 860px) {
+	[dir="rtl"] .kg_garden { right: 44%; }
+	[dir="rtl"] .kg_screen_left { right: calc(44% + 12px); }
+}
+@media (max-width: 720px) {
+	[dir="rtl"] .kg_garden, [dir="rtl"] .kg_screen_left { right: 0; }
+}
 [dir="rtl"] .kg_screen_right { right: auto; left: 0; }
 [dir="rtl"] .kage #top_info { margin: 0 0 0 auto; }
 [dir="rtl"] .kg_choices { right: auto; left: 0; }
@@ -944,6 +994,11 @@ html:has(> .kage), .kage { overflow-x: clip; }
 [dir="rtl"] .kg_seal, [dir="rtl"] .kg_own_shadow { right: auto; left: 20px; }
 [dir="rtl"] .kage .keyinfo .modified, [dir="rtl"] .kage .under_message ul.quickbuttons { margin-left: 0; margin-right: auto; }
 [dir="rtl"] .kage .kg_noren .menu_nav li ul { left: auto; right: 0; }
+[dir="rtl"] .kage .kg_noren .menu_nav li li ul { right: 100%; }
+[dir="rtl"] .kage .kg_noren .menu_nav li li.subsections > a::after { transform: rotate(135deg); }
+[dir="rtl"] .kage .kg_noren .menu_nav > li.kg_more > ul { left: 0; right: auto; }
+[dir="rtl"] .kage .kg_noren .menu_nav > li.kg_more > ul ul { left: 100%; right: auto; }
+[dir="rtl"] .kage .buttonlist > .top_menu { left: 0 !important; right: auto; }
 
 /* ==========================================================
    15. Motion and print

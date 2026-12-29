@@ -9,7 +9,7 @@
  * @copyright 2026 BoredSkull
  * @license ISC (see license.txt)
  *
- * @version 1.0.1
+ * @version 1.0.2
  */
 
 // argument(s): images_url as saved in settings
