@@ -1,6 +1,6 @@
 # BoredSkull Themes
 
-Free themes for Simple Machines Forum (SMF) 2.1. This repository contains **34 themes**, each in its own folder. Open a preview to see the design or read the theme notes for its features and settings.
+Free themes for Simple Machines Forum (SMF) 2.1. This repository contains **35 themes**, each in its own folder. Open a preview to see the design or read the theme notes for its features and settings.
 
 Visit [BoredSkull.net](https://boredskull.net/) for downloads and support, or explore our [free SMF mods](https://github.com/boredskull/Mods).
 
@@ -41,6 +41,7 @@ Versions below are taken from the individual theme manifests in this repository.
 | [Tangent](Tangent/) | 1.0.1 | [Preview](Tangent/images/thumbnail.png) | [Readme](Tangent/README.txt) |
 | [Terrane](Terrane/) | 1.0.1 | [Preview](Terrane/images/thumbnail.png) | [Readme](Terrane/README.txt) |
 | [Tessera](Tessera/) | 1.0.1 | [Preview](Tessera/images/thumbnail.png) | [Readme](Tessera/README.txt) |
+| [The Core](TheCore/) | 1.0.0 | [Preview](TheCore/images/thumbnail.png) | [Readme](TheCore/README.txt) |
 | [Veyora](Veyora/) | 1.0.1 | [Preview](Veyora/images/thumbnail.png) | [Readme](Veyora/README.txt) |
 | [Wisp](Wisp/) | 1.0.1 | [Preview](Wisp/images/thumbnail.png) | [Readme](Wisp/README.txt) |
 | [YuleLog](YuleLog/) | 1.0.0 | [Preview](YuleLog/images/thumbnail.png) | [Readme](YuleLog/README.txt) |
