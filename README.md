@@ -19,7 +19,7 @@ Versions below are taken from the individual theme manifests in this repository.
 | [Chromara](Chromara/) | 1.0.3 | [Preview](Chromara/images/thumbnail.png) | [Readme](Chromara/readme.txt) |
 | [Cirrus](Cirrus/) | 1.0.2 | [Preview](Cirrus/images/thumbnail.png) | [Readme](Cirrus/README.txt) |
 | [Ezio](Ezio/) | 1.0.1 | [Preview](Ezio/images/thumbnail.png) | [Readme](Ezio/readme.txt) |
-| [Gossamer](Gossamer/) | 1.0.0 | [Preview](Gossamer/images/thumbnail.png) | [Readme](Gossamer/README.txt) |
+| [Gossamer](Gossamer/) | 1.0.1 | [Preview](Gossamer/images/thumbnail.png) | [Readme](Gossamer/README.txt) |
 | [Halftone](Halftone/) | 1.0.3 | [Preview](Halftone/images/thumbnail.png) | [Readme](Halftone/README.txt) |
 | [Kage](Kage/) | 1.0.0 | [Preview](Kage/images/thumbnail.png) | [Readme](Kage/readme.txt) |
 | [Kenway](Kenway/) | 1.0.0 | [Preview](Kenway/images/thumbnail.png) | [Readme](Kenway/readme.txt) |
