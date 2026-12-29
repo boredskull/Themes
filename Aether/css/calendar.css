@@ -21,9 +21,16 @@
 .calendar_week tr.days_wrapper td.calendar_today:first-child {
 	font-weight: bold;
 }
-.calendar_today,
 td.days:hover {
 	background: var(--page);
+}
+#main_grid td.calendar_today, #month_grid td.calendar_today {
+	background: var(--soft);
+	color: var(--on-soft);
+}
+#main_grid td, #month_grid td {
+	border-radius: 0;
+	box-shadow: none;
 }
 #month_grid {
 	width: 214px;

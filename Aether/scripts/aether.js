@@ -17,6 +17,13 @@
 			var input = event.target;
 			var value = input.type === 'checkbox' ? (input.checked ? '1' : '0') : input.value;
 
+			// The browser's own bar follows the appearance.
+			if (input.name === 'ae_mode')
+				document.querySelectorAll('meta[name="theme-color"]').forEach(function (bar) {
+					var dark = value === 'dark' || (value === 'auto' && bar.media.indexOf('dark') !== -1);
+					bar.content = dark ? '#1b1f26' : '#eaf1f8';
+				});
+
 			if (window.smf_member_id > 0) {
 				smf_setThemeOption('aether_' + input.name.slice(3), value, controls.getAttribute('data-theme'), smf_session_id, smf_session_var);
 				return;

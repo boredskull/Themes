@@ -10,4 +10,6 @@ FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATS
 OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING
 OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-SMF, Mona Sans and Phosphor Icons keep their own licences. See the licences folder.
+The templates and the structural rules in the stylesheets are based on SMF's default theme, which is
+Copyright (c) Simple Machines and individual contributors, BSD licence. See SMF-LICENSE.txt.
+Mona Sans and Phosphor Icons keep their own licences. See the licences folder.

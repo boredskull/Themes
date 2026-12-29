@@ -143,7 +143,7 @@ fieldset.admin_group .inactive {
 	height: 32px;
 }
 .large_admin_menu_icon::before {
-	background: url(../images/icons/admin_sprite.png) no-repeat -5px -47px;
+	background: url(../../default/images/icons/admin_sprite.png) no-repeat -5px -47px;
 	margin: 0 auto;
 	display: block;
 	content: '';
@@ -511,7 +511,7 @@ ul.moderation_notes li {
 	margin: 5px 0 5px 0;
 }
 h3.config_hd {
-	background: url(../images/icons/config_hd.png) no-repeat 12px;
+	background: url(../../default/images/icons/config_hd.png) no-repeat 12px;
 	padding: 8px 0 8px 45px;
 }
 .full_width {

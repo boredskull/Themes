@@ -423,8 +423,8 @@ function template_html_above()
 	/*	What is your Lollipop's color?
 		Theme Authors, you can change the color here to make sure your theme's main color gets visible on tab */
 	echo '
-	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eaf1f8">
-	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1f26">
+	<meta name="theme-color" media="(prefers-color-scheme: light)" content="', aether_choice('mode') === 'dark' ? '#1b1f26' : '#eaf1f8', '">
+	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="', aether_choice('mode') === 'light' ? '#eaf1f8' : '#1b1f26', '">
 	<meta name="color-scheme" content="light dark">';
 
 	// Please don't index these Mr Robot.

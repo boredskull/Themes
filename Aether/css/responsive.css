@@ -962,6 +962,23 @@ tr[id^="list_mail_queue_"] td:last-of-type {
 	#topic_header .info {
 		flex: none;
 	}
+	.table_grid th, .table_grid tr td {
+		padding-inline: .375rem;
+	}
+	.action_admin table.table_grid {
+		display: block;
+		overflow-x: auto;
+	}
+	.cat_bar h3.catbg > .floatright:has(a + a) {
+		float: none;
+		clear: both;
+		display: block;
+		padding-top: .25rem;
+		font-size: .8125rem;
+	}
+	.cat_bar h3.catbg > .floatright:has(a + a) a {
+		padding: 0;
+	}
 	.ae_bar {
 		padding-inline: 1rem .5rem;
 	}
@@ -981,7 +998,10 @@ tr[id^="list_mail_queue_"] td:last-of-type {
 	#topic_header > div:not(.moderation) {
 		display: block;
 	}
-	#topic_header .board_icon {
+	#topic_container .info {
+		width: auto;
+	}
+	#topic_header .board_icon, #topic_header > div.board_stats:not(.moderation) {
 		display: none;
 	}
 	#forumposts .user_info > li {
@@ -1028,5 +1048,17 @@ tr[id^="list_mail_queue_"] td:last-of-type {
 	#footer li:first-child {
 		order: 0;
 		margin: 0;
+	}
+}
+/* The admin, profile and message menus on phones: a panel over a dimmed page */
+@media (max-width: 560px) {
+	#genericmenu .popup_container, #adm_submenus .popup_container {
+		z-index: 100;
+		background: rgb(8 14 28 / .5);
+	}
+	#genericmenu .popup_window, #adm_submenus .popup_window {
+		overflow-y: auto;
+		border-radius: 1.25rem;
+		background: var(--card);
 	}
 }
