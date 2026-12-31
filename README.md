@@ -38,7 +38,7 @@ Versions below are taken from the individual theme manifests in this repository.
 | [Saor Alba](SaorAlba/) | 1.1.2 | [Preview](SaorAlba/images/thumbnail.png) | [Readme](SaorAlba/README.txt) |
 | [Skyglow](Skyglow/) | 1.1.1 | [Preview](Skyglow/images/thumbnail.png) | [Readme](Skyglow/README.txt) |
 | [Sounding](Sounding/) | 1.0.2 | [Preview](Sounding/images/thumbnail.png) | [Readme](Sounding/README.txt) |
-| [Squiggle](Squiggle/) | 1.0.1 | — | [Readme](Squiggle/readme.txt) |
+| [Squiggle](Squiggle/) | 1.0.1 | [Preview](Squiggle/images/thumbnail.png) | [Readme](Squiggle/readme.txt) |
 | [Tangent](Tangent/) | 1.0.1 | [Preview](Tangent/images/thumbnail.png) | [Readme](Tangent/README.txt) |
 | [Terrane](Terrane/) | 1.0.1 | [Preview](Terrane/images/thumbnail.png) | [Readme](Terrane/README.txt) |
 | [Tessera](Tessera/) | 1.0.1 | [Preview](Tessera/images/thumbnail.png) | [Readme](Tessera/README.txt) |
